@@ -1,0 +1,123 @@
+# Rolls a version of The Aleph: runs the tests, exports the Windows build and
+# publishes it as a GitHub Release with the zip attached.
+#
+# Two ways to start it:
+#   - push a tag:            git tag v0.1.0 && git push origin v0.1.0
+#   - or by hand on GitHub:  Actions > Release > Run workflow, enter a version
+#     (untick "publish" to only build, and download the zip from the run).
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to roll, e.g. 0.1.0"
+        required: true
+      publish:
+        description: "Publish a GitHub Release (otherwise only build the zip)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+env:
+  GODOT_VERSION: "4.7.2"
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Work out the version
+        id: v
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            V="${GITHUB_REF_NAME#v}"
+          else
+            V="${{ inputs.version }}"
+            V="${V#v}"
+          fi
+          if ! echo "$V" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.]+)?$'; then
+            echo "::error::Version '$V' isn't like 1.2.3"; exit 1
+          fi
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "tag=v$V" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Godot
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_VERSION }}-stable
+
+      - name: Download Godot and its export templates
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot && cd ~/godot
+          BASE="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable"
+          wget -q "$BASE/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          wget -q "$BASE/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          unzip -q "Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q "Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          rm -f ./*.zip ./*.tpz
+
+      - name: Install Godot
+        run: |
+          sudo ln -sf ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 /usr/local/bin/godot
+          mkdir -p ~/.local/share/godot/export_templates
+          ln -sfn ~/godot/templates ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          godot --version
+
+      - name: Stamp the version into project.godot
+        run: |
+          V="${{ steps.v.outputs.version }}"
+          sed -i '/^config\/version=/d' project.godot
+          sed -i "/^\[application\]/a config/version=\"$V\"" project.godot
+          grep -n "config/version" project.godot
+
+      - name: Import assets
+        run: godot --headless --path . --import
+
+      - name: Run the tests
+        run: godot --headless --path . -s res://tests/run_tests.gd
+
+      - name: Export for Windows
+        run: |
+          mkdir -p build/windows
+          godot --headless --path . --export-release "Windows Desktop" build/windows/TheAleph.exe
+          ls -la build/windows
+
+      - name: Zip it
+        id: zip
+        run: |
+          NAME="TheAleph-${{ steps.v.outputs.tag }}-windows.zip"
+          (cd build/windows && zip -q -r "../$NAME" .)
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Keep the zip on the run
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.zip.outputs.name }}
+          path: build/${{ steps.zip.outputs.name }}
+
+      - name: Publish the release
+        if: github.event_name == 'push' || inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.v.outputs.tag }}" "build/${{ steps.zip.outputs.name }}" \
+            --target "$GITHUB_SHA" \
+            --title "The Aleph ${{ steps.v.outputs.tag }}" \
+            --generate-notes

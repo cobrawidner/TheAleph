@@ -5,3 +5,6 @@
 # Python caches from tools/
 __pycache__/
 *.pyc
+
+# Exports (the release workflow builds into build/)
+build/
