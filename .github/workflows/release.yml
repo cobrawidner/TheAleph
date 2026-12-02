@@ -1,22 +1,27 @@
 # Rolls a version of The Aleph: runs the tests, exports the Windows build and
-# publishes it as a GitHub Release with the zip attached.
+# attaches TheAleph-<tag>-windows.zip to a GitHub Release.
 #
-# Two ways to start it:
+# Three ways to start it:
+#   - publish a release on GitHub (Releases > Draft a new release, any tag such
+#     as 0.1.0 or v0.1.0): the zip is added to that release a few minutes later;
 #   - push a tag:            git tag v0.1.0 && git push origin v0.1.0
-#   - or by hand on GitHub:  Actions > Release > Run workflow, enter a version
+#   - or Actions > Release > Run workflow and type the tag: the zip goes onto
+#     that tag's release if there is one, else a new release is made
 #     (untick "publish" to only build, and download the zip from the run).
 name: Release
 
 on:
+  release:
+    types: [published]
   push:
     tags: ["v*"]
   workflow_dispatch:
     inputs:
       version:
-        description: "Version to roll, e.g. 0.1.0"
+        description: "Tag to roll, e.g. v0.1.0 (an existing release's tag adds the zip to it)"
         required: true
       publish:
-        description: "Publish a GitHub Release (otherwise only build the zip)"
+        description: "Publish to a GitHub Release (otherwise only build the zip)"
         type: boolean
         default: true
 
@@ -35,25 +40,28 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - name: Check out
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
-
-      - name: Work out the version
+      - name: Work out the tag and version
         id: v
         run: |
-          if [ "${{ github.event_name }}" = "push" ]; then
-            V="${GITHUB_REF_NAME#v}"
-          else
-            V="${{ inputs.version }}"
-            V="${V#v}"
-          fi
+          case "${{ github.event_name }}" in
+            release) TAG="${{ github.event.release.tag_name }}" ;;
+            push) TAG="$GITHUB_REF_NAME" ;;
+            *) TAG="${{ inputs.version }}" ;;
+          esac
+          V="${TAG#v}"
           if ! echo "$V" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.]+)?$'; then
             echo "::error::Version '$V' isn't like 1.2.3"; exit 1
           fi
           echo "version=$V" >> "$GITHUB_OUTPUT"
-          echo "tag=v$V" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          # A published release builds the commit its tag points at; a tag push
+          # or a run by hand builds what it was started on.
+          ref: ${{ github.event_name == 'release' && github.event.release.tag_name || github.ref }}
 
       - name: Cache Godot
         id: cache
@@ -112,12 +120,19 @@ jobs:
           name: ${{ steps.zip.outputs.name }}
           path: build/${{ steps.zip.outputs.name }}
 
-      - name: Publish the release
-        if: github.event_name == 'push' || inputs.publish
+      - name: Publish to the release
+        if: github.event_name != 'workflow_dispatch' || inputs.publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${{ steps.v.outputs.tag }}" "build/${{ steps.zip.outputs.name }}" \
-            --target "$GITHUB_SHA" \
-            --title "The Aleph ${{ steps.v.outputs.tag }}" \
-            --generate-notes
+          TAG="${{ steps.v.outputs.tag }}"
+          ZIP="build/${{ steps.zip.outputs.name }}"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            # A release made on GitHub (or rolled before): add or replace the zip.
+            gh release upload "$TAG" "$ZIP" --clobber
+          else
+            gh release create "$TAG" "$ZIP" \
+              --target "$GITHUB_SHA" \
+              --title "The Aleph $TAG" \
+              --generate-notes
+          fi
