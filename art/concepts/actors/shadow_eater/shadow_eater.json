@@ -1,0 +1,44 @@
+{
+ "name": "shadow_eater",
+ "frame": [
+  64,
+  56
+ ],
+ "anchor": [
+  32,
+  48
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "shadow_eater_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "shadow_eater_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "shadow_eater_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "shadow_eater_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "shadow_eater_death.png",
+   "frames": 10
+  }
+ },
+ "recolour_of": "lamp_eater"
+}

@@ -1,0 +1,28 @@
+{
+ "w": 64,
+ "h": 32,
+ "anchor": [
+  32,
+  16
+ ],
+ "grid": 4,
+ "files": [
+  "floor_rock_g00.png",
+  "floor_rock_g10.png",
+  "floor_rock_g20.png",
+  "floor_rock_g30.png",
+  "floor_rock_g01.png",
+  "floor_rock_g11.png",
+  "floor_rock_g21.png",
+  "floor_rock_g31.png",
+  "floor_rock_g02.png",
+  "floor_rock_g12.png",
+  "floor_rock_g22.png",
+  "floor_rock_g32.png",
+  "floor_rock_g03.png",
+  "floor_rock_g13.png",
+  "floor_rock_g23.png",
+  "floor_rock_g33.png"
+ ],
+ "place": "tile file = _g{x mod grid}{y mod grid}"
+}

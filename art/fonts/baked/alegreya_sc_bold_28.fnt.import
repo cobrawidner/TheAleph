@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://lutrcovyhikm"
+path="res://.godot/imported/alegreya_sc_bold_28.fnt-38ff1e4dd9d9dd081ebcf059adce0870.fontdata"
+
+[deps]
+
+source_file="res://art/fonts/baked/alegreya_sc_bold_28.fnt"
+dest_files=["res://.godot/imported/alegreya_sc_bold_28.fnt-38ff1e4dd9d9dd081ebcf059adce0870.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

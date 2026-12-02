@@ -1,0 +1,6 @@
+{"name": "cryo_revenant",
+ "views": {"S": "../chatgpt/sheets/revenant_S.png", "SW": "../chatgpt/sheets/revenant_SW.png", "W": "../chatgpt/sheets/revenant_W.png",
+           "NW": "../chatgpt/sheets/revenant_NW.png", "N": "../chatgpt/sheets/revenant_N.png"},
+ "out": "../actors/cryo_revenant", "frame": [64, 80], "anchor": [32, 72], "height": 46, "style": "shamble",
+ "anatomical": true, "anims": {"idle": 8, "walk": 8, "attack": 10, "hit": 4, "death": 12}, "brightness": 1.25,
+ "widen": {"arm": 1.2, "leg": 1.1}}

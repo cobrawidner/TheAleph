@@ -1,0 +1,48 @@
+{
+ "name": "fuse",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "fuse_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "fuse_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "fuse_attack.png",
+   "frames": 10
+  },
+  "throw": {
+   "file": "fuse_throw.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "fuse_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "fuse_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "charge_thrall"
+}

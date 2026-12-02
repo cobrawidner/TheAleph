@@ -1,0 +1,48 @@
+{
+ "name": "choir_acolyte",
+ "frame": [
+  64,
+  84
+ ],
+ "anchor": [
+  32,
+  76
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "choir_acolyte_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "choir_acolyte_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "choir_acolyte_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "choir_acolyte_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "choir_acolyte_death.png",
+   "frames": 12
+  },
+  "stone": {
+   "file": "choir_acolyte_stone.png",
+   "frames": 8,
+   "note": "forwards = turn to stone, last frame = statue, backwards = wake"
+  }
+ }
+}

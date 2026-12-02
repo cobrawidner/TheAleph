@@ -1,0 +1,62 @@
+[
+ {
+  "sheet": "sheet_r07",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "hardsuit"
+  ],
+  "names": [
+   "Hardsuit"
+  ],
+  "cat": "suits",
+  "regen": true
+ },
+ {
+  "sheet": "sheet_r08",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "riot_armor"
+  ],
+  "names": [
+   "Riot armor"
+  ],
+  "cat": "suits",
+  "regen": true
+ },
+ {
+  "sheet": "sheet_r09",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "unique_void_plate"
+  ],
+  "names": [
+   "Unique Void-plate"
+  ],
+  "cat": "suits",
+  "regen": true
+ },
+ {
+  "sheet": "sheet_r10",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "unique_riot_armor_2"
+  ],
+  "names": [
+   "Unique Riot armor 2"
+  ],
+  "cat": "suits",
+  "regen": true
+ }
+]

@@ -1,0 +1,270 @@
+# ChatGPT pipeline report
+
+Cell size 29 px. Auto-flags are hints for the 1x grading, not verdicts.
+
+- sheet_01 utility_knife (blades, 1x2): ok
+- sheet_01 unique_utility_knife_1 (blades, 1x2): ok
+- sheet_01 unique_utility_knife_2 (blades, 1x2): ok
+- sheet_02 combat_knife (blades, 1x3): ok
+- sheet_02 machete (blades, 1x3): ok
+- sheet_02 vibro_sabre (blades, 1x3): ok
+- sheet_02 mono_edge (blades, 1x3): ok | flags: small (8% of cell); thin/stringy silhouette
+- sheet_03 unique_combat_knife_1 (blades, 1x3): ok
+- sheet_03 unique_combat_knife_2 (blades, 1x3): ok
+- sheet_03 unique_machete_1 (blades, 1x3): ok
+- sheet_03 unique_machete_2 (blades, 1x3): ok
+- sheet_04 unique_vibro_sabre_1 (blades, 1x3): ok
+- sheet_04 unique_vibro_sabre_2 (blades, 1x3): ok
+- sheet_04 unique_mono_edge_1 (blades, 1x3): ok | flags: small (11% of cell)
+- sheet_04 unique_mono_edge_2 (blades, 1x3): ok | flags: small (10% of cell)
+- sheet_05 phase_blade (blades, 2x3): ok | flags: small (18% of cell)
+- sheet_05 unique_phase_blade_1 (blades, 2x3): ok
+- sheet_05 unique_phase_blade_2 (blades, 2x3): ok
+- sheet_06 hatchet (cutters, 2x2): ok
+- sheet_06 unique_hatchet (cutters, 2x2): ok
+- sheet_06 unique_hatchet_2 (cutters, 2x2): ok
+- sheet_07 fire_axe (cutters, 2x3): ok | flags: small (15% of cell)
+- sheet_07 pneumatic_axe (cutters, 2x3): ok
+- sheet_07 plasma_cutter (cutters, 2x3): ok
+- sheet_08 breach_cleaver (cutters, 2x3): ok
+- sheet_08 rift_cleaver (cutters, 2x3): ok
+- sheet_08 unique_fire_axe (cutters, 2x3): ok | flags: small (18% of cell)
+- sheet_09 unique_pneumatic_axe (cutters, 2x3): ok | flags: small (16% of cell)
+- sheet_09 unique_plasma_cutter (cutters, 2x3): ok | flags: small (16% of cell)
+- sheet_09 unique_breach_cleaver (cutters, 2x3): ok | flags: small (17% of cell)
+- sheet_10 unique_rift_cleaver (cutters, 2x3): ok
+- sheet_10 unique_fire_axe_2 (cutters, 2x3): ok | flags: small (15% of cell)
+- sheet_10 unique_pneumatic_axe_2 (cutters, 2x3): ok | flags: small (18% of cell)
+- sheet_11 unique_plasma_cutter_2 (cutters, 2x3): ok
+- sheet_11 unique_breach_cleaver_2 (cutters, 2x3): ok
+- sheet_11 unique_rift_cleaver_2 (cutters, 2x3): ok | flags: small (18% of cell)
+- sheet_12 wrench (breakers, 1x3): ok
+- sheet_12 shock_baton (breakers, 1x3): ok
+- sheet_12 riot_mace (breakers, 1x3): ok
+- sheet_12 piston_hammer (breakers, 1x3): ok
+- sheet_13 unique_wrench (breakers, 1x3): ok
+- sheet_13 unique_shock_baton (breakers, 1x3): ok
+- sheet_13 unique_riot_mace (breakers, 1x3): ok
+- sheet_13 unique_piston_hammer (breakers, 1x3): ok
+- sheet_14 unique_wrench_2 (breakers, 1x3): ok
+- sheet_14 unique_shock_baton_2 (breakers, 1x3): ok
+- sheet_14 unique_riot_mace_2 (breakers, 1x3): ok
+- sheet_14 unique_piston_hammer_2 (breakers, 1x3): ok
+- sheet_15 pile_driver (breakers, 2x3): ok | flags: small (15% of cell)
+- sheet_15 seismic_maul (breakers, 2x3): ok
+- sheet_15 unique_pile_driver (breakers, 2x3): ok
+- sheet_16 unique_seismic_maul (breakers, 2x3): ok
+- sheet_16 unique_pile_driver_2 (breakers, 2x3): ok | flags: small (17% of cell)
+- sheet_16 unique_seismic_maul_2 (breakers, 2x3): ok
+- sheet_17 flare_pistol (firearms, 2x2): ok
+- sheet_17 service_pistol (firearms, 2x2): ok
+- sheet_17 unique_flare_pistol (firearms, 2x2): ok
+- sheet_17 unique_service_pistol (firearms, 2x2): ok
+- sheet_18 unique_flare_pistol_2 (firearms, 2x2): ok
+- sheet_18 unique_service_pistol_2 (firearms, 2x2): ok | flags: very dark (mean 0.11)
+- sheet_19 carbine (firearms, 2x3): ok
+- sheet_19 scatter_rifle (firearms, 2x3): ok
+- sheet_19 rail_rifle (firearms, 2x3): ok
+- sheet_20 gauss_repeater (firearms, 2x3): ok
+- sheet_20 unique_carbine (firearms, 2x3): ok
+- sheet_20 unique_scatter_rifle (firearms, 2x3): ok
+- sheet_21 unique_rail_rifle (firearms, 2x3): ok
+- sheet_21 unique_gauss_repeater (firearms, 2x3): ok
+- sheet_21 unique_carbine_2 (firearms, 2x3): ok
+- sheet_22 unique_scatter_rifle_2 (firearms, 2x3): ok
+- sheet_22 unique_rail_rifle_2 (firearms, 2x3): ok
+- sheet_22 unique_gauss_repeater_2 (firearms, 2x3): ok
+- sheet_23 focus_rod (psi_staves, 1x3): ok
+- sheet_23 conduit_staff (psi_staves, 1x3): ok | flags: small (17% of cell)
+- sheet_23 neural_staff (psi_staves, 1x3): ok
+- sheet_23 resonance_spire (psi_staves, 1x3): ok | flags: small (14% of cell)
+- sheet_24 unique_focus_rod (psi_staves, 1x3): ok | flags: small (17% of cell)
+- sheet_24 unique_conduit_staff (psi_staves, 1x3): ok | flags: small (17% of cell)
+- sheet_24 unique_neural_staff (psi_staves, 1x3): ok
+- sheet_24 unique_resonance_spire (psi_staves, 1x3): ok
+- sheet_25 unique_focus_rod_2 (psi_staves, 1x3): ok
+- sheet_25 unique_conduit_staff_2 (psi_staves, 1x3): ok
+- sheet_25 unique_neural_staff_2 (psi_staves, 1x3): ok
+- sheet_25 unique_resonance_spire_2 (psi_staves, 1x3): ok
+- sheet_26 choir_staff (psi_staves, 2x3): ok | flags: small (14% of cell)
+- sheet_26 unique_choir_staff (psi_staves, 2x3): ok | flags: small (15% of cell)
+- sheet_26 unique_choir_staff_2 (psi_staves, 2x3): ok | flags: small (15% of cell)
+- sheet_27 work_coveralls (suits, 2x3): ok
+- sheet_27 padded_jumpsuit (suits, 2x3): ok
+- sheet_27 flak_vest (suits, 2x3): ok
+- sheet_28 survey_suit (suits, 2x3): ok
+- sheet_28 hardsuit (suits, 2x3): ok
+- sheet_28 riot_armor (suits, 2x3): ok
+- sheet_29 assault_exoframe (suits, 2x3): ok
+- sheet_29 void_plate (suits, 2x3): ok
+- sheet_29 unique_work_coveralls (suits, 2x3): ok
+- sheet_30 unique_padded_jumpsuit (suits, 2x3): ok
+- sheet_30 unique_flak_vest (suits, 2x3): ok
+- sheet_30 unique_survey_suit (suits, 2x3): ok
+- sheet_31 unique_hardsuit (suits, 2x3): ok
+- sheet_31 unique_riot_armor (suits, 2x3): ok
+- sheet_31 unique_assault_exoframe (suits, 2x3): ok
+- sheet_32 unique_void_plate (suits, 2x3): ok
+- sheet_32 unique_work_coveralls_2 (suits, 2x3): ok
+- sheet_32 unique_padded_jumpsuit_2 (suits, 2x3): ok
+- sheet_33 unique_flak_vest_2 (suits, 2x3): ok
+- sheet_33 unique_survey_suit_2 (suits, 2x3): ok
+- sheet_33 unique_hardsuit_2 (suits, 2x3): ok
+- sheet_34 unique_riot_armor_2 (suits, 2x3): ok | flags: very dark (mean 0.09)
+- sheet_34 unique_assault_exoframe_2 (suits, 2x3): ok
+- sheet_34 unique_void_plate_2 (suits, 2x3): ok
+- sheet_35 hard_hat (helmets, 2x2): ok
+- sheet_35 mining_helmet (helmets, 2x2): ok
+- sheet_35 visor (helmets, 2x2): ok
+- sheet_35 combat_helmet (helmets, 2x2): ok
+- sheet_36 sealed_helm (helmets, 2x2): ok
+- sheet_36 exo_helm (helmets, 2x2): ok
+- sheet_36 command_helm (helmets, 2x2): ok
+- sheet_36 unique_hard_hat (helmets, 2x2): ok
+- sheet_37 unique_mining_helmet (helmets, 2x2): ok
+- sheet_37 unique_visor (helmets, 2x2): ok
+- sheet_37 unique_combat_helmet (helmets, 2x2): ok
+- sheet_37 unique_sealed_helm (helmets, 2x2): ok
+- sheet_38 unique_exo_helm (helmets, 2x2): ok
+- sheet_38 unique_command_helm (helmets, 2x2): ok
+- sheet_38 unique_hard_hat_2 (helmets, 2x2): ok
+- sheet_38 unique_mining_helmet_2 (helmets, 2x2): ok
+- sheet_39 unique_visor_2 (helmets, 2x2): ok
+- sheet_39 unique_combat_helmet_2 (helmets, 2x2): ok | flags: very dark (mean 0.10)
+- sheet_39 unique_sealed_helm_2 (helmets, 2x2): ok
+- sheet_39 unique_exo_helm_2 (helmets, 2x2): ok
+- sheet_40 unique_command_helm_2 (helmets, 2x2): ok
+- sheet_41 riot_shield (shields, 2x2): ok
+- sheet_41 blast_plate (shields, 2x2): ok
+- sheet_41 unique_riot_shield (shields, 2x2): ok
+- sheet_41 unique_blast_plate (shields, 2x2): ok
+- sheet_42 unique_riot_shield_2 (shields, 2x2): ok
+- sheet_42 unique_blast_plate_2 (shields, 2x2): ok
+- sheet_43 deflector_plate (shields, 2x3): ok
+- sheet_43 ballistic_shield (shields, 2x3): ok
+- sheet_43 kinetic_barrier (shields, 2x3): ok
+- sheet_44 tower_ward (shields, 2x3): ok
+- sheet_44 aegis_frame (shields, 2x3): ok
+- sheet_44 unique_deflector_plate (shields, 2x3): ok
+- sheet_45 unique_ballistic_shield (shields, 2x3): ok
+- sheet_45 unique_kinetic_barrier (shields, 2x3): ok | flags: very dark (mean 0.11)
+- sheet_45 unique_tower_ward (shields, 2x3): ok
+- sheet_46 unique_aegis_frame (shields, 2x3): ok
+- sheet_46 unique_deflector_plate_2 (shields, 2x3): ok
+- sheet_46 unique_ballistic_shield2 (shields, 2x3): ok
+- sheet_47 unique_kinetic_barrier_2 (shields, 2x3): ok
+- sheet_47 unique_tower_ward_2 (shields, 2x3): ok
+- sheet_47 unique_aegis_frame_2 (shields, 2x3): ok | flags: very dark (mean 0.10)
+- sheet_48 neural_ring_look_a (jewelry, 1x1): ok
+- sheet_48 neural_ring_look_b (jewelry, 1x1): ok
+- sheet_48 neural_ring_look_c (jewelry, 1x1): ok | flags: very dark (mean 0.09)
+- sheet_48 bio_sigil (jewelry, 1x1): ok
+- sheet_49 glyph_sigil (jewelry, 1x1): ok
+- sheet_49 choir_sigil (jewelry, 1x1): ok
+- sheet_50 chipped_ember_shard (shards, 1x1): ok | flags: small (11% of cell)
+- sheet_50 flawed_ember_shard (shards, 1x1): ok
+- sheet_50 ember_shard (shards, 1x1): ok
+- sheet_50 perfect_ember_shard (shards, 1x1): ok
+- sheet_50 cosmic_ember_shard (shards, 1x1): ok
+- sheet_51 chipped_static_shard (shards, 1x1): ok | flags: small (11% of cell)
+- sheet_51 flawed_static_shard (shards, 1x1): ok
+- sheet_51 static_shard (shards, 1x1): ok
+- sheet_51 perfect_static_shard (shards, 1x1): ok
+- sheet_51 cosmic_static_shard (shards, 1x1): ok
+- sheet_52 chipped_umbral_shard (shards, 1x1): ok | flags: small (11% of cell)
+- sheet_52 flawed_umbral_shard (shards, 1x1): ok
+- sheet_52 umbral_shard (shards, 1x1): ok | flags: very dark (mean 0.11)
+- sheet_52 perfect_umbral_shard (shards, 1x1): ok
+- sheet_52 cosmic_umbral_shard (shards, 1x1): ok
+- sheet_53 chipped_marrow_shard (shards, 1x1): ok | flags: small (9% of cell)
+- sheet_53 flawed_marrow_shard (shards, 1x1): ok
+- sheet_53 marrow_shard (shards, 1x1): ok
+- sheet_53 perfect_marrow_shard (shards, 1x1): ok
+- sheet_53 cosmic_marrow_shard (shards, 1x1): ok
+- sheet_54 chipped_lens_shard (shards, 1x1): ok | flags: small (11% of cell)
+- sheet_54 flawed_lens_shard (shards, 1x1): ok
+- sheet_54 lens_shard (shards, 1x1): ok
+- sheet_54 perfect_lens_shard (shards, 1x1): ok
+- sheet_54 cosmic_lens_shard (shards, 1x1): ok
+- sheet_55 chipped_lotus_shard (shards, 1x1): ok | flags: small (10% of cell)
+- sheet_55 flawed_lotus_shard (shards, 1x1): ok
+- sheet_55 lotus_shard (shards, 1x1): ok
+- sheet_55 perfect_lotus_shard (shards, 1x1): ok
+- sheet_55 cosmic_lotus_shard (shards, 1x1): ok
+- sheet_56 chipped_nova_shard (shards, 1x1): ok | flags: small (12% of cell)
+- sheet_56 flawed_nova_shard (shards, 1x1): ok
+- sheet_56 nova_shard (shards, 1x1): ok
+- sheet_56 perfect_nova_shard (shards, 1x1): ok
+- sheet_56 cosmic_nova_shard (shards, 1x1): ok
+- sheet_57 aen_glyph (glyphs, 1x1): ok
+- sheet_57 vor_glyph (glyphs, 1x1): ok
+- sheet_57 kesh_glyph (glyphs, 1x1): ok
+- sheet_57 ruul_glyph (glyphs, 1x1): ok
+- sheet_58 siva_glyph (glyphs, 1x1): ok
+- sheet_58 drex_glyph (glyphs, 1x1): ok
+- sheet_58 nul_glyph (glyphs, 1x1): ok
+- sheet_58 qath_glyph (glyphs, 1x1): ok
+- sheet_59 ymm_glyph (glyphs, 1x1): ok
+- sheet_59 oruk_glyph (glyphs, 1x1): ok | flags: very dark (mean 0.11)
+- sheet_59 xyth_glyph (glyphs, 1x1): ok | flags: very dark (mean 0.10)
+- sheet_59 zhae_glyph (glyphs, 1x1): ok | flags: very dark (mean 0.10)
+- sheet_60 healing_injector (consumables, 1x1): ok
+- sheet_60 mana_injector (consumables, 1x1): ok
+- sheet_60 full_restore_injector (consumables, 1x1): ok
+- sheet_60 stat_serum (consumables, 1x1): ok
+- sheet_61 analysis_scan (consumables, 1x1): ok
+- sheet_61 recall_beacon (consumables, 1x1): ok
+- sheet_61 pattern_scroll (consumables, 1x1): ok
+- sheet_62 data_core_thermal (consumables, 2x2): ok
+- sheet_62 data_core_arc (consumables, 2x2): ok
+- sheet_62 data_core_void (consumables, 2x2): ok
+- sheet_62 data_core_utility (consumables, 2x2): ok
+- sheet_63 gold_small_pile (misc, 1x1): ok
+- sheet_63 gold_medium_pile (misc, 1x1): ok
+- sheet_63 gold_large_pile (misc, 1x1): ok
+- sheet_63 tesseract (misc, 1x1): ok
+- sheet_64 dormant_cocoon (misc, 1x1): ok
+- sheet_64 found_log (misc, 1x1): ok
+- sheet_64 mags_s_canteen_sign (misc, 1x1): ok
+- sheet_64 pure_crystal (misc, 1x1): ok
+- sheet_65 living_fungal_sample (misc, 1x1): ok
+- sheet_65 alien_power_coil (misc, 1x1): ok | flags: very dark (mean 0.11)
+- sheet_65 choir_reliquary (misc, 1x1): ok
+- sheet_66 mad_archivist_s_data_core (misc, 2x2): ok
+- sheet_r01 mono_edge (blades, 1x3): ok
+- sheet_r02 unique_mono_edge_1 (blades, 1x3): ok
+- sheet_r03 unique_mono_edge_2 (blades, 1x3): ok
+- sheet_r04 breach_cleaver (cutters, 2x3): ok
+- sheet_r05 unique_machete_1 (blades, 1x3): ok
+- sheet_r06 unique_machete_2 (blades, 1x3): ok
+- sheet_r13 stat_serum (consumables, 1x1): ok
+- sheet_r14 chipped_umbral_shard (shards, 1x1): ok | flags: small (11% of cell)
+- sheet_r15 drex_glyph (glyphs, 1x1): ok
+- sheet_r15 qath_glyph (glyphs, 1x1): ok
+- sheet_r18 unique_work_coveralls (suits, 2x3): ok
+- sheet_r18 unique_work_coveralls_2 (suits, 2x3): ok
+- sheet_r18 unique_void_plate (suits, 2x3): ok
+- sheet_r19 unique_hardsuit (suits, 2x3): ok
+- sheet_r19 unique_hardsuit_2 (suits, 2x3): ok
+- sheet_r19 unique_riot_armor_2 (suits, 2x3): ok
+- sheet_r20 unique_sealed_helm (helmets, 2x2): ok
+- sheet_r21 unique_blast_plate (shields, 2x2): ok
+- sheet_r21 unique_blast_plate_2 (shields, 2x2): ok
+- sheet_r22 tower_ward (shields, 2x3): ok
+- sheet_r22 kinetic_barrier (shields, 2x3): ok
+- sheet_r23 unique_tower_ward_2 (shields, 2x3): ok
+
+Comparison sheets:
+- C:\Users\Travis\OneDrive\Documents\substrata\art\concepts\chatgpt\out\compare_blades.png
+- C:\Users\Travis\OneDrive\Documents\substrata\art\concepts\chatgpt\out\compare_cutters.png
+- C:\Users\Travis\OneDrive\Documents\substrata\art\concepts\chatgpt\out\compare_breakers.png
+- C:\Users\Travis\OneDrive\Documents\substrata\art\concepts\chatgpt\out\compare_firearms.png
+- C:\Users\Travis\OneDrive\Documents\substrata\art\concepts\chatgpt\out\compare_psi_staves.png
+- C:\Users\Travis\OneDrive\Documents\substrata\art\concepts\chatgpt\out\compare_suits.png
+- C:\Users\Travis\OneDrive\Documents\substrata\art\concepts\chatgpt\out\compare_helmets.png
+- C:\Users\Travis\OneDrive\Documents\substrata\art\concepts\chatgpt\out\compare_shields.png
+- C:\Users\Travis\OneDrive\Documents\substrata\art\concepts\chatgpt\out\compare_jewelry.png
+- C:\Users\Travis\OneDrive\Documents\substrata\art\concepts\chatgpt\out\compare_shards.png
+- C:\Users\Travis\OneDrive\Documents\substrata\art\concepts\chatgpt\out\compare_glyphs.png
+- C:\Users\Travis\OneDrive\Documents\substrata\art\concepts\chatgpt\out\compare_consumables.png
+- C:\Users\Travis\OneDrive\Documents\substrata\art\concepts\chatgpt\out\compare_misc.png

@@ -1,0 +1,48 @@
+{
+ "name": "the_burning_hymn",
+ "frame": [
+  64,
+  88
+ ],
+ "anchor": [
+  32,
+  80
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "the_burning_hymn_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "the_burning_hymn_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "the_burning_hymn_attack.png",
+   "frames": 10
+  },
+  "cast": {
+   "file": "the_burning_hymn_cast.png",
+   "frames": 12
+  },
+  "hit": {
+   "file": "the_burning_hymn_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "the_burning_hymn_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "choir_chanter"
+}

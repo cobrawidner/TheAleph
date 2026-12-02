@@ -1,0 +1,48 @@
+{
+ "name": "grafted_spitter",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "grafted_spitter_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "grafted_spitter_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "grafted_spitter_attack.png",
+   "frames": 10
+  },
+  "cast": {
+   "file": "grafted_spitter_cast.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "grafted_spitter_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "grafted_spitter_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "spine_specimen"
+}

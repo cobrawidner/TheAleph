@@ -1,0 +1,43 @@
+{
+ "name": "drill_thrall",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "drill_thrall_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "drill_thrall_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "drill_thrall_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "drill_thrall_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "drill_thrall_death.png",
+   "frames": 12
+  }
+ }
+}

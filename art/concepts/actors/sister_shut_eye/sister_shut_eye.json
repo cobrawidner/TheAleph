@@ -1,0 +1,48 @@
+{
+ "name": "sister_shut_eye",
+ "frame": [
+  64,
+  92
+ ],
+ "anchor": [
+  32,
+  84
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "sister_shut_eye_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "sister_shut_eye_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "sister_shut_eye_attack.png",
+   "frames": 10
+  },
+  "throw": {
+   "file": "sister_shut_eye_throw.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "sister_shut_eye_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "sister_shut_eye_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "spawn_of_the_sleeper"
+}

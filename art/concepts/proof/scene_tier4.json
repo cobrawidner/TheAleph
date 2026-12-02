@@ -1,0 +1,261 @@
+{
+ "size": [
+  11,
+  11
+ ],
+ "floor": [
+  "../world/flesh/floor_flesh"
+ ],
+ "walls": "../world/flesh/wall_flesh",
+ "light": [
+  5,
+  5,
+  10
+ ],
+ "pillars": [],
+ "sprites": [
+  {
+   "png": "frames/t4_avatar_cast.png",
+   "anchor": [
+    64,
+    150
+   ],
+   "tile": [
+    5,
+    3
+   ]
+  },
+  {
+   "png": "frames/t4_varga_cast.png",
+   "anchor": [
+    32,
+    80
+   ],
+   "tile": [
+    3,
+    5
+   ]
+  },
+  {
+   "png": "frames/t4_dream_knight_walk.png",
+   "anchor": [
+    36,
+    102
+   ],
+   "tile": [
+    2,
+    3
+   ]
+  },
+  {
+   "png": "frames/t4_blood_dreamer_attack.png",
+   "anchor": [
+    36,
+    102
+   ],
+   "tile": [
+    7,
+    4
+   ]
+  },
+  {
+   "png": "frames/t4_outer_hierophant_walk.png",
+   "anchor": [
+    32,
+    80
+   ],
+   "tile": [
+    4,
+    7
+   ]
+  },
+  {
+   "png": "frames/t4_hierophant_advocate_idle.png",
+   "anchor": [
+    32,
+    80
+   ],
+   "tile": [
+    8,
+    6
+   ]
+  },
+  {
+   "png": "frames/t4_spawn_of_the_sleeper_throw.png",
+   "anchor": [
+    32,
+    76
+   ],
+   "tile": [
+    6,
+    6
+   ]
+  },
+  {
+   "png": "frames/t4_deep_spawn_walk.png",
+   "anchor": [
+    32,
+    76
+   ],
+   "tile": [
+    2,
+    7
+   ]
+  },
+  {
+   "png": "frames/t4_sister_open_eye_idle.png",
+   "anchor": [
+    32,
+    84
+   ],
+   "tile": [
+    4,
+    4
+   ]
+  },
+  {
+   "png": "frames/t4_sister_shut_eye_idle.png",
+   "anchor": [
+    32,
+    84
+   ],
+   "tile": [
+    6,
+    2
+   ]
+  },
+  {
+   "png": "../world/flesh/props/nerve_cluster.png",
+   "anchor": [
+    26,
+    41
+   ],
+   "tile": [
+    1,
+    1
+   ]
+  },
+  {
+   "png": "../world/flesh/props/nerve_cluster_dead.png",
+   "anchor": [
+    24,
+    39
+   ],
+   "tile": [
+    9,
+    1
+   ]
+  },
+  {
+   "png": "../world/flesh/props/rover_sunk.png",
+   "anchor": [
+    35,
+    37
+   ],
+   "tile": [
+    0,
+    5
+   ]
+  },
+  {
+   "png": "../world/flesh/props/crate_sunk.png",
+   "anchor": [
+    26,
+    26
+   ],
+   "tile": [
+    9,
+    8
+   ]
+  },
+  {
+   "png": "../world/flesh/props/cryo_pod_sunk.png",
+   "anchor": [
+    21,
+    28
+   ],
+   "tile": [
+    1,
+    9
+   ]
+  },
+  {
+   "png": "../world/flesh/props/growth_pillar.png",
+   "anchor": [
+    30,
+    55
+   ],
+   "tile": [
+    3,
+    0
+   ]
+  },
+  {
+   "png": "../world/flesh/props/rib_spine.png",
+   "anchor": [
+    34,
+    48
+   ],
+   "tile": [
+    7,
+    0
+   ]
+  },
+  {
+   "png": "../world/flesh/props/flesh_pod.png",
+   "anchor": [
+    18,
+    35
+   ],
+   "tile": [
+    9,
+    3
+   ]
+  },
+  {
+   "png": "../world/flesh/props/orb_stalks.png",
+   "anchor": [
+    18,
+    36
+   ],
+   "tile": [
+    0,
+    2
+   ]
+  },
+  {
+   "png": "../world/flesh/props/tendril_mound.png",
+   "anchor": [
+    16,
+    20
+   ],
+   "tile": [
+    6,
+    9
+   ]
+  },
+  {
+   "png": "../world/flesh/props/growth_altar.png",
+   "anchor": [
+    20,
+    29
+   ],
+   "tile": [
+    5,
+    1
+   ]
+  },
+  {
+   "png": "../world/flesh/props/suit_sunk.png",
+   "anchor": [
+    15,
+    19
+   ],
+   "tile": [
+    4,
+    9
+   ]
+  }
+ ],
+ "floor_set": "../world/flesh/floor_flesh_set.json"
+}

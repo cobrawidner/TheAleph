@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://dm5rrhmb5iidg"
+path="res://.godot/imported/alegreya_sc_bold_18.fnt-14f2bac702ccde48ffd51db52d9aea60.fontdata"
+
+[deps]
+
+source_file="res://art/fonts/baked/alegreya_sc_bold_18.fnt"
+dest_files=["res://.godot/imported/alegreya_sc_bold_18.fnt-14f2bac702ccde48ffd51db52d9aea60.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

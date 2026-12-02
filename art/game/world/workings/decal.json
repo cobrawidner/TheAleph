@@ -1,0 +1,18 @@
+{
+ "files": {
+  "grate": "decal_grate.png",
+  "cables": "decal_cables.png",
+  "blood": "decal_blood.png",
+  "rubble": "decal_rubble.png",
+  "bricks": "decal_bricks.png",
+  "oil": "decal_oil.png",
+  "papers": "decal_papers.png",
+  "scorch": "decal_scorch.png"
+ },
+ "w": 64,
+ "h": 32,
+ "anchor": [
+  32,
+  16
+ ]
+}

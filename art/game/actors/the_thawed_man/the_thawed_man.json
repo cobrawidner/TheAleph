@@ -1,0 +1,44 @@
+{
+ "name": "the_thawed_man",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "the_thawed_man_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "the_thawed_man_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "the_thawed_man_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "the_thawed_man_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "the_thawed_man_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "unseen"
+}

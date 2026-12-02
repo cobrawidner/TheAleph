@@ -1,0 +1,44 @@
+{
+ "name": "the_last_judge",
+ "frame": [
+  64,
+  88
+ ],
+ "anchor": [
+  32,
+  80
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "the_last_judge_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "the_last_judge_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "the_last_judge_attack.png",
+   "frames": 12
+  },
+  "hit": {
+   "file": "the_last_judge_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "the_last_judge_death.png",
+   "frames": 14
+  }
+ },
+ "recolour_of": "outer_hierophant"
+}

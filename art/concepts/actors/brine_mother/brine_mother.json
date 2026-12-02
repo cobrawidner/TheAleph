@@ -1,0 +1,48 @@
+{
+ "name": "brine_mother",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "brine_mother_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "brine_mother_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "brine_mother_attack.png",
+   "frames": 10
+  },
+  "cast": {
+   "file": "brine_mother_cast.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "brine_mother_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "brine_mother_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "deep_one"
+}

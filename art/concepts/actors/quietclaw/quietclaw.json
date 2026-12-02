@@ -1,0 +1,44 @@
+{
+ "name": "quietclaw",
+ "frame": [
+  48,
+  48
+ ],
+ "anchor": [
+  24,
+  42
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "quietclaw_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "quietclaw_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "quietclaw_attack.png",
+   "frames": 8
+  },
+  "hit": {
+   "file": "quietclaw_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "quietclaw_death.png",
+   "frames": 10
+  }
+ },
+ "recolour_of": "dark_snapper"
+}

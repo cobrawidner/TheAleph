@@ -1,0 +1,43 @@
+{
+ "name": "dream_knight",
+ "frame": [
+  72,
+  112
+ ],
+ "anchor": [
+  36,
+  102
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "dream_knight_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "dream_knight_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "dream_knight_attack.png",
+   "frames": 12
+  },
+  "hit": {
+   "file": "dream_knight_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "dream_knight_death.png",
+   "frames": 14
+  }
+ }
+}

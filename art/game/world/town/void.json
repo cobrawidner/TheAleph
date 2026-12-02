@@ -1,0 +1,15 @@
+{
+ "w": 64,
+ "h": 32,
+ "anchor": [
+  32,
+  16
+ ],
+ "files": [
+  "void_00.png",
+  "void_01.png",
+  "void_02.png",
+  "void_03.png"
+ ],
+ "note": "the void (~) beyond the town edge; draw under void_edge overlays; the gas giant backdrop (ui/backdrop_gas_giant.png) can parallax behind it"
+}

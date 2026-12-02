@@ -1,0 +1,44 @@
+{
+ "name": "scorched_thrall",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "scorched_thrall_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "scorched_thrall_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "scorched_thrall_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "scorched_thrall_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "scorched_thrall_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "drill_thrall"
+}

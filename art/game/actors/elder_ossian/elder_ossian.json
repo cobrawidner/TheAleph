@@ -1,0 +1,49 @@
+{
+ "name": "elder_ossian",
+ "frame": [
+  64,
+  84
+ ],
+ "anchor": [
+  32,
+  76
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "elder_ossian_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "elder_ossian_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "elder_ossian_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "elder_ossian_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "elder_ossian_death.png",
+   "frames": 12
+  },
+  "stone": {
+   "file": "elder_ossian_stone.png",
+   "frames": 8,
+   "note": "forwards = turn to stone, last frame = statue, backwards = wake"
+  }
+ },
+ "recolour_of": "choir_elder"
+}

@@ -1,0 +1,44 @@
+{
+ "name": "dread_knight",
+ "frame": [
+  72,
+  112
+ ],
+ "anchor": [
+  36,
+  102
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "dread_knight_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "dread_knight_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "dread_knight_attack.png",
+   "frames": 12
+  },
+  "hit": {
+   "file": "dread_knight_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "dread_knight_death.png",
+   "frames": 14
+  }
+ },
+ "recolour_of": "dream_knight"
+}

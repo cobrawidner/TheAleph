@@ -1,0 +1,43 @@
+{
+ "name": "geometry_wraith",
+ "frame": [
+  72,
+  84
+ ],
+ "anchor": [
+  36,
+  76
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "geometry_wraith_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "geometry_wraith_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "geometry_wraith_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "geometry_wraith_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "geometry_wraith_death.png",
+   "frames": 12
+  }
+ }
+}

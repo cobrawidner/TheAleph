@@ -1,0 +1,44 @@
+{
+ "name": "watch_drone",
+ "frame": [
+  56,
+  64
+ ],
+ "anchor": [
+  28,
+  58
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "watch_drone_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "watch_drone_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "watch_drone_attack.png",
+   "frames": 8
+  },
+  "hit": {
+   "file": "watch_drone_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "watch_drone_death.png",
+   "frames": 10
+  }
+ },
+ "recolour_of": "security_drone"
+}

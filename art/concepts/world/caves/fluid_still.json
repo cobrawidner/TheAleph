@@ -1,0 +1,14 @@
+{
+ "w": 64,
+ "h": 32,
+ "anchor": [
+  32,
+  16
+ ],
+ "files": [
+  "fluid_still_00.png",
+  "fluid_still_01.png",
+  "fluid_still_02.png",
+  "fluid_still_03.png"
+ ]
+}

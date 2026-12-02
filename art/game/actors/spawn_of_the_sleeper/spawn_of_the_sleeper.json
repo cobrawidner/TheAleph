@@ -1,0 +1,47 @@
+{
+ "name": "spawn_of_the_sleeper",
+ "frame": [
+  64,
+  84
+ ],
+ "anchor": [
+  32,
+  76
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "spawn_of_the_sleeper_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "spawn_of_the_sleeper_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "spawn_of_the_sleeper_attack.png",
+   "frames": 10
+  },
+  "throw": {
+   "file": "spawn_of_the_sleeper_throw.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "spawn_of_the_sleeper_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "spawn_of_the_sleeper_death.png",
+   "frames": 12
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "name": "overseer_null",
+ "frame": [
+  64,
+  88
+ ],
+ "anchor": [
+  32,
+  80
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "overseer_null_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "overseer_null_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "overseer_null_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "overseer_null_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "overseer_null_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "dread_overseer"
+}

@@ -1,0 +1,125 @@
+{
+ "title_bg.png": {
+  "size": [
+   640,
+   480
+  ],
+  "frames": 1,
+  "note": "logo centred y 140-250, 'Press any key' at y ~400"
+ },
+ "menu_bg.png": {
+  "size": [
+   640,
+   480
+  ],
+  "frames": 1,
+  "note": "logo y 20-75, menu text centred y 200-400"
+ },
+ "select_bg.png": {
+  "size": [
+   640,
+   480
+  ],
+  "frames": 1,
+  "rects": {
+   "title_band": [
+    24,
+    18,
+    616,
+    58
+   ],
+   "left_panel": [
+    24,
+    82,
+    244,
+    412
+   ],
+   "right_panel": [
+    266,
+    82,
+    616,
+    412
+   ],
+   "button_strip": [
+    266,
+    420,
+    616,
+    466
+   ],
+   "portrait": [
+    44,
+    98,
+    224,
+    198
+   ],
+   "stats": [
+    44,
+    214,
+    224,
+    400
+   ]
+  },
+  "note": "rects are x0, y0, x1, y1; all clear and dark inside"
+ },
+ "sigil.png": {
+  "size": [
+   360,
+   30
+  ],
+  "frame": [
+   30,
+   30
+  ],
+  "frames": 12,
+  "fps": 12,
+  "note": "horizontal strip; one 120-degree turn of the 3-fold sign, loops seamlessly"
+ },
+ "button.png": {
+  "size": [
+   100,
+   30
+  ],
+  "frames": 1
+ },
+ "button_hot.png": {
+  "size": [
+   100,
+   30
+  ],
+  "frames": 1
+ },
+ "hero_marine.png": {
+  "size": [
+   180,
+   100
+  ],
+  "frames": 1
+ },
+ "hero_scout.png": {
+  "size": [
+   180,
+   100
+  ],
+  "frames": 1
+ },
+ "hero_psion.png": {
+  "size": [
+   180,
+   100
+  ],
+  "frames": 1
+ },
+ "logo.png": {
+  "status": "dropped: the wordmark is set as type in code (tracked small caps, subtle accent glow); no logo.png"
+ },
+ "logo_fx": {
+  "frames": 16,
+  "fps": 12,
+  "frame": [
+   480,
+   200
+  ],
+  "file": "logo_fx.png",
+  "note": "effect layer only, drawn behind the code-set wordmark; aligned to wordmark_mask.png; loops seamlessly"
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "name": "snipjaw",
+ "frame": [
+  48,
+  48
+ ],
+ "anchor": [
+  24,
+  42
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "snipjaw_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "snipjaw_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "snipjaw_attack.png",
+   "frames": 8
+  },
+  "hit": {
+   "file": "snipjaw_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "snipjaw_death.png",
+   "frames": 10
+  }
+ },
+ "recolour_of": "snapper"
+}

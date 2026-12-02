@@ -1,0 +1,48 @@
+{
+ "name": "pale_doctor",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "pale_doctor_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "pale_doctor_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "pale_doctor_attack.png",
+   "frames": 10
+  },
+  "cast": {
+   "file": "pale_doctor_cast.png",
+   "frames": 12
+  },
+  "hit": {
+   "file": "pale_doctor_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "pale_doctor_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "pale_researcher"
+}

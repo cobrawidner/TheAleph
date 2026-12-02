@@ -1,0 +1,43 @@
+{
+ "name": "scuttler",
+ "frame": [
+  48,
+  48
+ ],
+ "anchor": [
+  24,
+  42
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "scuttler_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "scuttler_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "scuttler_attack.png",
+   "frames": 8
+  },
+  "hit": {
+   "file": "scuttler_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "scuttler_death.png",
+   "frames": 10
+  }
+ }
+}

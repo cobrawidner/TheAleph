@@ -1,0 +1,44 @@
+{
+ "name": "hierophant_magistrate",
+ "frame": [
+  64,
+  88
+ ],
+ "anchor": [
+  32,
+  80
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "hierophant_magistrate_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "hierophant_magistrate_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "hierophant_magistrate_attack.png",
+   "frames": 12
+  },
+  "hit": {
+   "file": "hierophant_magistrate_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "hierophant_magistrate_death.png",
+   "frames": 14
+  }
+ },
+ "recolour_of": "outer_hierophant"
+}

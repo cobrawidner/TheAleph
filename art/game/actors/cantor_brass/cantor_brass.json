@@ -1,0 +1,48 @@
+{
+ "name": "cantor_brass",
+ "frame": [
+  64,
+  88
+ ],
+ "anchor": [
+  32,
+  80
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "cantor_brass_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "cantor_brass_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "cantor_brass_attack.png",
+   "frames": 10
+  },
+  "cast": {
+   "file": "cantor_brass_cast.png",
+   "frames": 12
+  },
+  "hit": {
+   "file": "cantor_brass_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "cantor_brass_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "ash_chanter"
+}

@@ -1,0 +1,3 @@
+{"name": "avatar", "turnaround": "../chatgpt/sheets/avatar_turn.png", "out": "../actors/avatar",
+ "frame": [128, 160], "anchor": [64, 150], "height": 87, "legs": 0.42, "brightness": 1.25,
+ "anims": {"idle": 8, "walk": 8, "attack": 12, "cast": 14, "hit": 4, "death": 20}}

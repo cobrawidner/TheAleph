@@ -1,0 +1,2565 @@
+{
+ "aegis_frame": {
+  "file": "aegis_frame.png",
+  "size": [
+   32,
+   12
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "aen_glyph": {
+  "file": "aen_glyph.png",
+  "size": [
+   32,
+   20
+  ],
+  "anchor": [
+   16,
+   10
+  ]
+ },
+ "alien_power_coil": {
+  "file": "alien_power_coil.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "analysis_scan": {
+  "file": "analysis_scan.png",
+  "size": [
+   31,
+   18
+  ],
+  "anchor": [
+   15,
+   9
+  ]
+ },
+ "assault_exoframe": {
+  "file": "assault_exoframe.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "ballistic_shield": {
+  "file": "ballistic_shield.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "bio_sigil": {
+  "file": "bio_sigil.png",
+  "size": [
+   32,
+   23
+  ],
+  "anchor": [
+   16,
+   11
+  ]
+ },
+ "blast_plate": {
+  "file": "blast_plate.png",
+  "size": [
+   32,
+   19
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ },
+ "breach_cleaver": {
+  "file": "breach_cleaver.png",
+  "size": [
+   32,
+   23
+  ],
+  "anchor": [
+   16,
+   11
+  ]
+ },
+ "carbine": {
+  "file": "carbine.png",
+  "size": [
+   30,
+   24
+  ],
+  "anchor": [
+   15,
+   12
+  ]
+ },
+ "chipped_ember_shard": {
+  "file": "chipped_ember_shard.png",
+  "size": [
+   28,
+   15
+  ],
+  "anchor": [
+   14,
+   7
+  ]
+ },
+ "chipped_lens_shard": {
+  "file": "chipped_lens_shard.png",
+  "size": [
+   27,
+   15
+  ],
+  "anchor": [
+   13,
+   7
+  ]
+ },
+ "chipped_lotus_shard": {
+  "file": "chipped_lotus_shard.png",
+  "size": [
+   27,
+   15
+  ],
+  "anchor": [
+   13,
+   7
+  ]
+ },
+ "chipped_marrow_shard": {
+  "file": "chipped_marrow_shard.png",
+  "size": [
+   28,
+   13
+  ],
+  "anchor": [
+   14,
+   6
+  ]
+ },
+ "chipped_nova_shard": {
+  "file": "chipped_nova_shard.png",
+  "size": [
+   28,
+   15
+  ],
+  "anchor": [
+   14,
+   7
+  ]
+ },
+ "chipped_static_shard": {
+  "file": "chipped_static_shard.png",
+  "size": [
+   28,
+   15
+  ],
+  "anchor": [
+   14,
+   7
+  ]
+ },
+ "chipped_umbral_shard": {
+  "file": "chipped_umbral_shard.png",
+  "size": [
+   28,
+   15
+  ],
+  "anchor": [
+   14,
+   7
+  ]
+ },
+ "choir_reliquary": {
+  "file": "choir_reliquary.png",
+  "size": [
+   32,
+   15
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "choir_sigil": {
+  "file": "choir_sigil.png",
+  "size": [
+   32,
+   22
+  ],
+  "anchor": [
+   16,
+   11
+  ]
+ },
+ "choir_staff": {
+  "file": "choir_staff.png",
+  "size": [
+   32,
+   22
+  ],
+  "anchor": [
+   16,
+   11
+  ]
+ },
+ "combat_helmet": {
+  "file": "combat_helmet.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "combat_knife": {
+  "file": "combat_knife.png",
+  "size": [
+   32,
+   10
+  ],
+  "anchor": [
+   16,
+   5
+  ]
+ },
+ "command_helm": {
+  "file": "command_helm.png",
+  "size": [
+   32,
+   18
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ },
+ "conduit_staff": {
+  "file": "conduit_staff.png",
+  "size": [
+   32,
+   12
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "cosmic_ember_shard": {
+  "file": "cosmic_ember_shard.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "cosmic_lens_shard": {
+  "file": "cosmic_lens_shard.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "cosmic_lotus_shard": {
+  "file": "cosmic_lotus_shard.png",
+  "size": [
+   32,
+   18
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ },
+ "cosmic_marrow_shard": {
+  "file": "cosmic_marrow_shard.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "cosmic_nova_shard": {
+  "file": "cosmic_nova_shard.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "cosmic_static_shard": {
+  "file": "cosmic_static_shard.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "cosmic_umbral_shard": {
+  "file": "cosmic_umbral_shard.png",
+  "size": [
+   32,
+   17
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "data_core_arc": {
+  "file": "data_core_arc.png",
+  "size": [
+   32,
+   23
+  ],
+  "anchor": [
+   16,
+   11
+  ]
+ },
+ "data_core_thermal": {
+  "file": "data_core_thermal.png",
+  "size": [
+   32,
+   23
+  ],
+  "anchor": [
+   16,
+   11
+  ]
+ },
+ "data_core_utility": {
+  "file": "data_core_utility.png",
+  "size": [
+   32,
+   22
+  ],
+  "anchor": [
+   16,
+   11
+  ]
+ },
+ "data_core_void": {
+  "file": "data_core_void.png",
+  "size": [
+   32,
+   22
+  ],
+  "anchor": [
+   16,
+   11
+  ]
+ },
+ "deflector_plate": {
+  "file": "deflector_plate.png",
+  "size": [
+   32,
+   13
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "dormant_cocoon": {
+  "file": "dormant_cocoon.png",
+  "size": [
+   32,
+   21
+  ],
+  "anchor": [
+   16,
+   10
+  ]
+ },
+ "drex_glyph": {
+  "file": "drex_glyph.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "ember_shard": {
+  "file": "ember_shard.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "exo_helm": {
+  "file": "exo_helm.png",
+  "size": [
+   32,
+   17
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "fire_axe": {
+  "file": "fire_axe.png",
+  "size": [
+   32,
+   9
+  ],
+  "anchor": [
+   16,
+   4
+  ]
+ },
+ "flak_vest": {
+  "file": "flak_vest.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "flare_pistol": {
+  "file": "flare_pistol.png",
+  "size": [
+   32,
+   10
+  ],
+  "anchor": [
+   16,
+   5
+  ]
+ },
+ "flawed_ember_shard": {
+  "file": "flawed_ember_shard.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "flawed_lens_shard": {
+  "file": "flawed_lens_shard.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "flawed_lotus_shard": {
+  "file": "flawed_lotus_shard.png",
+  "size": [
+   32,
+   18
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ },
+ "flawed_marrow_shard": {
+  "file": "flawed_marrow_shard.png",
+  "size": [
+   32,
+   15
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "flawed_nova_shard": {
+  "file": "flawed_nova_shard.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "flawed_static_shard": {
+  "file": "flawed_static_shard.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "flawed_umbral_shard": {
+  "file": "flawed_umbral_shard.png",
+  "size": [
+   32,
+   18
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ },
+ "focus_rod": {
+  "file": "focus_rod.png",
+  "size": [
+   32,
+   13
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "found_log": {
+  "file": "found_log.png",
+  "size": [
+   32,
+   22
+  ],
+  "anchor": [
+   16,
+   11
+  ]
+ },
+ "full_restore_injector": {
+  "file": "full_restore_injector.png",
+  "size": [
+   28,
+   24
+  ],
+  "anchor": [
+   14,
+   12
+  ]
+ },
+ "gauss_repeater": {
+  "file": "gauss_repeater.png",
+  "size": [
+   32,
+   20
+  ],
+  "anchor": [
+   16,
+   10
+  ]
+ },
+ "glyph_sigil": {
+  "file": "glyph_sigil.png",
+  "size": [
+   32,
+   19
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ },
+ "gold_large_pile": {
+  "file": "gold_large_pile.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "gold_medium_pile": {
+  "file": "gold_medium_pile.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "gold_small_pile": {
+  "file": "gold_small_pile.png",
+  "size": [
+   32,
+   12
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "hard_hat": {
+  "file": "hard_hat.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "hardsuit": {
+  "file": "hardsuit.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "hatchet": {
+  "file": "hatchet.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "healing_injector": {
+  "file": "healing_injector.png",
+  "size": [
+   28,
+   24
+  ],
+  "anchor": [
+   14,
+   12
+  ]
+ },
+ "kesh_glyph": {
+  "file": "kesh_glyph.png",
+  "size": [
+   32,
+   21
+  ],
+  "anchor": [
+   16,
+   10
+  ]
+ },
+ "kinetic_barrier": {
+  "file": "kinetic_barrier.png",
+  "size": [
+   32,
+   13
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "lens_shard": {
+  "file": "lens_shard.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "living_fungal_sample": {
+  "file": "living_fungal_sample.png",
+  "size": [
+   32,
+   18
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ },
+ "lotus_shard": {
+  "file": "lotus_shard.png",
+  "size": [
+   32,
+   18
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ },
+ "machete": {
+  "file": "machete.png",
+  "size": [
+   32,
+   12
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "mad_archivist_s_data_core": {
+  "file": "mad_archivist_s_data_core.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "mags_s_canteen_sign": {
+  "file": "mags_s_canteen_sign.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "mana_injector": {
+  "file": "mana_injector.png",
+  "size": [
+   28,
+   24
+  ],
+  "anchor": [
+   14,
+   12
+  ]
+ },
+ "marrow_shard": {
+  "file": "marrow_shard.png",
+  "size": [
+   32,
+   15
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "mining_helmet": {
+  "file": "mining_helmet.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "mono_edge": {
+  "file": "mono_edge.png",
+  "size": [
+   32,
+   10
+  ],
+  "anchor": [
+   16,
+   5
+  ]
+ },
+ "neural_ring_look_a": {
+  "file": "neural_ring_look_a.png",
+  "size": [
+   32,
+   13
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "neural_ring_look_b": {
+  "file": "neural_ring_look_b.png",
+  "size": [
+   32,
+   13
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "neural_ring_look_c": {
+  "file": "neural_ring_look_c.png",
+  "size": [
+   32,
+   13
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "neural_staff": {
+  "file": "neural_staff.png",
+  "size": [
+   32,
+   13
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "nova_shard": {
+  "file": "nova_shard.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "nul_glyph": {
+  "file": "nul_glyph.png",
+  "size": [
+   32,
+   18
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ },
+ "oruk_glyph": {
+  "file": "oruk_glyph.png",
+  "size": [
+   32,
+   18
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ },
+ "padded_jumpsuit": {
+  "file": "padded_jumpsuit.png",
+  "size": [
+   32,
+   13
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "pattern_scroll": {
+  "file": "pattern_scroll.png",
+  "size": [
+   32,
+   17
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "perfect_ember_shard": {
+  "file": "perfect_ember_shard.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "perfect_lens_shard": {
+  "file": "perfect_lens_shard.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "perfect_lotus_shard": {
+  "file": "perfect_lotus_shard.png",
+  "size": [
+   32,
+   18
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ },
+ "perfect_marrow_shard": {
+  "file": "perfect_marrow_shard.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "perfect_nova_shard": {
+  "file": "perfect_nova_shard.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "perfect_static_shard": {
+  "file": "perfect_static_shard.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "perfect_umbral_shard": {
+  "file": "perfect_umbral_shard.png",
+  "size": [
+   32,
+   17
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "phase_blade": {
+  "file": "phase_blade.png",
+  "size": [
+   32,
+   18
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ },
+ "pile_driver": {
+  "file": "pile_driver.png",
+  "size": [
+   32,
+   18
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ },
+ "piston_hammer": {
+  "file": "piston_hammer.png",
+  "size": [
+   32,
+   10
+  ],
+  "anchor": [
+   16,
+   5
+  ]
+ },
+ "plasma_cutter": {
+  "file": "plasma_cutter.png",
+  "size": [
+   32,
+   9
+  ],
+  "anchor": [
+   16,
+   4
+  ]
+ },
+ "pneumatic_axe": {
+  "file": "pneumatic_axe.png",
+  "size": [
+   32,
+   9
+  ],
+  "anchor": [
+   16,
+   4
+  ]
+ },
+ "pure_crystal": {
+  "file": "pure_crystal.png",
+  "size": [
+   32,
+   18
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ },
+ "qath_glyph": {
+  "file": "qath_glyph.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "rail_rifle": {
+  "file": "rail_rifle.png",
+  "size": [
+   32,
+   23
+  ],
+  "anchor": [
+   16,
+   11
+  ]
+ },
+ "recall_beacon": {
+  "file": "recall_beacon.png",
+  "size": [
+   32,
+   17
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "resonance_spire": {
+  "file": "resonance_spire.png",
+  "size": [
+   32,
+   12
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "rift_cleaver": {
+  "file": "rift_cleaver.png",
+  "size": [
+   32,
+   7
+  ],
+  "anchor": [
+   16,
+   3
+  ]
+ },
+ "riot_armor": {
+  "file": "riot_armor.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "riot_mace": {
+  "file": "riot_mace.png",
+  "size": [
+   32,
+   10
+  ],
+  "anchor": [
+   16,
+   5
+  ]
+ },
+ "riot_shield": {
+  "file": "riot_shield.png",
+  "size": [
+   32,
+   19
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ },
+ "ruul_glyph": {
+  "file": "ruul_glyph.png",
+  "size": [
+   32,
+   21
+  ],
+  "anchor": [
+   16,
+   10
+  ]
+ },
+ "scatter_rifle": {
+  "file": "scatter_rifle.png",
+  "size": [
+   30,
+   24
+  ],
+  "anchor": [
+   15,
+   12
+  ]
+ },
+ "sealed_helm": {
+  "file": "sealed_helm.png",
+  "size": [
+   31,
+   18
+  ],
+  "anchor": [
+   15,
+   9
+  ]
+ },
+ "seismic_maul": {
+  "file": "seismic_maul.png",
+  "size": [
+   32,
+   18
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ },
+ "service_pistol": {
+  "file": "service_pistol.png",
+  "size": [
+   32,
+   11
+  ],
+  "anchor": [
+   16,
+   5
+  ]
+ },
+ "shock_baton": {
+  "file": "shock_baton.png",
+  "size": [
+   32,
+   11
+  ],
+  "anchor": [
+   16,
+   5
+  ]
+ },
+ "siva_glyph": {
+  "file": "siva_glyph.png",
+  "size": [
+   32,
+   18
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ },
+ "stat_serum": {
+  "file": "stat_serum.png",
+  "size": [
+   25,
+   24
+  ],
+  "anchor": [
+   12,
+   12
+  ]
+ },
+ "stat_serum_dex": {
+  "file": "stat_serum_dex.png",
+  "size": [
+   25,
+   24
+  ],
+  "anchor": [
+   12,
+   12
+  ]
+ },
+ "stat_serum_mag": {
+  "file": "stat_serum_mag.png",
+  "size": [
+   25,
+   24
+  ],
+  "anchor": [
+   12,
+   12
+  ]
+ },
+ "stat_serum_str": {
+  "file": "stat_serum_str.png",
+  "size": [
+   25,
+   24
+  ],
+  "anchor": [
+   12,
+   12
+  ]
+ },
+ "stat_serum_vit": {
+  "file": "stat_serum_vit.png",
+  "size": [
+   25,
+   24
+  ],
+  "anchor": [
+   12,
+   12
+  ]
+ },
+ "static_shard": {
+  "file": "static_shard.png",
+  "size": [
+   31,
+   15
+  ],
+  "anchor": [
+   15,
+   7
+  ]
+ },
+ "survey_suit": {
+  "file": "survey_suit.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "tesseract": {
+  "file": "tesseract.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "tower_ward": {
+  "file": "tower_ward.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "umbral_shard": {
+  "file": "umbral_shard.png",
+  "size": [
+   32,
+   17
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "unique_aegis_frame": {
+  "file": "unique_aegis_frame.png",
+  "size": [
+   32,
+   13
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "unique_aegis_frame_2": {
+  "file": "unique_aegis_frame_2.png",
+  "size": [
+   32,
+   12
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "unique_assault_exoframe": {
+  "file": "unique_assault_exoframe.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "unique_assault_exoframe_2": {
+  "file": "unique_assault_exoframe_2.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "unique_ballistic_shield": {
+  "file": "unique_ballistic_shield.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "unique_ballistic_shield2": {
+  "file": "unique_ballistic_shield2.png",
+  "size": [
+   32,
+   13
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "unique_blast_plate": {
+  "file": "unique_blast_plate.png",
+  "size": [
+   32,
+   15
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "unique_blast_plate_2": {
+  "file": "unique_blast_plate_2.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "unique_breach_cleaver": {
+  "file": "unique_breach_cleaver.png",
+  "size": [
+   29,
+   24
+  ],
+  "anchor": [
+   14,
+   12
+  ]
+ },
+ "unique_breach_cleaver_2": {
+  "file": "unique_breach_cleaver_2.png",
+  "size": [
+   30,
+   24
+  ],
+  "anchor": [
+   15,
+   12
+  ]
+ },
+ "unique_carbine": {
+  "file": "unique_carbine.png",
+  "size": [
+   32,
+   22
+  ],
+  "anchor": [
+   16,
+   11
+  ]
+ },
+ "unique_carbine_2": {
+  "file": "unique_carbine_2.png",
+  "size": [
+   32,
+   23
+  ],
+  "anchor": [
+   16,
+   11
+  ]
+ },
+ "unique_choir_staff": {
+  "file": "unique_choir_staff.png",
+  "size": [
+   32,
+   23
+  ],
+  "anchor": [
+   16,
+   11
+  ]
+ },
+ "unique_choir_staff_2": {
+  "file": "unique_choir_staff_2.png",
+  "size": [
+   32,
+   23
+  ],
+  "anchor": [
+   16,
+   11
+  ]
+ },
+ "unique_combat_helmet": {
+  "file": "unique_combat_helmet.png",
+  "size": [
+   32,
+   20
+  ],
+  "anchor": [
+   16,
+   10
+  ]
+ },
+ "unique_combat_helmet_2": {
+  "file": "unique_combat_helmet_2.png",
+  "size": [
+   32,
+   19
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ },
+ "unique_combat_knife_1": {
+  "file": "unique_combat_knife_1.png",
+  "size": [
+   32,
+   10
+  ],
+  "anchor": [
+   16,
+   5
+  ]
+ },
+ "unique_combat_knife_2": {
+  "file": "unique_combat_knife_2.png",
+  "size": [
+   32,
+   11
+  ],
+  "anchor": [
+   16,
+   5
+  ]
+ },
+ "unique_command_helm": {
+  "file": "unique_command_helm.png",
+  "size": [
+   32,
+   18
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ },
+ "unique_command_helm_2": {
+  "file": "unique_command_helm_2.png",
+  "size": [
+   32,
+   19
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ },
+ "unique_conduit_staff": {
+  "file": "unique_conduit_staff.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "unique_conduit_staff_2": {
+  "file": "unique_conduit_staff_2.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "unique_deflector_plate": {
+  "file": "unique_deflector_plate.png",
+  "size": [
+   32,
+   13
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "unique_deflector_plate_2": {
+  "file": "unique_deflector_plate_2.png",
+  "size": [
+   32,
+   12
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "unique_exo_helm": {
+  "file": "unique_exo_helm.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "unique_exo_helm_2": {
+  "file": "unique_exo_helm_2.png",
+  "size": [
+   32,
+   20
+  ],
+  "anchor": [
+   16,
+   10
+  ]
+ },
+ "unique_fire_axe": {
+  "file": "unique_fire_axe.png",
+  "size": [
+   32,
+   10
+  ],
+  "anchor": [
+   16,
+   5
+  ]
+ },
+ "unique_fire_axe_2": {
+  "file": "unique_fire_axe_2.png",
+  "size": [
+   32,
+   19
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ },
+ "unique_flak_vest": {
+  "file": "unique_flak_vest.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "unique_flak_vest_2": {
+  "file": "unique_flak_vest_2.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "unique_flare_pistol": {
+  "file": "unique_flare_pistol.png",
+  "size": [
+   32,
+   10
+  ],
+  "anchor": [
+   16,
+   5
+  ]
+ },
+ "unique_flare_pistol_2": {
+  "file": "unique_flare_pistol_2.png",
+  "size": [
+   32,
+   10
+  ],
+  "anchor": [
+   16,
+   5
+  ]
+ },
+ "unique_focus_rod": {
+  "file": "unique_focus_rod.png",
+  "size": [
+   32,
+   15
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "unique_focus_rod_2": {
+  "file": "unique_focus_rod_2.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "unique_gauss_repeater": {
+  "file": "unique_gauss_repeater.png",
+  "size": [
+   32,
+   22
+  ],
+  "anchor": [
+   16,
+   11
+  ]
+ },
+ "unique_gauss_repeater_2": {
+  "file": "unique_gauss_repeater_2.png",
+  "size": [
+   30,
+   24
+  ],
+  "anchor": [
+   15,
+   12
+  ]
+ },
+ "unique_hard_hat": {
+  "file": "unique_hard_hat.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "unique_hard_hat_2": {
+  "file": "unique_hard_hat_2.png",
+  "size": [
+   32,
+   18
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ },
+ "unique_hardsuit": {
+  "file": "unique_hardsuit.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "unique_hardsuit_2": {
+  "file": "unique_hardsuit_2.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "unique_hatchet": {
+  "file": "unique_hatchet.png",
+  "size": [
+   32,
+   13
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "unique_hatchet_2": {
+  "file": "unique_hatchet_2.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "unique_kinetic_barrier": {
+  "file": "unique_kinetic_barrier.png",
+  "size": [
+   32,
+   12
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "unique_kinetic_barrier_2": {
+  "file": "unique_kinetic_barrier_2.png",
+  "size": [
+   32,
+   15
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "unique_machete_1": {
+  "file": "unique_machete_1.png",
+  "size": [
+   32,
+   11
+  ],
+  "anchor": [
+   16,
+   5
+  ]
+ },
+ "unique_machete_2": {
+  "file": "unique_machete_2.png",
+  "size": [
+   32,
+   11
+  ],
+  "anchor": [
+   16,
+   5
+  ]
+ },
+ "unique_mining_helmet": {
+  "file": "unique_mining_helmet.png",
+  "size": [
+   32,
+   15
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "unique_mining_helmet_2": {
+  "file": "unique_mining_helmet_2.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "unique_mono_edge_1": {
+  "file": "unique_mono_edge_1.png",
+  "size": [
+   32,
+   10
+  ],
+  "anchor": [
+   16,
+   5
+  ]
+ },
+ "unique_mono_edge_2": {
+  "file": "unique_mono_edge_2.png",
+  "size": [
+   32,
+   10
+  ],
+  "anchor": [
+   16,
+   5
+  ]
+ },
+ "unique_neural_staff": {
+  "file": "unique_neural_staff.png",
+  "size": [
+   32,
+   15
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "unique_neural_staff_2": {
+  "file": "unique_neural_staff_2.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "unique_padded_jumpsuit": {
+  "file": "unique_padded_jumpsuit.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "unique_padded_jumpsuit_2": {
+  "file": "unique_padded_jumpsuit_2.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "unique_phase_blade_1": {
+  "file": "unique_phase_blade_1.png",
+  "size": [
+   32,
+   17
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "unique_phase_blade_2": {
+  "file": "unique_phase_blade_2.png",
+  "size": [
+   32,
+   17
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "unique_pile_driver": {
+  "file": "unique_pile_driver.png",
+  "size": [
+   32,
+   17
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "unique_pile_driver_2": {
+  "file": "unique_pile_driver_2.png",
+  "size": [
+   32,
+   21
+  ],
+  "anchor": [
+   16,
+   10
+  ]
+ },
+ "unique_piston_hammer": {
+  "file": "unique_piston_hammer.png",
+  "size": [
+   32,
+   11
+  ],
+  "anchor": [
+   16,
+   5
+  ]
+ },
+ "unique_piston_hammer_2": {
+  "file": "unique_piston_hammer_2.png",
+  "size": [
+   32,
+   11
+  ],
+  "anchor": [
+   16,
+   5
+  ]
+ },
+ "unique_plasma_cutter": {
+  "file": "unique_plasma_cutter.png",
+  "size": [
+   31,
+   24
+  ],
+  "anchor": [
+   15,
+   12
+  ]
+ },
+ "unique_plasma_cutter_2": {
+  "file": "unique_plasma_cutter_2.png",
+  "size": [
+   31,
+   24
+  ],
+  "anchor": [
+   15,
+   12
+  ]
+ },
+ "unique_pneumatic_axe": {
+  "file": "unique_pneumatic_axe.png",
+  "size": [
+   30,
+   24
+  ],
+  "anchor": [
+   15,
+   12
+  ]
+ },
+ "unique_pneumatic_axe_2": {
+  "file": "unique_pneumatic_axe_2.png",
+  "size": [
+   32,
+   19
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ },
+ "unique_rail_rifle": {
+  "file": "unique_rail_rifle.png",
+  "size": [
+   32,
+   21
+  ],
+  "anchor": [
+   16,
+   10
+  ]
+ },
+ "unique_rail_rifle_2": {
+  "file": "unique_rail_rifle_2.png",
+  "size": [
+   28,
+   24
+  ],
+  "anchor": [
+   14,
+   12
+  ]
+ },
+ "unique_resonance_spire": {
+  "file": "unique_resonance_spire.png",
+  "size": [
+   32,
+   15
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "unique_resonance_spire_2": {
+  "file": "unique_resonance_spire_2.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "unique_rift_cleaver": {
+  "file": "unique_rift_cleaver.png",
+  "size": [
+   32,
+   22
+  ],
+  "anchor": [
+   16,
+   11
+  ]
+ },
+ "unique_rift_cleaver_2": {
+  "file": "unique_rift_cleaver_2.png",
+  "size": [
+   30,
+   24
+  ],
+  "anchor": [
+   15,
+   12
+  ]
+ },
+ "unique_riot_armor": {
+  "file": "unique_riot_armor.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "unique_riot_armor_2": {
+  "file": "unique_riot_armor_2.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "unique_riot_mace": {
+  "file": "unique_riot_mace.png",
+  "size": [
+   32,
+   11
+  ],
+  "anchor": [
+   16,
+   5
+  ]
+ },
+ "unique_riot_mace_2": {
+  "file": "unique_riot_mace_2.png",
+  "size": [
+   32,
+   10
+  ],
+  "anchor": [
+   16,
+   5
+  ]
+ },
+ "unique_riot_shield": {
+  "file": "unique_riot_shield.png",
+  "size": [
+   32,
+   18
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ },
+ "unique_riot_shield_2": {
+  "file": "unique_riot_shield_2.png",
+  "size": [
+   32,
+   21
+  ],
+  "anchor": [
+   16,
+   10
+  ]
+ },
+ "unique_scatter_rifle": {
+  "file": "unique_scatter_rifle.png",
+  "size": [
+   31,
+   21
+  ],
+  "anchor": [
+   15,
+   10
+  ]
+ },
+ "unique_scatter_rifle_2": {
+  "file": "unique_scatter_rifle_2.png",
+  "size": [
+   29,
+   24
+  ],
+  "anchor": [
+   14,
+   12
+  ]
+ },
+ "unique_sealed_helm": {
+  "file": "unique_sealed_helm.png",
+  "size": [
+   32,
+   20
+  ],
+  "anchor": [
+   16,
+   10
+  ]
+ },
+ "unique_sealed_helm_2": {
+  "file": "unique_sealed_helm_2.png",
+  "size": [
+   32,
+   19
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ },
+ "unique_seismic_maul": {
+  "file": "unique_seismic_maul.png",
+  "size": [
+   32,
+   21
+  ],
+  "anchor": [
+   16,
+   10
+  ]
+ },
+ "unique_seismic_maul_2": {
+  "file": "unique_seismic_maul_2.png",
+  "size": [
+   32,
+   20
+  ],
+  "anchor": [
+   16,
+   10
+  ]
+ },
+ "unique_service_pistol": {
+  "file": "unique_service_pistol.png",
+  "size": [
+   32,
+   11
+  ],
+  "anchor": [
+   16,
+   5
+  ]
+ },
+ "unique_service_pistol_2": {
+  "file": "unique_service_pistol_2.png",
+  "size": [
+   32,
+   10
+  ],
+  "anchor": [
+   16,
+   5
+  ]
+ },
+ "unique_shock_baton": {
+  "file": "unique_shock_baton.png",
+  "size": [
+   32,
+   11
+  ],
+  "anchor": [
+   16,
+   5
+  ]
+ },
+ "unique_shock_baton_2": {
+  "file": "unique_shock_baton_2.png",
+  "size": [
+   32,
+   10
+  ],
+  "anchor": [
+   16,
+   5
+  ]
+ },
+ "unique_survey_suit": {
+  "file": "unique_survey_suit.png",
+  "size": [
+   32,
+   13
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "unique_survey_suit_2": {
+  "file": "unique_survey_suit_2.png",
+  "size": [
+   32,
+   13
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "unique_tower_ward": {
+  "file": "unique_tower_ward.png",
+  "size": [
+   32,
+   13
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "unique_tower_ward_2": {
+  "file": "unique_tower_ward_2.png",
+  "size": [
+   32,
+   13
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "unique_utility_knife_1": {
+  "file": "unique_utility_knife_1.png",
+  "size": [
+   32,
+   13
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "unique_utility_knife_2": {
+  "file": "unique_utility_knife_2.png",
+  "size": [
+   31,
+   13
+  ],
+  "anchor": [
+   15,
+   6
+  ]
+ },
+ "unique_vibro_sabre_1": {
+  "file": "unique_vibro_sabre_1.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "unique_vibro_sabre_2": {
+  "file": "unique_vibro_sabre_2.png",
+  "size": [
+   32,
+   13
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "unique_visor": {
+  "file": "unique_visor.png",
+  "size": [
+   32,
+   18
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ },
+ "unique_visor_2": {
+  "file": "unique_visor_2.png",
+  "size": [
+   32,
+   20
+  ],
+  "anchor": [
+   16,
+   10
+  ]
+ },
+ "unique_void_plate": {
+  "file": "unique_void_plate.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "unique_void_plate_2": {
+  "file": "unique_void_plate_2.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "unique_work_coveralls": {
+  "file": "unique_work_coveralls.png",
+  "size": [
+   32,
+   13
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "unique_work_coveralls_2": {
+  "file": "unique_work_coveralls_2.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "unique_wrench": {
+  "file": "unique_wrench.png",
+  "size": [
+   32,
+   10
+  ],
+  "anchor": [
+   16,
+   5
+  ]
+ },
+ "unique_wrench_2": {
+  "file": "unique_wrench_2.png",
+  "size": [
+   32,
+   12
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "utility_knife": {
+  "file": "utility_knife.png",
+  "size": [
+   31,
+   13
+  ],
+  "anchor": [
+   15,
+   6
+  ]
+ },
+ "vibro_sabre": {
+  "file": "vibro_sabre.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "visor": {
+  "file": "visor.png",
+  "size": [
+   32,
+   16
+  ],
+  "anchor": [
+   16,
+   8
+  ]
+ },
+ "void_plate": {
+  "file": "void_plate.png",
+  "size": [
+   32,
+   14
+  ],
+  "anchor": [
+   16,
+   7
+  ]
+ },
+ "vor_glyph": {
+  "file": "vor_glyph.png",
+  "size": [
+   32,
+   20
+  ],
+  "anchor": [
+   16,
+   10
+  ]
+ },
+ "work_coveralls": {
+  "file": "work_coveralls.png",
+  "size": [
+   32,
+   13
+  ],
+  "anchor": [
+   16,
+   6
+  ]
+ },
+ "wrench": {
+  "file": "wrench.png",
+  "size": [
+   32,
+   11
+  ],
+  "anchor": [
+   16,
+   5
+  ]
+ },
+ "xyth_glyph": {
+  "file": "xyth_glyph.png",
+  "size": [
+   32,
+   18
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ },
+ "ymm_glyph": {
+  "file": "ymm_glyph.png",
+  "size": [
+   32,
+   18
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ },
+ "zhae_glyph": {
+  "file": "zhae_glyph.png",
+  "size": [
+   32,
+   18
+  ],
+  "anchor": [
+   16,
+   9
+  ]
+ }
+}

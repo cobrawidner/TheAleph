@@ -1,0 +1,44 @@
+{
+ "name": "dark_snapper",
+ "frame": [
+  48,
+  48
+ ],
+ "anchor": [
+  24,
+  42
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "dark_snapper_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "dark_snapper_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "dark_snapper_attack.png",
+   "frames": 8
+  },
+  "hit": {
+   "file": "dark_snapper_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "dark_snapper_death.png",
+   "frames": 10
+  }
+ },
+ "recolour_of": "snapper"
+}

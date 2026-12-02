@@ -1,0 +1,200 @@
+{
+	"_source": "Kessler's Reach, the only safe place (GDD: prefab habitat domes around the lift shaft, under a black sky). Hand-built by tools/make_town.py. Legend: # wall, . floor, ~ void, L the shaft lift down to the Workings (the front corner of its headframe), P arrival from it, T the transit lift, = the rest of a big prop or lift frame (solid), R where recall beacons open, K the bunk locker (the stash), capital letters = townsfolk (see npcs), lowercase letters and digits = props (see props: solid set dressing from world/town/props; a footprint's letter sits on its first tile). floor_map: r regolith, p plating (art floor_overrides).",
+	"name": "Kessler's Reach",
+	"floor_color": "#3a3c40",
+	"wall_top": "#5a5e64",
+	"wall_left": "#42454a",
+	"wall_right": "#2e3034",
+	"lamp_tint": "#c8d4e0",
+	"ambient": 0.55,
+	"map": [
+		"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+		"~##############################~~",
+		"~#3===..cd..m.o.56.Ai..n..s.o.~~~",
+		"~#====.......M..........E.....~~~",
+		"~#x.K...G..l......h......e.....~~",
+		"~#.....e.e.....................~~",
+		"~#........2==.......1==.l......~~",
+		"~#l.......===.......===......~~~~",
+		"~#..................===.......~~~",
+		"~#........................==.d.~~",
+		"~#........l..h.===.x......=T...~~",
+		"~#x..l.........===..h....o.....~~",
+		"~#f............==L...........~~~~",
+		"~#.F..........j......xo.......~~~",
+		"~#d...5...........P............~~",
+		"~#............b.W..............~~",
+		"~#u.6.......l..........D..h....~~",
+		"~#.................l..7.bb....~~~",
+		"~#.......8==....R............~~~~",
+		"~#.......===..7............~~~~~~",
+		"~#..l.C..===.............~~~~~~~~",
+		"~#...t............j....~~~~~~~~~~",
+		"~#.x...o.....u......~~~~~~~~~~~~~",
+		"~#................~~~~~~~~~~~~~~~",
+		"~~.........~....~~~~~~~~~~~~~~~~~",
+		"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+		"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+	],
+	"npcs": {
+		"F": {
+			"id": "fabricator",
+			"name": "Bram Okafor, Fabricator",
+			"role": "fabricator",
+			"color": "#a07850",
+			"greeting": "Bring me something broken. Everything down there comes back broken."
+		},
+		"M": {
+			"id": "medic",
+			"name": "Dr. Nadia Reyes, Medic",
+			"role": "medic",
+			"color": "#c8c8c0",
+			"greeting": "Sit. You're bleeding on my floor again."
+		},
+		"A": {
+			"id": "archive",
+			"name": "ARCHIVE",
+			"role": "archive",
+			"color": "#5aa0a8",
+			"greeting": "RECORDS SYSTEM ONLINE. INTEGRITY 61 PERCENT. STATE YOUR QUERY."
+		},
+		"C": {
+			"id": "crane",
+			"name": "Professor Aldous Crane",
+			"role": "crane",
+			"color": "#7a6a9a",
+			"greeting": "Ah. You've been down. Did you see any writing? On the walls? Anywhere?"
+		},
+		"G": {
+			"id": "mags",
+			"name": "Mags Delaney, Canteen",
+			"role": "talk",
+			"color": "#a86a5a",
+			"greeting": "Another one. Your ship won't fly without the reactor, and the reactor's down under the dig. Nobody who goes down comes back right."
+		},
+		"D": {
+			"id": "dunn",
+			"name": "Corporal Dunn",
+			"role": "talk",
+			"color": "#6a7a5a",
+			"greeting": "Don't. Don't ask me about the first team."
+		},
+		"E": {
+			"id": "ama",
+			"name": "Sister Ama, Comms",
+			"role": "talk",
+			"color": "#8a8a6a",
+			"greeting": "Keep your voice down. I think something is answering on the low band."
+		},
+		"W": {
+			"id": "miner",
+			"name": "Dying miner",
+			"role": "miner",
+			"color": "#6a7a5a",
+			"greeting": "...the lift... it hums..."
+		}
+	},
+	"transit": {
+		"_note": "GDD transit lift: a shortcut to the first level of each tier once reached (levels 5, 9, 13). D1 has town entrances to each area, opened by reaching it.",
+		"dlvls": [
+			5,
+			9,
+			13
+		]
+	},
+	"art": {
+		"dir": "world/town",
+		"floor_set": "floor_regolith_set.json",
+		"walls": "wall_module",
+		"walls_low": "wall_module_low",
+		"void": "void.json",
+		"void_edge": "void_edge/void_edge.json",
+		"decal_percent": 0,
+		"floor_overrides": {
+			"p": "floor_plating_set.json"
+		}
+	},
+	"stash": {
+		"_note": "GDD stash: a bunk locker in the canteen bunkhouse. A grid per character, plus one shared tab of the same size for moving items between characters. Gold piles store like any item.",
+		"columns": 10,
+		"rows": 10
+	},
+	"props": {
+		"c": "canteen",
+		"f": "fabricator_bench",
+		"m": "medic_bay",
+		"t": "crane_tent",
+		"l": "lamp_post",
+		"h": "floodlight",
+		"n": "antenna_mast",
+		"s": "sat_dish",
+		"x": "crate_stack",
+		"o": "crate",
+		"d": "oil_drums",
+		"u": "fuel_tank",
+		"b": "sandbags",
+		"j": "mine_cart",
+		"i": "pipe_stack",
+		"e": "crate_bench",
+		"1": {
+			"id": "hab_dome",
+			"footprint": [
+				3,
+				3
+			]
+		},
+		"2": {
+			"id": "hab_module",
+			"footprint": [
+				3,
+				2
+			]
+		},
+		"3": {
+			"id": "hab_module_long",
+			"footprint": [
+				4,
+				2
+			]
+		},
+		"8": {
+			"id": "hab_dome_2",
+			"footprint": [
+				3,
+				3
+			]
+		},
+		"5": "generator",
+		"6": "cable_spool",
+		"7": "burn_barrel"
+	},
+	"floor_map": [
+		"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+		"~rrrrrrrrrrrrrrrrrrrrrrrrrrrrrr~~",
+		"~rrrrrpppppppppppppppppppppppr~~~",
+		"~rrrrrpppppppppppppppppppppppr~~~",
+		"~rrrrrppppppppppppppppppppppprr~~",
+		"~rrrrrpppprrrrrrrrrrrrrrrrrrrrr~~",
+		"~rrrrrpppprrrrrrrrrrrrrrrrrrrrr~~",
+		"~rrrrrrrrrrrrrrrrrrrrrrrrrrrr~~~~",
+		"~rrrrrrrrrrrrrrrrrrrrrrrrppppp~~~",
+		"~rrrrrrrrrrrrpppppppprrrrpppppr~~",
+		"~rrrrrrrrrrrrpppppppprrrrpppppr~~",
+		"~rppppprrrrrrpppppppprrrrpppppr~~",
+		"~rppppprrrrrrpppppppprrrrrrrr~~~~",
+		"~rppppprrrrrrpppppppprrrrrrrrr~~~",
+		"~rppppprrrrrrpppppppprrrrrrrrrr~~",
+		"~rppppprrrrrrpppppppprrrrrrrrrr~~",
+		"~rppppprrrrrrpppppppprrrrrrrrrr~~",
+		"~rppppprrrrrrrrrrrrrrrrrrrrrrr~~~",
+		"~rrrrrrrrrrrrrrrrrrrrrrrrrrrr~~~~",
+		"~rrrrrrrrrrrrrrrrrrrrrrrrrr~~~~~~",
+		"~rrrrrrrrrrrrrrrrrrrrrrrr~~~~~~~~",
+		"~rrrrrrrrrrrrrrrrrrrrrr~~~~~~~~~~",
+		"~rrrrrrrrrrrrrrrrrrr~~~~~~~~~~~~~",
+		"~rrrrrrrrrrrrrrrrr~~~~~~~~~~~~~~~",
+		"~~rrrrrrrrr~rrrr~~~~~~~~~~~~~~~~~",
+		"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+		"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+	]
+}

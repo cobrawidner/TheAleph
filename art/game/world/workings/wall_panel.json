@@ -1,0 +1,16 @@
+{
+ "w": 64,
+ "h": 88,
+ "anchor": [
+  32,
+  72
+ ],
+ "files": [
+  "wall_panel_00.png",
+  "wall_panel_01.png",
+  "wall_panel_02.png",
+  "wall_panel_03.png",
+  "wall_panel_04.png",
+  "wall_panel_05.png"
+ ]
+}

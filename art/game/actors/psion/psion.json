@@ -1,0 +1,47 @@
+{
+ "name": "psion",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "psion_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "psion_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "psion_attack.png",
+   "frames": 12
+  },
+  "cast": {
+   "file": "psion_cast.png",
+   "frames": 12
+  },
+  "hit": {
+   "file": "psion_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "psion_death.png",
+   "frames": 12
+  }
+ }
+}

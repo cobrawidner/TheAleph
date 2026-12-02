@@ -1,0 +1,259 @@
+{
+ "size": [
+  11,
+  11
+ ],
+ "floor": [
+  "../world/workings/floor_rock"
+ ],
+ "patch": {
+  "prefix": "../world/workings/floor_plate",
+  "rect": [
+   3,
+   2,
+   7,
+   5
+  ]
+ },
+ "walls": "../world/workings/wall_panel",
+ "light": [
+  4,
+  4,
+  10
+ ],
+ "pillars": [],
+ "sprites": [
+  {
+   "png": "frames/t1_scuttler_walk.png",
+   "anchor": [
+    24,
+    42
+   ],
+   "tile": [
+    2,
+    3
+   ]
+  },
+  {
+   "png": "frames/t1_red_scuttler_attack.png",
+   "anchor": [
+    24,
+    42
+   ],
+   "tile": [
+    3,
+    2
+   ]
+  },
+  {
+   "png": "frames/t1_snapper_walk.png",
+   "anchor": [
+    24,
+    42
+   ],
+   "tile": [
+    1,
+    6
+   ]
+  },
+  {
+   "png": "frames/t1_scuttler_chief_idle.png",
+   "anchor": [
+    32,
+    56
+   ],
+   "tile": [
+    4,
+    6
+   ]
+  },
+  {
+   "png": "frames/t1_drill_thrall_attack.png",
+   "anchor": [
+    32,
+    72
+   ],
+   "tile": [
+    6,
+    3
+   ]
+  },
+  {
+   "png": "frames/t1_scorched_thrall_walk.png",
+   "anchor": [
+    32,
+    72
+   ],
+   "tile": [
+    7,
+    5
+   ]
+  },
+  {
+   "png": "frames/t1_charge_thrall_throw.png",
+   "anchor": [
+    32,
+    72
+   ],
+   "tile": [
+    5,
+    1
+   ]
+  },
+  {
+   "png": "frames/t1_thrall_overseer_walk.png",
+   "anchor": [
+    32,
+    80
+   ],
+   "tile": [
+    3,
+    8
+   ]
+  },
+  {
+   "png": "frames/t1_foreman_raise.png",
+   "anchor": [
+    48,
+    102
+   ],
+   "tile": [
+    6,
+    7
+   ]
+  },
+  {
+   "png": "frames/t1_lamp_eater_walk.png",
+   "anchor": [
+    32,
+    48
+   ],
+   "tile": [
+    8,
+    2
+   ]
+  },
+  {
+   "png": "frames/t1_weak_one_cower.png",
+   "anchor": [
+    32,
+    72
+   ],
+   "tile": [
+    1,
+    2
+   ]
+  },
+  {
+   "png": "../world/workings/containers/locker.png",
+   "anchor": [
+    9,
+    44
+   ],
+   "tile": [
+    0,
+    4
+   ]
+  },
+  {
+   "png": "../world/workings/containers/strongbox_open.png",
+   "anchor": [
+    12,
+    27
+   ],
+   "tile": [
+    0,
+    6
+   ]
+  },
+  {
+   "png": "../world/workings/containers/fuel_drum.png",
+   "anchor": [
+    7,
+    25
+   ],
+   "tile": [
+    9,
+    0
+   ]
+  },
+  {
+   "png": "../world/workings/containers/cargo_crate_broken.png",
+   "anchor": [
+    14,
+    20
+   ],
+   "tile": [
+    8,
+    0
+   ]
+  },
+  {
+   "png": "../world/workings/decor/corpse_1.png",
+   "anchor": [
+    18,
+    22
+   ],
+   "tile": [
+    5,
+    4
+   ]
+  },
+  {
+   "png": "../world/workings/decor/lamp_post.png",
+   "anchor": [
+    14,
+    38
+   ],
+   "tile": [
+    0,
+    0
+   ]
+  },
+  {
+   "png": "../world/workings/decor/ore_cart.png",
+   "anchor": [
+    13,
+    16
+   ],
+   "tile": [
+    9,
+    4
+   ]
+  },
+  {
+   "png": "../world/workings/monoliths/lidless.png",
+   "anchor": [
+    16,
+    55
+   ],
+   "tile": [
+    8,
+    8
+   ]
+  },
+  {
+   "png": "../world/workings/pools/pool_psi.png",
+   "anchor": [
+    30,
+    28
+   ],
+   "tile": [
+    2,
+    8
+   ]
+  },
+  {
+   "png": "../world/workings/decor/rubble_heap.png",
+   "anchor": [
+    16,
+    19
+   ],
+   "tile": [
+    9,
+    8
+   ]
+  }
+ ],
+ "floor_set": "../world/workings/floor_rock_set.json"
+}

@@ -1,0 +1,44 @@
+{
+ "name": "steel_dreamer",
+ "frame": [
+  72,
+  112
+ ],
+ "anchor": [
+  36,
+  102
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "steel_dreamer_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "steel_dreamer_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "steel_dreamer_attack.png",
+   "frames": 12
+  },
+  "hit": {
+   "file": "steel_dreamer_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "steel_dreamer_death.png",
+   "frames": 14
+  }
+ },
+ "recolour_of": "dream_knight"
+}

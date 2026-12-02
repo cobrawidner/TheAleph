@@ -1,0 +1,47 @@
+{
+ "name": "deep_one",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "deep_one_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "deep_one_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "deep_one_attack.png",
+   "frames": 10
+  },
+  "cast": {
+   "file": "deep_one_cast.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "deep_one_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "deep_one_death.png",
+   "frames": 12
+  }
+ }
+}

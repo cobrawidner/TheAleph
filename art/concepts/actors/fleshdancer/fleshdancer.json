@@ -1,0 +1,48 @@
+{
+ "name": "fleshdancer",
+ "frame": [
+  64,
+  84
+ ],
+ "anchor": [
+  32,
+  76
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "fleshdancer_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "fleshdancer_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "fleshdancer_attack.png",
+   "frames": 10
+  },
+  "throw": {
+   "file": "fleshdancer_throw.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "fleshdancer_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "fleshdancer_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "spawn_of_the_sleeper"
+}

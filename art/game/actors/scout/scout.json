@@ -1,0 +1,43 @@
+{
+ "name": "scout",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "scout_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "scout_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "scout_attack.png",
+   "frames": 12
+  },
+  "hit": {
+   "file": "scout_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "scout_death.png",
+   "frames": 12
+  }
+ }
+}

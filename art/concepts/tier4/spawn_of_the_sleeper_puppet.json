@@ -1,0 +1,6 @@
+{"name": "spawn_of_the_sleeper",
+ "views": {"S": "../chatgpt/sheets/spawn_S.png", "SW": "../chatgpt/sheets/spawn_SW.png", "W": "../chatgpt/sheets/spawn_W.png",
+           "NW": "../chatgpt/sheets/spawn_NW.png", "N": "../chatgpt/sheets/spawn_N.png"},
+ "out": "../actors/spawn_of_the_sleeper", "frame": [64, 84], "anchor": [32, 76], "height": 46, "style": "normal",
+ "anatomical": true, "anims": {"idle": 8, "walk": 8, "attack": 10, "throw": 10, "hit": 4, "death": 12}, "brightness": 1.2,
+ "visible": {"torso": 0.6}, "widen": {"arm": 1.25, "leg": 1.15}}

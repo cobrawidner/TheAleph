@@ -1,0 +1,82 @@
+class_name LootContainer
+extends Fixture
+## Lockers, cabinets, strongboxes, cargo crates, fuel drums and body bags
+## (D1's chests, barrels and sarcophagi). Contents roll from the container's
+## own seed when it is opened, so a level replays the same.
+
+var kind: String
+var seed_value: int
+var opened := false
+
+
+func data() -> Dictionary:
+	return GameData.table("levels")["containers"][kind]
+
+
+func display_name() -> String:
+	return data()["name"]
+
+
+## Chests stay in the way once opened; crates and drums are smashed flat.
+func is_solid() -> bool:
+	return not (opened and kind in ["cargo_crate", "fuel_drum"])
+
+
+func interact(player: Player) -> void:
+	if opened:
+		return
+	opened = true
+	if kind != "fuel_drum":
+		Sfx.play("sfx/crate_break" if kind in ["cargo_crate", "body_bag"] else "sfx/container_open", position)
+	room.open_container(self, player)
+	room.refresh_tile(tile)
+	queue_redraw()
+
+
+func _draw() -> void:
+	var id := kind
+	if opened:
+		id += "_broken" if kind in ["cargo_crate", "fuel_drum"] else "_open"
+	if Art.draw_prop(self, Art.prop("world/workings/containers", id)):
+		return
+	match kind:
+		"locker":
+			_box(Vector2(18, 10), 44.0, Color(0.42, 0.45, 0.4))
+		"supply_cabinet":
+			_box(Vector2(24, 14), 30.0, Color(0.45, 0.38, 0.28))
+		"strongbox":
+			_box(Vector2(22, 14), 18.0, Color(0.4, 0.38, 0.42))
+		"cargo_crate":
+			if opened:
+				_rubble(Color(0.45, 0.33, 0.2))
+			else:
+				_box(Vector2(16, 10), 22.0, Color(0.5, 0.37, 0.22))
+		"fuel_drum":
+			if opened:
+				_rubble(Color(0.2, 0.18, 0.16))
+			else:
+				draw_rect(Rect2(-8, -26, 16, 26), Color(0.55, 0.16, 0.1))
+				draw_rect(Rect2(-8, -20, 16, 3), Color(0.8, 0.65, 0.2))
+		"body_bag":
+			draw_set_transform(Vector2(0, -2), 0.3, Vector2(1.0, 0.4))
+			draw_circle(Vector2.ZERO, 16.0, Color(0.16, 0.18, 0.16) if not opened else Color(0.25, 0.12, 0.1))
+			draw_set_transform(Vector2.ZERO)
+
+
+func _box(half: Vector2, height: float, color: Color) -> void:
+	var w := Vector2(-half.x, 0)
+	var e := Vector2(half.x, 0)
+	var n := Vector2(0, -half.y)
+	var s := Vector2(0, half.y)
+	var up := Vector2(0, -height)
+	draw_colored_polygon(PackedVector2Array([w, s, s + up, w + up]), color.darkened(0.15))
+	draw_colored_polygon(PackedVector2Array([s, e, e + up, s + up]), color.darkened(0.4))
+	var lid := 0.0 if not opened else -6.0
+	var top := Vector2(0, lid) + up
+	draw_colored_polygon(PackedVector2Array([n + top, e + top, s + top, w + top]), color.lightened(0.1) if not opened else color.darkened(0.6))
+
+
+func _rubble(color: Color) -> void:
+	for i in 4:
+		var p := Vector2(-8 + i * 5, -2 + (i % 2) * 3)
+		draw_rect(Rect2(p, Vector2(6, 3)), color)

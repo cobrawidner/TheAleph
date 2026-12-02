@@ -1,0 +1,44 @@
+{
+ "name": "scuttler_chief",
+ "frame": [
+  64,
+  64
+ ],
+ "anchor": [
+  32,
+  56
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "scuttler_chief_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "scuttler_chief_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "scuttler_chief_attack.png",
+   "frames": 8
+  },
+  "hit": {
+   "file": "scuttler_chief_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "scuttler_chief_death.png",
+   "frames": 10
+  }
+ },
+ "recolour_of": "scuttler_chief"
+}

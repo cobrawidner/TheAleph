@@ -1,0 +1,6 @@
+{"name": "pale_researcher",
+ "views": {"S": "../chatgpt/sheets/researcher_S.png", "SW": "../chatgpt/sheets/researcher_SW.png", "W": "../chatgpt/sheets/researcher_W.png",
+           "NW": "../chatgpt/sheets/researcher_NW.png", "N": "../chatgpt/sheets/researcher_N.png"},
+ "out": "../actors/pale_researcher", "frame": [64, 80], "anchor": [32, 72], "height": 45, "style": "normal",
+ "anatomical": true, "anims": {"idle": 8, "walk": 8, "attack": 10, "cast": 12, "hit": 4, "death": 12}, "brightness": 1.35,
+ "visible": {"torso": 0.62}, "widen": {"arm": 1.2, "leg": 1.1}}

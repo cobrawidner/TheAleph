@@ -1,0 +1,49 @@
+{
+ "name": "blood_penitent",
+ "frame": [
+  64,
+  84
+ ],
+ "anchor": [
+  32,
+  76
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "blood_penitent_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "blood_penitent_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "blood_penitent_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "blood_penitent_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "blood_penitent_death.png",
+   "frames": 12
+  },
+  "stone": {
+   "file": "blood_penitent_stone.png",
+   "frames": 8,
+   "note": "forwards = turn to stone, last frame = statue, backwards = wake"
+  }
+ },
+ "recolour_of": "choir_acolyte"
+}

@@ -1,0 +1,102 @@
+{
+	"_source": "Set items (D2 sets, GDD phase 4), from docs/sets_draft.md as approved 2026-11-29. Each piece is tied to one base with its own quality_level; powers use the affix power names. bonuses: { count: [powers] } switch on at that many pieces worn; full: on top when every piece is worn. New powers: void_thorns, sure_disarm, mana_shield. curse_scale (the Sleeper's Tithe) is applied by CharacterStats: 2 pieces halve the pieces' negative powers, full removes them.",
+	"drop": { "ratio": 160, "divisor": 2, "rarity": 5600 },
+	"sets": {
+		"foremans_rig": { "name": "The Foreman's Rig", "class": "any", "pieces": {
+			"foremans_lid": { "name": "The Foreman's Lid", "base": "hard_hat", "quality_level": 3, "powers": [{ "power": "life", "value": 10 }, { "power": "light_radius", "value": 1 }] },
+			"foremans_spanner": { "name": "The Foreman's Spanner", "base": "wrench", "quality_level": 3, "powers": [{ "power": "damage_flat", "value": 3 }, { "power": "strength", "value": 5 }] } },
+			"bonuses": {}, "full": [{ "power": "light_radius", "value": 2 }, { "power": "damage_percent", "value": 15 }] },
+		"deep_bore_7": { "name": "Deep Bore 7", "class": "any", "pieces": {
+			"bore_crew_helmet": { "name": "Bore Crew Helmet", "base": "mining_helmet", "quality_level": 10, "powers": [{ "power": "armor_percent", "value": 15 }, { "power": "half_trap_damage", "value": 1 }] },
+			"bore_crew_overalls": { "name": "Bore Crew Overalls", "base": "padded_jumpsuit", "quality_level": 11, "powers": [{ "power": "life", "value": 20 }, { "power": "resist_thermal", "value": 10 }] },
+			"breaking_bit": { "name": "The Breaking Bit", "base": "pneumatic_axe", "quality_level": 12, "powers": [{ "power": "damage_percent", "value": 40 }, { "power": "knockback", "value": 1 }] } },
+			"bonuses": { "2": [{ "power": "vitality", "value": 10 }] },
+			"full": [{ "power": "damage_percent", "value": 30 }, { "power": "light_radius", "value": 2 }, { "power": "to_hit", "value": 20 }] },
+		"cryo_vault_nine": { "name": "Cryo Vault Nine", "class": "any", "pieces": {
+			"vault_nine_visor": { "name": "Vault Nine Visor", "base": "visor", "quality_level": 13, "powers": [{ "power": "resist_arc", "value": 20 }, { "power": "mana", "value": 10 }] },
+			"vault_nine_liner": { "name": "Vault Nine Thermal Liner", "base": "survey_suit", "quality_level": 14, "powers": [{ "power": "resist_thermal", "value": 30 }, { "power": "damage_taken", "value": -1 }] },
+			"vault_nine_seal": { "name": "Vault Nine Seal", "base": "neural_ring_2", "quality_level": 13, "powers": [{ "power": "life", "value": 15 }, { "power": "hit_recovery", "value": 1 }] } },
+			"bonuses": { "2": [{ "power": "resist_all", "value": 15 }] },
+			"full": [{ "power": "resist_all", "value": 25 }, { "power": "damage_taken", "value": -2 }, { "power": "hit_recovery", "value": 2 }] },
+		"forking_paths": { "name": "The Forking Paths", "class": "any", "pieces": {
+			"first_path": { "name": "The First Path", "base": "neural_ring_3", "quality_level": 17, "powers": [{ "power": "all_stats", "value": 5 }] },
+			"second_path": { "name": "The Second Path", "base": "neural_ring_3", "quality_level": 17, "powers": [{ "power": "mana", "value": 20 }, { "power": "life", "value": 20 }] },
+			"the_garden": { "name": "The Garden", "base": "sigil_2", "quality_level": 19, "powers": [{ "power": "light_radius", "value": 2 }, { "power": "resist_all", "value": 20 }] } },
+			"bonuses": { "2": [{ "power": "pattern_levels", "value": 1 }, { "power": "to_hit", "value": 10 }] },
+			"full": [{ "power": "dark_sight", "value": 1 }, { "power": "all_stats", "value": 3 }, { "power": "half_trap_damage", "value": 1 }] },
+		"sleepers_tithe": { "name": "The Sleeper's Tithe", "class": "any", "curse_scale": true, "pieces": {
+			"crown_of_the_tithe": { "name": "Crown of the Tithe", "base": "exo_helm", "quality_level": 26, "powers": [{ "power": "armor_percent", "value": 60 }, { "power": "vitality", "value": 15 }, { "power": "light_radius", "value": -3 }] },
+			"tithe_shell": { "name": "The Tithe Shell", "base": "void_plate", "quality_level": 28, "powers": [{ "power": "armor_percent", "value": 80 }, { "power": "life", "value": 40 }, { "power": "damage_taken", "value": 2 }] },
+			"tithe_mark": { "name": "The Tithe Mark", "base": "sigil_2", "quality_level": 25, "powers": [{ "power": "life_steal", "value": 5 }, { "power": "mana_steal", "value": 3 }, { "power": "mana", "value": -20 }] } },
+			"bonuses": { "2": [{ "power": "resist_void", "value": 40 }] },
+			"full": [{ "power": "all_stats", "value": 3 }, { "power": "void_thorns", "min": 6, "max": 12 }] },
+		"halcyon_directorate": { "name": "Halcyon Directorate", "class": "any", "pieces": {
+			"directorate_helm": { "name": "Directorate Command Helm", "base": "command_helm", "quality_level": 18, "powers": [{ "power": "magic", "value": 10 }, { "power": "vitality", "value": 10 }] },
+			"directorate_ring": { "name": "Directorate Ring", "base": "neural_ring_3", "quality_level": 18, "powers": [{ "power": "mana", "value": 25 }] },
+			"directorate_sigil": { "name": "Directorate Sigil", "base": "sigil_2", "quality_level": 19, "powers": [{ "power": "pattern_levels", "value": 1 }, { "power": "resist_all", "value": 10 }] },
+			"directorate_hardsuit": { "name": "Directorate Hardsuit", "base": "hardsuit", "quality_level": 20, "powers": [{ "power": "armor_percent", "value": 50 }, { "power": "life", "value": 20 }] } },
+			"bonuses": { "2": [{ "power": "life", "value": 20 }], "3": [{ "power": "to_hit", "value": 10 }, { "power": "armor_percent", "value": 20 }] },
+			"full": [{ "power": "pattern_levels", "value": 1 }, { "power": "resist_all", "value": 40 }, { "power": "cast_speed", "value": 1 }] },
+		"security_detail": { "name": "Halcyon Security Detail", "class": "marine", "pieces": {
+			"detail_helmet": { "name": "Detail Helmet", "base": "combat_helmet", "quality_level": 12, "powers": [{ "power": "armor_percent", "value": 20 }, { "power": "life", "value": 10 }] },
+			"detail_flak_vest": { "name": "Detail Flak Vest", "base": "flak_vest", "quality_level": 9, "powers": [{ "power": "armor_percent", "value": 30 }, { "power": "resist_arc", "value": 10 }] },
+			"detail_riot_shield": { "name": "Detail Riot Shield", "base": "riot_shield", "quality_level": 8, "powers": [{ "power": "armor_percent", "value": 20 }, { "power": "block_speed", "value": 1 }] },
+			"detail_shock_baton": { "name": "Detail Shock Baton", "base": "shock_baton", "quality_level": 10, "powers": [{ "power": "arc_damage", "min": 2, "max": 8 }, { "power": "to_hit", "value": 15 }] } },
+			"bonuses": { "2": [{ "power": "life", "value": 15 }], "3": [{ "power": "strength", "value": 10 }] },
+			"full": [{ "power": "armor_percent", "value": 30 }, { "power": "resist_arc", "value": 20 }, { "power": "hit_recovery", "value": 2 }] },
+		"sigma_response": { "name": "SIGMA Response Team", "class": "marine", "pieces": {
+			"response_shield": { "name": "Response Ballistic Shield", "base": "ballistic_shield", "quality_level": 17, "powers": [{ "power": "armor_percent", "value": 50 }, { "power": "resist_all", "value": 20 }] },
+			"response_armor": { "name": "Response Riot Armor", "base": "riot_armor", "quality_level": 19, "powers": [{ "power": "armor_percent", "value": 60 }, { "power": "life", "value": 25 }] },
+			"response_pile_driver": { "name": "Response Pile Driver", "base": "pile_driver", "quality_level": 18, "powers": [{ "power": "damage_percent", "value": 60 }, { "power": "knockback", "value": 1 }, { "power": "to_hit", "value": 20 }] } },
+			"bonuses": { "2": [{ "power": "strength", "value": 15 }, { "power": "no_knockback", "value": 1 }] },
+			"full": [{ "power": "damage_percent", "value": 40 }, { "power": "hit_recovery", "value": 2 }, { "power": "thorns", "min": 3, "max": 9 }] },
+		"regalia_of_the_choir": { "name": "Regalia of the Choir", "class": "marine", "pieces": {
+			"choir_helm": { "name": "Choir Helm", "base": "sealed_helm", "quality_level": 24, "powers": [{ "power": "armor_percent", "value": 60 }, { "power": "strength", "value": 15 }] },
+			"choir_plate": { "name": "Choir Plate", "base": "assault_exoframe", "quality_level": 27, "powers": [{ "power": "armor_percent", "value": 80 }, { "power": "life", "value": 40 }] },
+			"choirs_cleaver": { "name": "The Choir's Cleaver", "base": "rift_cleaver", "quality_level": 28, "powers": [{ "power": "damage_percent", "value": 100 }, { "power": "life_steal", "value": 5 }] },
+			"ring_of_silence": { "name": "Choir Ring of Silence", "base": "neural_ring_3", "quality_level": 24, "powers": [{ "power": "life", "value": 30 }, { "power": "resist_void", "value": 20 }] },
+			"ring_of_song": { "name": "Choir Ring of Song", "base": "neural_ring_3", "quality_level": 24, "powers": [{ "power": "all_stats", "value": 10 }] },
+			"choir_sigil": { "name": "Choir Sigil", "base": "sigil_2", "quality_level": 25, "powers": [{ "power": "resist_all", "value": 30 }] } },
+			"bonuses": { "2": [{ "power": "life", "value": 20 }], "3": [{ "power": "to_hit", "value": 20 }], "4": [{ "power": "armor_percent", "value": 40 }], "5": [{ "power": "strength", "value": 20 }] },
+			"full": [{ "power": "damage_percent", "value": 40 }, { "power": "life", "value": 30 }, { "power": "void_thorns", "min": 4, "max": 10 }] },
+		"survey_corps_kit": { "name": "Survey Corps Kit", "class": "scout", "pieces": {
+			"surveyors_visor": { "name": "Surveyor's Visor", "base": "visor", "quality_level": 10, "powers": [{ "power": "light_radius", "value": 1 }, { "power": "dexterity", "value": 10 }] },
+			"surveyors_coveralls": { "name": "Surveyor's Coveralls", "base": "work_coveralls", "quality_level": 9, "powers": [{ "power": "armor_percent", "value": 20 }, { "power": "half_trap_damage", "value": 1 }] },
+			"surveyors_carbine": { "name": "Surveyor's Carbine", "base": "carbine", "quality_level": 11, "powers": [{ "power": "damage_percent", "value": 40 }, { "power": "to_hit", "value": 20 }] } },
+			"bonuses": { "2": [{ "power": "dexterity", "value": 10 }] },
+			"full": [{ "power": "to_hit", "value": 25 }, { "power": "light_radius", "value": 1 }, { "power": "sure_disarm", "value": 1 }] },
+		"survey_camp_theta": { "name": "Survey Camp Theta", "class": "scout", "pieces": {
+			"theta_survey_suit": { "name": "Theta Survey Suit", "base": "survey_suit", "quality_level": 16, "powers": [{ "power": "armor_percent", "value": 40 }, { "power": "dexterity", "value": 15 }] },
+			"theta_rail_rifle": { "name": "Theta Rail Rifle", "base": "rail_rifle", "quality_level": 18, "powers": [{ "power": "damage_percent", "value": 60 }, { "power": "arc_shots", "min": 2, "max": 12 }] },
+			"theta_field_ring": { "name": "Theta Field Ring", "base": "neural_ring_3", "quality_level": 17, "powers": [{ "power": "light_radius", "value": 2 }, { "power": "life", "value": 20 }] } },
+			"bonuses": { "2": [{ "power": "to_hit", "value": 30 }] },
+			"full": [{ "power": "pierce", "value": 1 }, { "power": "attack_speed", "value": 2 }, { "power": "resist_all", "value": 20 }] },
+		"map_of_the_empire": { "name": "The Map of the Empire", "class": "scout", "pieces": {
+			"cartographers_gauss": { "name": "The Cartographer's Gauss", "base": "gauss_repeater", "quality_level": 27, "powers": [{ "power": "damage_percent", "value": 80 }, { "power": "to_hit", "value": 40 }, { "power": "ignore_armor", "value": 1 }] },
+			"cartographers_eye": { "name": "The Cartographer's Eye", "base": "exo_helm", "quality_level": 25, "powers": [{ "power": "light_radius", "value": 3 }, { "power": "dexterity", "value": 20 }] },
+			"cartographers_tatters": { "name": "The Cartographer's Tatters", "base": "assault_exoframe", "quality_level": 26, "powers": [{ "power": "armor_percent", "value": 60 }, { "power": "life", "value": 30 }] },
+			"the_scale": { "name": "The Scale", "base": "sigil_2", "quality_level": 25, "powers": [{ "power": "all_stats", "value": 5 }, { "power": "resist_all", "value": 20 }] } },
+			"bonuses": { "2": [{ "power": "dexterity", "value": 20 }], "3": [{ "power": "dark_sight", "value": 1 }] },
+			"full": [{ "power": "damage_percent", "value": 40 }, { "power": "pierce", "value": 1 }, { "power": "light_radius", "value": 3 }, { "power": "attack_speed", "value": 2 }] },
+		"clean_room_protocol": { "name": "Clean Room Protocol", "class": "psion", "pieces": {
+			"clean_room_gown": { "name": "Clean Room Gown", "base": "work_coveralls", "quality_level": 5, "powers": [{ "power": "mana", "value": 15 }, { "power": "resist_all", "value": 10 }] },
+			"clean_room_rod": { "name": "Clean Room Focus Rod", "base": "focus_rod", "quality_level": 4, "powers": [{ "power": "magic", "value": 5 }, { "power": "charges_multiplier", "value": 2 }] },
+			"clean_room_badge": { "name": "Clean Room Badge", "base": "neural_ring_1", "quality_level": 6, "powers": [{ "power": "mana", "value": 10 }, { "power": "life", "value": 10 }] } },
+			"bonuses": { "2": [{ "power": "mana", "value": 10 }] },
+			"full": [{ "power": "pattern_levels", "value": 1 }, { "power": "magic", "value": 5 }, { "power": "cast_speed", "value": 1 }] },
+		"acolytes_vigil": { "name": "Acolyte's Vigil", "class": "psion", "pieces": {
+			"vigil_spire": { "name": "Vigil Resonance Spire", "base": "resonance_spire", "quality_level": 18, "powers": [{ "power": "pattern_levels", "value": 1 }, { "power": "magic", "value": 20 }] },
+			"vigil_ring": { "name": "Vigil Ring", "base": "neural_ring_3", "quality_level": 17, "powers": [{ "power": "mana", "value": 30 }, { "power": "mana_steal", "value": 3 }] },
+			"vigil_sigil": { "name": "Vigil Sigil", "base": "sigil_2", "quality_level": 19, "powers": [{ "power": "resist_void", "value": 20 }, { "power": "magic", "value": 10 }] } },
+			"bonuses": { "2": [{ "power": "mana", "value": 30 }] },
+			"full": [{ "power": "pattern_levels", "value": 1 }, { "power": "mana_regen_percent", "value": 5 }, { "power": "pattern_damage", "value": 15 }] },
+		"vargas_vestments": { "name": "Varga's Vestments", "class": "psion", "pieces": {
+			"vargas_hood": { "name": "Varga's Hood", "base": "command_helm", "quality_level": 24, "powers": [{ "power": "magic", "value": 15 }, { "power": "mana", "value": 30 }] },
+			"vargas_robe": { "name": "Varga's Robe", "base": "survey_suit", "quality_level": 26, "powers": [{ "power": "armor_percent", "value": 50 }, { "power": "resist_all", "value": 30 }] },
+			"vargas_staff": { "name": "Varga's Choir Staff", "base": "choir_staff", "quality_level": 28, "powers": [{ "power": "pattern_levels", "value": 2 }, { "power": "magic", "value": 20 }] },
+			"vargas_ring": { "name": "Varga's Ring", "base": "neural_ring_3", "quality_level": 24, "powers": [{ "power": "mana", "value": 40 }, { "power": "vitality", "value": 10 }] },
+			"vargas_sigil": { "name": "Varga's Sigil", "base": "sigil_2", "quality_level": 25, "powers": [{ "power": "pattern_levels", "value": 1 }, { "power": "cast_speed", "value": 1 }] } },
+			"bonuses": { "2": [{ "power": "mana", "value": 30 }], "3": [{ "power": "magic", "value": 20 }], "4": [{ "power": "resist_all", "value": 30 }] },
+			"full": [{ "power": "pattern_levels", "value": 2 }, { "power": "mana_shield", "value": 10 }] }
+	}
+}

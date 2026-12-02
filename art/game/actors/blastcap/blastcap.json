@@ -1,0 +1,48 @@
+{
+ "name": "blastcap",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "blastcap_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "blastcap_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "blastcap_attack.png",
+   "frames": 10
+  },
+  "throw": {
+   "file": "blastcap_throw.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "blastcap_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "blastcap_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "corpse_charger"
+}

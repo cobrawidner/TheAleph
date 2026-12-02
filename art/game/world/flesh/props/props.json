@@ -1,0 +1,148 @@
+{
+ "nerve_cluster": {
+  "file": "nerve_cluster.png",
+  "size": [
+   54,
+   56
+  ],
+  "anchor": [
+   26,
+   41
+  ]
+ },
+ "nerve_cluster_dead": {
+  "file": "nerve_cluster_dead.png",
+  "size": [
+   49,
+   52
+  ],
+  "anchor": [
+   24,
+   39
+  ]
+ },
+ "crate_sunk": {
+  "file": "crate_sunk.png",
+  "size": [
+   54,
+   40
+  ],
+  "anchor": [
+   26,
+   26
+  ]
+ },
+ "rover_sunk": {
+  "file": "rover_sunk.png",
+  "size": [
+   71,
+   56
+  ],
+  "anchor": [
+   35,
+   37
+  ]
+ },
+ "cryo_pod_sunk": {
+  "file": "cryo_pod_sunk.png",
+  "size": [
+   44,
+   40
+  ],
+  "anchor": [
+   21,
+   28
+  ]
+ },
+ "growth_pillar": {
+  "file": "growth_pillar.png",
+  "size": [
+   62,
+   72
+  ],
+  "anchor": [
+   30,
+   55
+  ]
+ },
+ "rib_spine": {
+  "file": "rib_spine.png",
+  "size": [
+   69,
+   66
+  ],
+  "anchor": [
+   34,
+   48
+  ]
+ },
+ "flesh_pod": {
+  "file": "flesh_pod.png",
+  "size": [
+   39,
+   46
+  ],
+  "anchor": [
+   18,
+   35
+  ]
+ },
+ "orb_stalks": {
+  "file": "orb_stalks.png",
+  "size": [
+   37,
+   46
+  ],
+  "anchor": [
+   18,
+   36
+  ]
+ },
+ "tendril_mound": {
+  "file": "tendril_mound.png",
+  "size": [
+   34,
+   30
+  ],
+  "anchor": [
+   16,
+   20
+  ]
+ },
+ "growth_altar": {
+  "file": "growth_altar.png",
+  "size": [
+   41,
+   40
+  ],
+  "anchor": [
+   20,
+   29
+  ]
+ },
+ "suit_sunk": {
+  "file": "suit_sunk.png",
+  "size": [
+   31,
+   28
+  ],
+  "anchor": [
+   15,
+   19
+  ]
+ },
+ "nerve_cluster_pulse": {
+  "file": "nerve_cluster_pulse.png",
+  "size": [
+   54,
+   56
+  ],
+  "anchor": [
+   26,
+   41
+  ],
+  "frames": 8,
+  "fps": 6,
+  "note": "pulsing nodes; frame strip, same anchor as nerve_cluster"
+ }
+}

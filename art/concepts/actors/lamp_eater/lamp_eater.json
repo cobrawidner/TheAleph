@@ -1,0 +1,43 @@
+{
+ "name": "lamp_eater",
+ "frame": [
+  64,
+  56
+ ],
+ "anchor": [
+  32,
+  48
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "lamp_eater_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "lamp_eater_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "lamp_eater_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "lamp_eater_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "lamp_eater_death.png",
+   "frames": 10
+  }
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "name": "husk",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "husk_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "husk_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "husk_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "husk_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "husk_death.png",
+   "frames": 12
+  }
+ }
+}

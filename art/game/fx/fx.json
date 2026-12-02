@@ -1,0 +1,406 @@
+{
+ "ember_lance": {
+  "file": "ember_lance.png",
+  "frame": [
+   32,
+   32
+  ],
+  "frames": 6,
+  "dirs": 16,
+  "anchor": [
+   16,
+   16
+  ],
+  "loop": true,
+  "note": "rows = 16 dirs from S clockwise"
+ },
+ "ember_lance_impact": {
+  "file": "ember_lance_impact.png",
+  "frame": [
+   32,
+   32
+  ],
+  "frames": 6,
+  "anchor": [
+   16,
+   18
+  ]
+ },
+ "arc_spark": {
+  "file": "arc_spark.png",
+  "frame": [
+   32,
+   32
+  ],
+  "frames": 6,
+  "dirs": 16,
+  "anchor": [
+   16,
+   16
+  ],
+  "loop": true,
+  "note": "rows = 16 dirs from S clockwise"
+ },
+ "arc_spark_impact": {
+  "file": "arc_spark_impact.png",
+  "frame": [
+   32,
+   32
+  ],
+  "frames": 6,
+  "anchor": [
+   16,
+   18
+  ]
+ },
+ "conduit_bolt": {
+  "file": "conduit_bolt.png",
+  "frame": [
+   32,
+   32
+  ],
+  "frames": 6,
+  "dirs": 16,
+  "anchor": [
+   16,
+   16
+  ],
+  "loop": true,
+  "note": "rows = 16 dirs from S clockwise"
+ },
+ "conduit_bolt_impact": {
+  "file": "conduit_bolt_impact.png",
+  "frame": [
+   32,
+   32
+  ],
+  "frames": 6,
+  "anchor": [
+   16,
+   18
+  ]
+ },
+ "void_bolt": {
+  "file": "void_bolt.png",
+  "frame": [
+   32,
+   32
+  ],
+  "frames": 6,
+  "dirs": 16,
+  "anchor": [
+   16,
+   16
+  ],
+  "loop": true,
+  "note": "rows = 16 dirs from S clockwise"
+ },
+ "void_bolt_impact": {
+  "file": "void_bolt_impact.png",
+  "frame": [
+   32,
+   32
+  ],
+  "frames": 6,
+  "anchor": [
+   16,
+   18
+  ]
+ },
+ "pulse_burst": {
+  "file": "pulse_burst.png",
+  "frame": [
+   96,
+   48
+  ],
+  "frames": 10,
+  "anchor": [
+   48,
+   24
+  ]
+ },
+ "threshold": {
+  "file": "threshold.png",
+  "frame": [
+   64,
+   88
+  ],
+  "frames": 18,
+  "anchor": [
+   32,
+   72
+  ],
+  "note": "frames 0-5 rise, 6-11 loop, 12-17 fade; one tile segment, same anchor as wall blocks"
+ },
+ "recall_portal": {
+  "file": "recall_portal.png",
+  "frame": [
+   64,
+   96
+  ],
+  "frames": 10,
+  "anchor": [
+   32,
+   88
+  ],
+  "loop": true
+ },
+ "mend": {
+  "file": "mend.png",
+  "frame": [
+   48,
+   64
+  ],
+  "frames": 8,
+  "anchor": [
+   24,
+   60
+  ],
+  "loop": true
+ },
+ "analyze": {
+  "file": "analyze.png",
+  "frame": [
+   48,
+   64
+  ],
+  "frames": 8,
+  "anchor": [
+   24,
+   60
+  ],
+  "loop": true
+ },
+ "muzzle_flash": {
+  "file": "muzzle_flash.png",
+  "frame": [
+   16,
+   16
+  ],
+  "frames": 3,
+  "anchor": [
+   8,
+   8
+  ]
+ },
+ "tracer": {
+  "file": "tracer.png",
+  "frame": [
+   32,
+   32
+  ],
+  "frames": 1,
+  "dirs": 16,
+  "anchor": [
+   16,
+   16
+  ]
+ },
+ "thrown_charge": {
+  "file": "thrown_charge.png",
+  "frame": [
+   16,
+   16
+  ],
+  "frames": 4,
+  "anchor": [
+   8,
+   8
+  ],
+  "loop": true
+ },
+ "explosion": {
+  "file": "explosion.png",
+  "frame": [
+   64,
+   64
+  ],
+  "frames": 10,
+  "anchor": [
+   32,
+   48
+  ]
+ },
+ "hit_sparks": {
+  "file": "hit_sparks.png",
+  "frame": [
+   24,
+   24
+  ],
+  "frames": 5,
+  "anchor": [
+   12,
+   12
+  ]
+ },
+ "hit_sparks_psi": {
+  "file": "hit_sparks_psi.png",
+  "frame": [
+   24,
+   24
+  ],
+  "frames": 5,
+  "anchor": [
+   12,
+   12
+  ]
+ },
+ "blood_red": {
+  "file": "blood_red.png",
+  "frame": [
+   32,
+   32
+  ],
+  "frames": 6,
+  "anchor": [
+   16,
+   14
+  ]
+ },
+ "splat_red": {
+  "file": "splat_red.png",
+  "frame": [
+   32,
+   20
+  ],
+  "frames": 3,
+  "anchor": [
+   16,
+   10
+  ],
+  "note": "3 variants, floor decals under corpses"
+ },
+ "blood_ichor": {
+  "file": "blood_ichor.png",
+  "frame": [
+   32,
+   32
+  ],
+  "frames": 6,
+  "anchor": [
+   16,
+   14
+  ]
+ },
+ "splat_ichor": {
+  "file": "splat_ichor.png",
+  "frame": [
+   32,
+   20
+  ],
+  "frames": 3,
+  "anchor": [
+   16,
+   10
+  ],
+  "note": "3 variants, floor decals under corpses"
+ },
+ "blood_void": {
+  "file": "blood_void.png",
+  "frame": [
+   32,
+   32
+  ],
+  "frames": 6,
+  "anchor": [
+   16,
+   14
+  ]
+ },
+ "splat_void": {
+  "file": "splat_void.png",
+  "frame": [
+   32,
+   20
+  ],
+  "frames": 3,
+  "anchor": [
+   16,
+   10
+  ],
+  "note": "3 variants, floor decals under corpses"
+ },
+ "blood_brine": {
+  "file": "blood_brine.png",
+  "frame": [
+   32,
+   32
+  ],
+  "frames": 6,
+  "anchor": [
+   16,
+   14
+  ]
+ },
+ "splat_brine": {
+  "file": "splat_brine.png",
+  "frame": [
+   32,
+   20
+  ],
+  "frames": 3,
+  "anchor": [
+   16,
+   10
+  ],
+  "note": "3 variants, floor decals under corpses"
+ },
+ "blood_oil": {
+  "file": "blood_oil.png",
+  "frame": [
+   32,
+   32
+  ],
+  "frames": 6,
+  "anchor": [
+   16,
+   14
+  ]
+ },
+ "splat_oil": {
+  "file": "splat_oil.png",
+  "frame": [
+   32,
+   20
+  ],
+  "frames": 3,
+  "anchor": [
+   16,
+   10
+  ],
+  "note": "3 variants, floor decals under corpses"
+ },
+ "blood_pale": {
+  "file": "blood_pale.png",
+  "frame": [
+   32,
+   32
+  ],
+  "frames": 6,
+  "anchor": [
+   16,
+   14
+  ]
+ },
+ "splat_pale": {
+  "file": "splat_pale.png",
+  "frame": [
+   32,
+   20
+  ],
+  "frames": 3,
+  "anchor": [
+   16,
+   10
+  ],
+  "note": "3 variants, floor decals under corpses"
+ },
+ "_blood_families": {
+  "red": "husks, colonists, thralls, knights, spawn",
+  "ichor": "snappers, scuttlers, specimens",
+  "void": "wraiths, hierophants, avatar",
+  "brine": "deep ones",
+  "oil": "drones, drill thralls",
+  "pale": "revenants, choir"
+ }
+}

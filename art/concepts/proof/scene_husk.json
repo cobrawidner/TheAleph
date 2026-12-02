@@ -1,0 +1,6 @@
+{"size": [11, 11], "floor": ["../world/workings/floor_rock"], "patch": {"prefix": "../world/workings/floor_plate", "rect": [3, 2, 7, 5]},
+ "walls": "../world/workings/wall_rock", "light": [4, 4, 8], "pillars": [[7, 7]],
+ "sprites": [{"png": "frames/husk_walk_S.png", "anchor": [32, 72], "tile": [4, 2]},
+             {"png": "frames/husk_walk_E.png", "anchor": [32, 72], "tile": [2, 6]},
+             {"png": "frames/husk_attack_NW.png", "anchor": [32, 72], "tile": [6, 4]},
+             {"png": "frames/husk_dead.png", "anchor": [32, 72], "tile": [3, 4]}]}

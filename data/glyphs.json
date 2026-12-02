@@ -1,0 +1,50 @@
+{
+	"_source": "GDD 'Glyphs and Hronir' (D2's runes and runewords). The 12 glyphs, their minimum item levels and bonuses are the GDD's; shields count as armour. Hronir rules are D2's runeword rules: a Standard (white) item, exactly as many sockets as glyphs, an allowed base, glyphs in order, and (Borges) only once the character has learned it. Drop weights fall by a third per glyph (D2 runes get rarer the higher they are; D2's own rune ratios not used). The difficulty caps are the GDD's; until difficulties exist the game is always Descent.",
+	"glyphs": [
+		{ "id": "aen", "name": "Aen", "min_level": 2, "weapon": { "light_radius": 1, "to_hit": 10 }, "armor": { "light_radius": 1 } },
+		{ "id": "vor", "name": "Vor", "min_level": 4, "weapon": { "arc_hit": [1, 8] }, "armor": { "resist_arc": 10 } },
+		{ "id": "kesh", "name": "Kesh", "min_level": 6, "weapon": { "damage_percent": 15 }, "armor": { "armor_percent": 15 } },
+		{ "id": "ruul", "name": "Ruul", "min_level": 8, "weapon": { "strength": 5 }, "armor": { "life": 10 } },
+		{ "id": "siva", "name": "Siva", "min_level": 10, "weapon": { "magic": 5 }, "armor": { "mana": 10 } },
+		{ "id": "drex", "name": "Drex", "min_level": 13, "weapon": { "thermal_hit": [3, 12] }, "armor": { "resist_thermal": 15 } },
+		{ "id": "nul", "name": "Nul", "min_level": 16, "weapon": { "void_hit": [4, 10] }, "armor": { "resist_void": 15 } },
+		{ "id": "qath", "name": "Qath", "min_level": 19, "weapon": { "life_steal": 3 }, "armor": { "hit_recovery": 1 } },
+		{ "id": "ymm", "name": "Ymm", "min_level": 22, "weapon": { "attack_speed": 2 }, "armor": { "vitality": 10 } },
+		{ "id": "oruk", "name": "Oruk", "min_level": 25, "weapon": { "damage_vs_spawn": 40 }, "armor": { "armor_percent": 25 } },
+		{ "id": "xyth", "name": "Xyth", "min_level": 28, "weapon": { "pattern_levels": 1 }, "armor": { "resist_all": 10 } },
+		{ "id": "zhae", "name": "Zhae", "min_level": 30, "weapon": { "ignore_armor": 1 }, "armor": { "damage_taken": -5 } }
+	],
+	"weight_first": 1000,
+	"weight_ratio": 0.66,
+	"drops": {
+		"glyph_chance_percent": 4,
+		"difficulty_caps": { "descent": 9, "stirring": 11, "awakening": 12 },
+		"inscribed_core_percent": 12
+	},
+	"hronir": {
+		"lantern": {
+			"name": "Lantern", "glyphs": ["aen", "siva"], "bases": ["helmet"], "min_level": 10,
+			"powers": { "light_radius": 3, "dark_sight": 1, "mana": 15 }
+		},
+		"signal": {
+			"name": "Signal", "glyphs": ["vor", "aen", "vor"], "bases": ["firearm"], "min_level": 4,
+			"powers": { "attack_speed": 2, "arc_hit": [10, 40], "pierce": 1 }
+		},
+		"bulkhead": {
+			"name": "Bulkhead", "glyphs": ["kesh", "ruul", "kesh"], "bases": ["suit"], "min_level": 8,
+			"powers": { "armor_percent": 60, "life": 30, "resist_all": 15, "no_knockback": 1 }
+		},
+		"echo": {
+			"name": "Echo", "glyphs": ["drex", "nul", "siva"], "bases": ["psi_staff"], "min_level": 16,
+			"powers": { "pattern_levels": 2, "cast_speed": 1 }, "charges": { "pattern": "chain_arc", "count": 30 }
+		},
+		"hollow_choir": {
+			"name": "Hollow Choir", "glyphs": ["qath", "ymm", "nul", "oruk"], "bases": ["two_handed_melee"], "min_level": 25,
+			"powers": { "damage_percent": 180, "life_steal": 8, "ring_on_hit": 10 }
+		},
+		"starless": {
+			"name": "Starless", "glyphs": ["xyth", "oruk", "zhae", "ymm"], "bases": ["suit"], "min_level": 30,
+			"powers": { "pattern_levels": 2, "resist_all": 25, "null_shell": 1, "light_radius_percent": -50 }
+		}
+	}
+}

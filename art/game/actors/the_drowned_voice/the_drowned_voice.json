@@ -1,0 +1,48 @@
+{
+ "name": "the_drowned_voice",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "the_drowned_voice_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "the_drowned_voice_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "the_drowned_voice_attack.png",
+   "frames": 10
+  },
+  "cast": {
+   "file": "the_drowned_voice_cast.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "the_drowned_voice_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "the_drowned_voice_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "deep_spitter"
+}

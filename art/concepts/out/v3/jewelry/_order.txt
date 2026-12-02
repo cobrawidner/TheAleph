@@ -1,0 +1,1 @@
+neural_ring_a neural_ring_b neural_ring_c bio_sigil glyph_sigil choir_sigil

@@ -1,0 +1,115 @@
+{
+ "w": 64,
+ "h": 32,
+ "anchor": [
+  32,
+  16
+ ],
+ "tier": "workings",
+ "tiles": [
+  {
+   "file": "floor_plating_00.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_plating_01.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_plating_02.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_plating_03.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_plating_04.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_plating_05.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_plating_wear_00.png",
+   "weight": 4,
+   "kind": "worn"
+  },
+  {
+   "file": "floor_plating_wear_01.png",
+   "weight": 4,
+   "kind": "worn"
+  },
+  {
+   "file": "floor_plating_wear_02.png",
+   "weight": 4,
+   "kind": "worn"
+  },
+  {
+   "file": "floor_plating_wear_03.png",
+   "weight": 4,
+   "kind": "worn"
+  },
+  {
+   "file": "floor_plating_wear_04.png",
+   "weight": 2,
+   "kind": "busy"
+  },
+  {
+   "file": "floor_plating_wear_05.png",
+   "weight": 2,
+   "kind": "busy"
+  }
+ ],
+ "features": [
+  {
+   "size": [
+    2,
+    2
+   ],
+   "files": {
+    "g00": "floor_plating_feat0_g00.png",
+    "g01": "floor_plating_feat0_g01.png",
+    "g10": "floor_plating_feat0_g10.png",
+    "g11": "floor_plating_feat0_g11.png"
+   },
+   "weight": 1
+  },
+  {
+   "size": [
+    2,
+    2
+   ],
+   "files": {
+    "g00": "floor_plating_feat1_g00.png",
+    "g01": "floor_plating_feat1_g01.png",
+    "g10": "floor_plating_feat1_g10.png",
+    "g11": "floor_plating_feat1_g11.png"
+   },
+   "weight": 1
+  }
+ ],
+ "feature_chance": 6,
+ "place": "pick tiles by weight; per free 2x2 block, with probability feature_chance% place a feature (g{i}{j} at (x+i, y+j)); decals still go on top",
+ "files": [
+  "floor_plating_00.png",
+  "floor_plating_01.png",
+  "floor_plating_02.png",
+  "floor_plating_03.png",
+  "floor_plating_04.png",
+  "floor_plating_05.png",
+  "floor_plating_wear_00.png",
+  "floor_plating_wear_01.png",
+  "floor_plating_wear_02.png",
+  "floor_plating_wear_03.png",
+  "floor_plating_wear_04.png",
+  "floor_plating_wear_05.png"
+ ]
+}

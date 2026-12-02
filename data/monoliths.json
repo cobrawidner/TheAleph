@@ -1,0 +1,244 @@
+{
+	"_source": "Monoliths are D1's shrines and pools are D1's fountains (effects from the GDD table, which follows D1; D1 picks a shrine type evenly among those allowed on the level, as here). Count per level is the GDD's 1-3. from_tier: the first dungeon tier a monolith can appear in. built: false marks effects that need systems not in the game yet (the automap, Void Bolt); they are never placed.",
+	"per_level_min": 1,
+	"per_level_max": 3,
+	"pool_chance_percent": 50,
+	"monoliths": {
+		"hollow": {
+			"name": "Hollow Monolith",
+			"d1": "Creepy",
+			"from_tier": 1,
+			"effect": "stat",
+			"stat": "str",
+			"amount": 2,
+			"message": "Something in you hardens.",
+			"known": "+2 Strength"
+		},
+		"murmuring": {
+			"name": "Murmuring Monolith",
+			"d1": "Eerie",
+			"from_tier": 1,
+			"effect": "stat",
+			"stat": "mag",
+			"amount": 2,
+			"message": "You understand a word you have never heard.",
+			"known": "+2 Magic"
+		},
+		"twitching": {
+			"name": "Twitching Monolith",
+			"d1": "Abandoned",
+			"from_tier": 1,
+			"effect": "stat",
+			"stat": "dex",
+			"amount": 2,
+			"message": "Your fingers move before you tell them to.",
+			"known": "+2 Dexterity"
+		},
+		"breathing": {
+			"name": "Breathing Monolith",
+			"d1": "Quiet",
+			"from_tier": 1,
+			"effect": "stat",
+			"stat": "vit",
+			"amount": 2,
+			"message": "It breathes in. So do you. Deeper than before.",
+			"known": "+2 Vitality"
+		},
+		"faceless": {
+			"name": "Faceless Monolith",
+			"d1": "Mysterious",
+			"from_tier": 2,
+			"effect": "faceless",
+			"message": "Your body remembers being stronger.",
+			"known": "+5 to one stat, -1 to the others"
+		},
+		"gilded": {
+			"name": "Gilded Monolith",
+			"d1": "Religious",
+			"from_tier": 1,
+			"effect": "repair_all",
+			"message": "Your gear is whole. It was not whole a moment ago.",
+			"known": "Repairs all equipped items"
+		},
+		"shrouded": {
+			"name": "Shrouded Monolith",
+			"d1": "Hidden",
+			"from_tier": 1,
+			"effect": "shrouded",
+			"message": "Everything you carry grows tougher. Nearly everything.",
+			"known": "+10 durability to equipped items, -10 to one"
+		},
+		"lidless": {
+			"name": "Lidless Monolith",
+			"d1": "Glimmering",
+			"from_tier": 1,
+			"effect": "identify_all",
+			"message": "It sees what you carry. Now so do you.",
+			"known": "Identifies all carried items"
+		},
+		"silent": {
+			"name": "Silent Monolith",
+			"d1": "Secluded",
+			"from_tier": 1,
+			"effect": "reveal_map",
+			"message": "For a moment you know every corridor.",
+			"known": "Reveals the full automap"
+		},
+		"static": {
+			"name": "Static Monolith",
+			"d1": "Stone",
+			"from_tier": 2,
+			"effect": "recharge_all",
+			"message": "Your staves drink from it.",
+			"known": "Recharges all psi-staves"
+		},
+		"hungering": {
+			"name": "Hungering Monolith",
+			"d1": "Spiritual",
+			"from_tier": 1,
+			"effect": "fill_gold",
+			"message": "It fills the empty places. It always does.",
+			"known": "Fills empty inventory cells with credits"
+		},
+		"overflowing": {
+			"name": "Overflowing Monolith",
+			"d1": "Thaumaturgic",
+			"from_tier": 2,
+			"effect": "refill_containers",
+			"message": "Somewhere, lids close again.",
+			"known": "Refills opened containers on this level"
+		},
+		"whispering": {
+			"name": "Whispering Monolith",
+			"d1": "Fascinating",
+			"from_tier": 1,
+			"effect": "pattern",
+			"pattern": "ember_lance",
+			"message": "It whispers a shape of fire. It takes something to make room.",
+			"known": "+2 Ember Lance, -10% max psi"
+		},
+		"humming": {
+			"name": "Humming Monolith",
+			"d1": "Sacred",
+			"from_tier": 1,
+			"effect": "pattern",
+			"pattern": "arc_spark",
+			"message": "The hum gets into your teeth, then your thoughts.",
+			"known": "+2 Arc Spark, -10% max psi"
+		},
+		"weeping": {
+			"name": "Weeping Monolith",
+			"d1": "Ornate",
+			"from_tier": 3,
+			"effect": "pattern",
+			"pattern": "void_bolt",
+			"message": "It weeps something darker than water.",
+			"known": "+2 Void Bolt, -10% max psi"
+		},
+		"shifting": {
+			"name": "Shifting Monolith",
+			"d1": "Enchanted",
+			"from_tier": 2,
+			"effect": "shifting",
+			"message": "One thing you know slides away. The rest come closer.",
+			"known": "One known pattern -1, the others +1"
+		},
+		"echoing": {
+			"name": "Echoing Monolith",
+			"d1": "Cryptic",
+			"from_tier": 1,
+			"effect": "echoing",
+			"message": "The echo comes back louder than the sound.",
+			"known": "A ring of arcs around you; restores psi"
+		},
+		"folding": {
+			"name": "Folding Monolith",
+			"d1": "Holy",
+			"from_tier": 1,
+			"effect": "slip",
+			"message": "You are somewhere else. You were always somewhere else.",
+			"known": "Throws you a short way, at random"
+		},
+		"shielding": {
+			"name": "Shielding Monolith",
+			"d1": "Magical",
+			"from_tier": 1,
+			"effect": "null_shell",
+			"message": "A skin of nothing settles over you.",
+			"known": "Damage drains psi before life, for this level"
+		},
+		"veiled": {
+			"name": "Veiled Monolith",
+			"d1": "Divine",
+			"from_tier": 1,
+			"effect": "veiled",
+			"message": "You are made whole. Two gifts lie at your feet.",
+			"known": "Restores life and psi, leaves two injectors"
+		},
+		"crowned": {
+			"name": "Crowned Monolith",
+			"d1": "Weird",
+			"from_tier": 2,
+			"effect": "crowned",
+			"message": "Your weapons remember being sharper.",
+			"known": "+1 max damage to carried weapons"
+		},
+		"ossified": {
+			"name": "Ossified Monolith",
+			"d1": "Gloomy",
+			"from_tier": 2,
+			"effect": "ossified",
+			"message": "Your armor thickens. Your weapons dull.",
+			"known": "+2 armor to carried armor, -1 max damage to weapons"
+		},
+		"dissolving": {
+			"name": "Dissolving Monolith",
+			"d1": "Eldritch",
+			"from_tier": 3,
+			"effect": "dissolving",
+			"message": "The fluids in your pack turn violet.",
+			"known": "Turns injectors into full-restore injectors"
+		},
+		"starving": {
+			"name": "Starving Monolith",
+			"d1": "Murphy's",
+			"from_tier": 2,
+			"effect": "starving",
+			"message": "It takes a bite of what you wear.",
+			"known": "Damages one equipped item"
+		}
+	},
+	"pools": {
+		"biogel_spring": {
+			"name": "Biogel spring",
+			"d1": "Blood Fountain",
+			"effect": "life_drip",
+			"message": "Warm. It tastes of copper.",
+			"known": "Restores 1 life per use"
+		},
+		"psi_spring": {
+			"name": "Psi-spring",
+			"d1": "Purifying Spring",
+			"effect": "mana_drip",
+			"message": "Cold. Your thoughts clear a little.",
+			"known": "Restores 1 psi per use"
+		},
+		"black_pool": {
+			"name": "Black pool",
+			"d1": "Murky Pool",
+			"effect": "dark_sight",
+			"single_use": true,
+			"seconds": 120,
+			"message": "Your eyes ache. The dark is full of shapes.",
+			"known": "See monsters in the dark for a while"
+		},
+		"weeping_pool": {
+			"name": "Weeping pool",
+			"d1": "Fountain of Tears",
+			"effect": "tears",
+			"single_use": true,
+			"message": "Something is given. Something is taken.",
+			"known": "+1 to one stat, -1 to another"
+		}
+	}
+}

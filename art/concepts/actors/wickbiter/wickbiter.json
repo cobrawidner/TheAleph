@@ -1,0 +1,44 @@
+{
+ "name": "wickbiter",
+ "frame": [
+  64,
+  56
+ ],
+ "anchor": [
+  32,
+  48
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "wickbiter_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "wickbiter_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "wickbiter_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "wickbiter_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "wickbiter_death.png",
+   "frames": 10
+  }
+ },
+ "recolour_of": "lamp_eater"
+}

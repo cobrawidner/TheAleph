@@ -1,0 +1,51 @@
+{
+ "name": "mad_archivist",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "mad_archivist_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "mad_archivist_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "mad_archivist_attack.png",
+   "frames": 10
+  },
+  "cast": {
+   "file": "mad_archivist_cast.png",
+   "frames": 12
+  },
+  "talk": {
+   "file": "mad_archivist_talk.png",
+   "frames": 6
+  },
+  "hit": {
+   "file": "mad_archivist_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "mad_archivist_death.png",
+   "frames": 12
+  }
+ }
+}

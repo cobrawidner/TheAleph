@@ -1,0 +1,44 @@
+{
+ "name": "wick_gnawer",
+ "frame": [
+  64,
+  56
+ ],
+ "anchor": [
+  32,
+  48
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "wick_gnawer_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "wick_gnawer_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "wick_gnawer_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "wick_gnawer_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "wick_gnawer_death.png",
+   "frames": 10
+  }
+ },
+ "recolour_of": "lamp_eater"
+}

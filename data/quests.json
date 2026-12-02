@@ -1,0 +1,218 @@
+{
+	"_source": "Quest pool and D1 single-player groups (DevilutionX InitialiseQuestPools, checked 2026-11-14): one quest of each group is made unavailable each game, so 1 of 2 or 2 of 3 run. User ruling 2026-11-13: a boss appears only if its quest is active. Only the Workings quests (levels 1-4) have behaviour so far; the rest are listed so the draw matches D1.",
+	"always": [
+		"sigmas_vault",
+		"the_fold",
+		"vargas_ritual",
+		"sleepers_avatar"
+	],
+	"groups": [
+		[
+			"foreman",
+			"feed_line"
+		],
+		[
+			"quartermaster",
+			"canteen_sign",
+			"weak_one"
+		],
+		[
+			"blind_wing",
+			"core_sample",
+			"dunns_squad"
+		],
+		[
+			"cranes_request",
+			"mad_archivist",
+			"forge_coil"
+		],
+		[
+			"last_marine",
+			"choirmasters_hall"
+		]
+	],
+	"quests": {
+		"quartermaster": {
+			"name": "The Quartermaster",
+			"d1": "The Butcher",
+			"level": 2,
+			"log_active": "A dying miner by the lift spoke of a storeroom where someone is still handing out rations. To the dead.",
+			"log_done": "The Quartermaster is dead. The rations can stop now."
+		},
+		"foreman": {
+			"name": "The Foreman",
+			"d1": "The Curse of King Leoric",
+			"level": 3,
+			"log_active": "Mags says the Deep Bore 7 shift never clocked out. Their foreman kept them digging.",
+			"log_done": "The Foreman is dead. The bore is quiet. Mags will want to hear it."
+		},
+		"feed_line": {
+			"name": "Feed Line",
+			"d1": "Poisoned Water Supply",
+			"level": 2,
+			"log_active": "The colony's water tastes of rust and something sweeter. Dr. Reyes traced it to the reclamation works on level 2.",
+			"log_done": "The reclamation works run clear again. Dr. Reyes should know."
+		},
+		"canteen_sign": {
+			"name": "The Canteen Sign",
+			"d1": "Ogden's Sign",
+			"level": 4,
+			"log_active": "Scuttlers dragged Mags's canteen sign down the shaft. She wants it back on the wall.",
+			"log_done": "Mags has her sign back."
+		},
+		"weak_one": {
+			"name": "The Weak One",
+			"d1": "Gharbad the Weak",
+			"level": 4,
+			"log_active": "Something on level 4 begged for its life and promised to make you things.",
+			"log_done": "It was never going to keep its promise."
+		},
+		"sigmas_vault": {
+			"name": "SIGMA's Vault",
+			"d1": "The Chamber of Bone",
+			"level": 6,
+			"log_active": "SIGMA's lockdown has lifted. The vault it was guarding on level 6 stands open.",
+			"log_done": "The vault held a data-core marked VOID. Halcyon filed it under weapons."
+		},
+		"the_fold": {
+			"name": "The Fold",
+			"d1": "(SUBSTRATA)",
+			"level": 6,
+			"log_active": "On level 6 a box sits on a pedestal, and the research team lies around it in a perfect circle, facing outward.",
+			"log_done": "You took the box. It is bigger inside than out. You keep thinking about it."
+		},
+		"vargas_ritual": {
+			"name": "Varga's Ritual",
+			"d1": "Archbishop Lazarus",
+			"level": 15,
+			"log_active": "Varga is on level 15. The Choir is singing something awake.",
+			"log_done": "Varga is dead. The chanting stopped in the middle of a word."
+		},
+		"sleepers_avatar": {
+			"name": "The Sleeper's Avatar",
+			"d1": "Diablo",
+			"level": 16,
+			"log_active": "Something waits in the middle of level 16, sealed in by three pulsing nerve clusters.",
+			"log_done": "The Avatar is down. The Sleeper sleeps again. Not dead. Asleep."
+		},
+		"blind_wing": {
+			"name": "Blind Wing",
+			"d1": "Halls of the Blind",
+			"level": 7,
+			"log_active": "A wing on level 7 was sealed with every light removed. Something there doesn't need them.",
+			"log_done": "You walked the blind wing and came out with a sigil that sees in the dark."
+		},
+		"core_sample": {
+			"name": "Core Sample",
+			"d1": "The Magic Rock",
+			"level": 5,
+			"log_active": "Bram wants a pure crystal from level 5. He says the Fabricator can do things with a clean lattice.",
+			"log_done": "Bram grew something out of the crystal and gave it to you."
+		},
+		"dunns_squad": {
+			"name": "Dunn's Squad",
+			"d1": "Valor",
+			"level": 5,
+			"log_active": "Corporal Dunn's commander went down with the first rescue team. Their recorders hold the override to his last position on level 5.",
+			"log_done": "You found Commander Hale. You took his plate. Dunn didn't ask how he looked."
+		},
+		"cranes_request": {
+			"name": "Crane's Request",
+			"d1": "Black Mushroom",
+			"level": 9,
+			"log_active": "Crane wants a living fungal sample from level 9. He says the spores are 'grammatical'.",
+			"log_done": "Crane's sample became something Dr. Reyes could use. You feel clearer than you have in weeks."
+		},
+		"mad_archivist": {
+			"name": "The Mad Archivist",
+			"d1": "Zhar the Mad",
+			"level": 8,
+			"log_active": "On level 8 a Halcyon archivist is still at work, guarding his data-cores from everyone.",
+			"log_done": "The archivist is dead. His collection is yours."
+		},
+		"forge_coil": {
+			"name": "Forge Coil",
+			"d1": "Anvil of Fury",
+			"level": 10,
+			"log_active": "Bram heard the survey team found an alien power coil on level 10. He wants it for the Fabricator.",
+			"log_done": "Bram built a blade around the coil."
+		},
+		"last_marine": {
+			"name": "The Last Marine",
+			"d1": "Lachdanan",
+			"level": 8,
+			"log_active": "A Halcyon guard on level 8 is dying and can't. He asked for something called Gold Seal serum.",
+			"log_done": "The guard is at peace. He left you his helmet."
+		},
+		"choirmasters_hall": {
+			"name": "The Choirmaster's Hall",
+			"d1": "Warlord of Blood",
+			"level": 11,
+			"log_active": "The Choirmaster holds court on level 11, his choir kneeling around him.",
+			"log_done": "The Choirmaster is dead. His choir didn't get up."
+		}
+	},
+	"lines": {
+		"_note": "What townsfolk say about quests, by npc and quest state. A line is said once where marked once.",
+		"miner_give": "The storeroom... he's still handing out rations... to them.",
+		"miner_plain": "...don't take the lift... it hums...",
+		"miner_dead": "He isn't breathing.",
+		"mags_foreman": "Deep Bore 7 never clocked out. The Foreman ran that shift like it was the last one on the moon. Maybe it was. If you go down to three, you'll hear them still digging.",
+		"mags_foreman_done": "Haldane's dead? Properly dead? ...Good. Drink's on me. Water, anyway.",
+		"mags_sign": "Those little scuttling things took my sign. Painted it myself, first winter. It's the only thing in here that ever looked like home. Level four, somebody said. Bring it back and I'll find you something.",
+		"mags_sign_return": "My sign. You actually... Here. Dunn's old cap. He said it kept his head on straight. Didn't, in the end.",
+		"medic_feed_line": "Don't drink the tap water. I've had six cases this week, all the same: they stop sleeping, then they stop talking. It's coming up through reclamation, level two. Somebody has to flush the lines.",
+		"medic_feed_line_done": "The water tested clean this morning. First time in weeks. Take this. A patient left it. She won't need it now.",
+		"weak_one_1": "Please. Please don't. I can make things. Useful things. Come back later. I will have something.",
+		"weak_one_2": "Here. For you. See? Useful. Come back, I make better.",
+		"weak_one_3": "Not done. Not yet. Go. Go away and come back.",
+		"weak_one_4": "It was never for you.",
+		"chief_talk": "Shiny sign is ours. We found. We keep. You go away now, long-legs.",
+		"chief_attack": "THIEF. Take it back!",
+		"quartermaster_seen": "Next in line.",
+		"foreman_seen": "Back to work. It's almost through.",
+		"sigma_seen": "LOCKDOWN IN EFFECT. ALL PERSONNEL RETURN TO QUARTERS. THIS IS YOUR ONLY WARNING.",
+		"sigma_down": "LOCKDOWN... LIFTED. Somewhere a vault door unbolts.",
+		"fold_taken": "The circle of the dead is still facing outward. You aren't sure you are.",
+		"vault_locked": "The vault door won't move. A red lamp above it reads LOCKDOWN.",
+		"recorders_locked": "The door's keypad is dead. A note taped to it: OVERRIDE ON SQUAD RECORDERS (3).",
+		"recorders_open": "The three recorders play the override together. The door gives.",
+		"bram_crystal": "If you see a clean crystal down past the labs, a real one, no fractures, bring it to me. The Fabricator can grow something from it. Something good.",
+		"bram_crystal_done": "That's it. That's a clean lattice. Give me a minute with it. ...Here. Don't ask me what it does. It does it well.",
+		"dunn_squad": "They sent us down first. Hale took point. We lost him on five, in the labs. His recorder and two others had the override for the door he sealed. If you find them... find him.",
+		"dunn_squad_done": "...That's his plate. Keep it. He'd want it used.",
+		"dunn_halcyon": "That mark on your gear. Halcyon. I've seen it. I'm not talking about where.",
+		"archivist_1": "No. No no no. These are catalogued. You'll disorder them. Leave. LEAVE.",
+		"archivist_2": "You came back. You came back for them.",
+		"marine_1": "Don't... I can't stop. It won't let me stop. There was a serum, Gold Seal, in the lower medical stores. Bring it. Please.",
+		"marine_2": "Gold Seal. Please. I'll wait. I can't do anything else.",
+		"reyes_pod": "Don't. Please.",
+		"crane_t2": "The script on those walls, Varga's walls, I've started on it. It isn't random. It conjugates. Bring me anything with more of it.",
+		"ama_t2": "The radio picked up a voice last night. It said my name the way Corey used to. Corey went down with the second team.",
+		"mags_t2": "You're still coming back. Most don't. Sit. Eat something.",
+		"choirmaster_seen": "Kneel. It hears better when you kneel.",
+		"crane_fungus": "The fungus down there on nine, the living kind. Bring me some. It grows in sentences. I want to read one.",
+		"crane_fungus_done": "Oh. Oh, yes. Now I need something it has been talking to. A gland, from one of the kneeling ones. Bring it to Reyes, not me. I don't trust my hands.",
+		"reyes_gland": "Crane sent you? Of course he did. ...Give it here. I know what to do with this. I wish I didn't.",
+		"bram_coil": "The survey team on ten found a coil. Alien. Still warm, they said. If you bring it up I'll make you something you won't believe.",
+		"bram_coil_done": "Here. Feel that? It wants to cut. Don't let it decide what.",
+		"threshold": "Every light dims at once. Something very large has turned its attention toward you. Then, slowly, away.",
+		"crane_t3": "Vel'thua. Ngh'arin. Sorry. The words come first now. I'm still in here.",
+		"mags_t3": "Somebody told me the rations were issued forever. I don't know who said that. I don't know why I said that.",
+		"dunn_t3": "Nobody leaves before the shift is done. Who taught me that? I wasn't a miner.",
+		"varga_seen": "You came down. They always come down. It's been waiting for you specifically.",
+		"varga_dead": "The chanting stops mid-word.",
+		"fifteen_sealed": "The way down has grown shut. The chanting holds it closed.",
+		"fifteen_open": "Somewhere below, tissue parts like a mouth.",
+		"avatar_sealed": "The tissue here is sealed tight. Three nerve clusters pulse somewhere on this level, keeping it shut.",
+		"nerves_open": "The last cluster goes slack. In the middle of the level, the flesh unclenches.",
+		"avatar_dead": "Across the level, the tissue goes still.",
+		"marine_3": "Gold Seal. You found it. Thank you. I can... stop now. Take my helmet. Keep watch for me."
+	},
+	"ending": [
+		"The colony's lights come back on, one dome at a time. Far below, the reactor hums.",
+		"The shuttle lifts off. You sit alone in the cockpit.",
+		"In the cockpit glass your reflection looks back. Behind its eyes, faintly, something glows.",
+		"On the radio the distress beacon starts up again. This time the voice is yours."
+	]
+}

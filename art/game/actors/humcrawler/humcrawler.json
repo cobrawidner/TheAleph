@@ -1,0 +1,44 @@
+{
+ "name": "humcrawler",
+ "frame": [
+  64,
+  56
+ ],
+ "anchor": [
+  32,
+  48
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "humcrawler_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "humcrawler_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "humcrawler_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "humcrawler_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "humcrawler_death.png",
+   "frames": 10
+  }
+ },
+ "recolour_of": "shadow_eater"
+}

@@ -1,0 +1,44 @@
+{
+ "name": "dread_overseer",
+ "frame": [
+  64,
+  88
+ ],
+ "anchor": [
+  32,
+  80
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "dread_overseer_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "dread_overseer_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "dread_overseer_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "dread_overseer_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "dread_overseer_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "thrall_overseer"
+}

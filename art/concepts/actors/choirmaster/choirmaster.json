@@ -1,0 +1,47 @@
+{
+ "name": "choirmaster",
+ "frame": [
+  96,
+  120
+ ],
+ "anchor": [
+  48,
+  110
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "choirmaster_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "choirmaster_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "choirmaster_attack.png",
+   "frames": 12
+  },
+  "cast": {
+   "file": "choirmaster_cast.png",
+   "frames": 12
+  },
+  "hit": {
+   "file": "choirmaster_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "choirmaster_death.png",
+   "frames": 16
+  }
+ }
+}

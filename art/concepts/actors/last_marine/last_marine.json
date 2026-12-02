@@ -1,0 +1,47 @@
+{
+ "name": "last_marine",
+ "frame": [
+  64,
+  104
+ ],
+ "anchor": [
+  32,
+  96
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "last_marine_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "last_marine_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "last_marine_attack.png",
+   "frames": 12
+  },
+  "talk": {
+   "file": "last_marine_talk.png",
+   "frames": 6
+  },
+  "hit": {
+   "file": "last_marine_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "last_marine_death.png",
+   "frames": 14
+  }
+ }
+}

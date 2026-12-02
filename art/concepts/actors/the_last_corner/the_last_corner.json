@@ -1,0 +1,44 @@
+{
+ "name": "the_last_corner",
+ "frame": [
+  72,
+  84
+ ],
+ "anchor": [
+  36,
+  76
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "the_last_corner_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "the_last_corner_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "the_last_corner_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "the_last_corner_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "the_last_corner_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "null_wraith"
+}

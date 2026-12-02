@@ -1,0 +1,21 @@
+[
+ {
+  "sheet": "sheet_r17",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "void_plate",
+   "unique_void_plate",
+   "unique_void_plate_2"
+  ],
+  "names": [
+   "Void-plate",
+   "Unique Void-plate",
+   "Unique Void-plate 2"
+  ],
+  "cat": "suits",
+  "regen": true
+ }
+]

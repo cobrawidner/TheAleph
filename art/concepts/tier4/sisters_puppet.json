@@ -1,0 +1,39 @@
+{
+ "name": "spawn_of_the_sleeper",
+ "views": {
+  "S": "../chatgpt/sheets/spawn_S.png",
+  "SW": "../chatgpt/sheets/spawn_SW.png",
+  "W": "../chatgpt/sheets/spawn_W.png",
+  "NW": "../chatgpt/sheets/spawn_NW.png",
+  "N": "../chatgpt/sheets/spawn_N.png"
+ },
+ "out": "../tier4/_build/spawn_tall",
+ "frame": [
+  64,
+  92
+ ],
+ "anchor": [
+  32,
+  84
+ ],
+ "height": 51,
+ "style": "normal",
+ "anatomical": true,
+ "anims": {
+  "idle": 8,
+  "walk": 8,
+  "attack": 10,
+  "throw": 10,
+  "hit": 4,
+  "death": 12
+ },
+ "brightness": 1.2,
+ "visible": {
+  "torso": 0.6
+ },
+ "widen": {
+  "arm": 1.25,
+  "leg": 1.15
+ },
+ "note": "Spawn rig at body_scale 1.1 (51 px); recolour.py ../tier4/_build/spawn_tall spawn_of_the_sleeper sister_open_eye sister_shut_eye --strength 0.75"
+}

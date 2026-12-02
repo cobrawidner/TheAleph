@@ -1,0 +1,48 @@
+{
+ "name": "the_nerve_widow",
+ "frame": [
+  64,
+  84
+ ],
+ "anchor": [
+  32,
+  76
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "the_nerve_widow_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "the_nerve_widow_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "the_nerve_widow_attack.png",
+   "frames": 10
+  },
+  "throw": {
+   "file": "the_nerve_widow_throw.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "the_nerve_widow_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "the_nerve_widow_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "spawn_of_the_sleeper"
+}

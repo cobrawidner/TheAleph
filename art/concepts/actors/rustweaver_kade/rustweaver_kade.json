@@ -1,0 +1,44 @@
+{
+ "name": "rustweaver_kade",
+ "frame": [
+  72,
+  112
+ ],
+ "anchor": [
+  36,
+  102
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "rustweaver_kade_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "rustweaver_kade_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "rustweaver_kade_attack.png",
+   "frames": 12
+  },
+  "hit": {
+   "file": "rustweaver_kade_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "rustweaver_kade_death.png",
+   "frames": 14
+  }
+ },
+ "recolour_of": "dream_knight"
+}

@@ -1,0 +1,48 @@
+{
+ "name": "pale_spawn",
+ "frame": [
+  64,
+  84
+ ],
+ "anchor": [
+  32,
+  76
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "pale_spawn_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "pale_spawn_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "pale_spawn_attack.png",
+   "frames": 10
+  },
+  "throw": {
+   "file": "pale_spawn_throw.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "pale_spawn_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "pale_spawn_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "spawn_of_the_sleeper"
+}

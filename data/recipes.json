@@ -1,0 +1,130 @@
+{
+	"_source": "GDD 'The Zahir' (D2's Horadric Cube) and 'Glyphs and Hronir'. Shard grades follow the canonical item list (GDD Clear = plain, Flawless = perfect, Perfect = cosmic, Prism = Nova). Open Sockets obeys the D2 socket caps (ruling 2026-11-13). Communion's odds and powers are SUBSTRATA tuning, as the GDD asks.",
+	"box": {
+		"columns": 3,
+		"rows": 4
+	},
+	"recipes": [
+		{
+			"id": "refine_shard",
+			"name": "Refine shard",
+			"inputs": "3 shards of the same type and grade",
+			"result": "1 shard of the next grade"
+		},
+		{
+			"id": "upgrade_glyph",
+			"name": "Upgrade glyph",
+			"inputs": "3 of one glyph (from glyph 7 up, plus a perfect or cosmic shard)",
+			"result": "1 of the next glyph",
+			"last_input_glyph": 11,
+			"shard_from_glyph": 7,
+			"shard_min_grade": 3
+		},
+		{
+			"id": "reroll_anomaly",
+			"name": "Reroll anomaly",
+			"inputs": "1 Anomalous item + 3 cosmic shards (any)",
+			"result": "the same base with new affixes at its item level",
+			"discovered": true
+		},
+		{
+			"id": "open_sockets",
+			"name": "Open sockets",
+			"inputs": "1 Standard item without sockets + 1 Nova shard + 1 perfect Lens shard",
+			"result": "the same item with the most sockets its type and item level allow",
+			"discovered": true
+		},
+		{
+			"id": "extract",
+			"name": "Extract",
+			"inputs": "1 socketed item + 1 Umbral shard",
+			"result": "the item with empty sockets; what filled them is destroyed"
+		},
+		{
+			"id": "field_repair",
+			"name": "Field repair",
+			"inputs": "1 damaged item + 1 Ember shard",
+			"result": "the item at full durability, no loss of maximum"
+		},
+		{
+			"id": "concentrate",
+			"name": "Concentrate",
+			"inputs": "3 healing injectors",
+			"result": "1 full-restore injector"
+		},
+		{
+			"id": "communion",
+			"name": "Communion",
+			"inputs": "1 Anomalous (or set) item + 1 cosmic Umbral shard",
+			"result": "an extra powerful property, a cursed one, or the item is consumed",
+			"discovered": true
+		}
+	],
+	"communion": {
+		"odds": {
+			"power": 45,
+			"curse": 35,
+			"consumed": 20
+		},
+		"powers": [
+			{
+				"power": "damage_percent",
+				"min": 40,
+				"max": 80
+			},
+			{
+				"power": "resist_all",
+				"min": 15,
+				"max": 30
+			},
+			{
+				"power": "life",
+				"min": 30,
+				"max": 60
+			},
+			{
+				"power": "pattern_levels",
+				"min": 1,
+				"max": 2
+			},
+			{
+				"power": "all_stats",
+				"min": 5,
+				"max": 10
+			},
+			{
+				"power": "life_steal",
+				"min": 5,
+				"max": 8
+			}
+		],
+		"curses": [
+			{
+				"power": "damage_taken",
+				"min": 5,
+				"max": 10
+			},
+			{
+				"power": "light_radius",
+				"min": -3,
+				"max": -2
+			},
+			{
+				"power": "life",
+				"min": -40,
+				"max": -20
+			},
+			{
+				"power": "resist_all",
+				"min": -25,
+				"max": -10
+			},
+			{
+				"power": "all_stats",
+				"min": -8,
+				"max": -4
+			}
+		]
+	},
+	"_discovery": "Recipes marked discovered are hidden until learned (GDD: some recipes are discovered, not told up front); ARCHIVE teaches them (codex.json archive). The rest are recorded in the codex when first used."
+}

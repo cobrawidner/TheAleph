@@ -1,0 +1,444 @@
+{
+	"_source": "Shards are D2's gems (canonical item list: 7 types x 5 grades). Grade level requirements and every value marked D2 are from D2 gems/misc (verified 2026-11-24: Fextralife gem table, blizzhackers d2data misc.json / itemtypes.json). Roles follow the GDD where it gives one; numbers come from the D2 gem with that stat. Values marked SUBSTRATA have no D2 counterpart (D2 has no void, pattern damage, light radius gem or all-stats gem). Socket caps: D2 itemtypes MaxSockets1/2/3 at ilvl 1-25 / 26-40 / 41+ (helm 2/2/3, tors 3/4/6, shie 3/3/4, staf 5/6/6; weapons by the ruling's 3/4/6), never above the base's max_sockets. Socket and shard drop chances are SUBSTRATA tuning (D2's 33% socket roll and gem treasure classes are not verified).",
+	"grades": [
+		{
+			"prefix": "chipped_",
+			"name": "Chipped",
+			"quality_level": 1,
+			"weight": 16,
+			"value": 100
+		},
+		{
+			"prefix": "flawed_",
+			"name": "Flawed",
+			"quality_level": 5,
+			"weight": 8,
+			"value": 300
+		},
+		{
+			"prefix": "",
+			"name": "",
+			"quality_level": 12,
+			"weight": 4,
+			"value": 750
+		},
+		{
+			"prefix": "perfect_",
+			"name": "Perfect",
+			"quality_level": 15,
+			"weight": 2,
+			"value": 1500
+		},
+		{
+			"prefix": "cosmic_",
+			"name": "Cosmic",
+			"quality_level": 18,
+			"weight": 1,
+			"value": 3000
+		}
+	],
+	"types": {
+		"ember": {
+			"name": "Ember",
+			"weight": 3,
+			"d2": "Ruby",
+			"weapon": {
+				"thermal_hit": [
+					[
+						3,
+						4
+					],
+					[
+						5,
+						8
+					],
+					[
+						8,
+						12
+					],
+					[
+						10,
+						16
+					],
+					[
+						15,
+						20
+					]
+				]
+			},
+			"armor": {
+				"life": [
+					10,
+					17,
+					24,
+					31,
+					38
+				]
+			},
+			"shield": {
+				"resist_thermal": [
+					12,
+					16,
+					22,
+					28,
+					40
+				]
+			}
+		},
+		"static": {
+			"name": "Static",
+			"weight": 3,
+			"d2": "Topaz weapon/shield, Sapphire armor",
+			"weapon": {
+				"arc_hit": [
+					[
+						1,
+						8
+					],
+					[
+						1,
+						14
+					],
+					[
+						1,
+						22
+					],
+					[
+						1,
+						30
+					],
+					[
+						1,
+						40
+					]
+				]
+			},
+			"armor": {
+				"mana": [
+					10,
+					17,
+					24,
+					31,
+					38
+				]
+			},
+			"shield": {
+				"resist_arc": [
+					12,
+					16,
+					22,
+					28,
+					40
+				]
+			}
+		},
+		"umbral": {
+			"name": "Umbral",
+			"weight": 3,
+			"d2": "Sapphire damage as void; resist as D2 resist gems; pattern damage SUBSTRATA",
+			"weapon": {
+				"void_hit": [
+					[
+						1,
+						3
+					],
+					[
+						3,
+						5
+					],
+					[
+						4,
+						7
+					],
+					[
+						6,
+						10
+					],
+					[
+						10,
+						14
+					]
+				]
+			},
+			"armor": {
+				"resist_void": [
+					12,
+					16,
+					22,
+					28,
+					40
+				]
+			},
+			"shield": {
+				"pattern_damage": [
+					5,
+					8,
+					11,
+					14,
+					18
+				]
+			}
+		},
+		"marrow": {
+			"name": "Marrow",
+			"weight": 3,
+			"d2": "Skull",
+			"weapon": {
+				"life_steal": [
+					2,
+					2,
+					3,
+					3,
+					4
+				],
+				"mana_steal": [
+					1,
+					2,
+					2,
+					3,
+					3
+				]
+			},
+			"armor": {
+				"life_regen": [
+					2,
+					3,
+					3,
+					4,
+					5
+				],
+				"mana_regen_percent": [
+					8,
+					8,
+					12,
+					12,
+					19
+				]
+			},
+			"shield": {
+				"thorns": [
+					[
+						4,
+						4
+					],
+					[
+						8,
+						8
+					],
+					[
+						12,
+						12
+					],
+					[
+						16,
+						16
+					],
+					[
+						20,
+						20
+					]
+				]
+			}
+		},
+		"lens": {
+			"name": "Lens",
+			"weight": 3,
+			"d2": "Amethyst to-hit, Emerald dexterity; light radius SUBSTRATA (GDD)",
+			"weapon": {
+				"to_hit": [
+					40,
+					60,
+					80,
+					100,
+					150
+				]
+			},
+			"armor": {
+				"light_radius": [
+					1,
+					1,
+					1,
+					2,
+					2
+				]
+			},
+			"shield": {
+				"dexterity": [
+					3,
+					4,
+					6,
+					8,
+					10
+				]
+			}
+		},
+		"lotus": {
+			"name": "Lotus",
+			"weight": 3,
+			"d2": "Diamond (vs undead, here undead and the Sleeper's Spawn), Amethyst strength and defense",
+			"weapon": {
+				"damage_vs_unnatural": [
+					28,
+					34,
+					44,
+					54,
+					68
+				]
+			},
+			"armor": {
+				"strength": [
+					3,
+					4,
+					6,
+					8,
+					10
+				]
+			},
+			"shield": {
+				"armor_flat": [
+					8,
+					12,
+					18,
+					24,
+					30
+				]
+			}
+		},
+		"nova": {
+			"name": "Nova",
+			"weight": 1,
+			"d2": "GDD Prism role (rare); all resist from Diamond; weapon and all stats SUBSTRATA",
+			"weapon": {
+				"thermal_hit": [
+					[
+						1,
+						2
+					],
+					[
+						1,
+						3
+					],
+					[
+						2,
+						4
+					],
+					[
+						3,
+						5
+					],
+					[
+						4,
+						7
+					]
+				],
+				"arc_hit": [
+					[
+						1,
+						3
+					],
+					[
+						1,
+						5
+					],
+					[
+						1,
+						8
+					],
+					[
+						1,
+						11
+					],
+					[
+						1,
+						15
+					]
+				],
+				"void_hit": [
+					[
+						1,
+						2
+					],
+					[
+						1,
+						3
+					],
+					[
+						2,
+						4
+					],
+					[
+						3,
+						5
+					],
+					[
+						4,
+						7
+					]
+				]
+			},
+			"armor": {
+				"resist_all": [
+					6,
+					8,
+					11,
+					14,
+					19
+				]
+			},
+			"shield": {
+				"all_stats": [
+					1,
+					2,
+					3,
+					4,
+					5
+				]
+			}
+		}
+	},
+	"sockets": {
+		"level_thresholds": [
+			25,
+			40
+		],
+		"caps": {
+			"helmet": [
+				2,
+				2,
+				3
+			],
+			"suit": [
+				3,
+				4,
+				6
+			],
+			"shield": [
+				3,
+				3,
+				4
+			],
+			"psi_staff": [
+				5,
+				6,
+				6
+			],
+			"weapon": [
+				3,
+				4,
+				6
+			]
+		},
+		"normal_chance_percent": 25,
+		"magic_chance_percent": 15,
+		"magic_max": 2
+	},
+	"drops": {
+		"shard_chance_percent": 6,
+		"difficulty_caps": {
+			"descent": 3,
+			"stirring": 5,
+			"awakening": 5
+		},
+		"_difficulty_caps": "GDD: Descent drops shards up to the plain grade; Perfect and Cosmic from Stirring on. Refining in the Zahir isn't capped."
+	}
+}

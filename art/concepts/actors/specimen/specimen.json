@@ -1,0 +1,43 @@
+{
+ "name": "specimen",
+ "frame": [
+  64,
+  84
+ ],
+ "anchor": [
+  32,
+  76
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "specimen_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "specimen_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "specimen_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "specimen_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "specimen_death.png",
+   "frames": 12
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "name": "unseen",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "unseen_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "unseen_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "unseen_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "unseen_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "unseen_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "cryo_revenant"
+}

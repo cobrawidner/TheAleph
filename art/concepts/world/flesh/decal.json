@@ -1,0 +1,18 @@
+{
+ "files": {
+  "veins": "decal_veins.png",
+  "stain": "decal_stain.png",
+  "membrane": "decal_membrane.png",
+  "teeth": "decal_teeth.png",
+  "void_ooze": "decal_void_ooze.png",
+  "bone_shards": "decal_bone_shards.png",
+  "blisters": "decal_blisters.png",
+  "sigil": "decal_sigil.png"
+ },
+ "w": 64,
+ "h": 32,
+ "anchor": [
+  32,
+  16
+ ]
+}

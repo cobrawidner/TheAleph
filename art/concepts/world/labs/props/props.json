@@ -1,0 +1,222 @@
+{
+ "cryo_pod_closed": {
+  "file": "cryo_pod_closed.png",
+  "size": [
+   33,
+   54
+  ],
+  "anchor": [
+   16,
+   45
+  ]
+ },
+ "cryo_pod_open": {
+  "file": "cryo_pod_open.png",
+  "size": [
+   39,
+   54
+  ],
+  "anchor": [
+   19,
+   43
+  ]
+ },
+ "cryo_pod_broken": {
+  "file": "cryo_pod_broken.png",
+  "size": [
+   37,
+   54
+  ],
+  "anchor": [
+   18,
+   44
+  ]
+ },
+ "cryo_pod_row": {
+  "file": "cryo_pod_row.png",
+  "size": [
+   50,
+   54
+  ],
+  "anchor": [
+   24,
+   40
+  ]
+ },
+ "terminal": {
+  "file": "terminal.png",
+  "size": [
+   21,
+   40
+  ],
+  "anchor": [
+   10,
+   34
+  ]
+ },
+ "log_terminal": {
+  "file": "log_terminal.png",
+  "size": [
+   27,
+   42
+  ],
+  "anchor": [
+   13,
+   34
+  ]
+ },
+ "gurney": {
+  "file": "gurney.png",
+  "size": [
+   31,
+   26
+  ],
+  "anchor": [
+   15,
+   17
+  ]
+ },
+ "specimen_tank": {
+  "file": "specimen_tank.png",
+  "size": [
+   30,
+   52
+  ],
+  "anchor": [
+   14,
+   43
+  ]
+ },
+ "specimen_tank_broken": {
+  "file": "specimen_tank_broken.png",
+  "size": [
+   29,
+   52
+  ],
+  "anchor": [
+   14,
+   44
+  ]
+ },
+ "lab_bench": {
+  "file": "lab_bench.png",
+  "size": [
+   34,
+   30
+  ],
+  "anchor": [
+   16,
+   20
+  ]
+ },
+ "filing_cabinet": {
+  "file": "filing_cabinet.png",
+  "size": [
+   26,
+   40
+  ],
+  "anchor": [
+   12,
+   33
+  ]
+ },
+ "office_chair": {
+  "file": "office_chair.png",
+  "size": [
+   24,
+   18
+  ],
+  "anchor": [
+   12,
+   11
+  ]
+ },
+ "vault_closed": {
+  "file": "vault_closed.png",
+  "size": [
+   60,
+   66
+  ],
+  "anchor": [
+   30,
+   50
+  ]
+ },
+ "vault_open": {
+  "file": "vault_open.png",
+  "size": [
+   60,
+   66
+  ],
+  "anchor": [
+   30,
+   50
+  ]
+ },
+ "checkpoint_desk": {
+  "file": "checkpoint_desk.png",
+  "size": [
+   44,
+   36
+  ],
+  "anchor": [
+   22,
+   24
+  ]
+ },
+ "autopsy_table": {
+  "file": "autopsy_table.png",
+  "size": [
+   35,
+   30
+  ],
+  "anchor": [
+   17,
+   20
+  ]
+ },
+ "server_rack": {
+  "file": "server_rack.png",
+  "size": [
+   45,
+   50
+  ],
+  "anchor": [
+   22,
+   38
+  ]
+ },
+ "medical_cart": {
+  "file": "medical_cart.png",
+  "size": [
+   25,
+   30
+  ],
+  "anchor": [
+   12,
+   23
+  ]
+ },
+ "biohazard_bin": {
+  "file": "biohazard_bin.png",
+  "size": [
+   19,
+   26
+  ],
+  "anchor": [
+   9,
+   20
+  ]
+ },
+ "lab_sink": {
+  "file": "lab_sink.png",
+  "size": [
+   29,
+   40
+  ],
+  "anchor": [
+   14,
+   32
+  ]
+ }
+}

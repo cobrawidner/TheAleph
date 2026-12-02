@@ -1,0 +1,48 @@
+{
+ "name": "specimen_ignis",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "specimen_ignis_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "specimen_ignis_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "specimen_ignis_attack.png",
+   "frames": 10
+  },
+  "cast": {
+   "file": "specimen_ignis_cast.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "specimen_ignis_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "specimen_ignis_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "burnt_spitter"
+}

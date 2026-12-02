@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://dbdtfdkfi8kkl"
+path="res://.godot/imported/eb_garamond_sc_bold_16.fnt-41c76b28bd926c7381cf5bebcb6b54fc.fontdata"
+
+[deps]
+
+source_file="res://art/fonts/baked/eb_garamond_sc_bold_16.fnt"
+dest_files=["res://.godot/imported/eb_garamond_sc_bold_16.fnt-41c76b28bd926c7381cf5bebcb6b54fc.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

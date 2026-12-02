@@ -1,0 +1,48 @@
+{
+ "name": "deep_matriarch",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "deep_matriarch_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "deep_matriarch_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "deep_matriarch_attack.png",
+   "frames": 10
+  },
+  "cast": {
+   "file": "deep_matriarch_cast.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "deep_matriarch_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "deep_matriarch_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "deep_one"
+}

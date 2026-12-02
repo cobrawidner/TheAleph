@@ -1,0 +1,7 @@
+{"name": "drill_thrall",
+ "views": {"S": "../chatgpt/sheets/thrall_S.png", "SW": "../chatgpt/sheets/thrall_SW.png", "W": "../chatgpt/sheets/thrall_W.png",
+           "NW": "../chatgpt/sheets/thrall_NW.png", "N": "../chatgpt/sheets/thrall_N.png"},
+ "out": "../actors/drill_thrall", "frame": [64, 80], "anchor": [32, 72], "height": 44, "style": "normal",
+ "item": 1, "anatomical": true, "lead_A": ["S", "SW", "W", "NW", "N"], "item_grip": 0.1,
+ "anims": {"idle": 6, "walk": 8, "attack": 10, "hit": 4, "death": 12}, "brightness": 1.15,
+ "widen": {"arm": 1.35, "leg": 1.2}}

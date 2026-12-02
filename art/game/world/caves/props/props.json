@@ -1,0 +1,134 @@
+{
+ "pillar": {
+  "file": "pillar.png",
+  "size": [
+   39,
+   84
+  ],
+  "anchor": [
+   19,
+   73
+  ]
+ },
+ "pillar_broken": {
+  "file": "pillar_broken.png",
+  "size": [
+   60,
+   58
+  ],
+  "anchor": [
+   30,
+   42
+  ]
+ },
+ "tablet_carved": {
+  "file": "tablet_carved.png",
+  "size": [
+   36,
+   66
+  ],
+  "anchor": [
+   18,
+   56
+  ]
+ },
+ "tablet_spiral": {
+  "file": "tablet_spiral.png",
+  "size": [
+   27,
+   64
+  ],
+  "anchor": [
+   13,
+   56
+  ]
+ },
+ "tablet_fallen": {
+  "file": "tablet_fallen.png",
+  "size": [
+   50,
+   50
+  ],
+  "anchor": [
+   24,
+   36
+  ]
+ },
+ "stalagmites": {
+  "file": "stalagmites.png",
+  "size": [
+   55,
+   56
+  ],
+  "anchor": [
+   27,
+   41
+  ]
+ },
+ "bones": {
+  "file": "bones.png",
+  "size": [
+   45,
+   26
+  ],
+  "anchor": [
+   22,
+   14
+  ]
+ },
+ "crystals": {
+  "file": "crystals.png",
+  "size": [
+   40,
+   40
+  ],
+  "anchor": [
+   20,
+   29
+  ]
+ },
+ "throne": {
+  "file": "throne.png",
+  "size": [
+   49,
+   70
+  ],
+  "anchor": [
+   24,
+   57
+  ]
+ },
+ "altar": {
+  "file": "altar.png",
+  "size": [
+   51,
+   46
+  ],
+  "anchor": [
+   25,
+   32
+  ]
+ },
+ "candles": {
+  "file": "candles.png",
+  "size": [
+   35,
+   30
+  ],
+  "anchor": [
+   17,
+   20
+  ]
+ },
+ "corpse": {
+  "file": "corpse.png",
+  "size": [
+   41,
+   26
+  ],
+  "anchor": [
+   20,
+   15
+  ]
+ }
+}

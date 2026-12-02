@@ -1,0 +1,46 @@
+{
+ "pool_biogel": {
+  "file": "pool_biogel.png",
+  "size": [
+   58,
+   44
+  ],
+  "anchor": [
+   28,
+   29
+  ]
+ },
+ "pool_psi": {
+  "file": "pool_psi.png",
+  "size": [
+   60,
+   44
+  ],
+  "anchor": [
+   30,
+   28
+  ]
+ },
+ "pool_black": {
+  "file": "pool_black.png",
+  "size": [
+   55,
+   42
+  ],
+  "anchor": [
+   27,
+   27
+  ]
+ },
+ "pool_weeping": {
+  "file": "pool_weeping.png",
+  "size": [
+   58,
+   44
+  ],
+  "anchor": [
+   28,
+   28
+  ]
+ }
+}

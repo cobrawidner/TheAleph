@@ -1,0 +1,44 @@
+{
+ "name": "quickgut",
+ "frame": [
+  48,
+  48
+ ],
+ "anchor": [
+  24,
+  42
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "quickgut_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "quickgut_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "quickgut_attack.png",
+   "frames": 8
+  },
+  "hit": {
+   "file": "quickgut_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "quickgut_death.png",
+   "frames": 10
+  }
+ },
+ "recolour_of": "brood_snapper"
+}

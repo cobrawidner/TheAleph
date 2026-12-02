@@ -1,0 +1,32 @@
+[
+ {
+  "sheet": "sheet_r11",
+  "cells": [
+   2,
+   2
+  ],
+  "slugs": [
+   "unique_mining_helmet"
+  ],
+  "names": [
+   "Unique Mining helmet"
+  ],
+  "cat": "helmets",
+  "regen": true
+ },
+ {
+  "sheet": "sheet_r12",
+  "cells": [
+   2,
+   2
+  ],
+  "slugs": [
+   "unique_hard_hat_2"
+  ],
+  "names": [
+   "Unique Hard hat 2"
+  ],
+  "cat": "helmets",
+  "regen": true
+ }
+]

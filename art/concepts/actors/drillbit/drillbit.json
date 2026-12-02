@@ -1,0 +1,44 @@
+{
+ "name": "drillbit",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "drillbit_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "drillbit_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "drillbit_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "drillbit_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "drillbit_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "drill_thrall"
+}

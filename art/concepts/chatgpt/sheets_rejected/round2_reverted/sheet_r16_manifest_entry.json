@@ -1,0 +1,17 @@
+[
+ {
+  "sheet": "sheet_r16",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "unique_riot_armor_2"
+  ],
+  "names": [
+   "Unique Riot armor 2"
+  ],
+  "cat": "suits",
+  "regen": true
+ }
+]

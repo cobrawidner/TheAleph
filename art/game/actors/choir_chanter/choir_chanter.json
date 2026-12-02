@@ -1,0 +1,47 @@
+{
+ "name": "choir_chanter",
+ "frame": [
+  64,
+  88
+ ],
+ "anchor": [
+  32,
+  80
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "choir_chanter_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "choir_chanter_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "choir_chanter_attack.png",
+   "frames": 10
+  },
+  "cast": {
+   "file": "choir_chanter_cast.png",
+   "frames": 12
+  },
+  "hit": {
+   "file": "choir_chanter_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "choir_chanter_death.png",
+   "frames": 12
+  }
+ }
+}

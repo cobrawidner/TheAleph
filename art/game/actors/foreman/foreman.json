@@ -1,0 +1,47 @@
+{
+ "name": "foreman",
+ "frame": [
+  96,
+  112
+ ],
+ "anchor": [
+  48,
+  102
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "foreman_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "foreman_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "foreman_attack.png",
+   "frames": 12
+  },
+  "raise": {
+   "file": "foreman_raise.png",
+   "frames": 12
+  },
+  "hit": {
+   "file": "foreman_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "foreman_death.png",
+   "frames": 16
+  }
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "name": "starve_eye",
+ "frame": [
+  64,
+  84
+ ],
+ "anchor": [
+  32,
+  76
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "starve_eye_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "starve_eye_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "starve_eye_attack.png",
+   "frames": 10
+  },
+  "throw": {
+   "file": "starve_eye_throw.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "starve_eye_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "starve_eye_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "spawn_of_the_sleeper"
+}

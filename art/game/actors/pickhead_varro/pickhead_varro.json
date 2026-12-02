@@ -1,0 +1,44 @@
+{
+ "name": "pickhead_varro",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "pickhead_varro_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "pickhead_varro_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "pickhead_varro_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "pickhead_varro_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "pickhead_varro_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "corpse_thrall"
+}

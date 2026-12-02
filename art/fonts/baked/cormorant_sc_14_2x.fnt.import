@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://0367buheaei5"
+path="res://.godot/imported/cormorant_sc_14_2x.fnt-7565c9a79d5959a79a0ac49ac339392d.fontdata"
+
+[deps]
+
+source_file="res://art/fonts/baked/cormorant_sc_14_2x.fnt"
+dest_files=["res://.godot/imported/cormorant_sc_14_2x.fnt-7565c9a79d5959a79a0ac49ac339392d.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

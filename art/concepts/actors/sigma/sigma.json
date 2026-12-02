@@ -1,0 +1,47 @@
+{
+ "name": "sigma",
+ "frame": [
+  96,
+  112
+ ],
+ "anchor": [
+  48,
+  102
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "sigma_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "sigma_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "sigma_attack.png",
+   "frames": 12
+  },
+  "cast": {
+   "file": "sigma_cast.png",
+   "frames": 12
+  },
+  "hit": {
+   "file": "sigma_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "sigma_death.png",
+   "frames": 16
+  }
+ }
+}

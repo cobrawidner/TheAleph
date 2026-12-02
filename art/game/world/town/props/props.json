@@ -1,0 +1,440 @@
+{
+	"canteen": {
+		"file": "canteen.png",
+		"size": [
+			56,
+			50
+		],
+		"anchor": [
+			28,
+			35
+		]
+	},
+	"fabricator_bench": {
+		"file": "fabricator_bench.png",
+		"size": [
+			57,
+			54
+		],
+		"anchor": [
+			28,
+			39
+		]
+	},
+	"medic_bay": {
+		"file": "medic_bay.png",
+		"size": [
+			59,
+			54
+		],
+		"anchor": [
+			29,
+			38
+		]
+	},
+	"crane_tent": {
+		"file": "crane_tent.png",
+		"size": [
+			65,
+			62
+		],
+		"anchor": [
+			32,
+			45
+		]
+	},
+	"archive_terminal": {
+		"file": "archive_terminal.png",
+		"size": [
+			38,
+			50
+		],
+		"anchor": [
+			18,
+			39
+		]
+	},
+	"transit_lift": {
+		"file": "transit_lift.png",
+		"size": [
+			90,
+			103
+		],
+		"anchor": [
+			45,
+			96
+		],
+		"footprint": [
+			2,
+			2
+		],
+		"base": {
+			"left": [
+				0,
+				80
+			],
+			"front": [
+				45,
+				102
+			],
+			"right": [
+				89,
+				80
+			],
+			"back": [
+				45,
+				57
+			]
+		},
+		"note": "t_lift3 at 0.7x (user, 2026-12-01: '.7 x current size'); the 90x45 base sits centred on the 2 x 2 footprint, so the anchor is the base centre + 16 px (the footprint centre is half a tile up from its front corner tile). Full size kept as transit_lift_full."
+	},
+	"lamp_post": {
+		"file": "lamp_post.png",
+		"size": [
+			33,
+			64
+		],
+		"anchor": [
+			16,
+			55
+		]
+	},
+	"floodlight": {
+		"file": "floodlight.png",
+		"size": [
+			22,
+			38
+		],
+		"anchor": [
+			10,
+			31
+		]
+	},
+	"antenna_mast": {
+		"file": "antenna_mast.png",
+		"size": [
+			43,
+			70
+		],
+		"anchor": [
+			21,
+			58
+		]
+	},
+	"sat_dish": {
+		"file": "sat_dish.png",
+		"size": [
+			36,
+			52
+		],
+		"anchor": [
+			18,
+			42
+		]
+	},
+	"crate_stack": {
+		"file": "crate_stack.png",
+		"size": [
+			29,
+			40
+		],
+		"anchor": [
+			14,
+			32
+		]
+	},
+	"crate": {
+		"file": "crate.png",
+		"size": [
+			22,
+			24
+		],
+		"anchor": [
+			10,
+			17
+		]
+	},
+	"oil_drums": {
+		"file": "oil_drums.png",
+		"size": [
+			25,
+			28
+		],
+		"anchor": [
+			12,
+			21
+		]
+	},
+	"fuel_tank": {
+		"file": "fuel_tank.png",
+		"size": [
+			33,
+			34
+		],
+		"anchor": [
+			16,
+			25
+		]
+	},
+	"sandbags": {
+		"file": "sandbags.png",
+		"size": [
+			29,
+			20
+		],
+		"anchor": [
+			14,
+			12
+		]
+	},
+	"mine_cart": {
+		"file": "mine_cart.png",
+		"size": [
+			25,
+			24
+		],
+		"anchor": [
+			12,
+			17
+		]
+	},
+	"pipe_stack": {
+		"file": "pipe_stack.png",
+		"size": [
+			26,
+			18
+		],
+		"anchor": [
+			12,
+			10
+		]
+	},
+	"crate_bench": {
+		"file": "crate_bench.png",
+		"size": [
+			25,
+			20
+		],
+		"anchor": [
+			12,
+			13
+		]
+	},
+	"bunk_locker": {
+		"file": "bunk_locker.png",
+		"size": [
+			18,
+			56
+		],
+		"anchor": [
+			8,
+			50
+		]
+	},
+	"shaft_head": {
+		"file": "shaft_head.png",
+		"size": [
+			140,
+			168
+		],
+		"anchor": [
+			70,
+			132
+		],
+		"footprint": [
+			3,
+			3
+		]
+	},
+	"hab_dome": {
+		"file": "hab_dome.png",
+		"size": [
+			192,
+			122
+		],
+		"anchor": [
+			96,
+			73
+		],
+		"footprint": [
+			3,
+			3
+		]
+	},
+	"hab_dome_2": {
+		"file": "hab_dome_2.png",
+		"size": [
+			192,
+			180
+		],
+		"anchor": [
+			96,
+			131
+		],
+		"footprint": [
+			3,
+			3
+		]
+	},
+	"hab_module": {
+		"file": "hab_module.png",
+		"size": [
+			159,
+			114
+		],
+		"anchor": [
+			79,
+			73
+		],
+		"footprint": [
+			3,
+			2
+		]
+	},
+	"hab_module_long": {
+		"file": "hab_module_long.png",
+		"size": [
+			191,
+			126
+		],
+		"anchor": [
+			95,
+			77
+		],
+		"footprint": [
+			4,
+			2
+		]
+	},
+	"bunk_bed": {
+		"file": "bunk_bed.png",
+		"size": [
+			46,
+			52
+		],
+		"anchor": [
+			22,
+			39
+		],
+		"footprint": [
+			1,
+			2
+		]
+	},
+	"generator": {
+		"file": "generator.png",
+		"size": [
+			40,
+			38
+		],
+		"anchor": [
+			20,
+			27
+		]
+	},
+	"cable_spool": {
+		"file": "cable_spool.png",
+		"size": [
+			27,
+			32
+		],
+		"anchor": [
+			13,
+			24
+		]
+	},
+	"burn_barrel": {
+		"file": "burn_barrel.png",
+		"size": [
+			21,
+			40
+		],
+		"anchor": [
+			10,
+			35
+		],
+		"frames": 3,
+		"fps": 8,
+		"note": "3-frame flame loop, frames side by side"
+	},
+	"transit_lift_old": {
+		"file": "transit_lift_old.png",
+		"size": [
+			106,
+			110
+		],
+		"anchor": [
+			52,
+			82
+		],
+		"note": "superseded: not true 2:1"
+	},
+	"transit_lift_warped": {
+		"file": "transit_lift_warped.png",
+		"size": [
+			141,
+			147
+		],
+		"anchor": [
+			70,
+			125
+		],
+		"footprint": [
+			2,
+			2
+		],
+		"base": {
+			"left": [
+				6,
+				109
+			],
+			"front": [
+				70,
+				141
+			],
+			"right": [
+				134,
+				109
+			],
+			"back": [
+				70,
+				77
+			]
+		},
+		"note": "per-side warp (iso_fix.py), superseded"
+	},
+	"transit_lift_full": {
+		"file": "transit_lift_full.png",
+		"size": [
+			128,
+			147
+		],
+		"anchor": [
+			64,
+			130
+		],
+		"footprint": [
+			2,
+			2
+		],
+		"base": {
+			"left": [
+				0,
+				114
+			],
+			"front": [
+				64,
+				146
+			],
+			"right": [
+				127,
+				114
+			],
+			"back": [
+				64,
+				82
+			]
+		},
+		"note": "t_lift3, uniform scale only; raw base edges 1:2.06 (left) and 1:1.93 (right); gate side faces down-left (+y); draw unmirrored"
+	}
+}

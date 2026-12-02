@@ -1,0 +1,44 @@
+{
+ "name": "patchwork_pell",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "patchwork_pell_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "patchwork_pell_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "patchwork_pell_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "patchwork_pell_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "patchwork_pell_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "husk"
+}

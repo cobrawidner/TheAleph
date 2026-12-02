@@ -1,0 +1,48 @@
+{
+ "name": "soul_eater_spawn",
+ "frame": [
+  64,
+  84
+ ],
+ "anchor": [
+  32,
+  76
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "soul_eater_spawn_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "soul_eater_spawn_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "soul_eater_spawn_attack.png",
+   "frames": 10
+  },
+  "throw": {
+   "file": "soul_eater_spawn_throw.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "soul_eater_spawn_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "soul_eater_spawn_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "spawn_of_the_sleeper"
+}

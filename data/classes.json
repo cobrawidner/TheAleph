@@ -1,0 +1,257 @@
+{
+	"_source": "Stat spreads, life/mana growth and animation timings from D1 (Warrior, Rogue, Sorcerer) via DevilutionX. Life = adj_life + lvl_life * clvl + chr_life * Vit; mana likewise. itm_life/itm_mana: life/mana per stat point from items. restore_*: injector multiplier. Starting kits follow D1. Attack and cast timings per weapon family are D1's animation frames (1 frame = 1 tick at 20 Hz): blade=sword, cutter=axe, breaker=mace, firearm=bow, psi_staff=staff, none=unarmed (checked against DevilutionX classes/*/animations.tsv 2026-11-14). mana_cost multiplies pattern mana cost (D1 manaCost). skill is the class skill (D1 ability). start_patterns are learned at creation (D1 Sorcerer: Firebolt 2). mana_regen_per_second is SUBSTRATA's (GDD: the Psion regenerates psi slowly; D1 has no regeneration). ranged_damage_mod_divisor: D1 adds the full damage bonus to a Rogue's arrows and half to everyone else's.",
+	"marine": {
+		"name": "Marine",
+		"d1_role": "warrior",
+		"base": {
+			"str": 30,
+			"mag": 10,
+			"dex": 20,
+			"vit": 25
+		},
+		"max": {
+			"str": 250,
+			"mag": 50,
+			"dex": 60,
+			"vit": 100
+		},
+		"adj_life": 18,
+		"lvl_life": 2,
+		"chr_life": 2,
+		"adj_mana": -1,
+		"lvl_mana": 1,
+		"chr_mana": 1,
+		"base_melee_to_hit": 70,
+		"base_ranged_to_hit": 60,
+		"base_psionic_to_hit": 50,
+		"block_bonus": 30,
+		"damage_mod": {
+			"str": 1,
+			"dex": 0,
+			"divisor": 100
+		},
+		"critical_strike": true,
+		"walk_ticks": 8,
+		"attack_ticks": 16,
+		"attack_action_tick": 9,
+		"hit_recovery_ticks": 6,
+		"death_ticks": 20,
+		"start_items": [
+			"combat_knife",
+			"riot_shield",
+			"wrench",
+			"healing_injector",
+			"healing_injector"
+		],
+		"start_gold": 100,
+		"itm_life": 2,
+		"itm_mana": 1,
+		"restore_life": 2,
+		"restore_mana": 1,
+		"attack_frames": {
+			"blade": [
+				16,
+				9
+			],
+			"cutter": [
+				20,
+				10
+			],
+			"breaker": [
+				16,
+				9
+			],
+			"firearm": [
+				16,
+				11
+			],
+			"psi_staff": [
+				16,
+				11
+			],
+			"none": [
+				16,
+				9
+			],
+			"cast": [
+				20,
+				14
+			]
+		},
+		"mana_cost": 1,
+		"skill": "field_repair",
+		"start_patterns": {},
+		"mana_regen_per_second": 0,
+		"ranged_damage_mod_divisor": 2
+	},
+	"scout": {
+		"name": "Scout",
+		"d1_role": "rogue",
+		"base": {
+			"str": 20,
+			"mag": 15,
+			"dex": 30,
+			"vit": 20
+		},
+		"max": {
+			"str": 55,
+			"mag": 70,
+			"dex": 250,
+			"vit": 80
+		},
+		"adj_life": 23,
+		"lvl_life": 2,
+		"chr_life": 1,
+		"adj_mana": 5.5,
+		"lvl_mana": 2,
+		"chr_mana": 1,
+		"base_melee_to_hit": 50,
+		"base_ranged_to_hit": 70,
+		"base_psionic_to_hit": 50,
+		"block_bonus": 20,
+		"damage_mod": {
+			"str": 1,
+			"dex": 1,
+			"divisor": 200
+		},
+		"critical_strike": false,
+		"walk_ticks": 8,
+		"attack_ticks": 18,
+		"attack_action_tick": 10,
+		"hit_recovery_ticks": 7,
+		"death_ticks": 20,
+		"start_items": [
+			"flare_pistol",
+			"healing_injector",
+			"healing_injector"
+		],
+		"start_gold": 100,
+		"itm_life": 1.5,
+		"itm_mana": 1.5,
+		"restore_life": 1.5,
+		"restore_mana": 1.5,
+		"attack_frames": {
+			"blade": [
+				18,
+				10
+			],
+			"cutter": [
+				22,
+				13
+			],
+			"breaker": [
+				18,
+				10
+			],
+			"firearm": [
+				12,
+				7
+			],
+			"psi_staff": [
+				16,
+				11
+			],
+			"none": [
+				18,
+				10
+			],
+			"cast": [
+				16,
+				12
+			]
+		},
+		"mana_cost": 0.75,
+		"skill": "disarm",
+		"start_patterns": {},
+		"mana_regen_per_second": 0,
+		"ranged_damage_mod_divisor": 1
+	},
+	"psion": {
+		"name": "Psion",
+		"d1_role": "sorcerer",
+		"base": {
+			"str": 15,
+			"mag": 35,
+			"dex": 15,
+			"vit": 20
+		},
+		"max": {
+			"str": 45,
+			"mag": 250,
+			"dex": 85,
+			"vit": 80
+		},
+		"adj_life": 9,
+		"lvl_life": 1,
+		"chr_life": 1,
+		"adj_mana": -2,
+		"lvl_mana": 2,
+		"chr_mana": 2,
+		"base_melee_to_hit": 50,
+		"base_ranged_to_hit": 50,
+		"base_psionic_to_hit": 70,
+		"block_bonus": 10,
+		"damage_mod": {
+			"str": 1,
+			"dex": 0,
+			"divisor": 100
+		},
+		"critical_strike": false,
+		"walk_ticks": 8,
+		"attack_ticks": 16,
+		"attack_action_tick": 12,
+		"hit_recovery_ticks": 8,
+		"death_ticks": 20,
+		"start_items": [
+			{
+				"id": "focus_rod",
+				"pattern": "arc_spark",
+				"charges": 40
+			},
+			"mana_injector",
+			"mana_injector"
+		],
+		"start_gold": 100,
+		"itm_life": 1,
+		"itm_mana": 2,
+		"restore_life": 1,
+		"restore_mana": 2,
+		"attack_frames": {
+			"blade": [
+				16,
+				12
+			],
+			"cutter": [
+				24,
+				16
+			],
+			"breaker": [
+				16,
+				12
+			],
+			"firearm": [
+				20,
+				16
+			],
+			"psi_staff": [
+				16,
+				12
+			],
+			"none": [
+				20,
+				12
+			],
+			"cast": [
+				12,
+				8
+			]
+		},
+		"mana_cost": 1,
+		"skill": "recharge",
+		"start_patterns": {
+			"ember_lance": 2
+		},
+		"mana_regen_per_second": 0.5,
+		"ranged_damage_mod_divisor": 2
+	}
+}

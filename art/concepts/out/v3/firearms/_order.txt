@@ -1,0 +1,1 @@
+flare_pistol service_pistol carbine scatter_rifle rail_rifle gauss_repeater

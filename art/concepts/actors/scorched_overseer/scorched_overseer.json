@@ -1,0 +1,44 @@
+{
+ "name": "scorched_overseer",
+ "frame": [
+  64,
+  88
+ ],
+ "anchor": [
+  32,
+  80
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "scorched_overseer_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "scorched_overseer_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "scorched_overseer_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "scorched_overseer_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "scorched_overseer_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "thrall_overseer"
+}

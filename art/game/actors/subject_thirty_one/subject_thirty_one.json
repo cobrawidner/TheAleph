@@ -1,0 +1,44 @@
+{
+ "name": "subject_thirty_one",
+ "frame": [
+  64,
+  84
+ ],
+ "anchor": [
+  32,
+  76
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "subject_thirty_one_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "subject_thirty_one_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "subject_thirty_one_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "subject_thirty_one_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "subject_thirty_one_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "burnt_specimen"
+}

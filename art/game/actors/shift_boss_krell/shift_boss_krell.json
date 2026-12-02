@@ -1,0 +1,44 @@
+{
+ "name": "shift_boss_krell",
+ "frame": [
+  64,
+  88
+ ],
+ "anchor": [
+  32,
+  80
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "shift_boss_krell_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "shift_boss_krell_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "shift_boss_krell_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "shift_boss_krell_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "shift_boss_krell_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "corpse_overseer"
+}

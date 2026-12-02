@@ -1,0 +1,18 @@
+{
+ "files": {
+  "bones": "decal_bones.png",
+  "blood": "decal_blood.png",
+  "sigil": "decal_sigil.png",
+  "footprints": "decal_footprints.png",
+  "brine_pool": "decal_brine_pool.png",
+  "crack": "decal_crack.png",
+  "wax_ring": "decal_wax_ring.png",
+  "fungus": "decal_fungus.png"
+ },
+ "w": 64,
+ "h": 32,
+ "anchor": [
+  32,
+  16
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "name": "cinder_mallory",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "cinder_mallory_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "cinder_mallory_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "cinder_mallory_attack.png",
+   "frames": 10
+  },
+  "throw": {
+   "file": "cinder_mallory_throw.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "cinder_mallory_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "cinder_mallory_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "scorched_charger"
+}

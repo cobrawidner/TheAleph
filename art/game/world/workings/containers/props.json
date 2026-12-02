@@ -1,0 +1,134 @@
+{
+ "locker": {
+  "file": "locker.png",
+  "size": [
+   19,
+   50
+  ],
+  "anchor": [
+   9,
+   44
+  ]
+ },
+ "supply_cabinet": {
+  "file": "supply_cabinet.png",
+  "size": [
+   27,
+   34
+  ],
+  "anchor": [
+   13,
+   26
+  ]
+ },
+ "strongbox": {
+  "file": "strongbox.png",
+  "size": [
+   27,
+   28
+  ],
+  "anchor": [
+   13,
+   20
+  ]
+ },
+ "cargo_crate": {
+  "file": "cargo_crate.png",
+  "size": [
+   27,
+   32
+  ],
+  "anchor": [
+   13,
+   24
+  ]
+ },
+ "fuel_drum": {
+  "file": "fuel_drum.png",
+  "size": [
+   15,
+   30
+  ],
+  "anchor": [
+   7,
+   25
+  ]
+ },
+ "body_bag": {
+  "file": "body_bag.png",
+  "size": [
+   25,
+   18
+  ],
+  "anchor": [
+   12,
+   11
+  ]
+ },
+ "locker_open": {
+  "file": "locker_open.png",
+  "size": [
+   25,
+   50
+  ],
+  "anchor": [
+   12,
+   43
+  ]
+ },
+ "supply_cabinet_open": {
+  "file": "supply_cabinet_open.png",
+  "size": [
+   30,
+   34
+  ],
+  "anchor": [
+   14,
+   25
+  ]
+ },
+ "strongbox_open": {
+  "file": "strongbox_open.png",
+  "size": [
+   26,
+   35
+  ],
+  "anchor": [
+   12,
+   27
+  ]
+ },
+ "cargo_crate_broken": {
+  "file": "cargo_crate_broken.png",
+  "size": [
+   28,
+   28
+  ],
+  "anchor": [
+   14,
+   20
+  ]
+ },
+ "fuel_drum_broken": {
+  "file": "fuel_drum_broken.png",
+  "size": [
+   21,
+   26
+  ],
+  "anchor": [
+   10,
+   20
+  ]
+ },
+ "body_bag_open": {
+  "file": "body_bag_open.png",
+  "size": [
+   23,
+   18
+  ],
+  "anchor": [
+   11,
+   11
+  ]
+ }
+}

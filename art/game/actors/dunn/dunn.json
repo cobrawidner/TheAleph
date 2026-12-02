@@ -1,0 +1,31 @@
+{
+ "name": "dunn",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "dunn_idle.png",
+   "frames": 8
+  },
+  "talk": {
+   "file": "dunn_talk.png",
+   "frames": 6
+  }
+ }
+}

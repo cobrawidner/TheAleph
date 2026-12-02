@@ -1,0 +1,7 @@
+{"name": "thrall_overseer",
+ "views": {"S": "../chatgpt/sheets/overseer_S.png", "SW": "../chatgpt/sheets/overseer_SW.png", "W": "../chatgpt/sheets/overseer_W.png",
+           "NW": "../chatgpt/sheets/overseer_NW.png", "N": "../chatgpt/sheets/overseer_N.png"},
+ "out": "../actors/thrall_overseer", "frame": [64, 88], "anchor": [32, 80], "height": 48, "style": "heavy",
+ "item": 1, "anatomical": true, "lead_A": ["S", "SW", "W", "NW", "N"], "item_grip": 0.08,
+ "anims": {"idle": 6, "walk": 8, "attack": 10, "hit": 4, "death": 12}, "brightness": 1.15,
+ "visible": {"torso": 0.68}, "widen": {"arm": 1.25, "leg": 1.15}}

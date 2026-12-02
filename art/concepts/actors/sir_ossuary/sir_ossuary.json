@@ -1,0 +1,44 @@
+{
+ "name": "sir_ossuary",
+ "frame": [
+  72,
+  112
+ ],
+ "anchor": [
+  36,
+  102
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "sir_ossuary_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "sir_ossuary_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "sir_ossuary_attack.png",
+   "frames": 12
+  },
+  "hit": {
+   "file": "sir_ossuary_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "sir_ossuary_death.png",
+   "frames": 14
+  }
+ },
+ "recolour_of": "dream_knight"
+}

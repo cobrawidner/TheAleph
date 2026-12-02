@@ -1,0 +1,44 @@
+{
+ "name": "the_obtuse_angle",
+ "frame": [
+  72,
+  84
+ ],
+ "anchor": [
+  36,
+  76
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "the_obtuse_angle_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "the_obtuse_angle_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "the_obtuse_angle_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "the_obtuse_angle_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "the_obtuse_angle_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "angle_wraith"
+}

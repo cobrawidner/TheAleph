@@ -1,0 +1,7 @@
+{"name": "last_marine",
+ "views": {"S": "../chatgpt/sheets/lastmarine_S.png", "SW": "../chatgpt/sheets/lastmarine_SW.png", "W": "../chatgpt/sheets/lastmarine_W.png",
+           "NW": "../chatgpt/sheets/lastmarine_NW.png", "N": "../chatgpt/sheets/lastmarine_N.png"},
+ "out": "../actors/last_marine", "frame": [64, 104], "anchor": [32, 96], "height": 51, "style": "heavy",
+ "item": 1, "anatomical": true, "lead_A": ["S", "SW", "W", "NW", "N"], "item_grip": 0.08,
+ "anims": {"idle": 8, "walk": 8, "attack": 12, "talk": 6, "hit": 4, "death": 14}, "brightness": 1.2,
+ "visible": {"torso": 0.66}, "widen": {"arm": 1.1, "leg": 1.05}}

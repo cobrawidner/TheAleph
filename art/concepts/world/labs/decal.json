@@ -1,0 +1,18 @@
+{
+ "files": {
+  "glass": "decal_glass.png",
+  "blood_hands": "decal_blood_hands.png",
+  "papers": "decal_papers.png",
+  "frost": "decal_frost.png",
+  "burnt": "decal_burnt.png",
+  "chemical": "decal_chemical.png",
+  "drain": "decal_drain.png",
+  "ceiling_panel": "decal_ceiling_panel.png"
+ },
+ "w": 64,
+ "h": 32,
+ "anchor": [
+  32,
+  16
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "name": "deep_spawn",
+ "frame": [
+  64,
+  84
+ ],
+ "anchor": [
+  32,
+  76
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "deep_spawn_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "deep_spawn_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "deep_spawn_attack.png",
+   "frames": 10
+  },
+  "throw": {
+   "file": "deep_spawn_throw.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "deep_spawn_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "deep_spawn_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "spawn_of_the_sleeper"
+}

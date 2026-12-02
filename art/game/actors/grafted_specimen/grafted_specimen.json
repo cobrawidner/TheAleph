@@ -1,0 +1,44 @@
+{
+ "name": "grafted_specimen",
+ "frame": [
+  64,
+  84
+ ],
+ "anchor": [
+  32,
+  76
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "grafted_specimen_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "grafted_specimen_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "grafted_specimen_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "grafted_specimen_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "grafted_specimen_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "specimen"
+}

@@ -1,0 +1,51 @@
+{
+ "name": "varga",
+ "frame": [
+  64,
+  88
+ ],
+ "anchor": [
+  32,
+  80
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "varga_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "varga_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "varga_attack.png",
+   "frames": 10
+  },
+  "cast": {
+   "file": "varga_cast.png",
+   "frames": 12
+  },
+  "talk": {
+   "file": "varga_talk.png",
+   "frames": 6
+  },
+  "hit": {
+   "file": "varga_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "varga_death.png",
+   "frames": 16
+  }
+ }
+}

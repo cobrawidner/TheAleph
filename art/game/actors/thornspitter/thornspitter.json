@@ -1,0 +1,48 @@
+{
+ "name": "thornspitter",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "thornspitter_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "thornspitter_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "thornspitter_attack.png",
+   "frames": 10
+  },
+  "cast": {
+   "file": "thornspitter_cast.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "thornspitter_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "thornspitter_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "night_spitter"
+}

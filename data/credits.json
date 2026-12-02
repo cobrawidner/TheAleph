@@ -1,0 +1,32 @@
+{
+	"_source": "The Show Credits scroll (front end). '# ' starts a heading. Edit freely.",
+	"lines": [
+		"# The Aleph",
+		"A descent in the manner of Diablo (Blizzard North, 1996)",
+		"",
+		"# Design and direction",
+		"(your name here)",
+		"",
+		"# Programming",
+		"Claude Code",
+		"",
+		"# Art",
+		"The art director, with ChatGPT",
+		"",
+		"# Diablo 1's numbers",
+		"Checked against DevilutionX",
+		"",
+		"# Lettering",
+		"Alegreya SC (SIL Open Font License)",
+		"",
+		"# Engine",
+		"Godot Engine",
+		"",
+		"# With apologies to",
+		"Jorge Luis Borges",
+		"H. P. Lovecraft",
+		"",
+		"",
+		"It has looked different to everyone who held it."
+	]
+}

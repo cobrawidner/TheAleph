@@ -1,0 +1,49 @@
+{
+ "name": "choir_penitent",
+ "frame": [
+  64,
+  84
+ ],
+ "anchor": [
+  32,
+  76
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "choir_penitent_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "choir_penitent_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "choir_penitent_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "choir_penitent_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "choir_penitent_death.png",
+   "frames": 12
+  },
+  "stone": {
+   "file": "choir_penitent_stone.png",
+   "frames": 8,
+   "note": "forwards = turn to stone, last frame = statue, backwards = wake"
+  }
+ },
+ "recolour_of": "choir_acolyte"
+}

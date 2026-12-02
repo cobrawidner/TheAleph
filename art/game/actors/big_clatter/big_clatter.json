@@ -1,0 +1,44 @@
+{
+ "name": "big_clatter",
+ "frame": [
+  48,
+  48
+ ],
+ "anchor": [
+  24,
+  42
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "big_clatter_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "big_clatter_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "big_clatter_attack.png",
+   "frames": 8
+  },
+  "hit": {
+   "file": "big_clatter_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "big_clatter_death.png",
+   "frames": 10
+  }
+ },
+ "recolour_of": "red_scuttler"
+}

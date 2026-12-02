@@ -1,0 +1,48 @@
+{
+ "name": "night_spitter",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "night_spitter_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "night_spitter_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "night_spitter_attack.png",
+   "frames": 10
+  },
+  "cast": {
+   "file": "night_spitter_cast.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "night_spitter_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "night_spitter_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "spine_specimen"
+}

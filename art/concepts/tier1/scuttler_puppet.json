@@ -1,0 +1,6 @@
+{"name": "scuttler",
+ "views": {"S": "../chatgpt/sheets/scuttler_S.png", "SW": "../chatgpt/sheets/scuttler_SW.png", "W": "../chatgpt/sheets/scuttler_W.png",
+           "NW": "../chatgpt/sheets/scuttler_NW.png", "N": "../chatgpt/sheets/scuttler_N.png"},
+ "out": "../actors/scuttler", "frame": [48, 48], "anchor": [24, 42], "height": 32, "style": "skitter", "hunch": 0.7, "shoulder": {"x": 1.35, "y": 0.1},
+ "anatomical": true, "anims": {"idle": 6, "walk": 8, "attack": 8, "hit": 4, "death": 10}, "brightness": 1.25,
+ "widen": {"arm": 1.2, "leg": 1.15}}

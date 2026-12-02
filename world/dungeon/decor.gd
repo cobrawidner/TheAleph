@@ -1,0 +1,55 @@
+class_name Decor
+extends Fixture
+## Set dressing on a quest set piece: the rows of dead in the Quartermaster's
+## storeroom. Can't be used or selected; doesn't block.
+
+var kind := "corpse"
+
+
+## Each kind's prop images (folder, ids); one is picked by where it lies.
+const PROPS := {
+	"corpse": ["world/workings/decor", ["corpse_1", "corpse_2", "corpse_3", "corpse_4"]],
+	"tablet": ["world/caves/props", ["tablet_carved", "tablet_spiral"]],
+	"swallowed": ["world/flesh/props", ["crate_sunk", "rover_sunk", "cryo_pod_sunk", "suit_sunk"]],
+	"camp": ["world/workings/decor", ["ration_crates"]],
+}
+
+
+func _draw() -> void:
+	if PROPS.has(kind):
+		var ids: Array = PROPS[kind][1]
+		if Art.draw_prop(self, Art.prop(PROPS[kind][0], ids[absi(hash(tile)) % ids.size()])):
+			return
+	match kind:
+		"corpse":
+			draw_set_transform(Vector2(0, -2), 0.3, Vector2(1.0, 0.45))
+			draw_circle(Vector2.ZERO, 13.0, Color(0.25, 0.08, 0.06, 0.85))
+			draw_set_transform(Vector2.ZERO)
+			draw_rect(Rect2(-12, -6, 22, 7), Color(0.32, 0.3, 0.26))
+			draw_circle(Vector2(12, -3), 4.0, Color(0.42, 0.36, 0.3))
+		"tablet":
+			# An inscribed tablet leaned against a gallery pillar (GDD: galleries lined with tablets).
+			draw_colored_polygon(PackedVector2Array([Vector2(-7, 0), Vector2(7, 0), Vector2(6, -22), Vector2(-6, -24)]), Color(0.22, 0.2, 0.24))
+			for i in 4:
+				draw_line(Vector2(-4, -20 + i * 5), Vector2(4, -19 + i * 5), Color(0.45, 0.4, 0.5), 1.0)
+		"kneeling":
+			# A Choir Acolyte's empty robe, kneeling and facing down.
+			draw_set_transform(Vector2(0, -6), 0.0, Vector2(1.0, 0.6))
+			draw_circle(Vector2.ZERO, 9.0, Color(0.3, 0.26, 0.3))
+			draw_set_transform(Vector2.ZERO)
+			draw_circle(Vector2(0, -12), 4.0, Color(0.35, 0.3, 0.34))
+		"swallowed":
+			# Halcyon equipment half-sunk in tissue: a crate's corner and a wheel.
+			draw_set_transform(Vector2(0, -2), 0.0, Vector2(1.0, 0.5))
+			draw_circle(Vector2.ZERO, 16.0, Color(0.42, 0.14, 0.18, 0.9))
+			draw_set_transform(Vector2.ZERO)
+			draw_colored_polygon(PackedVector2Array([Vector2(-12, -2), Vector2(2, -2), Vector2(4, -16), Vector2(-10, -14)]), Color(0.55, 0.58, 0.6))
+			draw_line(Vector2(-12, -2), Vector2(-10, -14), Color(0.85, 0.7, 0.2), 2.0)
+			draw_arc(Vector2(9, -5), 6.0, PI, TAU, 10, Color(0.15, 0.15, 0.16), 3.0)
+		"camp":
+			# An abandoned Halcyon survey camp: a crate, a lamp, a plate.
+			draw_rect(Rect2(-10, -10, 14, 10), Color(0.5, 0.45, 0.32))
+			draw_circle(Vector2(8, -4), 3.0, Color(0.85, 0.75, 0.4))
+			draw_set_transform(Vector2(-2, 2), 0.0, Vector2(1.0, 0.5))
+			draw_circle(Vector2.ZERO, 4.0, Color(0.75, 0.75, 0.72))
+			draw_set_transform(Vector2.ZERO)

@@ -1,0 +1,44 @@
+{
+ "name": "graywake",
+ "frame": [
+  72,
+  112
+ ],
+ "anchor": [
+  36,
+  102
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "graywake_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "graywake_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "graywake_attack.png",
+   "frames": 12
+  },
+  "hit": {
+   "file": "graywake_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "graywake_death.png",
+   "frames": 14
+  }
+ },
+ "recolour_of": "dream_knight"
+}

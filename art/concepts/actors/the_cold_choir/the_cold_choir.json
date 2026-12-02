@@ -1,0 +1,49 @@
+{
+ "name": "the_cold_choir",
+ "frame": [
+  64,
+  84
+ ],
+ "anchor": [
+  32,
+  76
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "the_cold_choir_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "the_cold_choir_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "the_cold_choir_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "the_cold_choir_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "the_cold_choir_death.png",
+   "frames": 12
+  },
+  "stone": {
+   "file": "the_cold_choir_stone.png",
+   "frames": 8,
+   "note": "forwards = turn to stone, last frame = statue, backwards = wake"
+  }
+ },
+ "recolour_of": "choir_penitent"
+}

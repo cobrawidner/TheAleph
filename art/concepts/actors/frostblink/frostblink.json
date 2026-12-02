@@ -1,0 +1,44 @@
+{
+ "name": "frostblink",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "frostblink_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "frostblink_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "frostblink_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "frostblink_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "frostblink_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "cryo_revenant"
+}

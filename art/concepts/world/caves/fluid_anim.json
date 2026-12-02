@@ -1,0 +1,17 @@
+{
+ "kind": "floor_anim",
+ "tile": [
+  64,
+  32
+ ],
+ "grid": 2,
+ "frames": 8,
+ "fps": 6,
+ "files": {
+  "g00": "fluid_anim_g00.png",
+  "g01": "fluid_anim_g01.png",
+  "g10": "fluid_anim_g10.png",
+  "g11": "fluid_anim_g11.png"
+ },
+ "note": "Antechamber glowing brine; place tile (x mod 2, y mod 2); frames loop seamlessly"
+}

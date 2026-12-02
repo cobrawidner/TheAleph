@@ -1,0 +1,10 @@
+{
+ "files": {
+  "g00": "void_00.png",
+  "g01": "void_01.png",
+  "g10": "void_02.png",
+  "g11": "void_03.png"
+ },
+ "frames": 1,
+ "note": "void as a 2x2 'fluid' set for mock_scene / auto-tiling with void_edge"
+}

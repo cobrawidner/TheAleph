@@ -1,0 +1,339 @@
+{
+ "size": [
+  11,
+  11
+ ],
+ "floor": [
+  "../world/caves/floor_cave"
+ ],
+ "walls": "../world/caves/wall_cave",
+ "light": [
+  5,
+  5,
+  10
+ ],
+ "pillars": [],
+ "sprites": [
+  {
+   "png": "frames/t3_choirmaster_cast.png",
+   "anchor": [
+    48,
+    110
+   ],
+   "tile": [
+    5,
+    4
+   ]
+  },
+  {
+   "png": "frames/t3_choir_acolyte_walk.png",
+   "anchor": [
+    32,
+    76
+   ],
+   "tile": [
+    3,
+    3
+   ]
+  },
+  {
+   "png": "frames/t3_choir_penitent_stone.png",
+   "anchor": [
+    32,
+    76
+   ],
+   "tile": [
+    2,
+    6
+   ]
+  },
+  {
+   "png": "frames/t3_choir_chanter_cast.png",
+   "anchor": [
+    32,
+    80
+   ],
+   "tile": [
+    7,
+    3
+   ]
+  },
+  {
+   "png": "frames/t3_high_chanter_idle.png",
+   "anchor": [
+    32,
+    80
+   ],
+   "tile": [
+    8,
+    6
+   ]
+  },
+  {
+   "png": "frames/t3_deep_one_walk.png",
+   "anchor": [
+    32,
+    72
+   ],
+   "tile": [
+    6,
+    7
+   ]
+  },
+  {
+   "png": "frames/t3_deep_matriarch_attack.png",
+   "anchor": [
+    32,
+    72
+   ],
+   "tile": [
+    4,
+    8
+   ]
+  },
+  {
+   "png": "frames/t3_geometry_wraith_walk.png",
+   "anchor": [
+    36,
+    76
+   ],
+   "tile": [
+    3,
+    5
+   ]
+  },
+  {
+   "png": "frames/t3_null_wraith_idle.png",
+   "anchor": [
+    36,
+    76
+   ],
+   "tile": [
+    8,
+    1
+   ]
+  },
+  {
+   "png": "frames/t3_the_burning_hymn_cast.png",
+   "anchor": [
+    32,
+    80
+   ],
+   "tile": [
+    1,
+    3
+   ]
+  },
+  {
+   "png": "frames/t3_brine_mother_idle.png",
+   "anchor": [
+    32,
+    72
+   ],
+   "tile": [
+    8,
+    8
+   ]
+  },
+  {
+   "png": "../world/caves/props/throne.png",
+   "anchor": [
+    24,
+    57
+   ],
+   "tile": [
+    5,
+    1
+   ]
+  },
+  {
+   "png": "../world/caves/props/altar.png",
+   "anchor": [
+    25,
+    32
+   ],
+   "tile": [
+    5,
+    2
+   ]
+  },
+  {
+   "png": "../world/caves/props/candles.png",
+   "anchor": [
+    17,
+    20
+   ],
+   "tile": [
+    4,
+    2
+   ]
+  },
+  {
+   "png": "../world/caves/props/pillar.png",
+   "anchor": [
+    19,
+    73
+   ],
+   "tile": [
+    2,
+    1
+   ]
+  },
+  {
+   "png": "../world/caves/props/pillar_broken.png",
+   "anchor": [
+    30,
+    42
+   ],
+   "tile": [
+    8,
+    0
+   ]
+  },
+  {
+   "png": "../world/caves/props/tablet_carved.png",
+   "anchor": [
+    18,
+    56
+   ],
+   "tile": [
+    0,
+    3
+   ]
+  },
+  {
+   "png": "../world/caves/props/tablet_spiral.png",
+   "anchor": [
+    13,
+    56
+   ],
+   "tile": [
+    0,
+    5
+   ]
+  },
+  {
+   "png": "../world/caves/props/stalagmites.png",
+   "anchor": [
+    27,
+    41
+   ],
+   "tile": [
+    1,
+    9
+   ]
+  },
+  {
+   "png": "../world/caves/props/crystals.png",
+   "anchor": [
+    20,
+    29
+   ],
+   "tile": [
+    9,
+    4
+   ]
+  },
+  {
+   "png": "../world/caves/props/bones.png",
+   "anchor": [
+    22,
+    14
+   ],
+   "tile": [
+    2,
+    8
+   ]
+  },
+  {
+   "png": "../world/caves/props/corpse.png",
+   "anchor": [
+    20,
+    15
+   ],
+   "tile": [
+    6,
+    5
+   ]
+  },
+  {
+   "png": "../world/caves/props/tablet_fallen.png",
+   "anchor": [
+    24,
+    36
+   ],
+   "tile": [
+    10,
+    4
+   ]
+  }
+ ],
+ "floor_set": "../world/caves/floor_cave_set.json",
+ "fluid": {
+  "cells": [
+   [
+    8,
+    6
+   ],
+   [
+    9,
+    6
+   ],
+   [
+    7,
+    7
+   ],
+   [
+    8,
+    7
+   ],
+   [
+    9,
+    7
+   ],
+   [
+    10,
+    7
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    8,
+    8
+   ],
+   [
+    9,
+    8
+   ],
+   [
+    10,
+    8
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    9,
+    9
+   ],
+   [
+    10,
+    9
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    10,
+    10
+   ]
+  ],
+  "anim": "../world/caves/fluid_anim.json",
+  "banks": "../world/caves/banks/brine_bank.json",
+  "frame": 0
+ }
+}

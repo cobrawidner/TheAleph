@@ -1,0 +1,47 @@
+{
+ "name": "charge_thrall",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "charge_thrall_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "charge_thrall_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "charge_thrall_attack.png",
+   "frames": 10
+  },
+  "throw": {
+   "file": "charge_thrall_throw.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "charge_thrall_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "charge_thrall_death.png",
+   "frames": 12
+  }
+ }
+}

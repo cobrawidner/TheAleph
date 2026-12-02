@@ -1,0 +1,16 @@
+{
+ "w": 64,
+ "h": 32,
+ "anchor": [
+  32,
+  16
+ ],
+ "grid": 2,
+ "files": [
+  "floor_bridge_g00.png",
+  "floor_bridge_g10.png",
+  "floor_bridge_g01.png",
+  "floor_bridge_g11.png"
+ ],
+ "place": "tile file = _g{x mod grid}{y mod grid}"
+}

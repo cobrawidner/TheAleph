@@ -1,0 +1,44 @@
+{
+ "name": "weepsore",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "weepsore_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "weepsore_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "weepsore_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "weepsore_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "weepsore_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "husk"
+}

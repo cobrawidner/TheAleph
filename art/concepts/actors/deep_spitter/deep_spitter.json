@@ -1,0 +1,48 @@
+{
+ "name": "deep_spitter",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "deep_spitter_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "deep_spitter_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "deep_spitter_attack.png",
+   "frames": 10
+  },
+  "cast": {
+   "file": "deep_spitter_cast.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "deep_spitter_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "deep_spitter_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "deep_one"
+}

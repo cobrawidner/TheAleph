@@ -1,0 +1,48 @@
+{
+ "name": "the_pale_mother",
+ "frame": [
+  64,
+  84
+ ],
+ "anchor": [
+  32,
+  76
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "the_pale_mother_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "the_pale_mother_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "the_pale_mother_attack.png",
+   "frames": 10
+  },
+  "throw": {
+   "file": "the_pale_mother_throw.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "the_pale_mother_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "the_pale_mother_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "spawn_of_the_sleeper"
+}

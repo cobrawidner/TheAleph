@@ -1,0 +1,48 @@
+{
+ "name": "pale_director",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "pale_director_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "pale_director_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "pale_director_attack.png",
+   "frames": 10
+  },
+  "cast": {
+   "file": "pale_director_cast.png",
+   "frames": 12
+  },
+  "hit": {
+   "file": "pale_director_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "pale_director_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "pale_researcher"
+}

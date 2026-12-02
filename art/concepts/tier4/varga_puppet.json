@@ -1,0 +1,6 @@
+{"name": "varga",
+ "views": {"S": "../chatgpt/sheets/varga_S.png", "SW": "../chatgpt/sheets/varga_SW.png", "W": "../chatgpt/sheets/varga_W.png",
+           "NW": "../chatgpt/sheets/varga_NW.png", "N": "../chatgpt/sheets/varga_N.png"},
+ "out": "../actors/varga", "frame": [64, 88], "anchor": [32, 80], "height": 48, "style": "normal",
+ "anatomical": true, "anims": {"idle": 8, "walk": 8, "attack": 10, "cast": 12, "talk": 6, "hit": 4, "death": 16}, "brightness": 1.2,
+ "visible": {"torso": 0.6}, "widen": {"arm": 1.2, "leg": 1.1}}

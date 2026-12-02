@@ -1,0 +1,266 @@
+{
+ "hollow": {
+  "file": "hollow.png",
+  "size": [
+   33,
+   64
+  ],
+  "anchor": [
+   16,
+   55
+  ]
+ },
+ "murmuring": {
+  "file": "murmuring.png",
+  "size": [
+   33,
+   64
+  ],
+  "anchor": [
+   16,
+   55
+  ]
+ },
+ "twitching": {
+  "file": "twitching.png",
+  "size": [
+   34,
+   64
+  ],
+  "anchor": [
+   16,
+   54
+  ]
+ },
+ "breathing": {
+  "file": "breathing.png",
+  "size": [
+   33,
+   64
+  ],
+  "anchor": [
+   16,
+   55
+  ]
+ },
+ "faceless": {
+  "file": "faceless.png",
+  "size": [
+   33,
+   64
+  ],
+  "anchor": [
+   16,
+   55
+  ]
+ },
+ "gilded": {
+  "file": "gilded.png",
+  "size": [
+   33,
+   64
+  ],
+  "anchor": [
+   16,
+   55
+  ]
+ },
+ "shrouded": {
+  "file": "shrouded.png",
+  "size": [
+   33,
+   64
+  ],
+  "anchor": [
+   16,
+   55
+  ]
+ },
+ "lidless": {
+  "file": "lidless.png",
+  "size": [
+   33,
+   64
+  ],
+  "anchor": [
+   16,
+   55
+  ]
+ },
+ "silent": {
+  "file": "silent.png",
+  "size": [
+   33,
+   64
+  ],
+  "anchor": [
+   16,
+   55
+  ]
+ },
+ "static": {
+  "file": "static.png",
+  "size": [
+   33,
+   64
+  ],
+  "anchor": [
+   16,
+   55
+  ]
+ },
+ "hungering": {
+  "file": "hungering.png",
+  "size": [
+   33,
+   64
+  ],
+  "anchor": [
+   16,
+   55
+  ]
+ },
+ "overflowing": {
+  "file": "overflowing.png",
+  "size": [
+   33,
+   64
+  ],
+  "anchor": [
+   16,
+   55
+  ]
+ },
+ "whispering": {
+  "file": "whispering.png",
+  "size": [
+   30,
+   64
+  ],
+  "anchor": [
+   14,
+   55
+  ]
+ },
+ "humming": {
+  "file": "humming.png",
+  "size": [
+   30,
+   64
+  ],
+  "anchor": [
+   14,
+   55
+  ]
+ },
+ "weeping": {
+  "file": "weeping.png",
+  "size": [
+   30,
+   64
+  ],
+  "anchor": [
+   14,
+   55
+  ]
+ },
+ "shifting": {
+  "file": "shifting.png",
+  "size": [
+   30,
+   64
+  ],
+  "anchor": [
+   14,
+   55
+  ]
+ },
+ "echoing": {
+  "file": "echoing.png",
+  "size": [
+   31,
+   64
+  ],
+  "anchor": [
+   15,
+   55
+  ]
+ },
+ "folding": {
+  "file": "folding.png",
+  "size": [
+   31,
+   64
+  ],
+  "anchor": [
+   15,
+   55
+  ]
+ },
+ "shielding": {
+  "file": "shielding.png",
+  "size": [
+   39,
+   64
+  ],
+  "anchor": [
+   19,
+   53
+  ]
+ },
+ "veiled": {
+  "file": "veiled.png",
+  "size": [
+   43,
+   64
+  ],
+  "anchor": [
+   21,
+   52
+  ]
+ },
+ "crowned": {
+  "file": "crowned.png",
+  "size": [
+   28,
+   64
+  ],
+  "anchor": [
+   14,
+   56
+  ]
+ },
+ "ossified": {
+  "file": "ossified.png",
+  "size": [
+   30,
+   64
+  ],
+  "anchor": [
+   14,
+   55
+  ]
+ },
+ "dissolving": {
+  "file": "dissolving.png",
+  "size": [
+   32,
+   64
+  ],
+  "anchor": [
+   15,
+   55
+  ]
+ },
+ "starving": {
+  "file": "starving.png",
+  "size": [
+   30,
+   64
+  ],
+  "anchor": [
+   14,
+   55
+  ]
+ }
+}

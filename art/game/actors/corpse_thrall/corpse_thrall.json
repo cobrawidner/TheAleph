@@ -1,0 +1,44 @@
+{
+ "name": "corpse_thrall",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "corpse_thrall_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "corpse_thrall_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "corpse_thrall_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "corpse_thrall_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "corpse_thrall_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "drill_thrall"
+}

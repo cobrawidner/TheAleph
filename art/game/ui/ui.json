@@ -1,0 +1,273 @@
+{
+ "cell": 29,
+ "inventory_panel": {
+  "size": [
+   316,
+   336
+  ],
+  "screen_pos": [
+   318,
+   8
+  ],
+  "slots": {
+   "head": [
+    129,
+    13,
+    58,
+    58
+   ],
+   "amulet": [
+    194,
+    13,
+    29,
+    29
+   ],
+   "left_hand": [
+    50,
+    48,
+    58,
+    87
+   ],
+   "right_hand": [
+    208,
+    48,
+    58,
+    87
+   ],
+   "body": [
+    129,
+    82,
+    58,
+    87
+   ],
+   "left_ring": [
+    65,
+    150,
+    29,
+    29
+   ],
+   "right_ring": [
+    222,
+    150,
+    29,
+    29
+   ]
+  },
+  "grid_origin": [
+   13,
+   196
+  ],
+  "grid": [
+   10,
+   4
+  ],
+  "cell": 29,
+  "credits": [
+   108,
+   176,
+   100,
+   14
+  ]
+ },
+ "character_panel": {
+  "size": [
+   300,
+   304
+  ],
+  "screen_pos": [
+   10,
+   16
+  ],
+  "title_text": [
+   24,
+   11,
+   251,
+   17
+  ],
+  "page": [
+   12,
+   34,
+   276,
+   246
+  ]
+ },
+ "patterns_panel": {
+  "size": [
+   300,
+   304
+  ],
+  "screen_pos": [
+   10,
+   16
+  ],
+  "title_text": [
+   24,
+   11,
+   251,
+   17
+  ],
+  "page": [
+   12,
+   34,
+   276,
+   246
+  ]
+ },
+ "quest_panel": {
+  "size": [
+   300,
+   304
+  ],
+  "screen_pos": [
+   10,
+   16
+  ],
+  "title_text": [
+   24,
+   11,
+   251,
+   17
+  ],
+  "page": [
+   12,
+   34,
+   276,
+   246
+  ]
+ },
+ "store_panel": {
+  "size": [
+   300,
+   304
+  ],
+  "screen_pos": [
+   10,
+   16
+  ],
+  "title_text": [
+   24,
+   11,
+   251,
+   17
+  ],
+  "page": [
+   12,
+   34,
+   276,
+   246
+  ]
+ },
+ "hud_bar": {
+  "size": [
+   640,
+   170
+  ],
+  "screen_pos": [
+   0,
+   310
+  ],
+  "band_screen_y": 412,
+  "belt_screen": [
+   204,
+   426
+  ],
+  "readied_button_screen": [
+   440,
+   426,
+   123,
+   29
+  ],
+  "housings_screen": {
+   "life": [
+    4,
+    315,
+    69,
+    165
+   ],
+   "psi": [
+    567,
+    315,
+    69,
+    165
+   ]
+  },
+  "note": "transparent above the band except the two vial housings"
+ },
+ "vial": {
+  "size": [
+   35,
+   112
+  ],
+  "glass": [
+   5,
+   10,
+   24,
+   92
+  ],
+  "screen_life": [
+   22,
+   337
+  ],
+  "screen_psi": [
+   585,
+   337
+  ],
+  "draw": "vial_empty (or nothing), then the fill texture clipped by vial_fill_mask from the bottom to the level, then vial_frame, then vial_highlight",
+  "glass_screen_life": [
+   27,
+   347,
+   24,
+   92
+  ],
+  "glass_screen_psi": [
+   590,
+   347,
+   24,
+   92
+  ]
+ },
+ "cursor_hand": {
+  "size": [
+   32,
+   32
+  ],
+  "hotspot": [
+   1,
+   1
+  ]
+ },
+ "cursor_target": {
+  "size": [
+   32,
+   32
+  ],
+  "hotspot": [
+   16,
+   16
+  ]
+ },
+ "title": {
+  "size": [
+   640,
+   480
+  ]
+ },
+ "death": {
+  "size": [
+   640,
+   480
+  ]
+ },
+ "loading": {
+  "size": [
+   640,
+   480
+  ]
+ },
+ "class_select_bg": {
+  "size": [
+   640,
+   480
+  ]
+ }
+}

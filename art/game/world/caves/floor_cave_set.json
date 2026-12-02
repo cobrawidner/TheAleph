@@ -1,0 +1,140 @@
+{
+ "w": 64,
+ "h": 32,
+ "anchor": [
+  32,
+  16
+ ],
+ "tier": "caves",
+ "tiles": [
+  {
+   "file": "floor_cave_00.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_cave_01.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_cave_02.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_cave_03.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_cave_04.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_cave_05.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_cave_wear_00.png",
+   "weight": 4,
+   "kind": "worn"
+  },
+  {
+   "file": "floor_cave_wear_01.png",
+   "weight": 4,
+   "kind": "worn"
+  },
+  {
+   "file": "floor_cave_wear_02.png",
+   "weight": 4,
+   "kind": "worn"
+  },
+  {
+   "file": "floor_cave_wear_03.png",
+   "weight": 4,
+   "kind": "worn"
+  },
+  {
+   "file": "floor_cave_wear_04.png",
+   "weight": 4,
+   "kind": "worn"
+  },
+  {
+   "file": "floor_cave_wear_05.png",
+   "weight": 4,
+   "kind": "worn"
+  },
+  {
+   "file": "floor_cave_wear_06.png",
+   "weight": 2,
+   "kind": "busy"
+  },
+  {
+   "file": "floor_cave_wear_07.png",
+   "weight": 2,
+   "kind": "busy"
+  }
+ ],
+ "features": [
+  {
+   "size": [
+    2,
+    2
+   ],
+   "files": {
+    "g00": "floor_cave_feat0_g00.png",
+    "g01": "floor_cave_feat0_g01.png",
+    "g10": "floor_cave_feat0_g10.png",
+    "g11": "floor_cave_feat0_g11.png"
+   },
+   "weight": 1
+  },
+  {
+   "size": [
+    2,
+    2
+   ],
+   "files": {
+    "g00": "floor_cave_feat1_g00.png",
+    "g01": "floor_cave_feat1_g01.png",
+    "g10": "floor_cave_feat1_g10.png",
+    "g11": "floor_cave_feat1_g11.png"
+   },
+   "weight": 1
+  },
+  {
+   "size": [
+    2,
+    2
+   ],
+   "files": {
+    "g00": "floor_cave_feat2_g00.png",
+    "g01": "floor_cave_feat2_g01.png",
+    "g10": "floor_cave_feat2_g10.png",
+    "g11": "floor_cave_feat2_g11.png"
+   },
+   "weight": 1
+  }
+ ],
+ "feature_chance": 6,
+ "place": "pick tiles by weight; per free 2x2 block, with probability feature_chance% place a feature (g{i}{j} at (x+i, y+j)); decals still go on top",
+ "files": [
+  "floor_cave_00.png",
+  "floor_cave_01.png",
+  "floor_cave_02.png",
+  "floor_cave_03.png",
+  "floor_cave_04.png",
+  "floor_cave_05.png",
+  "floor_cave_wear_00.png",
+  "floor_cave_wear_01.png",
+  "floor_cave_wear_02.png",
+  "floor_cave_wear_03.png",
+  "floor_cave_wear_04.png",
+  "floor_cave_wear_05.png",
+  "floor_cave_wear_06.png",
+  "floor_cave_wear_07.png"
+ ]
+}

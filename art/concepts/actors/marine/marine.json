@@ -1,0 +1,47 @@
+{
+ "name": "marine",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "marine_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "marine_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "marine_attack.png",
+   "frames": 12
+  },
+  "block": {
+   "file": "marine_block.png",
+   "frames": 4
+  },
+  "hit": {
+   "file": "marine_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "marine_death.png",
+   "frames": 12
+  }
+ }
+}

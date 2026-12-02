@@ -1,0 +1,7 @@
+{"name": "marine",
+ "views": {"S": "../chatgpt/sheets/marine_S.png", "SW": "../chatgpt/sheets/marine_SW.png", "W": "../chatgpt/sheets/marine_W.png",
+           "NW": "../chatgpt/sheets/marine_NW.png", "N": "../chatgpt/sheets/marine_N.png"},
+ "out": "../actors/marine", "frame": [64, 80], "anchor": [32, 72], "height": 46, "style": "normal",
+ "item": 2, "anatomical": true, "lead_A": ["S", "SW", "W", "NW", "N"], "item_grip": 0.12,
+ "anims": {"idle": 8, "walk": 8, "attack": 12, "block": 4, "hit": 4, "death": 12}, "brightness": 1.2,
+ "widen": {"arm": 1.15, "leg": 1.05}}

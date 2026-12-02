@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://ctci44uo6wdg4"
+path="res://.godot/imported/alegreya_sc_12_2x.fnt-bcfd89f5b5efa0363524524d9b70fd94.fontdata"
+
+[deps]
+
+source_file="res://art/fonts/baked/alegreya_sc_12_2x.fnt"
+dest_files=["res://.godot/imported/alegreya_sc_12_2x.fnt-bcfd89f5b5efa0363524524d9b70fd94.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

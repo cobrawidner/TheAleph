@@ -1,0 +1,13 @@
+{
+ "w": 64,
+ "h": 88,
+ "anchor": [
+  32,
+  72
+ ],
+ "files": [
+  "wall_flesh_face_L.png",
+  "wall_flesh_face_R.png"
+ ],
+ "note": "a colonist's face and hands pressed out of the flesh wall; L = on the left (lit) face, R = on the right face. Mix sparingly among wall_flesh_*."
+}

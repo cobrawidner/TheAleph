@@ -1,0 +1,16 @@
+{
+ "w": 64,
+ "h": 32,
+ "anchor": [
+  32,
+  16
+ ],
+ "files": [
+  "floor_cave_00.png",
+  "floor_cave_01.png",
+  "floor_cave_02.png",
+  "floor_cave_03.png",
+  "floor_cave_04.png",
+  "floor_cave_05.png"
+ ]
+}

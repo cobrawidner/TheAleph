@@ -1,0 +1,44 @@
+{
+ "name": "brood_scuttler",
+ "frame": [
+  48,
+  48
+ ],
+ "anchor": [
+  24,
+  42
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "brood_scuttler_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "brood_scuttler_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "brood_scuttler_attack.png",
+   "frames": 8
+  },
+  "hit": {
+   "file": "brood_scuttler_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "brood_scuttler_death.png",
+   "frames": 10
+  }
+ },
+ "recolour_of": "scuttler"
+}

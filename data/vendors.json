@@ -1,0 +1,88 @@
+{
+	"_source": "D1 store rules via DevilutionX (2026-11-13). Stock level = clamp(deepest level visited + 2, 6, 16). Sell price = value / 4 (an identified magic item counts its magic value). Repair: plain or unidentified value * missing / (max * 2), min 1; identified magic 30 * value * missing / (max * 200). Basic stock refreshes on every return from the dungeon; premium on character level-up. Crane follows D1's SpawnWitch: pinned psi injectors and a recall beacon, then 10-17 picks spread evenly over consumables, data-cores and psi-staves allowed at the stock level (no healing or psi injectors, no beacons); staves are made at twice the stock level with good affixes only. Everything Crane sells is identified.",
+	"stock_level_add": 2,
+	"stock_level_min": 6,
+	"stock_level_max": 16,
+	"sell_divisor": 4,
+	"identify_cost": 100,
+	"max_item_value": 140000,
+	"fabricator": {
+		"basic_min": 10,
+		"basic_max": 19,
+		"premium_count": 6,
+		"premium_level_offsets": [
+			-1,
+			-1,
+			0,
+			0,
+			1,
+			2
+		],
+		"premium_level_max": 30,
+		"sells_families": [
+			"blade",
+			"cutter",
+			"breaker",
+			"firearm",
+			"shield",
+			"helmet",
+			"suit"
+		],
+		"buys_families": [
+			"blade",
+			"cutter",
+			"breaker",
+			"firearm",
+			"shield",
+			"helmet",
+			"suit",
+			"ring",
+			"amulet"
+		]
+	},
+	"medic": {
+		"pinned": [
+			"minor_healing_injector",
+			"lesser_healing_injector",
+			"healing_injector",
+			"full_healing_injector"
+		],
+		"count_min": 10,
+		"count_max": 17,
+		"random_uses": [
+			"full_rejuv",
+			"serum"
+		],
+		"random_ids": [
+			"scroll_mend"
+		]
+	},
+	"crane": {
+		"pinned": [
+			"minor_mana_injector",
+			"lesser_mana_injector",
+			"mana_injector",
+			"full_mana_injector",
+			"recall_beacon"
+		],
+		"count_min": 10,
+		"count_max": 17,
+		"buys_families": [
+			"psi_staff",
+			"usable",
+			"data_core"
+		],
+		"random_families": [
+			"usable",
+			"data_core",
+			"psi_staff"
+		],
+		"excluded_uses": [
+			"heal",
+			"full_heal",
+			"mana",
+			"full_mana",
+			"portal"
+		]
+	}
+}

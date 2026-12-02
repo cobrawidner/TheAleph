@@ -1,0 +1,1186 @@
+[
+ {
+  "sheet": "sheet_01",
+  "cells": [
+   1,
+   2
+  ],
+  "slugs": [
+   "utility_knife",
+   "unique_utility_knife_1",
+   "unique_utility_knife_2"
+  ],
+  "names": [
+   "Utility knife",
+   "Unique utility knife 1",
+   "Unique utility knife 2"
+  ]
+ },
+ {
+  "sheet": "sheet_02",
+  "cells": [
+   1,
+   3
+  ],
+  "slugs": [
+   "combat_knife",
+   "machete",
+   "vibro_sabre",
+   "mono_edge"
+  ],
+  "names": [
+   "Combat knife",
+   "Machete",
+   "Vibro-sabre",
+   "Mono-edge"
+  ]
+ },
+ {
+  "sheet": "sheet_03",
+  "cells": [
+   1,
+   3
+  ],
+  "slugs": [
+   "unique_combat_knife_1",
+   "unique_combat_knife_2",
+   "unique_machete_1",
+   "unique_machete_2"
+  ],
+  "names": [
+   "Unique combat knife 1",
+   "Unique combat knife 2",
+   "Unique Machete 1",
+   "Unique machete 2"
+  ]
+ },
+ {
+  "sheet": "sheet_04",
+  "cells": [
+   1,
+   3
+  ],
+  "slugs": [
+   "unique_vibro_sabre_1",
+   "unique_vibro_sabre_2",
+   "unique_mono_edge_1",
+   "unique_mono_edge_2"
+  ],
+  "names": [
+   "Unique Vibro-sabre 1",
+   "Unique vibro-sabre 2",
+   "Unique Mono-edge 1",
+   "Unique mono-edge 2"
+  ]
+ },
+ {
+  "sheet": "sheet_05",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "phase_blade",
+   "unique_phase_blade_1",
+   "unique_phase_blade_2"
+  ],
+  "names": [
+   "Phase blade",
+   "Unique phase blade 1",
+   "Unique phase blade 2"
+  ]
+ },
+ {
+  "sheet": "sheet_06",
+  "cells": [
+   2,
+   2
+  ],
+  "slugs": [
+   "hatchet",
+   "unique_hatchet",
+   "unique_hatchet_2"
+  ],
+  "names": [
+   "Hatchet",
+   "Unique Hatchet",
+   "Unique Hatchet 2"
+  ]
+ },
+ {
+  "sheet": "sheet_07",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "fire_axe",
+   "pneumatic_axe",
+   "plasma_cutter"
+  ],
+  "names": [
+   "Fire axe",
+   "Pneumatic axe",
+   "Plasma cutter"
+  ]
+ },
+ {
+  "sheet": "sheet_08",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "breach_cleaver",
+   "rift_cleaver",
+   "unique_fire_axe"
+  ],
+  "names": [
+   "Breach cleaver",
+   "Rift cleaver",
+   "Unique Fire axe"
+  ]
+ },
+ {
+  "sheet": "sheet_09",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "unique_pneumatic_axe",
+   "unique_plasma_cutter",
+   "unique_breach_cleaver"
+  ],
+  "names": [
+   "Unique Pneumatic axe",
+   "Unique Plasma cutter",
+   "Unique Breach cleaver"
+  ]
+ },
+ {
+  "sheet": "sheet_10",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "unique_rift_cleaver",
+   "unique_fire_axe_2",
+   "unique_pneumatic_axe_2"
+  ],
+  "names": [
+   "Unique Rift cleaver",
+   "Unique Fire axe 2",
+   "Unique Pneumatic axe 2"
+  ]
+ },
+ {
+  "sheet": "sheet_11",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "unique_plasma_cutter_2",
+   "unique_breach_cleaver_2",
+   "unique_rift_cleaver_2"
+  ],
+  "names": [
+   "Unique Plasma cutter 2",
+   "Unique Breach cleaver 2",
+   "Unique Rift cleaver 2"
+  ]
+ },
+ {
+  "sheet": "sheet_12",
+  "cells": [
+   1,
+   3
+  ],
+  "slugs": [
+   "wrench",
+   "shock_baton",
+   "riot_mace",
+   "piston_hammer"
+  ],
+  "names": [
+   "Wrench",
+   "Shock baton",
+   "Riot mace",
+   "Piston hammer"
+  ]
+ },
+ {
+  "sheet": "sheet_13",
+  "cells": [
+   1,
+   3
+  ],
+  "slugs": [
+   "unique_wrench",
+   "unique_shock_baton",
+   "unique_riot_mace",
+   "unique_piston_hammer"
+  ],
+  "names": [
+   "Unique Wrench",
+   "Unique Shock baton",
+   "Unique Riot mace",
+   "Unique Piston hammer"
+  ]
+ },
+ {
+  "sheet": "sheet_14",
+  "cells": [
+   1,
+   3
+  ],
+  "slugs": [
+   "unique_wrench_2",
+   "unique_shock_baton_2",
+   "unique_riot_mace_2",
+   "unique_piston_hammer_2"
+  ],
+  "names": [
+   "Unique Wrench 2",
+   "Unique Shock baton 2",
+   "Unique Riot mace 2",
+   "Unique Piston hammer 2"
+  ]
+ },
+ {
+  "sheet": "sheet_15",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "pile_driver",
+   "seismic_maul",
+   "unique_pile_driver"
+  ],
+  "names": [
+   "Pile driver",
+   "Seismic maul",
+   "Unique Pile driver"
+  ]
+ },
+ {
+  "sheet": "sheet_16",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "unique_seismic_maul",
+   "unique_pile_driver_2",
+   "unique_seismic_maul_2"
+  ],
+  "names": [
+   "Unique Seismic maul",
+   "Unique Pile driver 2",
+   "Unique Seismic maul 2"
+  ]
+ },
+ {
+  "sheet": "sheet_17",
+  "cells": [
+   2,
+   2
+  ],
+  "slugs": [
+   "flare_pistol",
+   "service_pistol",
+   "unique_flare_pistol",
+   "unique_service_pistol"
+  ],
+  "names": [
+   "Flare pistol",
+   "Service pistol",
+   "Unique Flare pistol",
+   "Unique Service pistol"
+  ]
+ },
+ {
+  "sheet": "sheet_18",
+  "cells": [
+   2,
+   2
+  ],
+  "slugs": [
+   "unique_flare_pistol_2",
+   "unique_service_pistol_2"
+  ],
+  "names": [
+   "Unique Flare pistol 2",
+   "Unique Service pistol 2"
+  ]
+ },
+ {
+  "sheet": "sheet_19",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "carbine",
+   "scatter_rifle",
+   "rail_rifle"
+  ],
+  "names": [
+   "Carbine",
+   "Scatter rifle",
+   "Rail rifle"
+  ]
+ },
+ {
+  "sheet": "sheet_20",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "gauss_repeater",
+   "unique_carbine",
+   "unique_scatter_rifle"
+  ],
+  "names": [
+   "Gauss repeater",
+   "Unique Carbine",
+   "Unique Scatter rifle"
+  ]
+ },
+ {
+  "sheet": "sheet_21",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "unique_rail_rifle",
+   "unique_gauss_repeater",
+   "unique_carbine_2"
+  ],
+  "names": [
+   "Unique Rail rifle",
+   "Unique Gauss repeater",
+   "Unique Carbine 2"
+  ]
+ },
+ {
+  "sheet": "sheet_22",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "unique_scatter_rifle_2",
+   "unique_rail_rifle_2",
+   "unique_gauss_repeater_2"
+  ],
+  "names": [
+   "Unique Scatter rifle 2",
+   "Unique Rail rifle 2",
+   "Unique Gauss repeater 2"
+  ]
+ },
+ {
+  "sheet": "sheet_23",
+  "cells": [
+   1,
+   3
+  ],
+  "slugs": [
+   "focus_rod",
+   "conduit_staff",
+   "neural_staff",
+   "resonance_spire"
+  ],
+  "names": [
+   "Focus rod",
+   "Conduit staff",
+   "Neural staff",
+   "Resonance spire"
+  ]
+ },
+ {
+  "sheet": "sheet_24",
+  "cells": [
+   1,
+   3
+  ],
+  "slugs": [
+   "unique_focus_rod",
+   "unique_conduit_staff",
+   "unique_neural_staff",
+   "unique_resonance_spire"
+  ],
+  "names": [
+   "Unique Focus rod",
+   "Unique Conduit staff",
+   "Unique Neural staff",
+   "Unique Resonance spire"
+  ]
+ },
+ {
+  "sheet": "sheet_25",
+  "cells": [
+   1,
+   3
+  ],
+  "slugs": [
+   "unique_focus_rod_2",
+   "unique_conduit_staff_2",
+   "unique_neural_staff_2",
+   "unique_resonance_spire_2"
+  ],
+  "names": [
+   "Unique Focus rod 2",
+   "Unique Conduit staff 2",
+   "Unique Neural staff 2",
+   "Unique Resonance spire 2"
+  ]
+ },
+ {
+  "sheet": "sheet_26",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "choir_staff",
+   "unique_choir_staff",
+   "unique_choir_staff_2"
+  ],
+  "names": [
+   "Choir staff",
+   "Unique Choir staff",
+   "Unique Choir staff 2"
+  ]
+ },
+ {
+  "sheet": "sheet_27",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "work_coveralls",
+   "padded_jumpsuit",
+   "flak_vest"
+  ],
+  "names": [
+   "Work coveralls",
+   "Padded jumpsuit",
+   "Flak vest"
+  ]
+ },
+ {
+  "sheet": "sheet_28",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "survey_suit",
+   "hardsuit",
+   "riot_armor"
+  ],
+  "names": [
+   "Survey suit",
+   "Hardsuit",
+   "Riot armor"
+  ]
+ },
+ {
+  "sheet": "sheet_29",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "assault_exoframe",
+   "void_plate",
+   "unique_work_coveralls"
+  ],
+  "names": [
+   "Assault exoframe",
+   "Void-plate",
+   "Unique Work coveralls"
+  ]
+ },
+ {
+  "sheet": "sheet_30",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "unique_padded_jumpsuit",
+   "unique_flak_vest",
+   "unique_survey_suit"
+  ],
+  "names": [
+   "Unique Padded jumpsuit",
+   "Unique Flak vest",
+   "Unique Survey suit"
+  ]
+ },
+ {
+  "sheet": "sheet_31",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "unique_hardsuit",
+   "unique_riot_armor",
+   "unique_assault_exoframe"
+  ],
+  "names": [
+   "Unique Hardsuit",
+   "Unique Riot armor",
+   "Unique Assault exoframe"
+  ]
+ },
+ {
+  "sheet": "sheet_32",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "unique_void_plate",
+   "unique_work_coveralls_2",
+   "unique_padded_jumpsuit_2"
+  ],
+  "names": [
+   "Unique Void-plate",
+   "Unique Work coveralls 2",
+   "Unique Padded jumpsuit 2"
+  ]
+ },
+ {
+  "sheet": "sheet_33",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "unique_flak_vest_2",
+   "unique_survey_suit_2",
+   "unique_hardsuit_2"
+  ],
+  "names": [
+   "Unique Flak vest 2",
+   "Unique Survey suit 2",
+   "Unique Hardsuit 2"
+  ]
+ },
+ {
+  "sheet": "sheet_34",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "unique_riot_armor_2",
+   "unique_assault_exoframe_2",
+   "unique_void_plate_2"
+  ],
+  "names": [
+   "Unique Riot armor 2",
+   "Unique Assault exoframe 2",
+   "Unique Void-plate 2"
+  ]
+ },
+ {
+  "sheet": "sheet_35",
+  "cells": [
+   2,
+   2
+  ],
+  "slugs": [
+   "hard_hat",
+   "mining_helmet",
+   "visor",
+   "combat_helmet"
+  ],
+  "names": [
+   "Hard hat",
+   "Mining helmet",
+   "Visor",
+   "Combat helmet"
+  ]
+ },
+ {
+  "sheet": "sheet_36",
+  "cells": [
+   2,
+   2
+  ],
+  "slugs": [
+   "sealed_helm",
+   "exo_helm",
+   "command_helm",
+   "unique_hard_hat"
+  ],
+  "names": [
+   "Sealed helm",
+   "Exo helm",
+   "Command helm",
+   "Unique Hard hat"
+  ]
+ },
+ {
+  "sheet": "sheet_37",
+  "cells": [
+   2,
+   2
+  ],
+  "slugs": [
+   "unique_mining_helmet",
+   "unique_visor",
+   "unique_combat_helmet",
+   "unique_sealed_helm"
+  ],
+  "names": [
+   "Unique Mining helmet",
+   "Unique Visor",
+   "Unique Combat helmet",
+   "Unique Sealed helm"
+  ]
+ },
+ {
+  "sheet": "sheet_38",
+  "cells": [
+   2,
+   2
+  ],
+  "slugs": [
+   "unique_exo_helm",
+   "unique_command_helm",
+   "unique_hard_hat_2",
+   "unique_mining_helmet_2"
+  ],
+  "names": [
+   "Unique Exo helm",
+   "Unique Command helm",
+   "Unique Hard hat 2",
+   "Unique Mining helmet 2"
+  ]
+ },
+ {
+  "sheet": "sheet_39",
+  "cells": [
+   2,
+   2
+  ],
+  "slugs": [
+   "unique_visor_2",
+   "unique_combat_helmet_2",
+   "unique_sealed_helm_2",
+   "unique_exo_helm_2"
+  ],
+  "names": [
+   "Unique Visor 2",
+   "Unique Combat helmet 2",
+   "Unique Sealed helm 2",
+   "Unique Exo helm 2"
+  ]
+ },
+ {
+  "sheet": "sheet_40",
+  "cells": [
+   2,
+   2
+  ],
+  "slugs": [
+   "unique_command_helm_2"
+  ],
+  "names": [
+   "Unique Command helm 2"
+  ]
+ },
+ {
+  "sheet": "sheet_41",
+  "cells": [
+   2,
+   2
+  ],
+  "slugs": [
+   "riot_shield",
+   "blast_plate",
+   "unique_riot_shield",
+   "unique_blast_plate"
+  ],
+  "names": [
+   "Riot shield",
+   "Blast plate",
+   "Unique Riot shield",
+   "Unique Blast plate"
+  ]
+ },
+ {
+  "sheet": "sheet_42",
+  "cells": [
+   2,
+   2
+  ],
+  "slugs": [
+   "unique_riot_shield_2",
+   "unique_blast_plate_2"
+  ],
+  "names": [
+   "Unique Riot shield 2",
+   "Unique Blast plate 2"
+  ]
+ },
+ {
+  "sheet": "sheet_43",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "deflector_plate",
+   "ballistic_shield",
+   "kinetic_barrier"
+  ],
+  "names": [
+   "Deflector plate",
+   "Ballistic shield",
+   "Kinetic barrier"
+  ]
+ },
+ {
+  "sheet": "sheet_44",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "tower_ward",
+   "aegis_frame",
+   "unique_deflector_plate"
+  ],
+  "names": [
+   "Tower ward",
+   "Aegis frame",
+   "Unique Deflector plate"
+  ]
+ },
+ {
+  "sheet": "sheet_45",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "unique_ballistic_shield",
+   "unique_kinetic_barrier",
+   "unique_tower_ward"
+  ],
+  "names": [
+   "Unique Ballistic shield",
+   "Unique Kinetic barrier",
+   "Unique Tower ward"
+  ]
+ },
+ {
+  "sheet": "sheet_46",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "unique_aegis_frame",
+   "unique_deflector_plate_2",
+   "unique_ballistic_shield2"
+  ],
+  "names": [
+   "Unique Aegis frame",
+   "Unique Deflector plate 2",
+   "Unique Ballistic shield2"
+  ]
+ },
+ {
+  "sheet": "sheet_47",
+  "cells": [
+   2,
+   3
+  ],
+  "slugs": [
+   "unique_kinetic_barrier_2",
+   "unique_tower_ward_2",
+   "unique_aegis_frame_2"
+  ],
+  "names": [
+   "Unique Kinetic barrier 2",
+   "Unique Tower ward 2",
+   "Unique Aegis frame 2"
+  ]
+ },
+ {
+  "sheet": "sheet_48",
+  "cells": [
+   1,
+   1
+  ],
+  "slugs": [
+   "neural_ring_look_a",
+   "neural_ring_look_b",
+   "neural_ring_look_c",
+   "bio_sigil"
+  ],
+  "names": [
+   "Neural ring, look A",
+   "Neural ring, look B",
+   "Neural ring, look C",
+   "Bio-sigil"
+  ]
+ },
+ {
+  "sheet": "sheet_49",
+  "cells": [
+   1,
+   1
+  ],
+  "slugs": [
+   "glyph_sigil",
+   "choir_sigil"
+  ],
+  "names": [
+   "Glyph-sigil",
+   "Choir sigil"
+  ]
+ },
+ {
+  "sheet": "sheet_50",
+  "cells": [
+   1,
+   1
+  ],
+  "slugs": [
+   "chipped_ember_shard",
+   "flawed_ember_shard",
+   "ember_shard",
+   "perfect_ember_shard",
+   "cosmic_ember_shard"
+  ],
+  "names": [
+   "Ember shard (chipped)",
+   "Ember shard (flawed)",
+   "Ember shard (plain (no prefix))",
+   "Ember shard (perfect)",
+   "Ember shard (cosmic)"
+  ]
+ },
+ {
+  "sheet": "sheet_51",
+  "cells": [
+   1,
+   1
+  ],
+  "slugs": [
+   "chipped_static_shard",
+   "flawed_static_shard",
+   "static_shard",
+   "perfect_static_shard",
+   "cosmic_static_shard"
+  ],
+  "names": [
+   "Static shard (chipped)",
+   "Static shard (flawed)",
+   "Static shard (plain (no prefix))",
+   "Static shard (perfect)",
+   "Static shard (cosmic)"
+  ]
+ },
+ {
+  "sheet": "sheet_52",
+  "cells": [
+   1,
+   1
+  ],
+  "slugs": [
+   "chipped_umbral_shard",
+   "flawed_umbral_shard",
+   "umbral_shard",
+   "perfect_umbral_shard",
+   "cosmic_umbral_shard"
+  ],
+  "names": [
+   "Umbral shard (chipped)",
+   "Umbral shard (flawed)",
+   "Umbral shard (plain (no prefix))",
+   "Umbral shard (perfect)",
+   "Umbral shard (cosmic)"
+  ]
+ },
+ {
+  "sheet": "sheet_53",
+  "cells": [
+   1,
+   1
+  ],
+  "slugs": [
+   "chipped_marrow_shard",
+   "flawed_marrow_shard",
+   "marrow_shard",
+   "perfect_marrow_shard",
+   "cosmic_marrow_shard"
+  ],
+  "names": [
+   "Marrow shard (chipped)",
+   "Marrow shard (flawed)",
+   "Marrow shard (plain (no prefix))",
+   "Marrow shard (perfect)",
+   "Marrow shard (cosmic)"
+  ]
+ },
+ {
+  "sheet": "sheet_54",
+  "cells": [
+   1,
+   1
+  ],
+  "slugs": [
+   "chipped_lens_shard",
+   "flawed_lens_shard",
+   "lens_shard",
+   "perfect_lens_shard",
+   "cosmic_lens_shard"
+  ],
+  "names": [
+   "Lens shard (chipped)",
+   "Lens shard (flawed)",
+   "Lens shard (plain (no prefix))",
+   "Lens shard (perfect)",
+   "Lens shard (cosmic)"
+  ]
+ },
+ {
+  "sheet": "sheet_55",
+  "cells": [
+   1,
+   1
+  ],
+  "slugs": [
+   "chipped_lotus_shard",
+   "flawed_lotus_shard",
+   "lotus_shard",
+   "perfect_lotus_shard",
+   "cosmic_lotus_shard"
+  ],
+  "names": [
+   "Lotus shard (chipped)",
+   "Lotus shard (flawed)",
+   "Lotus shard (plain (no prefix))",
+   "Lotus shard (perfect)",
+   "Lotus shard (cosmic)"
+  ]
+ },
+ {
+  "sheet": "sheet_56",
+  "cells": [
+   1,
+   1
+  ],
+  "slugs": [
+   "chipped_nova_shard",
+   "flawed_nova_shard",
+   "nova_shard",
+   "perfect_nova_shard",
+   "cosmic_nova_shard"
+  ],
+  "names": [
+   "Nova shard (chipped)",
+   "Nova shard (flawed)",
+   "Nova shard (plain (no prefix))",
+   "Nova shard (perfect)",
+   "Nova shard (cosmic)"
+  ]
+ },
+ {
+  "sheet": "sheet_57",
+  "cells": [
+   1,
+   1
+  ],
+  "slugs": [
+   "aen_glyph",
+   "vor_glyph",
+   "kesh_glyph",
+   "ruul_glyph"
+  ],
+  "names": [
+   "Aen glyph",
+   "Vor glyph",
+   "Kesh glyph",
+   "Ruul glyph"
+  ]
+ },
+ {
+  "sheet": "sheet_58",
+  "cells": [
+   1,
+   1
+  ],
+  "slugs": [
+   "siva_glyph",
+   "drex_glyph",
+   "nul_glyph",
+   "qath_glyph"
+  ],
+  "names": [
+   "Siva glyph",
+   "Drex glyph",
+   "Nul glyph",
+   "Qath glyph"
+  ]
+ },
+ {
+  "sheet": "sheet_59",
+  "cells": [
+   1,
+   1
+  ],
+  "slugs": [
+   "ymm_glyph",
+   "oruk_glyph",
+   "xyth_glyph",
+   "zhae_glyph"
+  ],
+  "names": [
+   "Ymm glyph",
+   "Oruk glyph",
+   "Xyth glyph",
+   "Zhae glyph"
+  ]
+ },
+ {
+  "sheet": "sheet_60",
+  "cells": [
+   1,
+   1
+  ],
+  "slugs": [
+   "healing_injector",
+   "mana_injector",
+   "full_restore_injector",
+   "stat_serum"
+  ],
+  "names": [
+   "Healing injector",
+   "Mana injector",
+   "Full-restore injector",
+   "Stat serum"
+  ]
+ },
+ {
+  "sheet": "sheet_61",
+  "cells": [
+   1,
+   1
+  ],
+  "slugs": [
+   "analysis_scan",
+   "recall_beacon",
+   "pattern_scroll"
+  ],
+  "names": [
+   "Analysis scan",
+   "Recall beacon",
+   "Pattern scroll"
+  ]
+ },
+ {
+  "sheet": "sheet_62",
+  "cells": [
+   2,
+   2
+  ],
+  "slugs": [
+   "data_core_thermal",
+   "data_core_arc",
+   "data_core_void",
+   "data_core_utility"
+  ],
+  "names": [
+   "Data-core: thermal",
+   "Data-core: arc",
+   "Data-core: void",
+   "Data-core: utility"
+  ]
+ },
+ {
+  "sheet": "sheet_63",
+  "cells": [
+   1,
+   1
+  ],
+  "slugs": [
+   "gold_small_pile",
+   "gold_medium_pile",
+   "gold_large_pile",
+   "tesseract"
+  ],
+  "names": [
+   "Gold, small pile",
+   "Gold, medium pile",
+   "Gold, large pile",
+   "Tesseract"
+  ]
+ },
+ {
+  "sheet": "sheet_64",
+  "cells": [
+   1,
+   1
+  ],
+  "slugs": [
+   "dormant_cocoon",
+   "found_log",
+   "mags_s_canteen_sign",
+   "pure_crystal"
+  ],
+  "names": [
+   "Dormant cocoon",
+   "Found log",
+   "Mags's canteen sign",
+   "Pure crystal"
+  ]
+ },
+ {
+  "sheet": "sheet_65",
+  "cells": [
+   1,
+   1
+  ],
+  "slugs": [
+   "living_fungal_sample",
+   "alien_power_coil",
+   "choir_reliquary"
+  ],
+  "names": [
+   "Living fungal sample",
+   "Alien power coil",
+   "Choir reliquary"
+  ]
+ },
+ {
+  "sheet": "sheet_66",
+  "cells": [
+   2,
+   2
+  ],
+  "slugs": [
+   "mad_archivist_s_data_core"
+  ],
+  "names": [
+   "Mad Archivist's data-core"
+  ]
+ }
+]

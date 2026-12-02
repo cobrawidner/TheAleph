@@ -1,0 +1,47 @@
+{
+ "name": "pale_researcher",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "pale_researcher_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "pale_researcher_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "pale_researcher_attack.png",
+   "frames": 10
+  },
+  "cast": {
+   "file": "pale_researcher_cast.png",
+   "frames": 12
+  },
+  "hit": {
+   "file": "pale_researcher_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "pale_researcher_death.png",
+   "frames": 12
+  }
+ }
+}

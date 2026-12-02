@@ -1,0 +1,43 @@
+{
+ "name": "quartermaster",
+ "frame": [
+  96,
+  112
+ ],
+ "anchor": [
+  48,
+  102
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "quartermaster_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "quartermaster_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "quartermaster_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "quartermaster_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "quartermaster_death.png",
+   "frames": 12
+  }
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "w": 64,
+ "h": 32,
+ "anchor": [
+  32,
+  16
+ ],
+ "tier": "workings",
+ "tiles": [
+  {
+   "file": "floor_rock_00.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_rock_01.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_rock_02.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_rock_03.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_rock_04.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_rock_05.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_rock_06.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_rock_07.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_rock_wear_00.png",
+   "weight": 4,
+   "kind": "worn"
+  },
+  {
+   "file": "floor_rock_wear_01.png",
+   "weight": 4,
+   "kind": "worn"
+  },
+  {
+   "file": "floor_rock_wear_02.png",
+   "weight": 4,
+   "kind": "worn"
+  },
+  {
+   "file": "floor_rock_wear_03.png",
+   "weight": 4,
+   "kind": "worn"
+  },
+  {
+   "file": "floor_rock_wear_04.png",
+   "weight": 4,
+   "kind": "worn"
+  },
+  {
+   "file": "floor_rock_wear_05.png",
+   "weight": 4,
+   "kind": "worn"
+  },
+  {
+   "file": "floor_rock_wear_06.png",
+   "weight": 2,
+   "kind": "busy"
+  },
+  {
+   "file": "floor_rock_wear_07.png",
+   "weight": 2,
+   "kind": "busy"
+  }
+ ],
+ "features": [
+  {
+   "size": [
+    2,
+    2
+   ],
+   "files": {
+    "g00": "floor_rock_feat0_g00.png",
+    "g01": "floor_rock_feat0_g01.png",
+    "g10": "floor_rock_feat0_g10.png",
+    "g11": "floor_rock_feat0_g11.png"
+   },
+   "weight": 1
+  },
+  {
+   "size": [
+    2,
+    2
+   ],
+   "files": {
+    "g00": "floor_rock_feat1_g00.png",
+    "g01": "floor_rock_feat1_g01.png",
+    "g10": "floor_rock_feat1_g10.png",
+    "g11": "floor_rock_feat1_g11.png"
+   },
+   "weight": 1
+  },
+  {
+   "size": [
+    2,
+    2
+   ],
+   "files": {
+    "g00": "floor_rock_feat2_g00.png",
+    "g01": "floor_rock_feat2_g01.png",
+    "g10": "floor_rock_feat2_g10.png",
+    "g11": "floor_rock_feat2_g11.png"
+   },
+   "weight": 1
+  }
+ ],
+ "feature_chance": 6,
+ "place": "pick tiles by weight; per free 2x2 block, with probability feature_chance% place a feature (g{i}{j} at (x+i, y+j)); decals still go on top",
+ "files": [
+  "floor_rock_00.png",
+  "floor_rock_01.png",
+  "floor_rock_02.png",
+  "floor_rock_03.png",
+  "floor_rock_04.png",
+  "floor_rock_05.png",
+  "floor_rock_06.png",
+  "floor_rock_07.png",
+  "floor_rock_wear_00.png",
+  "floor_rock_wear_01.png",
+  "floor_rock_wear_02.png",
+  "floor_rock_wear_03.png",
+  "floor_rock_wear_04.png",
+  "floor_rock_wear_05.png",
+  "floor_rock_wear_06.png",
+  "floor_rock_wear_07.png"
+ ]
+}

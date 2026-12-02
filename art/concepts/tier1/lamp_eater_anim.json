@@ -1,0 +1,3 @@
+{"name": "lamp_eater", "turnaround": "../chatgpt/sheets/lampeater_turn.png", "out": "../actors/lamp_eater",
+ "frame": [64, 56], "anchor": [32, 48], "height": 30, "legs": 0.5, "brightness": 1.2,
+ "anims": {"idle": 6, "walk": 8, "attack": 10, "hit": 4, "death": 10}}

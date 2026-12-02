@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://6wjy7j2qgl16"
+path="res://.godot/imported/eb_garamond_sc_semi_12_2x.fnt-4d7fca64fd1c54ccf768a7760395032e.fontdata"
+
+[deps]
+
+source_file="res://art/fonts/baked/eb_garamond_sc_semi_12_2x.fnt"
+dest_files=["res://.godot/imported/eb_garamond_sc_semi_12_2x.fnt-4d7fca64fd1c54ccf768a7760395032e.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

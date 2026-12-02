@@ -1,0 +1,44 @@
+{
+ "name": "dread_thrall",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "dread_thrall_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "dread_thrall_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "dread_thrall_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "dread_thrall_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "dread_thrall_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "drill_thrall"
+}

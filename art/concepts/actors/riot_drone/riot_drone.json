@@ -1,0 +1,44 @@
+{
+ "name": "riot_drone",
+ "frame": [
+  56,
+  64
+ ],
+ "anchor": [
+  28,
+  58
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "riot_drone_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "riot_drone_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "riot_drone_attack.png",
+   "frames": 8
+  },
+  "hit": {
+   "file": "riot_drone_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "riot_drone_death.png",
+   "frames": 10
+  }
+ },
+ "recolour_of": "security_drone"
+}

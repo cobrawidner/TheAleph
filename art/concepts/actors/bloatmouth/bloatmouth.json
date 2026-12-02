@@ -1,0 +1,44 @@
+{
+ "name": "bloatmouth",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "bloatmouth_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "bloatmouth_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "bloatmouth_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "bloatmouth_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "bloatmouth_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "swollen_husk"
+}

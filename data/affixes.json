@@ -1,0 +1,3581 @@
+{
+	"_source": "D1 affix numbers via DevilutionX (2026-11-13); names are SUBSTRATA's. Curses carry negative values. groups say which items can roll it; weight is D1's chance; good=false rows only roll when a drop allows curses.",
+	"pre_warped": {
+		"name": "Warped",
+		"kind": "prefix",
+		"power": "to_hit",
+		"min": -10,
+		"max": -6,
+		"level": 3,
+		"groups": [
+			"firearm",
+			"jewelry",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": false,
+		"value_min": 0,
+		"value_max": 0,
+		"value_mult": -3,
+		"d1": "Tin"
+	},
+	"pre_misaligned": {
+		"name": "Misaligned",
+		"kind": "prefix",
+		"power": "to_hit",
+		"min": -5,
+		"max": -1,
+		"level": 1,
+		"groups": [
+			"firearm",
+			"jewelry",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": false,
+		"value_min": 0,
+		"value_max": 0,
+		"value_mult": -2,
+		"d1": "Brass"
+	},
+	"pre_calibrated": {
+		"name": "Calibrated",
+		"kind": "prefix",
+		"power": "to_hit",
+		"min": 1,
+		"max": 5,
+		"level": 1,
+		"groups": [
+			"firearm",
+			"jewelry",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": true,
+		"value_min": 100,
+		"value_max": 500,
+		"value_mult": 2,
+		"d1": "Bronze"
+	},
+	"pre_aligned": {
+		"name": "Aligned",
+		"kind": "prefix",
+		"power": "to_hit",
+		"min": 6,
+		"max": 10,
+		"level": 4,
+		"groups": [
+			"firearm",
+			"jewelry",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": true,
+		"value_min": 600,
+		"value_max": 1000,
+		"value_mult": 3,
+		"d1": "Iron"
+	},
+	"pre_precise": {
+		"name": "Precise",
+		"kind": "prefix",
+		"power": "to_hit",
+		"min": 11,
+		"max": 15,
+		"level": 6,
+		"groups": [
+			"firearm",
+			"jewelry",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": true,
+		"value_min": 1100,
+		"value_max": 1500,
+		"value_mult": 5,
+		"d1": "Steel"
+	},
+	"pre_tuned": {
+		"name": "Tuned",
+		"kind": "prefix",
+		"power": "to_hit",
+		"min": 16,
+		"max": 20,
+		"level": 9,
+		"groups": [
+			"firearm",
+			"jewelry",
+			"weapon"
+		],
+		"alignment": "good",
+		"weight": 2,
+		"good": true,
+		"value_min": 1600,
+		"value_max": 2000,
+		"value_mult": 7,
+		"d1": "Silver"
+	},
+	"pre_targeted": {
+		"name": "Targeted",
+		"kind": "prefix",
+		"power": "to_hit",
+		"min": 21,
+		"max": 30,
+		"level": 12,
+		"groups": [
+			"firearm",
+			"jewelry",
+			"weapon"
+		],
+		"alignment": "good",
+		"weight": 2,
+		"good": true,
+		"value_min": 2100,
+		"value_max": 3000,
+		"value_mult": 9,
+		"d1": "Gold"
+	},
+	"pre_guided": {
+		"name": "Guided",
+		"kind": "prefix",
+		"power": "to_hit",
+		"min": 31,
+		"max": 40,
+		"level": 16,
+		"groups": [
+			"firearm",
+			"weapon"
+		],
+		"alignment": "good",
+		"weight": 2,
+		"good": true,
+		"value_min": 3100,
+		"value_max": 4000,
+		"value_mult": 11,
+		"d1": "Platinum"
+	},
+	"pre_predictive": {
+		"name": "Predictive",
+		"kind": "prefix",
+		"power": "to_hit",
+		"min": 41,
+		"max": 60,
+		"level": 20,
+		"groups": [
+			"firearm",
+			"weapon"
+		],
+		"alignment": "good",
+		"weight": 2,
+		"good": true,
+		"value_min": 4100,
+		"value_max": 6000,
+		"value_mult": 13,
+		"d1": "Mithril"
+	},
+	"pre_prescient": {
+		"name": "Prescient",
+		"kind": "prefix",
+		"power": "to_hit",
+		"min": 61,
+		"max": 80,
+		"level": 23,
+		"groups": [
+			"firearm",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": true,
+		"value_min": 6100,
+		"value_max": 10000,
+		"value_mult": 15,
+		"d1": "Meteoric"
+	},
+	"pre_unerring": {
+		"name": "Unerring",
+		"kind": "prefix",
+		"power": "to_hit",
+		"min": 81,
+		"max": 100,
+		"level": 35,
+		"groups": [
+			"firearm",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": true,
+		"value_min": 10100,
+		"value_max": 14000,
+		"value_mult": 17,
+		"d1": "Weird"
+	},
+	"pre_foreseeing": {
+		"name": "Foreseeing",
+		"kind": "prefix",
+		"power": "to_hit",
+		"min": 101,
+		"max": 150,
+		"level": 60,
+		"groups": [
+			"firearm",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": true,
+		"value_min": 14100,
+		"value_max": 20000,
+		"value_mult": 20,
+		"d1": "Strange"
+	},
+	"pre_inert": {
+		"name": "Inert",
+		"kind": "prefix",
+		"power": "damage_percent",
+		"min": -100,
+		"max": -100,
+		"level": 5,
+		"groups": [
+			"firearm",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": false,
+		"value_min": 0,
+		"value_max": 0,
+		"value_mult": -8,
+		"d1": "Useless"
+	},
+	"pre_fractured": {
+		"name": "Fractured",
+		"kind": "prefix",
+		"power": "damage_percent",
+		"min": -75,
+		"max": -50,
+		"level": 3,
+		"groups": [
+			"firearm",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": false,
+		"value_min": 0,
+		"value_max": 0,
+		"value_mult": -4,
+		"d1": "Bent"
+	},
+	"pre_faulty": {
+		"name": "Faulty",
+		"kind": "prefix",
+		"power": "damage_percent",
+		"min": -45,
+		"max": -25,
+		"level": 1,
+		"groups": [
+			"firearm",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": false,
+		"value_min": 0,
+		"value_max": 0,
+		"value_mult": -3,
+		"d1": "Weak"
+	},
+	"pre_honed": {
+		"name": "Honed",
+		"kind": "prefix",
+		"power": "damage_percent",
+		"min": 20,
+		"max": 35,
+		"level": 4,
+		"groups": [
+			"firearm",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": true,
+		"value_min": 250,
+		"value_max": 450,
+		"value_mult": 3,
+		"d1": "Jagged"
+	},
+	"pre_serrated": {
+		"name": "Serrated",
+		"kind": "prefix",
+		"power": "damage_percent",
+		"min": 36,
+		"max": 50,
+		"level": 6,
+		"groups": [
+			"firearm",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": true,
+		"value_min": 500,
+		"value_max": 700,
+		"value_mult": 4,
+		"d1": "Deadly"
+	},
+	"pre_weighted": {
+		"name": "Weighted",
+		"kind": "prefix",
+		"power": "damage_percent",
+		"min": 51,
+		"max": 65,
+		"level": 9,
+		"groups": [
+			"firearm",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": true,
+		"value_min": 750,
+		"value_max": 950,
+		"value_mult": 5,
+		"d1": "Heavy"
+	},
+	"pre_overclocked": {
+		"name": "Overclocked",
+		"kind": "prefix",
+		"power": "damage_percent",
+		"min": 66,
+		"max": 80,
+		"level": 12,
+		"groups": [
+			"firearm",
+			"weapon"
+		],
+		"alignment": "evil",
+		"weight": 2,
+		"good": true,
+		"value_min": 1000,
+		"value_max": 1450,
+		"value_mult": 8,
+		"d1": "Vicious"
+	},
+	"pre_rending": {
+		"name": "Rending",
+		"kind": "prefix",
+		"power": "damage_percent",
+		"min": 81,
+		"max": 95,
+		"level": 16,
+		"groups": [
+			"firearm",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": true,
+		"value_min": 1500,
+		"value_max": 1950,
+		"value_mult": 10,
+		"d1": "Brutal"
+	},
+	"pre_lethal": {
+		"name": "Lethal",
+		"kind": "prefix",
+		"power": "damage_percent",
+		"min": 96,
+		"max": 110,
+		"level": 20,
+		"groups": [
+			"firearm",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": true,
+		"value_min": 2000,
+		"value_max": 2450,
+		"value_mult": 13,
+		"d1": "Massive"
+	},
+	"pre_annihilating": {
+		"name": "Annihilating",
+		"kind": "prefix",
+		"power": "damage_percent",
+		"min": 111,
+		"max": 125,
+		"level": 23,
+		"groups": [
+			"firearm",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": true,
+		"value_min": 2500,
+		"value_max": 3000,
+		"value_mult": 15,
+		"d1": "Savage"
+	},
+	"pre_obliterating": {
+		"name": "Obliterating",
+		"kind": "prefix",
+		"power": "damage_percent",
+		"min": 126,
+		"max": 150,
+		"level": 35,
+		"groups": [
+			"firearm",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": true,
+		"value_min": 10100,
+		"value_max": 15000,
+		"value_mult": 17,
+		"d1": "Ruthless"
+	},
+	"pre_cataclysmic": {
+		"name": "Cataclysmic",
+		"kind": "prefix",
+		"power": "damage_percent",
+		"min": 151,
+		"max": 175,
+		"level": 60,
+		"groups": [
+			"firearm",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": true,
+		"value_min": 15000,
+		"value_max": 20000,
+		"value_mult": 20,
+		"d1": "Merciless"
+	},
+	"pre_misfiring": {
+		"name": "Misfiring",
+		"kind": "prefix",
+		"power": "to_hit_damage",
+		"min": -75,
+		"max": -50,
+		"level": 5,
+		"groups": [
+			"firearm",
+			"psi_staff",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": false,
+		"value_min": 0,
+		"value_max": 0,
+		"value_mult": -7,
+		"d1": "Clumsy",
+		"to_hit_min": -10,
+		"to_hit_max": -6
+	},
+	"pre_jammed": {
+		"name": "Jammed",
+		"kind": "prefix",
+		"power": "to_hit_damage",
+		"min": -45,
+		"max": -25,
+		"level": 1,
+		"groups": [
+			"firearm",
+			"psi_staff",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": false,
+		"value_min": 0,
+		"value_max": 0,
+		"value_mult": -5,
+		"d1": "Dull",
+		"to_hit_min": -5,
+		"to_hit_max": -1
+	},
+	"pre_tempered": {
+		"name": "Tempered",
+		"kind": "prefix",
+		"power": "to_hit_damage",
+		"min": 20,
+		"max": 35,
+		"level": 1,
+		"groups": [
+			"firearm",
+			"psi_staff",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": false,
+		"value_min": 350,
+		"value_max": 950,
+		"value_mult": 5,
+		"d1": "Sharp",
+		"to_hit_min": 1,
+		"to_hit_max": 5
+	},
+	"pre_refined": {
+		"name": "Refined",
+		"kind": "prefix",
+		"power": "to_hit_damage",
+		"min": 36,
+		"max": 50,
+		"level": 6,
+		"groups": [
+			"firearm",
+			"psi_staff",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": true,
+		"value_min": 1100,
+		"value_max": 1700,
+		"value_mult": 7,
+		"d1": "Fine",
+		"to_hit_min": 6,
+		"to_hit_max": 10
+	},
+	"pre_troopers": {
+		"name": "Trooper's",
+		"kind": "prefix",
+		"power": "to_hit_damage",
+		"min": 51,
+		"max": 65,
+		"level": 10,
+		"groups": [
+			"firearm",
+			"psi_staff",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": true,
+		"value_min": 1850,
+		"value_max": 2450,
+		"value_mult": 13,
+		"d1": "Warrior's",
+		"to_hit_min": 11,
+		"to_hit_max": 15
+	},
+	"pre_sergeants": {
+		"name": "Sergeant's",
+		"kind": "prefix",
+		"power": "to_hit_damage",
+		"min": 66,
+		"max": 80,
+		"level": 15,
+		"groups": [
+			"psi_staff",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": true,
+		"value_min": 2600,
+		"value_max": 3950,
+		"value_mult": 17,
+		"d1": "Soldier's",
+		"to_hit_min": 16,
+		"to_hit_max": 20
+	},
+	"pre_lieutenants": {
+		"name": "Lieutenant's",
+		"kind": "prefix",
+		"power": "to_hit_damage",
+		"min": 81,
+		"max": 95,
+		"level": 19,
+		"groups": [
+			"psi_staff",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": true,
+		"value_min": 4100,
+		"value_max": 5950,
+		"value_mult": 21,
+		"d1": "Lord's",
+		"to_hit_min": 21,
+		"to_hit_max": 30
+	},
+	"pre_captains": {
+		"name": "Captain's",
+		"kind": "prefix",
+		"power": "to_hit_damage",
+		"min": 96,
+		"max": 110,
+		"level": 23,
+		"groups": [
+			"psi_staff",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": true,
+		"value_min": 6100,
+		"value_max": 8450,
+		"value_mult": 26,
+		"d1": "Knight's",
+		"to_hit_min": 31,
+		"to_hit_max": 40
+	},
+	"pre_commanders": {
+		"name": "Commander's",
+		"kind": "prefix",
+		"power": "to_hit_damage",
+		"min": 111,
+		"max": 125,
+		"level": 28,
+		"groups": [
+			"psi_staff",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": true,
+		"value_min": 8600,
+		"value_max": 13000,
+		"value_mult": 30,
+		"d1": "Master's",
+		"to_hit_min": 41,
+		"to_hit_max": 50
+	},
+	"pre_marshals": {
+		"name": "Marshal's",
+		"kind": "prefix",
+		"power": "to_hit_damage",
+		"min": 126,
+		"max": 150,
+		"level": 40,
+		"groups": [
+			"psi_staff",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": true,
+		"value_min": 15200,
+		"value_max": 24000,
+		"value_mult": 33,
+		"d1": "Champion's",
+		"to_hit_min": 51,
+		"to_hit_max": 75
+	},
+	"pre_admirals": {
+		"name": "Admiral's",
+		"kind": "prefix",
+		"power": "to_hit_damage",
+		"min": 151,
+		"max": 175,
+		"level": 28,
+		"groups": [
+			"psi_staff",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": true,
+		"value_min": 24100,
+		"value_max": 35000,
+		"value_mult": 38,
+		"d1": "King's",
+		"to_hit_min": 76,
+		"to_hit_max": 100
+	},
+	"pre_breached": {
+		"name": "Breached",
+		"kind": "prefix",
+		"power": "armor_percent",
+		"min": -100,
+		"max": -51,
+		"level": 3,
+		"groups": [
+			"armor",
+			"shield"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": false,
+		"value_min": 0,
+		"value_max": 0,
+		"value_mult": -3,
+		"d1": "Vulnerable"
+	},
+	"pre_corroded": {
+		"name": "Corroded",
+		"kind": "prefix",
+		"power": "armor_percent",
+		"min": -50,
+		"max": -25,
+		"level": 1,
+		"groups": [
+			"armor",
+			"shield"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": false,
+		"value_min": 0,
+		"value_max": 0,
+		"value_mult": -2,
+		"d1": "Rusted"
+	},
+	"pre_reinforced": {
+		"name": "Reinforced",
+		"kind": "prefix",
+		"power": "armor_percent",
+		"min": 20,
+		"max": 30,
+		"level": 1,
+		"groups": [
+			"armor",
+			"shield"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": true,
+		"value_min": 20,
+		"value_max": 100,
+		"value_mult": 2,
+		"d1": "Fine"
+	},
+	"pre_plated": {
+		"name": "Plated",
+		"kind": "prefix",
+		"power": "armor_percent",
+		"min": 31,
+		"max": 40,
+		"level": 3,
+		"groups": [
+			"armor",
+			"shield"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": true,
+		"value_min": 120,
+		"value_max": 200,
+		"value_mult": 3,
+		"d1": "Strong"
+	},
+	"pre_hardened": {
+		"name": "Hardened",
+		"kind": "prefix",
+		"power": "armor_percent",
+		"min": 41,
+		"max": 55,
+		"level": 6,
+		"groups": [
+			"armor",
+			"shield"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": true,
+		"value_min": 220,
+		"value_max": 300,
+		"value_mult": 5,
+		"d1": "Grand"
+	},
+	"pre_laminated": {
+		"name": "Laminated",
+		"kind": "prefix",
+		"power": "armor_percent",
+		"min": 56,
+		"max": 70,
+		"level": 10,
+		"groups": [
+			"armor",
+			"shield"
+		],
+		"alignment": "any",
+		"weight": 2,
+		"good": true,
+		"value_min": 320,
+		"value_max": 400,
+		"value_mult": 7,
+		"d1": "Valiant"
+	},
+	"pre_adamant": {
+		"name": "Adamant",
+		"kind": "prefix",
+		"power": "armor_percent",
+		"min": 71,
+		"max": 90,
+		"level": 14,
+		"groups": [
+			"armor",
+			"shield"
+		],
+		"alignment": "good",
+		"weight": 2,
+		"good": true,
+		"value_min": 420,
+		"value_max": 600,
+		"value_mult": 9,
+		"d1": "Glorious"
+	},
+	"pre_impervious": {
+		"name": "Impervious",
+		"kind": "prefix",
+		"power": "armor_percent",
+		"min": 91,
+		"max": 110,
+		"level": 19,
+		"groups": [
+			"armor",
+			"shield"
+		],
+		"alignment": "good",
+		"weight": 2,
+		"good": true,
+		"value_min": 620,
+		"value_max": 800,
+		"value_mult": 11,
+		"d1": "Blessed"
+	},
+	"pre_unyielding": {
+		"name": "Unyielding",
+		"kind": "prefix",
+		"power": "armor_percent",
+		"min": 111,
+		"max": 130,
+		"level": 24,
+		"groups": [
+			"armor",
+			"shield"
+		],
+		"alignment": "good",
+		"weight": 2,
+		"good": true,
+		"value_min": 820,
+		"value_max": 1200,
+		"value_mult": 13,
+		"d1": "Saintly"
+	},
+	"pre_inviolate": {
+		"name": "Inviolate",
+		"kind": "prefix",
+		"power": "armor_percent",
+		"min": 131,
+		"max": 150,
+		"level": 28,
+		"groups": [
+			"armor",
+			"shield"
+		],
+		"alignment": "good",
+		"weight": 2,
+		"good": true,
+		"value_min": 1220,
+		"value_max": 2000,
+		"value_mult": 15,
+		"d1": "Awesome"
+	},
+	"pre_monolithic": {
+		"name": "Monolithic",
+		"kind": "prefix",
+		"power": "armor_percent",
+		"min": 151,
+		"max": 170,
+		"level": 35,
+		"groups": [
+			"armor",
+			"shield"
+		],
+		"alignment": "good",
+		"weight": 2,
+		"good": true,
+		"value_min": 5200,
+		"value_max": 6000,
+		"value_mult": 17,
+		"d1": "Holy"
+	},
+	"pre_eternal": {
+		"name": "Eternal",
+		"kind": "prefix",
+		"power": "armor_percent",
+		"min": 171,
+		"max": 200,
+		"level": 60,
+		"groups": [
+			"armor",
+			"shield"
+		],
+		"alignment": "good",
+		"weight": 2,
+		"good": true,
+		"value_min": 6200,
+		"value_max": 7000,
+		"value_mult": 20,
+		"d1": "Godly"
+	},
+	"pre_insulated": {
+		"name": "Insulated",
+		"kind": "prefix",
+		"power": "resist_thermal",
+		"min": 10,
+		"max": 20,
+		"level": 4,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"psi_staff",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 500,
+		"value_max": 1500,
+		"value_mult": 2,
+		"d1": "Red"
+	},
+	"pre_heat_sinked": {
+		"name": "Heat-sinked",
+		"kind": "prefix",
+		"power": "resist_thermal",
+		"min": 21,
+		"max": 30,
+		"level": 10,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"psi_staff",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 2100,
+		"value_max": 3000,
+		"value_mult": 2,
+		"d1": "Crimson"
+	},
+	"pre_ceramic": {
+		"name": "Ceramic",
+		"kind": "prefix",
+		"power": "resist_thermal",
+		"min": 31,
+		"max": 40,
+		"level": 16,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"psi_staff",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 3100,
+		"value_max": 4000,
+		"value_mult": 2,
+		"d1": "Crimson"
+	},
+	"pre_refractory": {
+		"name": "Refractory",
+		"kind": "prefix",
+		"power": "resist_thermal",
+		"min": 41,
+		"max": 50,
+		"level": 20,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"psi_staff",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 8200,
+		"value_max": 12000,
+		"value_mult": 3,
+		"d1": "Garnet"
+	},
+	"pre_ablative": {
+		"name": "Ablative",
+		"kind": "prefix",
+		"power": "resist_thermal",
+		"min": 51,
+		"max": 60,
+		"level": 26,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"psi_staff",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 17100,
+		"value_max": 20000,
+		"value_mult": 5,
+		"d1": "Ruby"
+	},
+	"pre_grounded": {
+		"name": "Grounded",
+		"kind": "prefix",
+		"power": "resist_arc",
+		"min": 10,
+		"max": 20,
+		"level": 4,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"psi_staff",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 500,
+		"value_max": 1500,
+		"value_mult": 2,
+		"d1": "Blue"
+	},
+	"pre_shunted": {
+		"name": "Shunted",
+		"kind": "prefix",
+		"power": "resist_arc",
+		"min": 21,
+		"max": 30,
+		"level": 10,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"psi_staff",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 2100,
+		"value_max": 3000,
+		"value_mult": 2,
+		"d1": "Azure"
+	},
+	"pre_dielectric": {
+		"name": "Dielectric",
+		"kind": "prefix",
+		"power": "resist_arc",
+		"min": 31,
+		"max": 40,
+		"level": 16,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"psi_staff",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 3100,
+		"value_max": 4000,
+		"value_mult": 2,
+		"d1": "Lapis"
+	},
+	"pre_faraday": {
+		"name": "Faraday",
+		"kind": "prefix",
+		"power": "resist_arc",
+		"min": 41,
+		"max": 50,
+		"level": 20,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"psi_staff",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 8200,
+		"value_max": 12000,
+		"value_mult": 3,
+		"d1": "Cobalt"
+	},
+	"pre_null_field": {
+		"name": "Null-field",
+		"kind": "prefix",
+		"power": "resist_arc",
+		"min": 51,
+		"max": 60,
+		"level": 26,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"psi_staff",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 17100,
+		"value_max": 20000,
+		"value_mult": 5,
+		"d1": "Sapphire"
+	},
+	"pre_warded": {
+		"name": "Warded",
+		"kind": "prefix",
+		"power": "resist_void",
+		"min": 10,
+		"max": 20,
+		"level": 4,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"psi_staff",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 500,
+		"value_max": 1500,
+		"value_mult": 2,
+		"d1": "White"
+	},
+	"pre_sealed": {
+		"name": "Sealed",
+		"kind": "prefix",
+		"power": "resist_void",
+		"min": 21,
+		"max": 30,
+		"level": 10,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"psi_staff",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 2100,
+		"value_max": 3000,
+		"value_mult": 2,
+		"d1": "Pearl"
+	},
+	"pre_hermetic": {
+		"name": "Hermetic",
+		"kind": "prefix",
+		"power": "resist_void",
+		"min": 31,
+		"max": 40,
+		"level": 16,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"psi_staff",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 3100,
+		"value_max": 4000,
+		"value_mult": 2,
+		"d1": "Ivory"
+	},
+	"pre_anchored": {
+		"name": "Anchored",
+		"kind": "prefix",
+		"power": "resist_void",
+		"min": 41,
+		"max": 50,
+		"level": 20,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"psi_staff",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 8200,
+		"value_max": 12000,
+		"value_mult": 3,
+		"d1": "Crystal"
+	},
+	"pre_abjured": {
+		"name": "Abjured",
+		"kind": "prefix",
+		"power": "resist_void",
+		"min": 51,
+		"max": 60,
+		"level": 26,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"psi_staff",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 17100,
+		"value_max": 20000,
+		"value_mult": 5,
+		"d1": "Diamond"
+	},
+	"pre_shielded": {
+		"name": "Shielded",
+		"kind": "prefix",
+		"power": "resist_all",
+		"min": 10,
+		"max": 15,
+		"level": 8,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"psi_staff",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 2000,
+		"value_max": 5000,
+		"value_mult": 3,
+		"d1": "Topaz"
+	},
+	"pre_prismatic": {
+		"name": "Prismatic",
+		"kind": "prefix",
+		"power": "resist_all",
+		"min": 16,
+		"max": 20,
+		"level": 12,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"psi_staff",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 7400,
+		"value_max": 10000,
+		"value_mult": 3,
+		"d1": "Amber"
+	},
+	"pre_spectral": {
+		"name": "Spectral",
+		"kind": "prefix",
+		"power": "resist_all",
+		"min": 21,
+		"max": 30,
+		"level": 18,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"psi_staff",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 11000,
+		"value_max": 15000,
+		"value_mult": 3,
+		"d1": "Jade"
+	},
+	"pre_hardlight": {
+		"name": "Hardlight",
+		"kind": "prefix",
+		"power": "resist_all",
+		"min": 31,
+		"max": 40,
+		"level": 24,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"psi_staff",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 24000,
+		"value_max": 40000,
+		"value_mult": 4,
+		"d1": "Obsidian"
+	},
+	"pre_absolute": {
+		"name": "Absolute",
+		"kind": "prefix",
+		"power": "resist_all",
+		"min": 41,
+		"max": 50,
+		"level": 31,
+		"groups": [
+			"firearm",
+			"psi_staff",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 61000,
+		"value_max": 75000,
+		"value_mult": 7,
+		"d1": "Emerald"
+	},
+	"pre_draining": {
+		"name": "Draining",
+		"kind": "prefix",
+		"power": "mana",
+		"min": -25,
+		"max": -11,
+		"level": 4,
+		"groups": [
+			"jewelry",
+			"psi_staff"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": false,
+		"value_min": 100,
+		"value_max": 1000,
+		"value_mult": -2,
+		"d1": "Hyena's"
+	},
+	"pre_leaking": {
+		"name": "Leaking",
+		"kind": "prefix",
+		"power": "mana",
+		"min": -10,
+		"max": -1,
+		"level": 1,
+		"groups": [
+			"jewelry",
+			"psi_staff"
+		],
+		"alignment": "evil",
+		"weight": 1,
+		"good": false,
+		"value_min": 0,
+		"value_max": 0,
+		"value_mult": -2,
+		"d1": "Frog's"
+	},
+	"pre_focused": {
+		"name": "Focused",
+		"kind": "prefix",
+		"power": "mana",
+		"min": 10,
+		"max": 15,
+		"level": 1,
+		"groups": [
+			"jewelry",
+			"psi_staff"
+		],
+		"alignment": "evil",
+		"weight": 1,
+		"good": true,
+		"value_min": 500,
+		"value_max": 1000,
+		"value_mult": 2,
+		"d1": "Spider's"
+	},
+	"pre_attuned": {
+		"name": "Attuned",
+		"kind": "prefix",
+		"power": "mana",
+		"min": 15,
+		"max": 20,
+		"level": 5,
+		"groups": [
+			"jewelry",
+			"psi_staff"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 1100,
+		"value_max": 2000,
+		"value_mult": 3,
+		"d1": "Raven's"
+	},
+	"pre_resonant": {
+		"name": "Resonant",
+		"kind": "prefix",
+		"power": "mana",
+		"min": 21,
+		"max": 30,
+		"level": 9,
+		"groups": [
+			"jewelry",
+			"psi_staff"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 2100,
+		"value_max": 4000,
+		"value_mult": 5,
+		"d1": "Snake's"
+	},
+	"pre_harmonic": {
+		"name": "Harmonic",
+		"kind": "prefix",
+		"power": "mana",
+		"min": 30,
+		"max": 40,
+		"level": 15,
+		"groups": [
+			"jewelry",
+			"psi_staff"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 4100,
+		"value_max": 6000,
+		"value_mult": 7,
+		"d1": "Serpent's"
+	},
+	"pre_psychic": {
+		"name": "Psychic",
+		"kind": "prefix",
+		"power": "mana",
+		"min": 41,
+		"max": 50,
+		"level": 21,
+		"groups": [
+			"jewelry",
+			"psi_staff"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 6100,
+		"value_max": 10000,
+		"value_mult": 9,
+		"d1": "Drake's"
+	},
+	"pre_lucid": {
+		"name": "Lucid",
+		"kind": "prefix",
+		"power": "mana",
+		"min": 51,
+		"max": 60,
+		"level": 27,
+		"groups": [
+			"jewelry",
+			"psi_staff"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 10100,
+		"value_max": 15000,
+		"value_mult": 11,
+		"d1": "Dragon's"
+	},
+	"pre_transcendent": {
+		"name": "Transcendent",
+		"kind": "prefix",
+		"power": "mana",
+		"min": 61,
+		"max": 80,
+		"level": 35,
+		"groups": [
+			"psi_staff"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 15100,
+		"value_max": 19000,
+		"value_mult": 12,
+		"d1": "Wyrm's"
+	},
+	"pre_boundless": {
+		"name": "Boundless",
+		"kind": "prefix",
+		"power": "mana",
+		"min": 81,
+		"max": 100,
+		"level": 60,
+		"groups": [
+			"psi_staff"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 19100,
+		"value_max": 30000,
+		"value_mult": 13,
+		"d1": "Hydra's"
+	},
+	"pre_psionic": {
+		"name": "Psionic",
+		"kind": "prefix",
+		"power": "pattern_levels",
+		"min": 1,
+		"max": 1,
+		"level": 15,
+		"groups": [
+			"psi_staff"
+		],
+		"alignment": "good",
+		"weight": 1,
+		"good": true,
+		"value_min": 25000,
+		"value_max": 25000,
+		"value_mult": 2,
+		"d1": "Angel's"
+	},
+	"pre_ascendant": {
+		"name": "Ascendant",
+		"kind": "prefix",
+		"power": "pattern_levels",
+		"min": 2,
+		"max": 2,
+		"level": 25,
+		"groups": [
+			"psi_staff"
+		],
+		"alignment": "good",
+		"weight": 1,
+		"good": true,
+		"value_min": 50000,
+		"value_max": 50000,
+		"value_mult": 3,
+		"d1": "Arch-Angel's"
+	},
+	"pre_capacitive": {
+		"name": "Capacitive",
+		"kind": "prefix",
+		"power": "charges_multiplier",
+		"min": 2,
+		"max": 2,
+		"level": 4,
+		"groups": [
+			"psi_staff"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 2000,
+		"value_max": 2000,
+		"value_mult": 2,
+		"d1": "Plentiful"
+	},
+	"pre_overcharged": {
+		"name": "Overcharged",
+		"kind": "prefix",
+		"power": "charges_multiplier",
+		"min": 3,
+		"max": 3,
+		"level": 9,
+		"groups": [
+			"psi_staff"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 3000,
+		"value_max": 3000,
+		"value_mult": 3,
+		"d1": "Bountiful"
+	},
+	"pre_searing": {
+		"name": "Searing",
+		"kind": "prefix",
+		"power": "thermal_damage",
+		"min": 1,
+		"max": 10,
+		"level": 7,
+		"groups": [
+			"psi_staff",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 5000,
+		"value_max": 5000,
+		"value_mult": 2,
+		"d1": "Flaming"
+	},
+	"pre_arcing": {
+		"name": "Arcing",
+		"kind": "prefix",
+		"power": "arc_damage",
+		"min": 2,
+		"max": 20,
+		"level": 18,
+		"groups": [
+			"psi_staff",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 10000,
+		"value_max": 10000,
+		"value_mult": 2,
+		"d1": "Lightning"
+	},
+	"suf_mass": {
+		"name": "Mass",
+		"kind": "suffix",
+		"power": "damage_flat",
+		"min": 1,
+		"max": 2,
+		"level": 2,
+		"groups": [
+			"firearm",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 100,
+		"value_max": 200,
+		"value_mult": 2,
+		"d1": "quality"
+	},
+	"suf_momentum": {
+		"name": "Momentum",
+		"kind": "suffix",
+		"power": "damage_flat",
+		"min": 3,
+		"max": 5,
+		"level": 7,
+		"groups": [
+			"firearm",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 1300,
+		"value_max": 1500,
+		"value_mult": 3,
+		"d1": "maiming"
+	},
+	"suf_ruin": {
+		"name": "Ruin",
+		"kind": "suffix",
+		"power": "damage_flat",
+		"min": 6,
+		"max": 8,
+		"level": 15,
+		"groups": [
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 2600,
+		"value_max": 3000,
+		"value_mult": 5,
+		"d1": "slaying"
+	},
+	"suf_gore": {
+		"name": "Gore",
+		"kind": "suffix",
+		"power": "damage_flat",
+		"min": 9,
+		"max": 12,
+		"level": 25,
+		"groups": [
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 4100,
+		"value_max": 5000,
+		"value_mult": 8,
+		"d1": "gore"
+	},
+	"suf_carnage": {
+		"name": "Carnage",
+		"kind": "suffix",
+		"power": "damage_flat",
+		"min": 13,
+		"max": 16,
+		"level": 35,
+		"groups": [
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 5100,
+		"value_max": 10000,
+		"value_mult": 10,
+		"d1": "carnage"
+	},
+	"suf_extinction": {
+		"name": "Extinction",
+		"kind": "suffix",
+		"power": "damage_flat",
+		"min": 17,
+		"max": 20,
+		"level": 60,
+		"groups": [
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 10100,
+		"value_max": 15000,
+		"value_mult": 13,
+		"d1": "slaughter"
+	},
+	"suf_agony": {
+		"name": "Agony",
+		"kind": "suffix",
+		"power": "damage_taken",
+		"min": 2,
+		"max": 4,
+		"level": 4,
+		"groups": [
+			"armor",
+			"jewelry",
+			"shield"
+		],
+		"alignment": "evil",
+		"weight": 1,
+		"good": false,
+		"value_min": 0,
+		"value_max": 0,
+		"value_mult": -4,
+		"d1": "pain"
+	},
+	"suf_exposure": {
+		"name": "Exposure",
+		"kind": "suffix",
+		"power": "damage_taken",
+		"min": 1,
+		"max": 1,
+		"level": 2,
+		"groups": [
+			"armor",
+			"jewelry",
+			"shield"
+		],
+		"alignment": "evil",
+		"weight": 1,
+		"good": false,
+		"value_min": 0,
+		"value_max": 0,
+		"value_mult": -2,
+		"d1": "tears"
+	},
+	"suf_padding": {
+		"name": "Padding",
+		"kind": "suffix",
+		"power": "damage_taken",
+		"min": -1,
+		"max": -1,
+		"level": 2,
+		"groups": [
+			"armor",
+			"jewelry",
+			"shield"
+		],
+		"alignment": "good",
+		"weight": 1,
+		"good": true,
+		"value_min": 200,
+		"value_max": 200,
+		"value_mult": 2,
+		"d1": "health"
+	},
+	"suf_dampening": {
+		"name": "Dampening",
+		"kind": "suffix",
+		"power": "damage_taken",
+		"min": -2,
+		"max": -2,
+		"level": 6,
+		"groups": [
+			"armor",
+			"shield"
+		],
+		"alignment": "good",
+		"weight": 1,
+		"good": true,
+		"value_min": 400,
+		"value_max": 800,
+		"value_mult": 4,
+		"d1": "protection"
+	},
+	"suf_absorption": {
+		"name": "Absorption",
+		"kind": "suffix",
+		"power": "damage_taken",
+		"min": -3,
+		"max": -3,
+		"level": 12,
+		"groups": [
+			"armor",
+			"shield"
+		],
+		"alignment": "good",
+		"weight": 1,
+		"good": true,
+		"value_min": 1001,
+		"value_max": 2500,
+		"value_mult": 10,
+		"d1": "absorption"
+	},
+	"suf_deflection": {
+		"name": "Deflection",
+		"kind": "suffix",
+		"power": "damage_taken",
+		"min": -4,
+		"max": -4,
+		"level": 20,
+		"groups": [
+			"armor"
+		],
+		"alignment": "good",
+		"weight": 1,
+		"good": true,
+		"value_min": 2500,
+		"value_max": 6500,
+		"value_mult": 15,
+		"d1": "deflection"
+	},
+	"suf_diffusion": {
+		"name": "Diffusion",
+		"kind": "suffix",
+		"power": "damage_taken",
+		"min": -6,
+		"max": -5,
+		"level": 50,
+		"groups": [
+			"armor"
+		],
+		"alignment": "good",
+		"weight": 1,
+		"good": true,
+		"value_min": 7500,
+		"value_max": 10000,
+		"value_mult": 20,
+		"d1": "osmosis"
+	},
+	"suf_frailty": {
+		"name": "Frailty",
+		"kind": "suffix",
+		"power": "strength",
+		"min": -10,
+		"max": -6,
+		"level": 3,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"shield",
+			"weapon"
+		],
+		"alignment": "evil",
+		"weight": 1,
+		"good": false,
+		"value_min": 0,
+		"value_max": 0,
+		"value_mult": -3,
+		"d1": "frailty"
+	},
+	"suf_weakness": {
+		"name": "Weakness",
+		"kind": "suffix",
+		"power": "strength",
+		"min": -5,
+		"max": -1,
+		"level": 1,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"shield",
+			"weapon"
+		],
+		"alignment": "evil",
+		"weight": 1,
+		"good": false,
+		"value_min": 0,
+		"value_max": 0,
+		"value_mult": -2,
+		"d1": "weakness"
+	},
+	"suf_brawn": {
+		"name": "Brawn",
+		"kind": "suffix",
+		"power": "strength",
+		"min": 1,
+		"max": 5,
+		"level": 1,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 200,
+		"value_max": 1000,
+		"value_mult": 2,
+		"d1": "strength"
+	},
+	"suf_might": {
+		"name": "Might",
+		"kind": "suffix",
+		"power": "strength",
+		"min": 6,
+		"max": 10,
+		"level": 5,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 1200,
+		"value_max": 2000,
+		"value_mult": 3,
+		"d1": "might"
+	},
+	"suf_hydraulics": {
+		"name": "Hydraulics",
+		"kind": "suffix",
+		"power": "strength",
+		"min": 11,
+		"max": 15,
+		"level": 11,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 2200,
+		"value_max": 3000,
+		"value_mult": 4,
+		"d1": "power"
+	},
+	"suf_the_exosuit": {
+		"name": "the Exosuit",
+		"kind": "suffix",
+		"power": "strength",
+		"min": 16,
+		"max": 20,
+		"level": 17,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 3200,
+		"value_max": 5000,
+		"value_mult": 7,
+		"d1": "giants"
+	},
+	"suf_the_titan": {
+		"name": "the Titan",
+		"kind": "suffix",
+		"power": "strength",
+		"min": 21,
+		"max": 30,
+		"level": 23,
+		"groups": [
+			"jewelry",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 5200,
+		"value_max": 10000,
+		"value_mult": 10,
+		"d1": "titans"
+	},
+	"suf_paralysis": {
+		"name": "Paralysis",
+		"kind": "suffix",
+		"power": "dexterity",
+		"min": -10,
+		"max": -6,
+		"level": 3,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"shield",
+			"weapon"
+		],
+		"alignment": "evil",
+		"weight": 1,
+		"good": false,
+		"value_min": 0,
+		"value_max": 0,
+		"value_mult": -3,
+		"d1": "paralysis"
+	},
+	"suf_tremors": {
+		"name": "Tremors",
+		"kind": "suffix",
+		"power": "dexterity",
+		"min": -5,
+		"max": -1,
+		"level": 1,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"shield",
+			"weapon"
+		],
+		"alignment": "evil",
+		"weight": 1,
+		"good": false,
+		"value_min": 0,
+		"value_max": 0,
+		"value_mult": -2,
+		"d1": "atrophy"
+	},
+	"suf_reflex": {
+		"name": "Reflex",
+		"kind": "suffix",
+		"power": "dexterity",
+		"min": 1,
+		"max": 5,
+		"level": 1,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 200,
+		"value_max": 1000,
+		"value_mult": 2,
+		"d1": "dexterity"
+	},
+	"suf_agility": {
+		"name": "Agility",
+		"kind": "suffix",
+		"power": "dexterity",
+		"min": 6,
+		"max": 10,
+		"level": 5,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 1200,
+		"value_max": 2000,
+		"value_mult": 3,
+		"d1": "skill"
+	},
+	"suf_accuracy": {
+		"name": "Accuracy",
+		"kind": "suffix",
+		"power": "dexterity",
+		"min": 11,
+		"max": 15,
+		"level": 11,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 2200,
+		"value_max": 3000,
+		"value_mult": 4,
+		"d1": "accuracy"
+	},
+	"suf_precision": {
+		"name": "Precision",
+		"kind": "suffix",
+		"power": "dexterity",
+		"min": 16,
+		"max": 20,
+		"level": 17,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 3200,
+		"value_max": 5000,
+		"value_mult": 7,
+		"d1": "precision"
+	},
+	"suf_precognition": {
+		"name": "Precognition",
+		"kind": "suffix",
+		"power": "dexterity",
+		"min": 21,
+		"max": 30,
+		"level": 23,
+		"groups": [
+			"firearm",
+			"jewelry"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 5200,
+		"value_max": 10000,
+		"value_mult": 10,
+		"d1": "perfection"
+	},
+	"suf_delirium": {
+		"name": "Delirium",
+		"kind": "suffix",
+		"power": "magic",
+		"min": -10,
+		"max": -6,
+		"level": 3,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"psi_staff",
+			"shield",
+			"weapon"
+		],
+		"alignment": "evil",
+		"weight": 1,
+		"good": false,
+		"value_min": 0,
+		"value_max": 0,
+		"value_mult": -3,
+		"d1": "the fool"
+	},
+	"suf_confusion": {
+		"name": "Confusion",
+		"kind": "suffix",
+		"power": "magic",
+		"min": -5,
+		"max": -1,
+		"level": 1,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"psi_staff",
+			"shield",
+			"weapon"
+		],
+		"alignment": "evil",
+		"weight": 1,
+		"good": false,
+		"value_min": 0,
+		"value_max": 0,
+		"value_mult": -2,
+		"d1": "dyslexia"
+	},
+	"suf_insight": {
+		"name": "Insight",
+		"kind": "suffix",
+		"power": "magic",
+		"min": 1,
+		"max": 5,
+		"level": 1,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"psi_staff",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 200,
+		"value_max": 1000,
+		"value_mult": 2,
+		"d1": "magic"
+	},
+	"suf_the_mind": {
+		"name": "the Mind",
+		"kind": "suffix",
+		"power": "magic",
+		"min": 6,
+		"max": 10,
+		"level": 5,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"psi_staff",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 1200,
+		"value_max": 2000,
+		"value_mult": 3,
+		"d1": "the mind"
+	},
+	"suf_clarity": {
+		"name": "Clarity",
+		"kind": "suffix",
+		"power": "magic",
+		"min": 11,
+		"max": 15,
+		"level": 11,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"psi_staff",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 2200,
+		"value_max": 3000,
+		"value_mult": 4,
+		"d1": "brilliance"
+	},
+	"suf_revelation": {
+		"name": "Revelation",
+		"kind": "suffix",
+		"power": "magic",
+		"min": 16,
+		"max": 20,
+		"level": 17,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"psi_staff",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 3200,
+		"value_max": 5000,
+		"value_mult": 7,
+		"d1": "sorcery"
+	},
+	"suf_the_oracle": {
+		"name": "the Oracle",
+		"kind": "suffix",
+		"power": "magic",
+		"min": 21,
+		"max": 30,
+		"level": 23,
+		"groups": [
+			"jewelry",
+			"psi_staff"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 5200,
+		"value_max": 10000,
+		"value_mult": 10,
+		"d1": "wizardry"
+	},
+	"suf_contagion": {
+		"name": "Contagion",
+		"kind": "suffix",
+		"power": "vitality",
+		"min": -10,
+		"max": -6,
+		"level": 3,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"shield",
+			"weapon"
+		],
+		"alignment": "evil",
+		"weight": 1,
+		"good": false,
+		"value_min": 0,
+		"value_max": 0,
+		"value_mult": -3,
+		"d1": "illness"
+	},
+	"suf_sickness": {
+		"name": "Sickness",
+		"kind": "suffix",
+		"power": "vitality",
+		"min": -5,
+		"max": -1,
+		"level": 1,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"shield",
+			"weapon"
+		],
+		"alignment": "evil",
+		"weight": 1,
+		"good": false,
+		"value_min": 0,
+		"value_max": 0,
+		"value_mult": -2,
+		"d1": "disease"
+	},
+	"suf_endurance": {
+		"name": "Endurance",
+		"kind": "suffix",
+		"power": "vitality",
+		"min": 1,
+		"max": 5,
+		"level": 1,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"shield",
+			"weapon"
+		],
+		"alignment": "good",
+		"weight": 1,
+		"good": true,
+		"value_min": 200,
+		"value_max": 1000,
+		"value_mult": 2,
+		"d1": "vitality"
+	},
+	"suf_resilience": {
+		"name": "Resilience",
+		"kind": "suffix",
+		"power": "vitality",
+		"min": 6,
+		"max": 10,
+		"level": 5,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"shield",
+			"weapon"
+		],
+		"alignment": "good",
+		"weight": 1,
+		"good": true,
+		"value_min": 1200,
+		"value_max": 2000,
+		"value_mult": 3,
+		"d1": "zest"
+	},
+	"suf_vigor": {
+		"name": "Vigor",
+		"kind": "suffix",
+		"power": "vitality",
+		"min": 11,
+		"max": 15,
+		"level": 11,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"shield",
+			"weapon"
+		],
+		"alignment": "good",
+		"weight": 1,
+		"good": true,
+		"value_min": 2200,
+		"value_max": 3000,
+		"value_mult": 4,
+		"d1": "vim"
+	},
+	"suf_regeneration": {
+		"name": "Regeneration",
+		"kind": "suffix",
+		"power": "vitality",
+		"min": 16,
+		"max": 20,
+		"level": 17,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"weapon"
+		],
+		"alignment": "good",
+		"weight": 1,
+		"good": true,
+		"value_min": 3200,
+		"value_max": 5000,
+		"value_mult": 7,
+		"d1": "vigor"
+	},
+	"suf_the_undying": {
+		"name": "the Undying",
+		"kind": "suffix",
+		"power": "vitality",
+		"min": 21,
+		"max": 30,
+		"level": 23,
+		"groups": [
+			"jewelry"
+		],
+		"alignment": "good",
+		"weight": 1,
+		"good": true,
+		"value_min": 5200,
+		"value_max": 10000,
+		"value_mult": 10,
+		"d1": "life"
+	},
+	"suf_entropy": {
+		"name": "Entropy",
+		"kind": "suffix",
+		"power": "all_stats",
+		"min": -10,
+		"max": -6,
+		"level": 12,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"shield",
+			"weapon"
+		],
+		"alignment": "evil",
+		"weight": 1,
+		"good": false,
+		"value_min": 0,
+		"value_max": 0,
+		"value_mult": -10,
+		"d1": "trouble"
+	},
+	"suf_the_abyss": {
+		"name": "the Abyss",
+		"kind": "suffix",
+		"power": "all_stats",
+		"min": -5,
+		"max": -1,
+		"level": 5,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"shield",
+			"weapon"
+		],
+		"alignment": "evil",
+		"weight": 1,
+		"good": false,
+		"value_min": 0,
+		"value_max": 0,
+		"value_mult": -5,
+		"d1": "the pit"
+	},
+	"suf_the_signal": {
+		"name": "the Signal",
+		"kind": "suffix",
+		"power": "all_stats",
+		"min": 1,
+		"max": 3,
+		"level": 5,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 800,
+		"value_max": 4000,
+		"value_mult": 5,
+		"d1": "the sky"
+	},
+	"suf_the_beacon": {
+		"name": "the Beacon",
+		"kind": "suffix",
+		"power": "all_stats",
+		"min": 4,
+		"max": 7,
+		"level": 11,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 4800,
+		"value_max": 8000,
+		"value_mult": 10,
+		"d1": "the moon"
+	},
+	"suf_the_pulsar": {
+		"name": "the Pulsar",
+		"kind": "suffix",
+		"power": "all_stats",
+		"min": 8,
+		"max": 11,
+		"level": 17,
+		"groups": [
+			"armor",
+			"firearm",
+			"jewelry",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 8800,
+		"value_max": 12000,
+		"value_mult": 15,
+		"d1": "the stars"
+	},
+	"suf_the_quasar": {
+		"name": "the Quasar",
+		"kind": "suffix",
+		"power": "all_stats",
+		"min": 12,
+		"max": 15,
+		"level": 25,
+		"groups": [
+			"firearm",
+			"jewelry",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 12800,
+		"value_max": 20000,
+		"value_mult": 20,
+		"d1": "the heavens"
+	},
+	"suf_the_singularity": {
+		"name": "the Singularity",
+		"kind": "suffix",
+		"power": "all_stats",
+		"min": 16,
+		"max": 20,
+		"level": 30,
+		"groups": [
+			"jewelry"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 20800,
+		"value_max": 40000,
+		"value_mult": 30,
+		"d1": "the zodiac"
+	},
+	"suf_withering": {
+		"name": "Withering",
+		"kind": "suffix",
+		"power": "life",
+		"min": -25,
+		"max": -11,
+		"level": 4,
+		"groups": [
+			"armor",
+			"jewelry",
+			"shield"
+		],
+		"alignment": "evil",
+		"weight": 1,
+		"good": false,
+		"value_min": 0,
+		"value_max": 0,
+		"value_mult": -4,
+		"d1": "the vulture"
+	},
+	"suf_wasting": {
+		"name": "Wasting",
+		"kind": "suffix",
+		"power": "life",
+		"min": -10,
+		"max": -1,
+		"level": 1,
+		"groups": [
+			"armor",
+			"jewelry",
+			"shield"
+		],
+		"alignment": "evil",
+		"weight": 1,
+		"good": false,
+		"value_min": 0,
+		"value_max": 0,
+		"value_mult": -2,
+		"d1": "the jackal"
+	},
+	"suf_biogel": {
+		"name": "Biogel",
+		"kind": "suffix",
+		"power": "life",
+		"min": 10,
+		"max": 15,
+		"level": 1,
+		"groups": [
+			"armor",
+			"jewelry",
+			"shield"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 100,
+		"value_max": 1000,
+		"value_mult": 2,
+		"d1": "the fox"
+	},
+	"suf_stimulants": {
+		"name": "Stimulants",
+		"kind": "suffix",
+		"power": "life",
+		"min": 16,
+		"max": 20,
+		"level": 5,
+		"groups": [
+			"armor",
+			"jewelry",
+			"shield"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 1100,
+		"value_max": 2000,
+		"value_mult": 3,
+		"d1": "the jaguar"
+	},
+	"suf_adrenaline": {
+		"name": "Adrenaline",
+		"kind": "suffix",
+		"power": "life",
+		"min": 21,
+		"max": 30,
+		"level": 9,
+		"groups": [
+			"armor",
+			"jewelry",
+			"shield"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 2100,
+		"value_max": 4000,
+		"value_mult": 5,
+		"d1": "the eagle"
+	},
+	"suf_grafting": {
+		"name": "Grafting",
+		"kind": "suffix",
+		"power": "life",
+		"min": 30,
+		"max": 40,
+		"level": 15,
+		"groups": [
+			"armor",
+			"jewelry",
+			"shield"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 4100,
+		"value_max": 6000,
+		"value_mult": 7,
+		"d1": "the wolf"
+	},
+	"suf_regrowth": {
+		"name": "Regrowth",
+		"kind": "suffix",
+		"power": "life",
+		"min": 41,
+		"max": 50,
+		"level": 21,
+		"groups": [
+			"armor",
+			"jewelry",
+			"shield"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 6100,
+		"value_max": 10000,
+		"value_mult": 9,
+		"d1": "the tiger"
+	},
+	"suf_symbiosis": {
+		"name": "Symbiosis",
+		"kind": "suffix",
+		"power": "life",
+		"min": 51,
+		"max": 60,
+		"level": 27,
+		"groups": [
+			"armor",
+			"jewelry"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 10100,
+		"value_max": 15000,
+		"value_mult": 11,
+		"d1": "the lion"
+	},
+	"suf_the_hive": {
+		"name": "the Hive",
+		"kind": "suffix",
+		"power": "life",
+		"min": 61,
+		"max": 80,
+		"level": 35,
+		"groups": [
+			"armor"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 15100,
+		"value_max": 19000,
+		"value_mult": 12,
+		"d1": "the mammoth"
+	},
+	"suf_the_leviathan": {
+		"name": "the Leviathan",
+		"kind": "suffix",
+		"power": "life",
+		"min": 81,
+		"max": 100,
+		"level": 60,
+		"groups": [
+			"armor"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 19100,
+		"value_max": 30000,
+		"value_mult": 13,
+		"d1": "the whale"
+	},
+	"suf_fragility": {
+		"name": "Fragility",
+		"kind": "suffix",
+		"power": "durability_percent",
+		"min": -100,
+		"max": -100,
+		"level": 3,
+		"groups": [
+			"armor",
+			"shield",
+			"weapon"
+		],
+		"alignment": "evil",
+		"weight": 1,
+		"good": false,
+		"value_min": 0,
+		"value_max": 0,
+		"value_mult": -4,
+		"d1": "fragility"
+	},
+	"suf_decay": {
+		"name": "Decay",
+		"kind": "suffix",
+		"power": "durability_percent",
+		"min": -75,
+		"max": -26,
+		"level": 1,
+		"groups": [
+			"armor",
+			"shield",
+			"weapon"
+		],
+		"alignment": "evil",
+		"weight": 1,
+		"good": false,
+		"value_min": 0,
+		"value_max": 0,
+		"value_mult": -2,
+		"d1": "brittleness"
+	},
+	"suf_maintenance": {
+		"name": "Maintenance",
+		"kind": "suffix",
+		"power": "durability_percent",
+		"min": 26,
+		"max": 75,
+		"level": 1,
+		"groups": [
+			"armor",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 100,
+		"value_max": 100,
+		"value_mult": 2,
+		"d1": "sturdiness"
+	},
+	"suf_engineering": {
+		"name": "Engineering",
+		"kind": "suffix",
+		"power": "durability_percent",
+		"min": 51,
+		"max": 100,
+		"level": 6,
+		"groups": [
+			"armor",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 200,
+		"value_max": 200,
+		"value_mult": 2,
+		"d1": "craftsmanship"
+	},
+	"suf_redundancy": {
+		"name": "Redundancy",
+		"kind": "suffix",
+		"power": "durability_percent",
+		"min": 101,
+		"max": 200,
+		"level": 12,
+		"groups": [
+			"armor",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 300,
+		"value_max": 300,
+		"value_mult": 2,
+		"d1": "structure"
+	},
+	"suf_permanence": {
+		"name": "Permanence",
+		"kind": "suffix",
+		"power": "indestructible",
+		"min": 0,
+		"max": 0,
+		"level": 25,
+		"groups": [
+			"armor",
+			"shield",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 600,
+		"value_max": 600,
+		"value_mult": 5,
+		"d1": "the ages"
+	},
+	"suf_the_dark": {
+		"name": "the Dark",
+		"kind": "suffix",
+		"power": "light_radius",
+		"min": -2,
+		"max": -2,
+		"level": 6,
+		"groups": [
+			"armor",
+			"jewelry",
+			"weapon"
+		],
+		"alignment": "evil",
+		"weight": 1,
+		"good": false,
+		"value_min": 0,
+		"value_max": 0,
+		"value_mult": -3,
+		"d1": "the dark"
+	},
+	"suf_dimming": {
+		"name": "Dimming",
+		"kind": "suffix",
+		"power": "light_radius",
+		"min": -1,
+		"max": -1,
+		"level": 3,
+		"groups": [
+			"armor",
+			"jewelry",
+			"weapon"
+		],
+		"alignment": "evil",
+		"weight": 1,
+		"good": false,
+		"value_min": 0,
+		"value_max": 0,
+		"value_mult": -2,
+		"d1": "the night"
+	},
+	"suf_the_lamp": {
+		"name": "the Lamp",
+		"kind": "suffix",
+		"power": "light_radius",
+		"min": 1,
+		"max": 1,
+		"level": 4,
+		"groups": [
+			"armor",
+			"jewelry",
+			"weapon"
+		],
+		"alignment": "good",
+		"weight": 1,
+		"good": true,
+		"value_min": 750,
+		"value_max": 750,
+		"value_mult": 2,
+		"d1": "light"
+	},
+	"suf_the_floodlight": {
+		"name": "the Floodlight",
+		"kind": "suffix",
+		"power": "light_radius",
+		"min": 2,
+		"max": 2,
+		"level": 8,
+		"groups": [
+			"armor",
+			"jewelry",
+			"weapon"
+		],
+		"alignment": "good",
+		"weight": 1,
+		"good": true,
+		"value_min": 1500,
+		"value_max": 1500,
+		"value_mult": 3,
+		"d1": "radiance"
+	},
+	"suf_incendiaries": {
+		"name": "Incendiaries",
+		"kind": "suffix",
+		"power": "thermal_shots",
+		"min": 1,
+		"max": 3,
+		"level": 1,
+		"groups": [
+			"firearm"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 2000,
+		"value_max": 2000,
+		"value_mult": 2,
+		"d1": "flame"
+	},
+	"suf_thermite": {
+		"name": "Thermite",
+		"kind": "suffix",
+		"power": "thermal_shots",
+		"min": 1,
+		"max": 6,
+		"level": 11,
+		"groups": [
+			"firearm"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 4000,
+		"value_max": 4000,
+		"value_mult": 4,
+		"d1": "fire"
+	},
+	"suf_plasma": {
+		"name": "Plasma",
+		"kind": "suffix",
+		"power": "thermal_shots",
+		"min": 1,
+		"max": 16,
+		"level": 35,
+		"groups": [
+			"firearm"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 6000,
+		"value_max": 6000,
+		"value_mult": 6,
+		"d1": "burning"
+	},
+	"suf_charge": {
+		"name": "Charge",
+		"kind": "suffix",
+		"power": "arc_shots",
+		"min": 1,
+		"max": 6,
+		"level": 13,
+		"groups": [
+			"firearm"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 6000,
+		"value_max": 6000,
+		"value_mult": 2,
+		"d1": "shock"
+	},
+	"suf_discharge": {
+		"name": "Discharge",
+		"kind": "suffix",
+		"power": "arc_shots",
+		"min": 1,
+		"max": 10,
+		"level": 21,
+		"groups": [
+			"firearm"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 8000,
+		"value_max": 8000,
+		"value_mult": 4,
+		"d1": "lightning"
+	},
+	"suf_the_storm": {
+		"name": "the Storm",
+		"kind": "suffix",
+		"power": "arc_shots",
+		"min": 1,
+		"max": 20,
+		"level": 60,
+		"groups": [
+			"firearm"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 12000,
+		"value_max": 12000,
+		"value_mult": 6,
+		"d1": "thunder"
+	},
+	"suf_spares": {
+		"name": "Spares",
+		"kind": "suffix",
+		"power": "durability_percent",
+		"min": 100,
+		"max": 100,
+		"level": 3,
+		"groups": [
+			"firearm"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 750,
+		"value_max": 750,
+		"value_mult": 2,
+		"d1": "many"
+	},
+	"suf_surplus": {
+		"name": "Surplus",
+		"kind": "suffix",
+		"power": "durability_percent",
+		"min": 200,
+		"max": 200,
+		"level": 7,
+		"groups": [
+			"firearm"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 1500,
+		"value_max": 1500,
+		"value_mult": 3,
+		"d1": "plenty"
+	},
+	"suf_barbs": {
+		"name": "Barbs",
+		"kind": "suffix",
+		"power": "thorns",
+		"min": 1,
+		"max": 3,
+		"level": 1,
+		"groups": [
+			"armor",
+			"shield"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 500,
+		"value_max": 500,
+		"value_mult": 2,
+		"d1": "thorns"
+	},
+	"suf_emptiness": {
+		"name": "Emptiness",
+		"kind": "suffix",
+		"power": "no_mana",
+		"min": 0,
+		"max": 0,
+		"level": 5,
+		"groups": [
+			"armor",
+			"shield",
+			"weapon"
+		],
+		"alignment": "evil",
+		"weight": 1,
+		"good": false,
+		"value_min": -1000,
+		"value_max": -1000,
+		"value_mult": 2,
+		"d1": "corruption"
+	},
+	"suf_the_scavenger": {
+		"name": "the Scavenger",
+		"kind": "suffix",
+		"power": "half_trap_damage",
+		"min": 0,
+		"max": 0,
+		"level": 11,
+		"groups": [
+			"armor",
+			"jewelry",
+			"shield"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 1500,
+		"value_max": 1500,
+		"value_mult": 2,
+		"d1": "thieves"
+	},
+	"suf_recoil": {
+		"name": "Recoil",
+		"kind": "suffix",
+		"power": "knockback",
+		"min": 0,
+		"max": 0,
+		"level": 5,
+		"groups": [
+			"firearm",
+			"psi_staff",
+			"weapon"
+		],
+		"alignment": "evil",
+		"weight": 1,
+		"good": true,
+		"value_min": 750,
+		"value_max": 750,
+		"value_mult": 2,
+		"d1": "the bear"
+	},
+	"suf_siphoning": {
+		"name": "Siphoning",
+		"kind": "suffix",
+		"power": "mana_steal",
+		"min": 3,
+		"max": 3,
+		"level": 8,
+		"groups": [
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 7500,
+		"value_max": 7500,
+		"value_mult": 3,
+		"d1": "the bat"
+	},
+	"suf_the_parasite": {
+		"name": "the Parasite",
+		"kind": "suffix",
+		"power": "mana_steal",
+		"min": 5,
+		"max": 5,
+		"level": 19,
+		"groups": [
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 15000,
+		"value_max": 15000,
+		"value_mult": 3,
+		"d1": "vampires"
+	},
+	"suf_leeching": {
+		"name": "Leeching",
+		"kind": "suffix",
+		"power": "life_steal",
+		"min": 3,
+		"max": 3,
+		"level": 8,
+		"groups": [
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 7500,
+		"value_max": 7500,
+		"value_mult": 3,
+		"d1": "the leech"
+	},
+	"suf_exsanguination": {
+		"name": "Exsanguination",
+		"kind": "suffix",
+		"power": "life_steal",
+		"min": 5,
+		"max": 5,
+		"level": 19,
+		"groups": [
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 15000,
+		"value_max": 15000,
+		"value_mult": 3,
+		"d1": "blood"
+	},
+	"suf_penetration": {
+		"name": "Penetration",
+		"kind": "suffix",
+		"power": "armor_pierce",
+		"min": 2,
+		"max": 6,
+		"level": 1,
+		"groups": [
+			"firearm",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 1000,
+		"value_max": 1000,
+		"value_mult": 3,
+		"d1": "piercing"
+	},
+	"suf_breaching": {
+		"name": "Breaching",
+		"kind": "suffix",
+		"power": "armor_pierce",
+		"min": 4,
+		"max": 12,
+		"level": 9,
+		"groups": [
+			"firearm",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 2000,
+		"value_max": 2000,
+		"value_mult": 6,
+		"d1": "puncturing"
+	},
+	"suf_sundering": {
+		"name": "Sundering",
+		"kind": "suffix",
+		"power": "armor_pierce",
+		"min": 8,
+		"max": 24,
+		"level": 17,
+		"groups": [
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 4000,
+		"value_max": 4000,
+		"value_mult": 12,
+		"d1": "bashing"
+	},
+	"suf_readiness": {
+		"name": "Readiness",
+		"kind": "suffix",
+		"power": "attack_speed",
+		"min": 1,
+		"max": 1,
+		"level": 1,
+		"groups": [
+			"firearm",
+			"psi_staff",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 2000,
+		"value_max": 2000,
+		"value_mult": 2,
+		"d1": "readiness"
+	},
+	"suf_haste": {
+		"name": "Haste",
+		"kind": "suffix",
+		"power": "attack_speed",
+		"min": 2,
+		"max": 2,
+		"level": 10,
+		"groups": [
+			"firearm",
+			"psi_staff",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 4000,
+		"value_max": 4000,
+		"value_mult": 4,
+		"d1": "swiftness"
+	},
+	"suf_celerity": {
+		"name": "Celerity",
+		"kind": "suffix",
+		"power": "attack_speed",
+		"min": 3,
+		"max": 3,
+		"level": 19,
+		"groups": [
+			"psi_staff",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 8000,
+		"value_max": 8000,
+		"value_mult": 8,
+		"d1": "speed"
+	},
+	"suf_overdrive": {
+		"name": "Overdrive",
+		"kind": "suffix",
+		"power": "attack_speed",
+		"min": 4,
+		"max": 4,
+		"level": 27,
+		"groups": [
+			"psi_staff",
+			"weapon"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 16000,
+		"value_max": 16000,
+		"value_mult": 16,
+		"d1": "haste"
+	},
+	"suf_composure": {
+		"name": "Composure",
+		"kind": "suffix",
+		"power": "hit_recovery",
+		"min": 1,
+		"max": 1,
+		"level": 1,
+		"groups": [
+			"armor",
+			"jewelry"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 2000,
+		"value_max": 2000,
+		"value_mult": 2,
+		"d1": "balance"
+	},
+	"suf_stability": {
+		"name": "Stability",
+		"kind": "suffix",
+		"power": "hit_recovery",
+		"min": 2,
+		"max": 2,
+		"level": 10,
+		"groups": [
+			"armor",
+			"jewelry"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 4000,
+		"value_max": 4000,
+		"value_mult": 4,
+		"d1": "stability"
+	},
+	"suf_equilibrium": {
+		"name": "Equilibrium",
+		"kind": "suffix",
+		"power": "hit_recovery",
+		"min": 3,
+		"max": 3,
+		"level": 20,
+		"groups": [
+			"armor",
+			"jewelry"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 8000,
+		"value_max": 8000,
+		"value_mult": 8,
+		"d1": "harmony"
+	},
+	"suf_interception": {
+		"name": "Interception",
+		"kind": "suffix",
+		"power": "block_speed",
+		"min": 1,
+		"max": 1,
+		"level": 5,
+		"groups": [
+			"shield"
+		],
+		"alignment": "any",
+		"weight": 1,
+		"good": true,
+		"value_min": 4000,
+		"value_max": 4000,
+		"value_mult": 4,
+		"d1": "blocking"
+	}
+}

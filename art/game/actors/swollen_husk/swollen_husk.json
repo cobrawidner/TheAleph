@@ -1,0 +1,44 @@
+{
+ "name": "swollen_husk",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "swollen_husk_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "swollen_husk_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "swollen_husk_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "swollen_husk_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "swollen_husk_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "husk"
+}

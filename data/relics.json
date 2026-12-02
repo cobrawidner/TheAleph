@@ -1,0 +1,2314 @@
+{
+	"_source": "Relics are D1's unique items: a fixed base, fixed powers, a gold name, dropped unidentified. Powers use the affix power names (affixes.json); range powers carry min/max. set_damage, set_armor and set_durability replace the base's numbers (D1 SETDAM / SETAC / SETDUR). The quest relics take D1's numbers (DevilutionX unique_itemdat.tsv) except Haldane's Wrench, which is the GDD's own example. icon names the unique art in art/icons (otherwise the base icon is used). Random relics (quest false) are D1's random uniques on the nearest SUBSTRATA base; quest relics never roll. base_family: any base of that family can become it (D1 rings). add_armor adds to the base's armor (D1 AC_CURSE). pattern/charges: a staff's fixed charges (D1 SPELL). A power with min/max that isn't a range power rolls once when the relic is made. D1's Rift Bow random arrow speed has no equivalent and is left out.",
+	"last_ration": {
+		"icon": "unique_fire_axe",
+		"name": "The Last Ration",
+		"base": "fire_axe",
+		"quality_level": 1,
+		"value": 3650,
+		"d1": "The Butcher's Cleaver",
+		"flavor": "Issued once. Issued again. Issued forever.",
+		"powers": [
+			{
+				"power": "strength",
+				"value": 10
+			}
+		],
+		"set_damage": [
+			4,
+			24
+		],
+		"set_durability": 10,
+		"quest": true
+	},
+	"haldanes_wrench": {
+		"icon": "unique_wrench",
+		"name": "Foreman Haldane's Wrench",
+		"base": "wrench",
+		"quality_level": 1,
+		"value": 9000,
+		"d1": "(GDD example relic)",
+		"flavor": "Nobody leaves before the shift is done.",
+		"powers": [
+			{
+				"power": "damage_percent",
+				"value": 65
+			},
+			{
+				"power": "strength",
+				"value": 10
+			},
+			{
+				"power": "vitality",
+				"value": 5
+			},
+			{
+				"power": "magic",
+				"value": -10
+			},
+			{
+				"power": "thorns",
+				"min": 1,
+				"max": 3
+			}
+		],
+		"quest": true
+	},
+	"night_shift_cap": {
+		"icon": "unique_hard_hat",
+		"name": "Night-Shift Cap",
+		"base": "hard_hat",
+		"quality_level": 1,
+		"value": 4000,
+		"d1": "Harlequin Crest",
+		"flavor": "The lamp went out years ago. It still sees.",
+		"powers": [
+			{
+				"power": "damage_taken",
+				"value": -1
+			},
+			{
+				"power": "all_stats",
+				"value": 2
+			},
+			{
+				"power": "life",
+				"value": 7
+			},
+			{
+				"power": "mana",
+				"value": 7
+			}
+		],
+		"set_armor": -3,
+		"quest": true
+	},
+	"filtration_loop": {
+		"name": "Filtration Loop",
+		"base": "neural_ring_1",
+		"quality_level": 1,
+		"value": 9100,
+		"d1": "Ring of Truth",
+		"flavor": "It hums when the water is wrong.",
+		"powers": [
+			{
+				"power": "life",
+				"value": 10
+			},
+			{
+				"power": "damage_taken",
+				"value": -1
+			},
+			{
+				"power": "resist_all",
+				"value": 10
+			}
+		],
+		"quest": true
+	},
+	"lattice_band": {
+		"name": "Lattice Band",
+		"base": "neural_ring_2",
+		"quality_level": 1,
+		"value": 8000,
+		"d1": "Empyrean Band",
+		"flavor": "Grown, not cast. It fits every finger.",
+		"powers": [
+			{
+				"power": "all_stats",
+				"value": 2
+			},
+			{
+				"power": "light_radius",
+				"value": 2
+			},
+			{
+				"power": "hit_recovery",
+				"value": 1
+			},
+			{
+				"power": "half_trap_damage",
+				"value": 1
+			}
+		],
+		"quest": true
+	},
+	"dunns_plate": {
+		"name": "Commander Hale's Plate",
+		"base": "hardsuit",
+		"quality_level": 1,
+		"value": 42000,
+		"d1": "Arkaine's Valor",
+		"icon": "unique_hardsuit",
+		"flavor": "The first team came down for the miners. It stayed.",
+		"set_armor": 25,
+		"powers": [
+			{
+				"power": "vitality",
+				"value": 10
+			},
+			{
+				"power": "damage_taken",
+				"value": -3
+			},
+			{
+				"power": "hit_recovery",
+				"value": 3
+			}
+		],
+		"quest": true
+	},
+	"night_lens": {
+		"name": "Night-Lens Sigil",
+		"base": "sigil_1",
+		"quality_level": 1,
+		"value": 9750,
+		"d1": "Optic Amulet",
+		"flavor": "Close your eyes. Now look.",
+		"powers": [
+			{
+				"power": "light_radius",
+				"value": 2
+			},
+			{
+				"power": "resist_arc",
+				"value": 20
+			},
+			{
+				"power": "damage_taken",
+				"value": -1
+			},
+			{
+				"power": "magic",
+				"value": 5
+			}
+		],
+		"quest": true
+	},
+	"brams_edge": {
+		"name": "Bram's Edge",
+		"base": "vibro_sabre",
+		"quality_level": 1,
+		"value": 42000,
+		"d1": "Griswold's Edge",
+		"icon": "unique_vibro_sabre_1",
+		"flavor": "The coil sings in it. Bram won't say what it sings.",
+		"powers": [
+			{
+				"power": "thermal_damage",
+				"min": 1,
+				"max": 10
+			},
+			{
+				"power": "to_hit",
+				"value": 25
+			},
+			{
+				"power": "attack_speed",
+				"value": 2
+			},
+			{
+				"power": "knockback",
+				"value": 1
+			},
+			{
+				"power": "mana",
+				"value": 20
+			},
+			{
+				"power": "life",
+				"value": -20
+			}
+		],
+		"quest": true
+	},
+	"hymnal_edge": {
+		"name": "The Hymnal Edge",
+		"base": "mono_edge",
+		"quality_level": 1,
+		"value": 13750,
+		"d1": "Shadowhawk",
+		"icon": "unique_mono_edge_1",
+		"flavor": "It hums one note. The note is a name.",
+		"powers": [
+			{
+				"power": "light_radius",
+				"value": -2
+			},
+			{
+				"power": "life_steal",
+				"value": 5
+			},
+			{
+				"power": "to_hit",
+				"value": 15
+			},
+			{
+				"power": "resist_all",
+				"value": 5
+			}
+		],
+		"quest": true
+	},
+	"last_watch": {
+		"name": "The Last Watch",
+		"base": "sealed_helm",
+		"quality_level": 1,
+		"value": 63800,
+		"d1": "Veil of Steel",
+		"icon": "unique_sealed_helm",
+		"flavor": "He stood his post until the post was all that stood.",
+		"powers": [
+			{
+				"power": "resist_all",
+				"value": 50
+			},
+			{
+				"power": "light_radius",
+				"value": -2
+			},
+			{
+				"power": "armor_percent",
+				"value": 60
+			},
+			{
+				"power": "mana",
+				"value": -30
+			},
+			{
+				"power": "strength",
+				"value": 15
+			},
+			{
+				"power": "vitality",
+				"value": 15
+			}
+		],
+		"quest": true
+	},
+	"stutter_flare": {
+		"name": "The Stutter",
+		"base": "flare_pistol",
+		"quality_level": 1,
+		"value": 1800,
+		"d1": "The Rift Bow",
+		"flavor": "It fires when it remembers to.",
+		"powers": [
+			{
+				"power": "damage_flat",
+				"value": 2
+			},
+			{
+				"power": "dexterity",
+				"value": -3
+			}
+		]
+	},
+	"the_seamstress": {
+		"name": "The Seamstress",
+		"base": "flare_pistol",
+		"quality_level": 2,
+		"value": 8900,
+		"d1": "The Needler",
+		"flavor": "Small stitches. Many of them.",
+		"powers": [
+			{
+				"power": "to_hit",
+				"value": 50
+			},
+			{
+				"power": "attack_speed",
+				"value": 2
+			}
+		],
+		"set_damage": [
+			1,
+			3
+		]
+	},
+	"weightless_carbine": {
+		"name": "The Weightless Carbine",
+		"base": "carbine",
+		"quality_level": 5,
+		"value": 1200,
+		"d1": "The Celestial Bow",
+		"flavor": "Machined in orbit. It forgot what heavy means.",
+		"powers": [
+			{
+				"power": "no_str_req",
+				"value": 1
+			},
+			{
+				"power": "damage_flat",
+				"value": 2
+			}
+		],
+		"set_armor": 5
+	},
+	"exorcists_rifle": {
+		"name": "The Exorcist's Rifle",
+		"base": "scatter_rifle",
+		"quality_level": 7,
+		"value": 8750,
+		"d1": "Deadly Hunter",
+		"flavor": "Blessed by no one. It works anyway.",
+		"powers": [
+			{
+				"power": "triple_vs_demons",
+				"value": 1
+			},
+			{
+				"power": "to_hit",
+				"value": 20
+			},
+			{
+				"power": "magic",
+				"value": -5
+			}
+		]
+	},
+	"coroners_long_gun": {
+		"name": "Coroner's Long Gun",
+		"base": "scatter_rifle",
+		"quality_level": 7,
+		"value": 2500,
+		"d1": "Bow of the Dead",
+		"flavor": "Tagged and bagged before it fires.",
+		"powers": [
+			{
+				"power": "to_hit",
+				"value": 10
+			},
+			{
+				"power": "dexterity",
+				"value": 4
+			},
+			{
+				"power": "vitality",
+				"value": -3
+			},
+			{
+				"power": "light_radius",
+				"value": -2
+			}
+		],
+		"set_durability": 30
+	},
+	"blackwater_carbine": {
+		"name": "Blackwater Carbine",
+		"base": "carbine",
+		"quality_level": 5,
+		"value": 2500,
+		"d1": "The Blackoak Bow",
+		"flavor": "The stock is grown from something that drowned.",
+		"powers": [
+			{
+				"power": "dexterity",
+				"value": 10
+			},
+			{
+				"power": "vitality",
+				"value": -10
+			},
+			{
+				"power": "damage_percent",
+				"value": 50
+			},
+			{
+				"power": "light_radius",
+				"value": -1
+			}
+		]
+	},
+	"the_kindler": {
+		"name": "The Kindler",
+		"base": "service_pistol",
+		"quality_level": 10,
+		"value": 14250,
+		"d1": "Flamedart",
+		"flavor": "Every round leaves a small sun behind.",
+		"powers": [
+			{
+				"power": "thermal_shots",
+				"min": 1,
+				"max": 6
+			},
+			{
+				"power": "to_hit",
+				"value": 20
+			},
+			{
+				"power": "resist_thermal",
+				"value": 40
+			}
+		]
+	},
+	"hide_needle": {
+		"name": "Hide Needle",
+		"base": "carbine",
+		"quality_level": 13,
+		"value": 16500,
+		"d1": "Fleshstinger",
+		"flavor": "It prefers to go in where it's warm.",
+		"powers": [
+			{
+				"power": "dexterity",
+				"value": 15
+			},
+			{
+				"power": "to_hit",
+				"value": 40
+			},
+			{
+				"power": "damage_percent",
+				"value": 80
+			},
+			{
+				"power": "durability_percent",
+				"value": 6
+			}
+		]
+	},
+	"the_gale": {
+		"name": "The Gale",
+		"base": "gauss_repeater",
+		"quality_level": 19,
+		"value": 37750,
+		"d1": "Windforce",
+		"flavor": "Built to clear a tunnel. It cleared the crew as well.",
+		"powers": [
+			{
+				"power": "strength",
+				"value": 5
+			},
+			{
+				"power": "damage_percent",
+				"value": 200
+			},
+			{
+				"power": "knockback",
+				"value": 1
+			}
+		]
+	},
+	"far_witness": {
+		"name": "Far Witness",
+		"base": "rail_rifle",
+		"quality_level": 26,
+		"value": 42500,
+		"d1": "Eaglehorn",
+		"flavor": "It has seen the bottom of the shaft. It will not say what is there.",
+		"powers": [
+			{
+				"power": "dexterity",
+				"value": 20
+			},
+			{
+				"power": "to_hit",
+				"value": 50
+			},
+			{
+				"power": "damage_percent",
+				"value": 100
+			},
+			{
+				"power": "indestructible",
+				"value": 1
+			}
+		]
+	},
+	"quickshiv": {
+		"name": "Quickshiv",
+		"base": "utility_knife",
+		"quality_level": 1,
+		"value": 7040,
+		"d1": "Gonnagal's Dirk",
+		"flavor": "Made in the hold, from the hold.",
+		"powers": [
+			{
+				"power": "dexterity",
+				"value": -5
+			},
+			{
+				"power": "damage_flat",
+				"value": 4
+			},
+			{
+				"power": "attack_speed",
+				"value": 2
+			},
+			{
+				"power": "resist_thermal",
+				"value": 25
+			}
+		]
+	},
+	"wardens_sabre": {
+		"name": "Warden's Sabre",
+		"base": "vibro_sabre",
+		"quality_level": 1,
+		"value": 2000,
+		"d1": "The Defender",
+		"flavor": "Drawn more often than it cuts.",
+		"powers": [
+			{
+				"power": "vitality",
+				"value": 5
+			},
+			{
+				"power": "to_hit",
+				"value": -5
+			}
+		],
+		"set_armor": 5
+	},
+	"fourth_shift_talon": {
+		"name": "Talon of the Fourth Shift",
+		"base": "machete",
+		"quality_level": 2,
+		"value": 1000,
+		"d1": "Gryphon's Claw",
+		"flavor": "There were only ever three shifts.",
+		"powers": [
+			{
+				"power": "damage_percent",
+				"value": 100
+			},
+			{
+				"power": "magic",
+				"value": -2
+			},
+			{
+				"power": "dexterity",
+				"value": -5
+			}
+		]
+	},
+	"black_scalpel": {
+		"name": "Black Scalpel",
+		"base": "utility_knife",
+		"quality_level": 1,
+		"value": 2000,
+		"d1": "Black Razor",
+		"flavor": "The surgeon's hand was steady. The surgeon was not.",
+		"powers": [
+			{
+				"power": "damage_percent",
+				"value": 150
+			},
+			{
+				"power": "vitality",
+				"value": 2
+			}
+		],
+		"set_durability": 5
+	},
+	"the_waning_edge": {
+		"name": "The Waning Edge",
+		"base": "mono_edge",
+		"quality_level": 6,
+		"value": 6660,
+		"d1": "Gibbous Moon",
+		"flavor": "It sharpens as the moon above it thins.",
+		"powers": [
+			{
+				"power": "all_stats",
+				"value": 2
+			},
+			{
+				"power": "damage_percent",
+				"value": 25
+			},
+			{
+				"power": "mana",
+				"value": 15
+			},
+			{
+				"power": "light_radius",
+				"value": -3
+			}
+		]
+	},
+	"cold_storage": {
+		"name": "Cold Storage",
+		"base": "mono_edge",
+		"quality_level": 6,
+		"value": 5250,
+		"d1": "Ice Shank",
+		"flavor": "Found in a freezer with nothing else in it.",
+		"powers": [
+			{
+				"power": "resist_thermal",
+				"value": 40
+			},
+			{
+				"power": "strength",
+				"min": 5,
+				"max": 10
+			}
+		],
+		"set_durability": 15
+	},
+	"severance_notice": {
+		"name": "Severance Notice",
+		"base": "machete",
+		"quality_level": 3,
+		"value": 7080,
+		"d1": "The Executioner's Blade",
+		"flavor": "Effective immediately.",
+		"powers": [
+			{
+				"power": "damage_percent",
+				"value": 150
+			},
+			{
+				"power": "life",
+				"value": -10
+			},
+			{
+				"power": "light_radius",
+				"value": -1
+			},
+			{
+				"power": "durability_percent",
+				"value": 200
+			}
+		]
+	},
+	"the_bonesetter": {
+		"name": "The Bonesetter",
+		"base": "mono_edge",
+		"quality_level": 6,
+		"value": 4400,
+		"d1": "The Bonesaw",
+		"flavor": "It sets bones. Not where they were.",
+		"powers": [
+			{
+				"power": "damage_flat",
+				"value": 10
+			},
+			{
+				"power": "strength",
+				"value": 10
+			},
+			{
+				"power": "magic",
+				"value": -5
+			},
+			{
+				"power": "dexterity",
+				"value": -5
+			},
+			{
+				"power": "life",
+				"value": 10
+			},
+			{
+				"power": "mana",
+				"value": -10
+			}
+		]
+	},
+	"cantors_pin": {
+		"name": "The Cantor's Pin",
+		"base": "utility_knife",
+		"quality_level": 11,
+		"value": 12920,
+		"d1": "Wizardspike",
+		"flavor": "Pinned through the program of a choir that never stopped singing.",
+		"powers": [
+			{
+				"power": "magic",
+				"value": 15
+			},
+			{
+				"power": "mana",
+				"value": 35
+			},
+			{
+				"power": "to_hit",
+				"value": 25
+			},
+			{
+				"power": "resist_all",
+				"value": 15
+			}
+		]
+	},
+	"the_live_wire": {
+		"name": "The Live Wire",
+		"base": "vibro_sabre",
+		"quality_level": 13,
+		"value": 19150,
+		"d1": "Lightsabre",
+		"flavor": "Don't hold it by the blade. Don't hold it by the grip either.",
+		"powers": [
+			{
+				"power": "light_radius",
+				"value": 2
+			},
+			{
+				"power": "arc_damage",
+				"min": 1,
+				"max": 10
+			},
+			{
+				"power": "to_hit",
+				"value": 20
+			},
+			{
+				"power": "resist_arc",
+				"value": 50
+			}
+		]
+	},
+	"flicker": {
+		"name": "Flicker",
+		"base": "machete",
+		"quality_level": 15,
+		"value": 7867,
+		"d1": "The Falcon's Talon",
+		"flavor": "Fast enough to miss twice.",
+		"powers": [
+			{
+				"power": "attack_speed",
+				"value": 4
+			},
+			{
+				"power": "to_hit",
+				"value": 20
+			},
+			{
+				"power": "damage_percent",
+				"value": -33
+			},
+			{
+				"power": "dexterity",
+				"value": 10
+			}
+		]
+	},
+	"furnace_tongue": {
+		"name": "Furnace Tongue",
+		"base": "mono_edge",
+		"quality_level": 17,
+		"value": 34600,
+		"d1": "Inferno",
+		"flavor": "Cut from the smelter's lining while it was still lit.",
+		"powers": [
+			{
+				"power": "thermal_damage",
+				"min": 2,
+				"max": 12
+			},
+			{
+				"power": "light_radius",
+				"value": 3
+			},
+			{
+				"power": "mana",
+				"value": 20
+			},
+			{
+				"power": "resist_thermal",
+				"value": 80
+			}
+		]
+	},
+	"the_last_bell": {
+		"name": "The Last Bell",
+		"base": "phase_blade",
+		"quality_level": 19,
+		"value": 18250,
+		"d1": "Doombringer",
+		"flavor": "Rung once at the end of every world that held it.",
+		"powers": [
+			{
+				"power": "to_hit",
+				"value": 25
+			},
+			{
+				"power": "damage_percent",
+				"value": 250
+			},
+			{
+				"power": "all_stats",
+				"value": -5
+			},
+			{
+				"power": "life",
+				"value": -25
+			},
+			{
+				"power": "light_radius",
+				"value": -2
+			}
+		]
+	},
+	"rockfall": {
+		"name": "Rockfall",
+		"base": "phase_blade",
+		"quality_level": 23,
+		"value": 50000,
+		"d1": "The Grizzly",
+		"flavor": "Not a swing. A collapse.",
+		"powers": [
+			{
+				"power": "strength",
+				"value": 20
+			},
+			{
+				"power": "vitality",
+				"value": -5
+			},
+			{
+				"power": "damage_percent",
+				"value": 200
+			},
+			{
+				"power": "knockback",
+				"value": 1
+			},
+			{
+				"power": "durability_percent",
+				"value": 100
+			}
+		]
+	},
+	"the_ancestor": {
+		"name": "The Ancestor",
+		"base": "phase_blade",
+		"quality_level": 27,
+		"value": 119800,
+		"d1": "The Grandfather",
+		"flavor": "It was old when the moon was young. It remembers being smaller.",
+		"powers": [
+			{
+				"power": "one_handed",
+				"value": 1
+			},
+			{
+				"power": "all_stats",
+				"value": 5
+			},
+			{
+				"power": "to_hit",
+				"value": 20
+			},
+			{
+				"power": "damage_percent",
+				"value": 70
+			},
+			{
+				"power": "life",
+				"value": 20
+			}
+		]
+	},
+	"the_mulcher": {
+		"name": "The Mulcher",
+		"base": "pneumatic_axe",
+		"quality_level": 6,
+		"value": 2850,
+		"d1": "The Mangler",
+		"flavor": "Rated for timber. Used on what replaced the timber.",
+		"powers": [
+			{
+				"power": "damage_percent",
+				"value": 200
+			},
+			{
+				"power": "dexterity",
+				"value": -5
+			},
+			{
+				"power": "magic",
+				"value": -5
+			},
+			{
+				"power": "mana",
+				"value": -10
+			}
+		]
+	},
+	"the_corvid": {
+		"name": "The Corvid",
+		"base": "pneumatic_axe",
+		"quality_level": 6,
+		"value": 2850,
+		"d1": "Sharp Beak",
+		"flavor": "It brings you small bright things. Don't ask from where.",
+		"powers": [
+			{
+				"power": "life",
+				"value": 20
+			},
+			{
+				"power": "magic",
+				"value": -10
+			},
+			{
+				"power": "mana",
+				"value": -10
+			}
+		]
+	},
+	"consecrated_cutter": {
+		"name": "Consecrated Cutter",
+		"base": "plasma_cutter",
+		"quality_level": 8,
+		"value": 2500,
+		"d1": "Bloodslayer",
+		"flavor": "A chaplain wired it. The chaplain is still inside.",
+		"powers": [
+			{
+				"power": "damage_percent",
+				"value": 100
+			},
+			{
+				"power": "triple_vs_demons",
+				"value": 1
+			},
+			{
+				"power": "all_stats",
+				"value": -5
+			},
+			{
+				"power": "pattern_levels",
+				"value": -1
+			}
+		]
+	},
+	"free_fall_cleaver": {
+		"name": "Free-Fall Cleaver",
+		"base": "breach_cleaver",
+		"quality_level": 10,
+		"value": 14100,
+		"d1": "The Celestial Axe",
+		"flavor": "Lift it and it does the rest.",
+		"powers": [
+			{
+				"power": "no_str_req",
+				"value": 1
+			},
+			{
+				"power": "to_hit",
+				"value": 15
+			},
+			{
+				"power": "life",
+				"value": 15
+			},
+			{
+				"power": "strength",
+				"value": -15
+			}
+		]
+	},
+	"the_grudge": {
+		"name": "The Grudge",
+		"base": "pneumatic_axe",
+		"quality_level": 6,
+		"value": 31150,
+		"d1": "Wicked Axe",
+		"flavor": "It keeps a list. You are on it.",
+		"powers": [
+			{
+				"power": "to_hit",
+				"value": 30
+			},
+			{
+				"power": "dexterity",
+				"value": 10
+			},
+			{
+				"power": "vitality",
+				"value": -10
+			},
+			{
+				"power": "damage_taken",
+				"min": -1,
+				"max": -6
+			},
+			{
+				"power": "indestructible",
+				"value": 1
+			}
+		]
+	},
+	"core_sampler": {
+		"name": "Core Sampler",
+		"base": "plasma_cutter",
+		"quality_level": 8,
+		"value": 23900,
+		"d1": "Stonecleaver",
+		"flavor": "It took a sample of everything.",
+		"powers": [
+			{
+				"power": "life",
+				"value": 30
+			},
+			{
+				"power": "to_hit",
+				"value": 20
+			},
+			{
+				"power": "damage_percent",
+				"value": 50
+			},
+			{
+				"power": "resist_arc",
+				"value": 40
+			}
+		]
+	},
+	"hermits_hatchet": {
+		"name": "The Hermit's Hatchet",
+		"base": "hatchet",
+		"quality_level": 12,
+		"value": 24800,
+		"d1": "Aguinara's Hatchet",
+		"flavor": "She cut a door in the wall of the world and went through.",
+		"powers": [
+			{
+				"power": "pattern_levels",
+				"value": 1
+			},
+			{
+				"power": "magic",
+				"value": 10
+			},
+			{
+				"power": "resist_void",
+				"value": 80
+			}
+		]
+	},
+	"the_fire_marshal": {
+		"name": "The Fire Marshal",
+		"base": "breach_cleaver",
+		"quality_level": 15,
+		"value": 26200,
+		"d1": "Hellslayer",
+		"flavor": "Kept the exits clear. All of them.",
+		"powers": [
+			{
+				"power": "strength",
+				"value": 8
+			},
+			{
+				"power": "vitality",
+				"value": 8
+			},
+			{
+				"power": "damage_percent",
+				"value": 100
+			},
+			{
+				"power": "life",
+				"value": 25
+			},
+			{
+				"power": "mana",
+				"value": -25
+			}
+		]
+	},
+	"harvest_engine": {
+		"name": "Harvest Engine",
+		"base": "rift_cleaver",
+		"quality_level": 25,
+		"value": 58000,
+		"d1": "Messerschmidt's Reaver",
+		"flavor": "Every swing a season.",
+		"powers": [
+			{
+				"power": "damage_percent",
+				"value": 200
+			},
+			{
+				"power": "damage_flat",
+				"value": 15
+			},
+			{
+				"power": "all_stats",
+				"value": 5
+			},
+			{
+				"power": "life",
+				"value": -50
+			},
+			{
+				"power": "thermal_damage",
+				"min": 2,
+				"max": 12
+			}
+		]
+	},
+	"never_rust": {
+		"name": "Never-Rust",
+		"base": "riot_mace",
+		"quality_level": 2,
+		"value": 11375,
+		"d1": "Crackrust",
+		"flavor": "Everything else down here corrodes. This waits.",
+		"powers": [
+			{
+				"power": "all_stats",
+				"value": 2
+			},
+			{
+				"power": "indestructible",
+				"value": 1
+			},
+			{
+				"power": "resist_all",
+				"value": 15
+			},
+			{
+				"power": "damage_percent",
+				"value": 50
+			},
+			{
+				"power": "pattern_levels",
+				"value": -1
+			}
+		]
+	},
+	"the_foundation": {
+		"name": "The Foundation",
+		"base": "seismic_maul",
+		"quality_level": 10,
+		"value": 8700,
+		"d1": "Hammer of Jholm",
+		"flavor": "They poured the first shaft around it.",
+		"powers": [
+			{
+				"power": "indestructible",
+				"value": 1
+			},
+			{
+				"power": "strength",
+				"value": 3
+			},
+			{
+				"power": "to_hit",
+				"value": 15
+			}
+		],
+		"set_damage": [
+			4,
+			10
+		]
+	},
+	"the_censer": {
+		"name": "The Censer",
+		"base": "riot_mace",
+		"quality_level": 2,
+		"value": 2000,
+		"d1": "Civerb's Cudgel",
+		"flavor": "Swung along the old procession route. The smoke comes from inside.",
+		"powers": [
+			{
+				"power": "triple_vs_demons",
+				"value": 1
+			},
+			{
+				"power": "dexterity",
+				"value": -5
+			},
+			{
+				"power": "magic",
+				"value": -2
+			}
+		]
+	},
+	"satellite": {
+		"name": "Satellite",
+		"base": "piston_hammer",
+		"quality_level": 3,
+		"value": 7810,
+		"d1": "The Celestial Star",
+		"flavor": "It falls toward whatever it is aimed at.",
+		"powers": [
+			{
+				"power": "no_str_req",
+				"value": 1
+			},
+			{
+				"power": "light_radius",
+				"value": 2
+			},
+			{
+				"power": "damage_flat",
+				"value": 10
+			}
+		],
+		"add_armor": -8
+	},
+	"the_metronome": {
+		"name": "The Metronome",
+		"base": "piston_hammer",
+		"quality_level": 5,
+		"value": 6850,
+		"d1": "Baranar's Star",
+		"flavor": "It keeps time. It breaks it too.",
+		"powers": [
+			{
+				"power": "to_hit",
+				"value": 12
+			},
+			{
+				"power": "damage_percent",
+				"value": 80
+			},
+			{
+				"power": "attack_speed",
+				"value": 1
+			},
+			{
+				"power": "vitality",
+				"value": 4
+			},
+			{
+				"power": "dexterity",
+				"value": -4
+			}
+		],
+		"set_durability": 60
+	},
+	"taproot": {
+		"name": "Taproot",
+		"base": "shock_baton",
+		"quality_level": 9,
+		"value": 9820,
+		"d1": "Gnarled Root",
+		"flavor": "It grew out of a body in the lower farms.",
+		"powers": [
+			{
+				"power": "to_hit",
+				"value": 20
+			},
+			{
+				"power": "damage_percent",
+				"value": 300
+			},
+			{
+				"power": "dexterity",
+				"value": 10
+			},
+			{
+				"power": "magic",
+				"value": 5
+			},
+			{
+				"power": "resist_all",
+				"value": 10
+			}
+		],
+		"add_armor": -10
+	},
+	"the_last_argument": {
+		"name": "The Last Argument",
+		"base": "seismic_maul",
+		"quality_level": 12,
+		"value": 36500,
+		"d1": "The Cranium Basher",
+		"flavor": "It ends all of them.",
+		"powers": [
+			{
+				"power": "damage_flat",
+				"value": 20
+			},
+			{
+				"power": "strength",
+				"value": 15
+			},
+			{
+				"power": "indestructible",
+				"value": 1
+			},
+			{
+				"power": "mana",
+				"value": -150
+			},
+			{
+				"power": "resist_all",
+				"value": 5
+			}
+		]
+	},
+	"lightning_rod": {
+		"name": "The Lightning Rod",
+		"base": "pile_driver",
+		"quality_level": 16,
+		"value": 56125,
+		"d1": "Schaefer's Hammer",
+		"flavor": "Hold it up in the storm and wait.",
+		"powers": [
+			{
+				"power": "damage_percent",
+				"value": -100
+			},
+			{
+				"power": "arc_damage",
+				"min": 1,
+				"max": 50
+			},
+			{
+				"power": "life",
+				"value": 50
+			},
+			{
+				"power": "to_hit",
+				"value": 30
+			},
+			{
+				"power": "resist_arc",
+				"value": 80
+			},
+			{
+				"power": "light_radius",
+				"value": 1
+			}
+		]
+	},
+	"somnambulist": {
+		"name": "Somnambulist",
+		"base": "riot_mace",
+		"quality_level": 26,
+		"value": 26450,
+		"d1": "Dreamflange",
+		"flavor": "It dreams the swing before you make it.",
+		"powers": [
+			{
+				"power": "magic",
+				"value": 30
+			},
+			{
+				"power": "mana",
+				"value": 50
+			},
+			{
+				"power": "resist_void",
+				"value": 50
+			},
+			{
+				"power": "light_radius",
+				"value": 2
+			},
+			{
+				"power": "pattern_levels",
+				"value": 1
+			}
+		]
+	},
+	"lightless_conduit": {
+		"name": "The Lightless Conduit",
+		"base": "conduit_staff",
+		"quality_level": 4,
+		"value": 1250,
+		"d1": "Staff of Shadows",
+		"flavor": "It drinks the lamp to see by.",
+		"powers": [
+			{
+				"power": "magic",
+				"value": -10
+			},
+			{
+				"power": "to_hit",
+				"value": 10
+			},
+			{
+				"power": "damage_percent",
+				"value": 60
+			},
+			{
+				"power": "light_radius",
+				"value": -2
+			},
+			{
+				"power": "attack_speed",
+				"value": 1
+			}
+		]
+	},
+	"the_pyre": {
+		"name": "The Pyre",
+		"base": "conduit_staff",
+		"quality_level": 4,
+		"value": 3900,
+		"d1": "Immolator",
+		"flavor": "Light it once. It never asks again.",
+		"powers": [
+			{
+				"power": "resist_thermal",
+				"value": 20
+			},
+			{
+				"power": "thermal_damage",
+				"min": 4,
+				"max": 4
+			},
+			{
+				"power": "mana",
+				"value": 10
+			},
+			{
+				"power": "vitality",
+				"value": -5
+			}
+		]
+	},
+	"thunderhead": {
+		"name": "Thunderhead",
+		"base": "choir_staff",
+		"quality_level": 12,
+		"value": 22500,
+		"d1": "Storm Spire",
+		"flavor": "The weather down here comes from it.",
+		"powers": [
+			{
+				"power": "resist_arc",
+				"value": 50
+			},
+			{
+				"power": "arc_damage",
+				"min": 2,
+				"max": 8
+			},
+			{
+				"power": "strength",
+				"value": 10
+			},
+			{
+				"power": "magic",
+				"value": -10
+			}
+		]
+	},
+	"the_stammer": {
+		"name": "The Stammer",
+		"base": "focus_rod",
+		"quality_level": 8,
+		"value": 6520,
+		"d1": "Gleamsong",
+		"flavor": "Speak through it and you arrive mid-sentence somewhere else.",
+		"powers": [
+			{
+				"power": "mana",
+				"value": 25
+			},
+			{
+				"power": "strength",
+				"value": -3
+			},
+			{
+				"power": "vitality",
+				"value": -3
+			}
+		],
+		"pattern": "slip",
+		"charges": 76
+	},
+	"storm_choir": {
+		"name": "Storm Choir",
+		"base": "neural_staff",
+		"quality_level": 14,
+		"value": 22250,
+		"d1": "Thundercall",
+		"flavor": "Every charge is a voice. They agree on one word.",
+		"powers": [
+			{
+				"power": "to_hit",
+				"value": 35
+			},
+			{
+				"power": "arc_damage",
+				"min": 1,
+				"max": 10
+			},
+			{
+				"power": "resist_arc",
+				"value": 30
+			},
+			{
+				"power": "light_radius",
+				"value": 2
+			}
+		],
+		"pattern": "conduit",
+		"charges": 76
+	},
+	"the_custodian": {
+		"name": "The Custodian",
+		"base": "focus_rod",
+		"quality_level": 16,
+		"value": 17240,
+		"d1": "The Protector",
+		"flavor": "The last one out locks the door. It is always the last one out.",
+		"powers": [
+			{
+				"power": "vitality",
+				"value": 5
+			},
+			{
+				"power": "damage_taken",
+				"value": -5
+			},
+			{
+				"power": "thorns",
+				"min": 1,
+				"max": 3
+			}
+		],
+		"set_armor": 40,
+		"pattern": "mend",
+		"charges": 86
+	},
+	"the_labyrinth": {
+		"name": "The Labyrinth",
+		"base": "conduit_staff",
+		"quality_level": 18,
+		"value": 34000,
+		"d1": "Naj's Puzzler",
+		"flavor": "Every path through it ends where you already were.",
+		"powers": [
+			{
+				"power": "magic",
+				"value": 20
+			},
+			{
+				"power": "dexterity",
+				"value": 10
+			},
+			{
+				"power": "resist_all",
+				"value": 20
+			},
+			{
+				"power": "life",
+				"value": -25
+			}
+		],
+		"pattern": "fold",
+		"charges": 57
+	},
+	"the_tinnitus": {
+		"name": "The Tinnitus",
+		"base": "resonance_spire",
+		"quality_level": 20,
+		"value": 41500,
+		"d1": "Mindcry",
+		"flavor": "You will hear it after you put it down. For years.",
+		"powers": [
+			{
+				"power": "magic",
+				"value": 15
+			},
+			{
+				"power": "resist_all",
+				"value": 15
+			},
+			{
+				"power": "pattern_levels",
+				"value": 1
+			}
+		],
+		"pattern": "sentinel_drone",
+		"charges": 69
+	},
+	"the_demiurge": {
+		"name": "The Demiurge",
+		"base": "choir_staff",
+		"quality_level": 22,
+		"value": 44167,
+		"d1": "Rod of Onan",
+		"flavor": "It made something once. It is waiting for it to come back.",
+		"powers": [
+			{
+				"power": "damage_percent",
+				"value": 100
+			},
+			{
+				"power": "all_stats",
+				"value": 5
+			}
+		],
+		"pattern": "exo_golem",
+		"charges": 50
+	},
+	"the_communicant": {
+		"name": "The Communicant",
+		"base": "visor",
+		"quality_level": 8,
+		"value": 7525,
+		"d1": "Helm of Spirits",
+		"flavor": "It takes a little from everyone it meets.",
+		"powers": [
+			{
+				"power": "life_steal",
+				"value": 5
+			}
+		]
+	},
+	"cortex_cap": {
+		"name": "Cortex Cap",
+		"base": "mining_helmet",
+		"quality_level": 6,
+		"value": 2020,
+		"d1": "Thinking Cap",
+		"flavor": "Wired straight in. Don't take it off quickly.",
+		"powers": [
+			{
+				"power": "mana",
+				"value": 30
+			},
+			{
+				"power": "pattern_levels",
+				"value": 2
+			},
+			{
+				"power": "resist_all",
+				"value": 20
+			}
+		],
+		"set_durability": 1
+	},
+	"the_supervisor": {
+		"name": "The Supervisor",
+		"base": "visor",
+		"quality_level": 8,
+		"value": 12500,
+		"d1": "OverLord's Helm",
+		"flavor": "Quotas are met. Thoughts are not.",
+		"powers": [
+			{
+				"power": "strength",
+				"value": 20
+			},
+			{
+				"power": "dexterity",
+				"value": 15
+			},
+			{
+				"power": "vitality",
+				"value": 5
+			},
+			{
+				"power": "magic",
+				"value": -20
+			}
+		],
+		"set_durability": 15
+	},
+	"martyrs_visor": {
+		"name": "The Martyr's Visor",
+		"base": "visor",
+		"quality_level": 12,
+		"value": 10150,
+		"d1": "Fool's Crest",
+		"flavor": "It lets the pain in so you can watch it leave.",
+		"powers": [
+			{
+				"power": "all_stats",
+				"value": -4
+			},
+			{
+				"power": "life",
+				"value": 100
+			},
+			{
+				"power": "damage_taken",
+				"min": 1,
+				"max": 6
+			},
+			{
+				"power": "thorns",
+				"min": 1,
+				"max": 3
+			}
+		]
+	},
+	"the_last_light": {
+		"name": "The Last Light",
+		"base": "sealed_helm",
+		"quality_level": 21,
+		"value": 54900,
+		"d1": "Gotterdamerung",
+		"flavor": "Every god that wore it went out.",
+		"powers": [
+			{
+				"power": "all_stats",
+				"value": 20
+			},
+			{
+				"power": "damage_taken",
+				"value": -4
+			},
+			{
+				"power": "no_resist",
+				"value": 1
+			},
+			{
+				"power": "light_radius",
+				"value": -4
+			}
+		],
+		"set_armor": 60
+	},
+	"directors_crown": {
+		"name": "The Director's Crown",
+		"base": "command_helm",
+		"quality_level": 27,
+		"value": 24875,
+		"d1": "Royal Circlet",
+		"flavor": "The board met. The board was eaten. The crown stayed.",
+		"powers": [
+			{
+				"power": "all_stats",
+				"value": 10
+			},
+			{
+				"power": "mana",
+				"value": 40
+			},
+			{
+				"power": "light_radius",
+				"value": 1
+			}
+		],
+		"set_armor": 40
+	},
+	"second_skin": {
+		"name": "Second Skin",
+		"base": "work_coveralls",
+		"quality_level": 4,
+		"value": 4825,
+		"d1": "Torn Flesh of Souls",
+		"flavor": "Not yours. It fits better than yours.",
+		"powers": [
+			{
+				"power": "vitality",
+				"value": 10
+			},
+			{
+				"power": "damage_taken",
+				"value": -1
+			},
+			{
+				"power": "indestructible",
+				"value": 1
+			}
+		],
+		"set_armor": 8
+	},
+	"pit_vest": {
+		"name": "Pit Vest",
+		"base": "flak_vest",
+		"quality_level": 9,
+		"value": 3450,
+		"d1": "The Gladiator's Bane",
+		"flavor": "Worn for the fights in the lower mess. Never washed.",
+		"powers": [
+			{
+				"power": "damage_taken",
+				"value": -2
+			},
+			{
+				"power": "durability_percent",
+				"value": 200
+			},
+			{
+				"power": "all_stats",
+				"value": -3
+			}
+		],
+		"set_armor": 25
+	},
+	"prism_coveralls": {
+		"name": "Prism Coveralls",
+		"base": "work_coveralls",
+		"quality_level": 4,
+		"value": 4900,
+		"d1": "The Rainbow Cloak",
+		"flavor": "It is every colour, depending on who is looking.",
+		"powers": [
+			{
+				"power": "all_stats",
+				"value": 1
+			},
+			{
+				"power": "resist_all",
+				"value": 10
+			},
+			{
+				"power": "life",
+				"value": 5
+			},
+			{
+				"power": "durability_percent",
+				"value": 50
+			}
+		],
+		"set_armor": 10
+	},
+	"the_stitched_thing": {
+		"name": "The Stitched Thing",
+		"base": "padded_jumpsuit",
+		"quality_level": 6,
+		"value": 10550,
+		"d1": "Leather of Aut",
+		"flavor": "No one remembers sewing it. It does not wear out.",
+		"powers": [
+			{
+				"power": "strength",
+				"value": 5
+			},
+			{
+				"power": "magic",
+				"value": -5
+			},
+			{
+				"power": "dexterity",
+				"value": 5
+			},
+			{
+				"power": "indestructible",
+				"value": 1
+			}
+		],
+		"set_armor": 15
+	},
+	"archivists_wrap": {
+		"name": "The Archivist's Wrap",
+		"base": "padded_jumpsuit",
+		"quality_level": 6,
+		"value": 6200,
+		"d1": "Wisdom's Wrap",
+		"flavor": "Pages are sewn into the lining. They update.",
+		"powers": [
+			{
+				"power": "magic",
+				"value": 5
+			},
+			{
+				"power": "mana",
+				"value": 10
+			},
+			{
+				"power": "resist_arc",
+				"value": 25
+			},
+			{
+				"power": "damage_taken",
+				"value": -1
+			}
+		],
+		"set_armor": 15
+	},
+	"live_hardsuit": {
+		"name": "Live Hardsuit",
+		"base": "hardsuit",
+		"quality_level": 13,
+		"value": 15750,
+		"d1": "Sparking Mail",
+		"flavor": "Shorted in the flood. Still drawing current.",
+		"powers": [
+			{
+				"power": "arc_damage",
+				"min": 1,
+				"max": 10
+			}
+		],
+		"set_armor": 30
+	},
+	"the_molt": {
+		"name": "The Molt",
+		"base": "riot_armor",
+		"quality_level": 16,
+		"value": 14000,
+		"d1": "Scavenger Carapace",
+		"flavor": "Something larger left this behind.",
+		"powers": [
+			{
+				"power": "damage_taken",
+				"value": -15
+			},
+			{
+				"power": "dexterity",
+				"value": 5
+			},
+			{
+				"power": "resist_arc",
+				"value": 40
+			}
+		],
+		"add_armor": -30
+	},
+	"third_shift_coveralls": {
+		"name": "Third-Shift Coveralls",
+		"base": "work_coveralls",
+		"quality_level": 16,
+		"value": 11600,
+		"d1": "Nightscape",
+		"flavor": "Woven for the hours when no one is watching.",
+		"powers": [
+			{
+				"power": "hit_recovery",
+				"value": 2
+			},
+			{
+				"power": "light_radius",
+				"value": -4
+			},
+			{
+				"power": "dexterity",
+				"value": 3
+			},
+			{
+				"power": "resist_all",
+				"value": 20
+			}
+		],
+		"set_armor": 15
+	},
+	"featherframe": {
+		"name": "Featherframe",
+		"base": "assault_exoframe",
+		"quality_level": 21,
+		"value": 78700,
+		"d1": "Naj's Light Plate",
+		"flavor": "Built for the gravity of a world that isn't this one.",
+		"powers": [
+			{
+				"power": "no_str_req",
+				"value": 1
+			},
+			{
+				"power": "magic",
+				"value": 5
+			},
+			{
+				"power": "mana",
+				"value": 20
+			},
+			{
+				"power": "resist_all",
+				"value": 20
+			},
+			{
+				"power": "pattern_levels",
+				"value": 1
+			}
+		]
+	},
+	"the_reliquary": {
+		"name": "The Reliquary",
+		"base": "void_plate",
+		"quality_level": 25,
+		"value": 251175,
+		"d1": "Demonspike Coat",
+		"flavor": "Something holy is kept inside. You are what's kept.",
+		"powers": [
+			{
+				"power": "damage_taken",
+				"value": -6
+			},
+			{
+				"power": "strength",
+				"value": 10
+			},
+			{
+				"power": "indestructible",
+				"value": 1
+			},
+			{
+				"power": "resist_thermal",
+				"value": 50
+			}
+		],
+		"set_armor": 100
+	},
+	"ricochet": {
+		"name": "Ricochet",
+		"base": "riot_shield",
+		"quality_level": 1,
+		"value": 1500,
+		"d1": "The Deflector",
+		"flavor": "It turns the shot. Not always away from you.",
+		"powers": [
+			{
+				"power": "resist_all",
+				"value": 10
+			},
+			{
+				"power": "damage_percent",
+				"value": -20
+			},
+			{
+				"power": "to_hit",
+				"value": -5
+			}
+		],
+		"set_armor": 7
+	},
+	"cracked_faceplate": {
+		"name": "The Cracked Faceplate",
+		"base": "riot_shield",
+		"quality_level": 1,
+		"value": 2025,
+		"d1": "Split Skull Shield",
+		"flavor": "It took the blow meant for its owner. Once.",
+		"powers": [
+			{
+				"power": "life",
+				"value": 10
+			},
+			{
+				"power": "strength",
+				"value": 2
+			},
+			{
+				"power": "light_radius",
+				"value": -1
+			}
+		],
+		"set_armor": 10,
+		"set_durability": 15
+	},
+	"furnace_door": {
+		"name": "Furnace Door",
+		"base": "ballistic_shield",
+		"quality_level": 14,
+		"value": 19200,
+		"d1": "Dragon's Breach",
+		"flavor": "Pried off the smelter. Still warm on the inside.",
+		"powers": [
+			{
+				"power": "resist_thermal",
+				"value": 25
+			},
+			{
+				"power": "strength",
+				"value": 5
+			},
+			{
+				"power": "magic",
+				"value": -5
+			},
+			{
+				"power": "indestructible",
+				"value": 1
+			}
+		],
+		"set_armor": 20
+	},
+	"drowned_plate": {
+		"name": "Drowned Plate",
+		"base": "blast_plate",
+		"quality_level": 5,
+		"value": 5725,
+		"d1": "Blackoak Shield",
+		"flavor": "It came up from the flooded levels on its own.",
+		"powers": [
+			{
+				"power": "dexterity",
+				"value": 10
+			},
+			{
+				"power": "vitality",
+				"value": -10
+			},
+			{
+				"power": "light_radius",
+				"value": -1
+			},
+			{
+				"power": "durability_percent",
+				"value": 150
+			}
+		],
+		"set_armor": 18
+	},
+	"the_chapel_door": {
+		"name": "The Chapel Door",
+		"base": "deflector_plate",
+		"quality_level": 10,
+		"value": 13800,
+		"d1": "Holy Defender",
+		"flavor": "Nothing gets in. That was never the problem.",
+		"powers": [
+			{
+				"power": "damage_taken",
+				"value": -2
+			},
+			{
+				"power": "resist_thermal",
+				"value": 20
+			},
+			{
+				"power": "durability_percent",
+				"value": 200
+			},
+			{
+				"power": "block_speed",
+				"value": 1
+			}
+		],
+		"set_armor": 15
+	},
+	"the_breakwater": {
+		"name": "The Breakwater",
+		"base": "kinetic_barrier",
+		"quality_level": 24,
+		"value": 49000,
+		"d1": "Stormshield",
+		"flavor": "The sea it holds back is the dark itself.",
+		"powers": [
+			{
+				"power": "damage_taken",
+				"value": 4
+			},
+			{
+				"power": "strength",
+				"value": 10
+			},
+			{
+				"power": "indestructible",
+				"value": 1
+			},
+			{
+				"power": "block_speed",
+				"value": 1
+			},
+			{
+				"power": "resist_arc",
+				"value": 50
+			}
+		],
+		"set_armor": 40
+	},
+	"barbwire_loop": {
+		"name": "Barbwire Loop",
+		"base": "neural_ring_1",
+		"quality_level": 5,
+		"value": 1000,
+		"d1": "Bramble",
+		"flavor": "It's tight. It's meant to be.",
+		"powers": [
+			{
+				"power": "all_stats",
+				"value": -2
+			},
+			{
+				"power": "damage_flat",
+				"value": 3
+			},
+			{
+				"power": "mana",
+				"value": 10
+			}
+		],
+		"base_family": "ring"
+	},
+	"scholars_band": {
+		"name": "The Scholar's Band",
+		"base": "neural_ring_1",
+		"quality_level": 5,
+		"value": 4175,
+		"d1": "Ring of Regha",
+		"flavor": "It made someone clever and frail, and they thanked it.",
+		"powers": [
+			{
+				"power": "magic",
+				"value": 10
+			},
+			{
+				"power": "resist_void",
+				"value": 10
+			},
+			{
+				"power": "light_radius",
+				"value": 1
+			},
+			{
+				"power": "strength",
+				"value": -3
+			},
+			{
+				"power": "dexterity",
+				"value": -3
+			}
+		],
+		"base_family": "ring"
+	},
+	"the_tap": {
+		"name": "The Tap",
+		"base": "neural_ring_1",
+		"quality_level": 5,
+		"value": 8500,
+		"d1": "The Bleeder",
+		"flavor": "A little out, a little in. Mostly out.",
+		"powers": [
+			{
+				"power": "resist_void",
+				"value": 20
+			},
+			{
+				"power": "mana",
+				"value": 30
+			},
+			{
+				"power": "life",
+				"value": -10
+			}
+		],
+		"base_family": "ring"
+	},
+	"ouroboros": {
+		"name": "Ouroboros",
+		"base": "neural_ring_1",
+		"quality_level": 5,
+		"value": 62000,
+		"d1": "Constricting Ring",
+		"flavor": "It is eating itself. It is eating you to do it.",
+		"powers": [
+			{
+				"power": "resist_all",
+				"value": 75
+			},
+			{
+				"power": "life_drain",
+				"value": 1
+			}
+		],
+		"base_family": "ring"
+	},
+	"the_vow": {
+		"name": "The Vow",
+		"base": "neural_ring_1",
+		"quality_level": 11,
+		"value": 12476,
+		"d1": "Ring of Engagement",
+		"flavor": "For better, for worse, for whatever comes up the shaft.",
+		"powers": [
+			{
+				"power": "damage_taken",
+				"min": -1,
+				"max": -2
+			},
+			{
+				"power": "thorns",
+				"min": 1,
+				"max": 3
+			},
+			{
+				"power": "armor_pierce",
+				"value": 2
+			}
+		],
+		"base_family": "ring",
+		"set_armor": 5
+	}
+}

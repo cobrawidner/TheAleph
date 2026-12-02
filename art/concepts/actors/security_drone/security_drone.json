@@ -1,0 +1,43 @@
+{
+ "name": "security_drone",
+ "frame": [
+  56,
+  64
+ ],
+ "anchor": [
+  28,
+  58
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "security_drone_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "security_drone_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "security_drone_attack.png",
+   "frames": 8
+  },
+  "hit": {
+   "file": "security_drone_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "security_drone_death.png",
+   "frames": 10
+  }
+ }
+}

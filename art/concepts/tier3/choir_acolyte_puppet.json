@@ -1,0 +1,6 @@
+{"name": "choir_acolyte",
+ "views": {"S": "../chatgpt/sheets/acolyte_S.png", "SW": "../chatgpt/sheets/acolyte_SW.png", "W": "../chatgpt/sheets/acolyte_W.png",
+           "NW": "../chatgpt/sheets/acolyte_NW.png", "N": "../chatgpt/sheets/acolyte_N.png"},
+ "out": "../actors/choir_acolyte", "frame": [64, 84], "anchor": [32, 76], "height": 48, "style": "shamble",
+ "anatomical": true, "anims": {"idle": 8, "walk": 8, "attack": 10, "hit": 4, "death": 12}, "brightness": 1.2,
+ "visible": {"torso": 0.6}, "widen": {"arm": 1.2, "leg": 1.1}}

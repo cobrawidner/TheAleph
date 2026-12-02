@@ -1,0 +1,51 @@
+{
+ "name": "weak_one",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "weak_one_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "weak_one_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "weak_one_attack.png",
+   "frames": 10
+  },
+  "talk": {
+   "file": "weak_one_talk.png",
+   "frames": 6
+  },
+  "cower": {
+   "file": "weak_one_cower.png",
+   "frames": 8
+  },
+  "hit": {
+   "file": "weak_one_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "weak_one_death.png",
+   "frames": 12
+  }
+ }
+}

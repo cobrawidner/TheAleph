@@ -1,0 +1,206 @@
+{
+ "size": [
+  11,
+  11
+ ],
+ "floor": [
+  "../world/labs/floor_tile"
+ ],
+ "walls": "../world/labs/wall_lab",
+ "light": [
+  4,
+  4,
+  10
+ ],
+ "pillars": [],
+ "sprites": [
+  {
+   "png": "frames/t2_specimen_walk.png",
+   "anchor": [
+    32,
+    76
+   ],
+   "tile": [
+    3,
+    3
+   ]
+  },
+  {
+   "png": "frames/t2_burnt_specimen_attack.png",
+   "anchor": [
+    32,
+    76
+   ],
+   "tile": [
+    5,
+    2
+   ]
+  },
+  {
+   "png": "frames/t2_spine_specimen_cast.png",
+   "anchor": [
+    32,
+    72
+   ],
+   "tile": [
+    7,
+    4
+   ]
+  },
+  {
+   "png": "frames/t2_security_drone_walk.png",
+   "anchor": [
+    28,
+    58
+   ],
+   "tile": [
+    2,
+    6
+   ]
+  },
+  {
+   "png": "frames/t2_riot_drone_attack.png",
+   "anchor": [
+    28,
+    58
+   ],
+   "tile": [
+    6,
+    7
+   ]
+  },
+  {
+   "png": "frames/t2_pale_researcher_cast.png",
+   "anchor": [
+    32,
+    72
+   ],
+   "tile": [
+    4,
+    7
+   ]
+  },
+  {
+   "png": "frames/t2_cryo_revenant_walk.png",
+   "anchor": [
+    32,
+    72
+   ],
+   "tile": [
+    8,
+    2
+   ]
+  },
+  {
+   "png": "frames/t2_sigma_walk.png",
+   "anchor": [
+    48,
+    102
+   ],
+   "tile": [
+    6,
+    5
+   ]
+  },
+  {
+   "png": "frames/t2_mad_archivist_talk.png",
+   "anchor": [
+    32,
+    72
+   ],
+   "tile": [
+    1,
+    2
+   ]
+  },
+  {
+   "png": "frames/t2_last_marine_idle.png",
+   "anchor": [
+    32,
+    96
+   ],
+   "tile": [
+    3,
+    8
+   ]
+  },
+  {
+   "png": "../world/labs/props/cryo_pod_row.png",
+   "anchor": [
+    24,
+    40
+   ],
+   "tile": [
+    0,
+    4
+   ]
+  },
+  {
+   "png": "../world/labs/props/cryo_pod_broken.png",
+   "anchor": [
+    18,
+    44
+   ],
+   "tile": [
+    0,
+    6
+   ]
+  },
+  {
+   "png": "../world/labs/props/terminal.png",
+   "anchor": [
+    10,
+    34
+   ],
+   "tile": [
+    0,
+    1
+   ]
+  },
+  {
+   "png": "../world/labs/props/specimen_tank.png",
+   "anchor": [
+    14,
+    43
+   ],
+   "tile": [
+    9,
+    0
+   ]
+  },
+  {
+   "png": "../world/labs/props/gurney.png",
+   "anchor": [
+    15,
+    17
+   ],
+   "tile": [
+    8,
+    8
+   ]
+  },
+  {
+   "png": "../world/labs/props/server_rack.png",
+   "anchor": [
+    22,
+    38
+   ],
+   "tile": [
+    2,
+    0
+   ]
+  },
+  {
+   "png": "../world/labs/props/lab_bench.png",
+   "anchor": [
+    16,
+    20
+   ],
+   "tile": [
+    5,
+    0
+   ]
+  }
+ ],
+ "floor_set": "../world/labs/floor_tile_set.json"
+}

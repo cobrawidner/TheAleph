@@ -1,0 +1,264 @@
+{
+	"_source": "Level generation and population. Population numbers follow D1's Cathedral (via DevilutionX); the layout generator is SUBSTRATA's own.",
+	"tiers": {
+		"workings": {
+			"name": "The Workings",
+			"dlvls": [
+				1,
+				2,
+				3,
+				4
+			],
+			"cells": 40,
+			"cell_tiles": 2,
+			"first_room": {
+				"min": 6,
+				"max": 10
+			},
+			"room": {
+				"min": 3,
+				"max": 7
+			},
+			"corridor": {
+				"min": 1,
+				"max": 4
+			},
+			"max_rooms": 26,
+			"door_chance": 60,
+			"pillar_room_min": 6,
+			"pillar_chance": 50,
+			"floor_color": "#5c4a38",
+			"wall_top": "#786050",
+			"wall_left": "#56443a",
+			"wall_right": "#3c3028",
+			"lamp_tint": "#ffdba8",
+			"growth_attempts": 300,
+			"min_floor_tiles": 1400,
+			"tier": 1,
+			"generator": "rooms",
+			"art": {
+				"dir": "world/workings",
+				"floor_set": "floor_rock_set.json",
+				"walls": "wall_panel",
+				"walls_low": "wall_panel_low",
+				"door_dir": "world/workings",
+				"door": "bulkhead",
+				"door_locked": "minegate",
+				"decals": "decal.json",
+				"decal_percent": 5
+			}
+		},
+		"halcyon": {
+			"name": "Halcyon Labs",
+			"generator": "labs",
+			"tier": 2,
+			"dlvls": [
+				5,
+				6,
+				7,
+				8
+			],
+			"_note": "D1's Catacombs role: a grid of rooms joined by long halls, mostly sealed by doors, cryo rows in big rooms. blocks x blocks grid of room slots; room_chance per slot; loop_chance adds halls beyond the spanning tree.",
+			"cells": 40,
+			"cell_tiles": 2,
+			"blocks": 4,
+			"room_chance": 85,
+			"room": {
+				"min": 3,
+				"max": 7
+			},
+			"loop_chance": 35,
+			"door_chance": 80,
+			"cryo_room_min": 5,
+			"cryo_chance": 45,
+			"floor_color": "#6e7476",
+			"wall_top": "#b8bcbc",
+			"wall_left": "#8e9494",
+			"wall_right": "#6a7070",
+			"lamp_tint": "#e4ecff",
+			"min_floor_tiles": 1200,
+			"ambient": "ambient/workings",
+			"art": {
+				"dir": "world/labs",
+				"floor_set": "floor_tile_set.json",
+				"walls": "wall_lab",
+				"walls_low": "wall_lab_low",
+				"door_dir": "world/labs",
+				"door": "lab",
+				"door_locked": "security",
+				"decals": "decal.json",
+				"decal_percent": 5
+			}
+		},
+		"antechamber": {
+			"name": "The Antechamber",
+			"generator": "caves",
+			"tier": 3,
+			"dlvls": [
+				9,
+				10,
+				11,
+				12
+			],
+			"_note": "D1's Caves role: cellular-automata caverns (cave_fill % floor, cave_smoothing passes of the 4-5 rule), carved chambers, one gallery shape stamped gallery_copies times (the GDD's repeating galleries, with tablets), rivers of glowing fluid bridged where they cut the cave.",
+			"cells": 40,
+			"cell_tiles": 2,
+			"cave_fill": 40,
+			"cave_smoothing": 4,
+			"chambers": {
+				"min": 7,
+				"max": 10
+			},
+			"gallery_copies": 3,
+			"rivers": {
+				"min": 1,
+				"max": 2
+			},
+			"floor_color": "#5a4e5c",
+			"wall_top": "#76687a",
+			"wall_left": "#56495a",
+			"wall_right": "#3e3442",
+			"fluid_color": "#3ad8a8",
+			"lamp_tint": "#ffd8b0",
+			"min_floor_tiles": 1300,
+			"sealed_label": "A wall of living tissue",
+			"sealed_message": "The chasm ends in a wall of living tissue. It is warm. It is not a door. Not yet.",
+			"art": {
+				"dir": "world/caves",
+				"floor_set": "floor_cave_set.json",
+				"walls": "wall_cave",
+				"walls_low": "wall_cave_low",
+				"door_dir": "world/workings",
+				"door": "minegate",
+				"door_locked": "minegate",
+				"decals": "decal.json",
+				"decal_percent": 5,
+				"fluid": "fluid_anim.json",
+				"banks": "banks/brine_bank.json"
+			}
+		},
+		"dreaming_flesh": {
+			"name": "The Dreaming Flesh",
+			"generator": "flesh",
+			"tier": 4,
+			"dlvls": [
+				13,
+				14,
+				15,
+				16
+			],
+			"_note": "D1's Hell role: one quarter of the level is grown (rooms off a first room set in the quarter's inner corner) and mirrored both ways, so the level is symmetrical and the four first rooms meet as one great chamber in the middle (the Avatar's, on the last level). faces: whispering faces in the walls on face_dlvls; swallowed: Halcyon wrecks half-sunk in tissue. The last level has no way down; nerves clusters (D1's levers) seal the middle chamber.",
+			"cells": 40,
+			"cell_tiles": 2,
+			"first_room": {
+				"min": 3,
+				"max": 5
+			},
+			"room": {
+				"min": 3,
+				"max": 6
+			},
+			"corridor": {
+				"min": 1,
+				"max": 3
+			},
+			"max_rooms": 9,
+			"growth_attempts": 200,
+			"door_chance": 40,
+			"face_dlvls": [
+				13,
+				14
+			],
+			"faces": {
+				"min": 4,
+				"max": 7
+			},
+			"swallowed": {
+				"min": 3,
+				"max": 6
+			},
+			"nerves": 3,
+			"last_dlvl": 16,
+			"floor_color": "#5a2a30",
+			"wall_top": "#8a3a48",
+			"wall_left": "#5e2634",
+			"wall_right": "#3e1a2a",
+			"lamp_tint": "#ffc8c8",
+			"min_floor_tiles": 1100,
+			"ambient": "ambient/workings",
+			"art": {
+				"dir": "world/flesh",
+				"floor_set": "floor_flesh_set.json",
+				"walls": "wall_flesh",
+				"walls_low": "wall_flesh_low",
+				"wall_face": "wall_flesh_face",
+				"door_dir": "world/workings",
+				"door": "bulkhead",
+				"door_locked": "bulkhead",
+				"door_tint": "#c08080",
+				"decals": "decal.json",
+				"decal_percent": 6
+			}
+		}
+	},
+	"population": {
+		"_note": "D1: one monster per 30 floor tiles, packs of 1 on dlvl 1 (or half the time), 2-3 on dlvl 2, 3-5 deeper. No monster starts within sight of the arrival stairs. Types are picked at random among those allowed on the level until their image cost reaches 4000.",
+		"floor_tiles_per_monster": 30,
+		"image_budget": 4000,
+		"max_types": 16,
+		"safe_radius": 10
+	},
+	"containers": {
+		"_note": "D1 Cathedral counts: small chests 5-9, medium 3-5, large 1-4 (0..1/0..2/0..3 drops; 7 in 8 a random item, else a consumable). Barrel groups 3-7, 1 in 4 explosive (1 in 5 for the rest of a group); 2 in 10 hold loot, 2 in 10 hide a skeleton. Sarcophagi 10-14: 3 in 10 loot, 2 in 10 a skeleton.",
+		"locker": {
+			"name": "Locker",
+			"d1": "Small chest",
+			"count_min": 5,
+			"count_max": 9,
+			"max_drops": 1
+		},
+		"supply_cabinet": {
+			"name": "Supply cabinet",
+			"d1": "Chest",
+			"count_min": 3,
+			"count_max": 5,
+			"max_drops": 2
+		},
+		"strongbox": {
+			"name": "Strongbox",
+			"d1": "Large chest",
+			"count_min": 1,
+			"count_max": 4,
+			"max_drops": 3
+		},
+		"cargo_crate": {
+			"name": "Cargo crate",
+			"d1": "Barrel",
+			"groups_min": 3,
+			"groups_max": 7,
+			"explosive_one_in_first": 4,
+			"explosive_one_in_rest": 5,
+			"loot_roll_max": 1,
+			"thrall_roll_min": 8,
+			"useful_one_in": 3
+		},
+		"fuel_drum": {
+			"name": "Fuel drum",
+			"d1": "Explosive barrel",
+			"player_damage_min": 8,
+			"player_damage_max": 16,
+			"monster_damage_min": 1,
+			"monster_damage_max": 4,
+			"element": "thermal"
+		},
+		"body_bag": {
+			"name": "Body bag",
+			"d1": "Sarcophagus",
+			"count_min": 10,
+			"count_max": 14,
+			"loot_roll_max": 2,
+			"thrall_roll_min": 8
+		},
+		"chest_item_one_in": 8
+	}
+}

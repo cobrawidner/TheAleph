@@ -1,0 +1,44 @@
+{
+ "name": "scorchface",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "scorchface_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "scorchface_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "scorchface_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "scorchface_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "scorchface_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "scorched_thrall"
+}

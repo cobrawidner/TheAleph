@@ -1,0 +1,48 @@
+{
+ "name": "ember_chanter",
+ "frame": [
+  64,
+  88
+ ],
+ "anchor": [
+  32,
+  80
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "ember_chanter_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "ember_chanter_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "ember_chanter_attack.png",
+   "frames": 10
+  },
+  "cast": {
+   "file": "ember_chanter_cast.png",
+   "frames": 12
+  },
+  "hit": {
+   "file": "ember_chanter_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "ember_chanter_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "choir_chanter"
+}

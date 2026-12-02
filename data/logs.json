@@ -1,0 +1,48 @@
+{
+	"_source": "Found logs and terminals (GDD: short, cryptic, never the full story). flag is a story flag set when read.",
+	"halcyon_entry": {
+		"name": "Halcyon terminal",
+		"level": 5,
+		"flag": "t2_entered",
+		"text": "LOG 0412, Dr. Ostrava: Sample S-3 continues to emit at 0.3 Hz. Colony survey teams have not detected it. Keep it that way.",
+		"speaker": "Dr. Ostrava"
+	},
+	"halcyon_date": {
+		"name": "Halcyon terminal",
+		"level": 5,
+		"text": "LOG 0398: Second containment ring complete. Colony mining reaches Deep Bore 7 in eight weeks. Projected discovery date: eight weeks.",
+		"teaches_hronir": "signal",
+		"speaker": "Halcyon systems"
+	},
+	"reyes_pod": {
+		"name": "Cryo pod",
+		"level": 7,
+		"flag": "reyes_pod_seen",
+		"kind": "pod",
+		"text": "The pod is empty, opened from the inside. The label reads REYES, N.",
+		"speaker": "Places"
+	},
+	"varga_office": {
+		"name": "Dr. Varga's recorder",
+		"level": 8,
+		"flag": "t2_complete",
+		"text": "Varga, calm: \"It isn't hostile. It's dreaming. We're what it dreams about.\" Every wall of the office is covered in the same script, written by hand.",
+		"teaches_hronir": "lantern",
+		"speaker": "Dr. Ilse Varga"
+	},
+	"antechamber_scale": {
+		"name": "Inscribed tablet",
+		"level": 9,
+		"flag": "t3_entered",
+		"text": "The steps here are each as tall as your chest. The tablet's script runs downward, toward the floor, as if written for something below.",
+		"speaker": "Inscriptions"
+	},
+	"survey_camp": {
+		"name": "Survey camp",
+		"level": 10,
+		"flag": "survey_camp_seen",
+		"kind": "camp",
+		"text": "A Halcyon survey camp, a meal half-eaten. Their map of these levels shows corridors you never walked, and none of the ones you did.",
+		"speaker": "Places"
+	}
+}

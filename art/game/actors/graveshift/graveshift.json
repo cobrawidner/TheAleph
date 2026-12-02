@@ -1,0 +1,44 @@
+{
+ "name": "graveshift",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "graveshift_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "graveshift_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "graveshift_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "graveshift_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "graveshift_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "gaunt_husk"
+}

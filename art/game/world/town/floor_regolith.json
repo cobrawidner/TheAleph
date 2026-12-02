@@ -1,0 +1,18 @@
+{
+ "w": 64,
+ "h": 32,
+ "anchor": [
+  32,
+  16
+ ],
+ "files": [
+  "floor_regolith_00.png",
+  "floor_regolith_01.png",
+  "floor_regolith_02.png",
+  "floor_regolith_03.png",
+  "floor_regolith_04.png",
+  "floor_regolith_05.png",
+  "floor_regolith_06.png",
+  "floor_regolith_07.png"
+ ]
+}

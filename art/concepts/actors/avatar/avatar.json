@@ -1,0 +1,47 @@
+{
+ "name": "avatar",
+ "frame": [
+  128,
+  160
+ ],
+ "anchor": [
+  64,
+  150
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "avatar_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "avatar_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "avatar_attack.png",
+   "frames": 12
+  },
+  "cast": {
+   "file": "avatar_cast.png",
+   "frames": 14
+  },
+  "hit": {
+   "file": "avatar_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "avatar_death.png",
+   "frames": 20
+  }
+ }
+}

@@ -1,0 +1,6 @@
+{"name": "quartermaster",
+ "views": {"S": "../chatgpt/sheets/qm_S.png", "SW": "../chatgpt/sheets/qm_SW.png", "W": "../chatgpt/sheets/qm_W.png",
+           "NW": "../chatgpt/sheets/qm_NW.png", "N": "../chatgpt/sheets/qm_N.png"},
+ "out": "../actors/quartermaster", "frame": [96, 112], "anchor": [48, 102], "height": 67, "style": "heavy", "item": true, "item_len": 0.75,
+ "anims": {"idle": 6, "walk": 8, "attack": 10, "hit": 4, "death": 12}, "brightness": 1.1,
+ "visible": {"torso": 0.66}, "swap_arms": ["N"], "lead_A": ["N"], "shoulder": {"y": 0.2, "x": 0.85}, "widen": {"arm": 1.1, "leg": 1.0}}

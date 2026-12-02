@@ -1,0 +1,48 @@
+{
+ "name": "want",
+ "frame": [
+  64,
+  84
+ ],
+ "anchor": [
+  32,
+  76
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "want_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "want_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "want_attack.png",
+   "frames": 10
+  },
+  "throw": {
+   "file": "want_throw.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "want_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "want_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "spawn_of_the_sleeper"
+}

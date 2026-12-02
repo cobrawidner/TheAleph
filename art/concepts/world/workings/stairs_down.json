@@ -1,0 +1,13 @@
+{
+ "w": 64,
+ "h": 32,
+ "anchor": [
+  32,
+  16
+ ],
+ "grid": 1,
+ "files": [
+  "stairs_down_g00.png"
+ ],
+ "place": "tile file = _g{x mod grid}{y mod grid}"
+}

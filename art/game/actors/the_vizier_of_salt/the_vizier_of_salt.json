@@ -1,0 +1,44 @@
+{
+ "name": "the_vizier_of_salt",
+ "frame": [
+  64,
+  88
+ ],
+ "anchor": [
+  32,
+  80
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "the_vizier_of_salt_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "the_vizier_of_salt_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "the_vizier_of_salt_attack.png",
+   "frames": 12
+  },
+  "hit": {
+   "file": "the_vizier_of_salt_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "the_vizier_of_salt_death.png",
+   "frames": 14
+  }
+ },
+ "recolour_of": "outer_hierophant"
+}

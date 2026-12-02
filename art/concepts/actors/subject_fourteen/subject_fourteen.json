@@ -1,0 +1,48 @@
+{
+ "name": "subject_fourteen",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "subject_fourteen_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "subject_fourteen_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "subject_fourteen_attack.png",
+   "frames": 10
+  },
+  "cast": {
+   "file": "subject_fourteen_cast.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "subject_fourteen_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "subject_fourteen_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "spine_specimen"
+}

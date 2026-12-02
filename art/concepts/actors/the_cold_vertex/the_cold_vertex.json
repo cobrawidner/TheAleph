@@ -1,0 +1,44 @@
+{
+ "name": "the_cold_vertex",
+ "frame": [
+  72,
+  84
+ ],
+ "anchor": [
+  36,
+  76
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "the_cold_vertex_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "the_cold_vertex_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "the_cold_vertex_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "the_cold_vertex_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "the_cold_vertex_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "fractal_wraith"
+}

@@ -1,0 +1,2482 @@
+{
+	"_source": "Base items from the user's item list (Substrata items.docx, approved 2026-11-13): names, families and base set are the list's; numbers are those of the D1 base each entry names (via DevilutionX). Late variants add +5 quality level, +4 armor, +10 Str required, +15 durability and 1.5x value (SUBSTRATA's choice; D1 has none). max_sockets follows D2 counterparts; verify before Milestone 7.",
+	"utility_knife": {
+		"name": "Utility knife",
+		"family": "blade",
+		"slot": "hand",
+		"two_handed": false,
+		"quality_level": 1,
+		"drop_weight": 1,
+		"size": [
+			1,
+			2
+		],
+		"value": 60,
+		"durability": 16,
+		"min_damage": 1,
+		"max_damage": 4,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 0,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 1,
+		"affix_group": "weapon",
+		"d1": "Dagger"
+	},
+	"combat_knife": {
+		"name": "Combat knife",
+		"family": "blade",
+		"slot": "hand",
+		"two_handed": false,
+		"quality_level": 1,
+		"drop_weight": 1,
+		"size": [
+			1,
+			3
+		],
+		"value": 120,
+		"durability": 24,
+		"min_damage": 2,
+		"max_damage": 6,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 18,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 2,
+		"affix_group": "weapon",
+		"d1": "Short Sword"
+	},
+	"machete": {
+		"name": "Machete",
+		"family": "blade",
+		"slot": "hand",
+		"two_handed": false,
+		"quality_level": 2,
+		"drop_weight": 1,
+		"size": [
+			1,
+			3
+		],
+		"value": 250,
+		"durability": 20,
+		"min_damage": 4,
+		"max_damage": 8,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 30,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 2,
+		"affix_group": "weapon",
+		"d1": "Falchion"
+	},
+	"vibro_sabre": {
+		"name": "Vibro-sabre",
+		"family": "blade",
+		"slot": "hand",
+		"two_handed": false,
+		"quality_level": 1,
+		"drop_weight": 1,
+		"size": [
+			1,
+			3
+		],
+		"value": 170,
+		"durability": 45,
+		"min_damage": 1,
+		"max_damage": 8,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 17,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 2,
+		"affix_group": "weapon",
+		"d1": "Sabre"
+	},
+	"mono_edge": {
+		"name": "Mono-edge",
+		"family": "blade",
+		"slot": "hand",
+		"two_handed": false,
+		"quality_level": 6,
+		"drop_weight": 1,
+		"size": [
+			1,
+			3
+		],
+		"value": 350,
+		"durability": 40,
+		"min_damage": 2,
+		"max_damage": 10,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 30,
+		"req_mag": 0,
+		"req_dex": 30,
+		"max_sockets": 4,
+		"affix_group": "weapon",
+		"d1": "Long Sword"
+	},
+	"phase_blade": {
+		"name": "Phase blade",
+		"family": "blade",
+		"slot": "hand",
+		"two_handed": false,
+		"quality_level": 10,
+		"drop_weight": 1,
+		"size": [
+			2,
+			3
+		],
+		"value": 1000,
+		"durability": 60,
+		"min_damage": 6,
+		"max_damage": 15,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 50,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 4,
+		"affix_group": "weapon",
+		"d1": "Bastard Sword"
+	},
+	"hatchet": {
+		"name": "Hatchet",
+		"family": "cutter",
+		"slot": "hand",
+		"two_handed": true,
+		"quality_level": 2,
+		"drop_weight": 1,
+		"size": [
+			2,
+			2
+		],
+		"value": 150,
+		"durability": 24,
+		"min_damage": 2,
+		"max_damage": 10,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 0,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 2,
+		"affix_group": "weapon",
+		"d1": "Small Axe"
+	},
+	"fire_axe": {
+		"name": "Fire axe",
+		"family": "cutter",
+		"slot": "hand",
+		"two_handed": true,
+		"quality_level": 4,
+		"drop_weight": 1,
+		"size": [
+			2,
+			3
+		],
+		"value": 450,
+		"durability": 32,
+		"min_damage": 4,
+		"max_damage": 12,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 22,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 4,
+		"affix_group": "weapon",
+		"d1": "Axe"
+	},
+	"pneumatic_axe": {
+		"name": "Pneumatic axe",
+		"family": "cutter",
+		"slot": "hand",
+		"two_handed": true,
+		"quality_level": 6,
+		"drop_weight": 1,
+		"size": [
+			2,
+			3
+		],
+		"value": 750,
+		"durability": 40,
+		"min_damage": 6,
+		"max_damage": 16,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 30,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 4,
+		"affix_group": "weapon",
+		"d1": "Large Axe"
+	},
+	"plasma_cutter": {
+		"name": "Plasma cutter",
+		"family": "cutter",
+		"slot": "hand",
+		"two_handed": true,
+		"quality_level": 8,
+		"drop_weight": 1,
+		"size": [
+			2,
+			3
+		],
+		"value": 1000,
+		"durability": 50,
+		"min_damage": 8,
+		"max_damage": 20,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 50,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 5,
+		"affix_group": "weapon",
+		"d1": "Broad Axe"
+	},
+	"breach_cleaver": {
+		"name": "Breach cleaver",
+		"family": "cutter",
+		"slot": "hand",
+		"two_handed": true,
+		"quality_level": 10,
+		"drop_weight": 1,
+		"size": [
+			2,
+			3
+		],
+		"value": 1500,
+		"durability": 60,
+		"min_damage": 10,
+		"max_damage": 25,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 65,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 5,
+		"affix_group": "weapon",
+		"d1": "Battle Axe"
+	},
+	"rift_cleaver": {
+		"name": "Rift cleaver",
+		"family": "cutter",
+		"slot": "hand",
+		"two_handed": true,
+		"quality_level": 12,
+		"drop_weight": 1,
+		"size": [
+			2,
+			3
+		],
+		"value": 2500,
+		"durability": 75,
+		"min_damage": 12,
+		"max_damage": 30,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 80,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 6,
+		"affix_group": "weapon",
+		"d1": "Great Axe"
+	},
+	"wrench": {
+		"name": "Wrench",
+		"family": "breaker",
+		"slot": "hand",
+		"two_handed": false,
+		"quality_level": 1,
+		"drop_weight": 1,
+		"size": [
+			1,
+			3
+		],
+		"value": 20,
+		"durability": 20,
+		"min_damage": 1,
+		"max_damage": 6,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 0,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 2,
+		"affix_group": "weapon",
+		"d1": "Club"
+	},
+	"shock_baton": {
+		"name": "Shock baton",
+		"family": "breaker",
+		"slot": "hand",
+		"two_handed": false,
+		"quality_level": 4,
+		"drop_weight": 1,
+		"size": [
+			1,
+			3
+		],
+		"value": 225,
+		"durability": 20,
+		"min_damage": 3,
+		"max_damage": 6,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 18,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 2,
+		"affix_group": "weapon",
+		"d1": "Spiked Club"
+	},
+	"riot_mace": {
+		"name": "Riot mace",
+		"family": "breaker",
+		"slot": "hand",
+		"two_handed": false,
+		"quality_level": 2,
+		"drop_weight": 1,
+		"size": [
+			1,
+			3
+		],
+		"value": 200,
+		"durability": 32,
+		"min_damage": 1,
+		"max_damage": 8,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 16,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 2,
+		"affix_group": "weapon",
+		"d1": "Mace"
+	},
+	"piston_hammer": {
+		"name": "Piston hammer",
+		"family": "breaker",
+		"slot": "hand",
+		"two_handed": false,
+		"quality_level": 3,
+		"drop_weight": 1,
+		"size": [
+			1,
+			3
+		],
+		"value": 300,
+		"durability": 40,
+		"min_damage": 1,
+		"max_damage": 10,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 26,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 3,
+		"affix_group": "weapon",
+		"d1": "Morning Star"
+	},
+	"pile_driver": {
+		"name": "Pile driver",
+		"family": "breaker",
+		"slot": "hand",
+		"two_handed": false,
+		"quality_level": 5,
+		"drop_weight": 1,
+		"size": [
+			2,
+			3
+		],
+		"value": 600,
+		"durability": 50,
+		"min_damage": 5,
+		"max_damage": 9,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 40,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 4,
+		"affix_group": "weapon",
+		"d1": "War Hammer"
+	},
+	"seismic_maul": {
+		"name": "Seismic maul",
+		"family": "breaker",
+		"slot": "hand",
+		"two_handed": true,
+		"quality_level": 10,
+		"drop_weight": 1,
+		"size": [
+			2,
+			3
+		],
+		"value": 900,
+		"durability": 50,
+		"min_damage": 6,
+		"max_damage": 20,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 55,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 6,
+		"affix_group": "weapon",
+		"d1": "Maul"
+	},
+	"flare_pistol": {
+		"name": "Flare pistol",
+		"family": "firearm",
+		"slot": "hand",
+		"two_handed": true,
+		"quality_level": 1,
+		"drop_weight": 2,
+		"size": [
+			2,
+			2
+		],
+		"value": 100,
+		"durability": 30,
+		"min_damage": 1,
+		"max_damage": 4,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 0,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 3,
+		"affix_group": "firearm",
+		"d1": "Short Bow"
+	},
+	"service_pistol": {
+		"name": "Service pistol",
+		"family": "firearm",
+		"slot": "hand",
+		"two_handed": true,
+		"quality_level": 3,
+		"drop_weight": 2,
+		"size": [
+			2,
+			2
+		],
+		"value": 350,
+		"durability": 40,
+		"min_damage": 2,
+		"max_damage": 5,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 20,
+		"req_mag": 0,
+		"req_dex": 35,
+		"max_sockets": 4,
+		"affix_group": "firearm",
+		"d1": "Hunter's Bow"
+	},
+	"carbine": {
+		"name": "Carbine",
+		"family": "firearm",
+		"slot": "hand",
+		"two_handed": true,
+		"quality_level": 5,
+		"drop_weight": 2,
+		"size": [
+			2,
+			3
+		],
+		"value": 250,
+		"durability": 35,
+		"min_damage": 1,
+		"max_damage": 6,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 25,
+		"req_mag": 0,
+		"req_dex": 30,
+		"max_sockets": 5,
+		"affix_group": "firearm",
+		"d1": "Long Bow"
+	},
+	"scatter_rifle": {
+		"name": "Scatter rifle",
+		"family": "firearm",
+		"slot": "hand",
+		"two_handed": true,
+		"quality_level": 7,
+		"drop_weight": 2,
+		"size": [
+			2,
+			3
+		],
+		"value": 600,
+		"durability": 45,
+		"min_damage": 3,
+		"max_damage": 6,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 25,
+		"req_mag": 0,
+		"req_dex": 40,
+		"max_sockets": 4,
+		"affix_group": "firearm",
+		"d1": "Composite Bow"
+	},
+	"rail_rifle": {
+		"name": "Rail rifle",
+		"family": "firearm",
+		"slot": "hand",
+		"two_handed": true,
+		"quality_level": 11,
+		"drop_weight": 2,
+		"size": [
+			2,
+			3
+		],
+		"value": 1000,
+		"durability": 50,
+		"min_damage": 1,
+		"max_damage": 10,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 30,
+		"req_mag": 0,
+		"req_dex": 60,
+		"max_sockets": 6,
+		"affix_group": "firearm",
+		"d1": "Long Battle Bow"
+	},
+	"gauss_repeater": {
+		"name": "Gauss repeater",
+		"family": "firearm",
+		"slot": "hand",
+		"two_handed": true,
+		"quality_level": 19,
+		"drop_weight": 2,
+		"size": [
+			2,
+			3
+		],
+		"value": 2000,
+		"durability": 60,
+		"min_damage": 1,
+		"max_damage": 14,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 45,
+		"req_mag": 0,
+		"req_dex": 80,
+		"max_sockets": 6,
+		"affix_group": "firearm",
+		"d1": "Long War Bow"
+	},
+	"focus_rod": {
+		"name": "Focus rod",
+		"family": "psi_staff",
+		"slot": "hand",
+		"two_handed": true,
+		"quality_level": 1,
+		"drop_weight": 1,
+		"size": [
+			1,
+			3
+		],
+		"value": 30,
+		"durability": 25,
+		"min_damage": 2,
+		"max_damage": 4,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 0,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 2,
+		"affix_group": "psi_staff",
+		"d1": "Short Staff",
+		"always_magic": true
+	},
+	"conduit_staff": {
+		"name": "Conduit staff",
+		"family": "psi_staff",
+		"slot": "hand",
+		"two_handed": true,
+		"quality_level": 4,
+		"drop_weight": 1,
+		"size": [
+			1,
+			3
+		],
+		"value": 100,
+		"durability": 35,
+		"min_damage": 4,
+		"max_damage": 8,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 0,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 3,
+		"affix_group": "psi_staff",
+		"d1": "Long Staff",
+		"always_magic": true
+	},
+	"neural_staff": {
+		"name": "Neural staff",
+		"family": "psi_staff",
+		"slot": "hand",
+		"two_handed": true,
+		"quality_level": 6,
+		"drop_weight": 1,
+		"size": [
+			1,
+			3
+		],
+		"value": 500,
+		"durability": 45,
+		"min_damage": 5,
+		"max_damage": 10,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 0,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 4,
+		"affix_group": "psi_staff",
+		"d1": "Composite Staff",
+		"always_magic": true
+	},
+	"resonance_spire": {
+		"name": "Resonance spire",
+		"family": "psi_staff",
+		"slot": "hand",
+		"two_handed": true,
+		"quality_level": 9,
+		"drop_weight": 1,
+		"size": [
+			1,
+			3
+		],
+		"value": 1000,
+		"durability": 55,
+		"min_damage": 6,
+		"max_damage": 12,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 20,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 4,
+		"affix_group": "psi_staff",
+		"d1": "Quarter Staff",
+		"always_magic": true
+	},
+	"choir_staff": {
+		"name": "Choir staff",
+		"family": "psi_staff",
+		"slot": "hand",
+		"two_handed": true,
+		"quality_level": 12,
+		"drop_weight": 1,
+		"size": [
+			2,
+			3
+		],
+		"value": 1500,
+		"durability": 75,
+		"min_damage": 8,
+		"max_damage": 16,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 30,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 6,
+		"affix_group": "psi_staff",
+		"d1": "War Staff",
+		"always_magic": true
+	},
+	"work_coveralls": {
+		"name": "Work coveralls",
+		"family": "suit",
+		"slot": "body",
+		"two_handed": false,
+		"quality_level": 4,
+		"drop_weight": 1,
+		"size": [
+			2,
+			3
+		],
+		"value": 200,
+		"durability": 30,
+		"min_damage": 0,
+		"max_damage": 0,
+		"min_armor": 7,
+		"max_armor": 10,
+		"req_str": 0,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 2,
+		"affix_group": "armor",
+		"d1": "Quilted Armor"
+	},
+	"padded_jumpsuit": {
+		"name": "Padded jumpsuit",
+		"family": "suit",
+		"slot": "body",
+		"two_handed": false,
+		"quality_level": 6,
+		"drop_weight": 1,
+		"size": [
+			2,
+			3
+		],
+		"value": 300,
+		"durability": 35,
+		"min_damage": 0,
+		"max_damage": 0,
+		"min_armor": 10,
+		"max_armor": 13,
+		"req_str": 0,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 2,
+		"affix_group": "armor",
+		"d1": "Leather Armor"
+	},
+	"flak_vest": {
+		"name": "Flak vest",
+		"family": "suit",
+		"slot": "body",
+		"two_handed": false,
+		"quality_level": 9,
+		"drop_weight": 1,
+		"size": [
+			2,
+			3
+		],
+		"value": 700,
+		"durability": 45,
+		"min_damage": 0,
+		"max_damage": 0,
+		"min_armor": 15,
+		"max_armor": 17,
+		"req_str": 20,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 2,
+		"affix_group": "armor",
+		"d1": "Studded Leather Armor"
+	},
+	"survey_suit": {
+		"name": "Survey suit",
+		"family": "suit",
+		"slot": "body",
+		"two_handed": false,
+		"quality_level": 11,
+		"drop_weight": 1,
+		"size": [
+			2,
+			3
+		],
+		"value": 900,
+		"durability": 50,
+		"min_damage": 0,
+		"max_damage": 0,
+		"min_armor": 17,
+		"max_armor": 20,
+		"req_str": 25,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 3,
+		"affix_group": "armor",
+		"d1": "Ring Mail"
+	},
+	"hardsuit": {
+		"name": "Hardsuit",
+		"family": "suit",
+		"slot": "body",
+		"two_handed": false,
+		"quality_level": 13,
+		"drop_weight": 1,
+		"size": [
+			2,
+			3
+		],
+		"value": 1250,
+		"durability": 55,
+		"min_damage": 0,
+		"max_damage": 0,
+		"min_armor": 18,
+		"max_armor": 22,
+		"req_str": 30,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 2,
+		"affix_group": "armor",
+		"d1": "Chain Mail"
+	},
+	"riot_armor": {
+		"name": "Riot armor",
+		"family": "suit",
+		"slot": "body",
+		"two_handed": false,
+		"quality_level": 16,
+		"drop_weight": 1,
+		"size": [
+			2,
+			3
+		],
+		"value": 2800,
+		"durability": 80,
+		"min_damage": 0,
+		"max_damage": 0,
+		"min_armor": 20,
+		"max_armor": 24,
+		"req_str": 40,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 3,
+		"affix_group": "armor",
+		"d1": "Breast Plate"
+	},
+	"assault_exoframe": {
+		"name": "Assault exoframe",
+		"family": "suit",
+		"slot": "body",
+		"two_handed": false,
+		"quality_level": 21,
+		"drop_weight": 1,
+		"size": [
+			2,
+			3
+		],
+		"value": 5800,
+		"durability": 80,
+		"min_damage": 0,
+		"max_damage": 0,
+		"min_armor": 40,
+		"max_armor": 45,
+		"req_str": 65,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 4,
+		"affix_group": "armor",
+		"d1": "Field Plate"
+	},
+	"void_plate": {
+		"name": "Void-plate",
+		"family": "suit",
+		"slot": "body",
+		"two_handed": false,
+		"quality_level": 25,
+		"drop_weight": 1,
+		"size": [
+			2,
+			3
+		],
+		"value": 6500,
+		"durability": 90,
+		"min_damage": 0,
+		"max_damage": 0,
+		"min_armor": 60,
+		"max_armor": 75,
+		"req_str": 90,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 4,
+		"affix_group": "armor",
+		"d1": "Full Plate Mail"
+	},
+	"hard_hat": {
+		"name": "Hard hat",
+		"family": "helmet",
+		"slot": "head",
+		"two_handed": false,
+		"quality_level": 1,
+		"drop_weight": 1,
+		"size": [
+			2,
+			2
+		],
+		"value": 15,
+		"durability": 15,
+		"min_damage": 0,
+		"max_damage": 0,
+		"min_armor": 1,
+		"max_armor": 3,
+		"req_str": 0,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 2,
+		"affix_group": "armor",
+		"d1": "Cap"
+	},
+	"mining_helmet": {
+		"name": "Mining helmet",
+		"family": "helmet",
+		"slot": "head",
+		"two_handed": false,
+		"quality_level": 4,
+		"drop_weight": 1,
+		"size": [
+			2,
+			2
+		],
+		"value": 25,
+		"durability": 20,
+		"min_damage": 0,
+		"max_damage": 0,
+		"min_armor": 2,
+		"max_armor": 4,
+		"req_str": 0,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 2,
+		"affix_group": "armor",
+		"d1": "Skull Cap"
+	},
+	"visor": {
+		"name": "Visor",
+		"family": "helmet",
+		"slot": "head",
+		"two_handed": false,
+		"quality_level": 8,
+		"drop_weight": 1,
+		"size": [
+			2,
+			2
+		],
+		"value": 40,
+		"durability": 30,
+		"min_damage": 0,
+		"max_damage": 0,
+		"min_armor": 4,
+		"max_armor": 6,
+		"req_str": 25,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 2,
+		"affix_group": "armor",
+		"d1": "Helm"
+	},
+	"combat_helmet": {
+		"name": "Combat helmet",
+		"family": "helmet",
+		"slot": "head",
+		"two_handed": false,
+		"quality_level": 12,
+		"drop_weight": 1,
+		"size": [
+			2,
+			2
+		],
+		"value": 90,
+		"durability": 35,
+		"min_damage": 0,
+		"max_damage": 0,
+		"min_armor": 6,
+		"max_armor": 8,
+		"req_str": 35,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 2,
+		"affix_group": "armor",
+		"d1": "Full Helm"
+	},
+	"sealed_helm": {
+		"name": "Sealed helm",
+		"family": "helmet",
+		"slot": "head",
+		"two_handed": false,
+		"quality_level": 20,
+		"drop_weight": 1,
+		"size": [
+			2,
+			2
+		],
+		"value": 400,
+		"durability": 60,
+		"min_damage": 0,
+		"max_damage": 0,
+		"min_armor": 10,
+		"max_armor": 15,
+		"req_str": 50,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 3,
+		"affix_group": "armor",
+		"d1": "Great Helm"
+	},
+	"exo_helm": {
+		"name": "Exo helm",
+		"family": "helmet",
+		"slot": "head",
+		"two_handed": false,
+		"quality_level": 25,
+		"drop_weight": 1,
+		"size": [
+			2,
+			2
+		],
+		"value": 600,
+		"durability": 75,
+		"min_damage": 0,
+		"max_damage": 0,
+		"min_armor": 14,
+		"max_armor": 19,
+		"req_str": 60,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 3,
+		"affix_group": "armor",
+		"d1": "Great Helm (late variant)"
+	},
+	"command_helm": {
+		"name": "Command helm",
+		"family": "helmet",
+		"slot": "head",
+		"two_handed": false,
+		"quality_level": 16,
+		"drop_weight": 1,
+		"size": [
+			2,
+			2
+		],
+		"value": 200,
+		"durability": 40,
+		"min_damage": 0,
+		"max_damage": 0,
+		"min_armor": 8,
+		"max_armor": 12,
+		"req_str": 0,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 3,
+		"affix_group": "armor",
+		"d1": "Crown"
+	},
+	"riot_shield": {
+		"name": "Riot shield",
+		"family": "shield",
+		"slot": "hand",
+		"two_handed": false,
+		"quality_level": 1,
+		"drop_weight": 1,
+		"size": [
+			2,
+			2
+		],
+		"value": 30,
+		"durability": 16,
+		"min_damage": 0,
+		"max_damage": 0,
+		"min_armor": 1,
+		"max_armor": 5,
+		"req_str": 0,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 1,
+		"affix_group": "shield",
+		"d1": "Buckler"
+	},
+	"blast_plate": {
+		"name": "Blast plate",
+		"family": "shield",
+		"slot": "hand",
+		"two_handed": false,
+		"quality_level": 5,
+		"drop_weight": 1,
+		"size": [
+			2,
+			2
+		],
+		"value": 90,
+		"durability": 24,
+		"min_damage": 0,
+		"max_damage": 0,
+		"min_armor": 3,
+		"max_armor": 8,
+		"req_str": 25,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 2,
+		"affix_group": "shield",
+		"d1": "Small Shield"
+	},
+	"deflector_plate": {
+		"name": "Deflector plate",
+		"family": "shield",
+		"slot": "hand",
+		"two_handed": false,
+		"quality_level": 9,
+		"drop_weight": 1,
+		"size": [
+			2,
+			3
+		],
+		"value": 200,
+		"durability": 32,
+		"min_damage": 0,
+		"max_damage": 0,
+		"min_armor": 5,
+		"max_armor": 10,
+		"req_str": 40,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 3,
+		"affix_group": "shield",
+		"d1": "Large Shield"
+	},
+	"ballistic_shield": {
+		"name": "Ballistic shield",
+		"family": "shield",
+		"slot": "hand",
+		"two_handed": false,
+		"quality_level": 14,
+		"drop_weight": 1,
+		"size": [
+			2,
+			3
+		],
+		"value": 400,
+		"durability": 40,
+		"min_damage": 0,
+		"max_damage": 0,
+		"min_armor": 8,
+		"max_armor": 15,
+		"req_str": 50,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 3,
+		"affix_group": "shield",
+		"d1": "Kite Shield"
+	},
+	"kinetic_barrier": {
+		"name": "Kinetic barrier",
+		"family": "shield",
+		"slot": "hand",
+		"two_handed": false,
+		"quality_level": 23,
+		"drop_weight": 1,
+		"size": [
+			2,
+			3
+		],
+		"value": 2300,
+		"durability": 60,
+		"min_damage": 0,
+		"max_damage": 0,
+		"min_armor": 14,
+		"max_armor": 18,
+		"req_str": 80,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 4,
+		"affix_group": "shield",
+		"d1": "Gothic Shield"
+	},
+	"tower_ward": {
+		"name": "Tower ward",
+		"family": "shield",
+		"slot": "hand",
+		"two_handed": false,
+		"quality_level": 20,
+		"drop_weight": 1,
+		"size": [
+			2,
+			3
+		],
+		"value": 850,
+		"durability": 50,
+		"min_damage": 0,
+		"max_damage": 0,
+		"min_armor": 12,
+		"max_armor": 20,
+		"req_str": 60,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 3,
+		"affix_group": "shield",
+		"d1": "Tower Shield"
+	},
+	"aegis_frame": {
+		"name": "Aegis frame",
+		"family": "shield",
+		"slot": "hand",
+		"two_handed": false,
+		"quality_level": 28,
+		"drop_weight": 1,
+		"size": [
+			2,
+			3
+		],
+		"value": 3450,
+		"durability": 75,
+		"min_damage": 0,
+		"max_damage": 0,
+		"min_armor": 18,
+		"max_armor": 22,
+		"req_str": 90,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 4,
+		"affix_group": "shield",
+		"d1": "Gothic Shield (late variant)"
+	},
+	"neural_ring_1": {
+		"name": "Neural ring",
+		"family": "ring",
+		"slot": "ring",
+		"affix_group": "jewelry",
+		"two_handed": false,
+		"quality_level": 5,
+		"drop_weight": 1,
+		"size": [
+			1,
+			1
+		],
+		"value": 1000,
+		"durability": 0,
+		"min_damage": 0,
+		"max_damage": 0,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 0,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 0,
+		"d1": "Ring",
+		"always_magic": true,
+		"looks": [
+			"Copper implant ring",
+			"Silver implant ring",
+			"Black stone implant ring"
+		]
+	},
+	"neural_ring_2": {
+		"name": "Neural ring",
+		"family": "ring",
+		"slot": "ring",
+		"affix_group": "jewelry",
+		"two_handed": false,
+		"quality_level": 10,
+		"drop_weight": 1,
+		"size": [
+			1,
+			1
+		],
+		"value": 1000,
+		"durability": 0,
+		"min_damage": 0,
+		"max_damage": 0,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 0,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 0,
+		"d1": "Ring",
+		"always_magic": true,
+		"looks": [
+			"Copper implant ring",
+			"Silver implant ring",
+			"Black stone implant ring"
+		]
+	},
+	"neural_ring_3": {
+		"name": "Neural ring",
+		"family": "ring",
+		"slot": "ring",
+		"affix_group": "jewelry",
+		"two_handed": false,
+		"quality_level": 15,
+		"drop_weight": 1,
+		"size": [
+			1,
+			1
+		],
+		"value": 1000,
+		"durability": 0,
+		"min_damage": 0,
+		"max_damage": 0,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 0,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 0,
+		"d1": "Ring",
+		"always_magic": true,
+		"looks": [
+			"Copper implant ring",
+			"Silver implant ring",
+			"Black stone implant ring"
+		]
+	},
+	"sigil_1": {
+		"name": "Sigil",
+		"family": "amulet",
+		"slot": "amulet",
+		"affix_group": "jewelry",
+		"two_handed": false,
+		"quality_level": 8,
+		"drop_weight": 1,
+		"size": [
+			1,
+			1
+		],
+		"value": 1200,
+		"durability": 0,
+		"min_damage": 0,
+		"max_damage": 0,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 0,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 0,
+		"d1": "Amulet",
+		"always_magic": true,
+		"looks": [
+			"Bio-sigil",
+			"Glyph-sigil",
+			"Choir sigil"
+		],
+		"look_names": true
+	},
+	"sigil_2": {
+		"name": "Sigil",
+		"family": "amulet",
+		"slot": "amulet",
+		"affix_group": "jewelry",
+		"two_handed": false,
+		"quality_level": 16,
+		"drop_weight": 1,
+		"size": [
+			1,
+			1
+		],
+		"value": 1200,
+		"durability": 0,
+		"min_damage": 0,
+		"max_damage": 0,
+		"min_armor": 0,
+		"max_armor": 0,
+		"req_str": 0,
+		"req_mag": 0,
+		"req_dex": 0,
+		"max_sockets": 0,
+		"d1": "Amulet",
+		"always_magic": true,
+		"looks": [
+			"Bio-sigil",
+			"Glyph-sigil",
+			"Choir sigil"
+		],
+		"look_names": true
+	},
+	"minor_healing_injector": {
+		"name": "Minor healing injector",
+		"family": "usable",
+		"use": "heal",
+		"potency": 0.5,
+		"quality_level": 1,
+		"drop_weight": 1,
+		"size": [
+			1,
+			1
+		],
+		"value": 20,
+		"d1": "(none; smaller Potion of Healing)"
+	},
+	"lesser_healing_injector": {
+		"name": "Lesser healing injector",
+		"family": "usable",
+		"use": "heal",
+		"potency": 0.75,
+		"quality_level": 1,
+		"drop_weight": 1,
+		"size": [
+			1,
+			1
+		],
+		"value": 35,
+		"d1": "(none; smaller Potion of Healing)"
+	},
+	"healing_injector": {
+		"name": "Healing injector",
+		"family": "usable",
+		"use": "heal",
+		"potency": 1.0,
+		"quality_level": 1,
+		"drop_weight": 1,
+		"size": [
+			1,
+			1
+		],
+		"value": 50,
+		"d1": "Potion of Healing"
+	},
+	"full_healing_injector": {
+		"name": "Full healing injector",
+		"family": "usable",
+		"use": "full_heal",
+		"potency": 1.0,
+		"quality_level": 1,
+		"drop_weight": 1,
+		"size": [
+			1,
+			1
+		],
+		"value": 150,
+		"d1": "Potion of Full Healing"
+	},
+	"minor_mana_injector": {
+		"name": "Minor mana injector",
+		"family": "usable",
+		"use": "mana",
+		"potency": 0.5,
+		"quality_level": 1,
+		"drop_weight": 1,
+		"size": [
+			1,
+			1
+		],
+		"value": 20,
+		"d1": "(none; smaller Potion of Mana)"
+	},
+	"lesser_mana_injector": {
+		"name": "Lesser mana injector",
+		"family": "usable",
+		"use": "mana",
+		"potency": 0.75,
+		"quality_level": 1,
+		"drop_weight": 1,
+		"size": [
+			1,
+			1
+		],
+		"value": 35,
+		"d1": "(none; smaller Potion of Mana)"
+	},
+	"mana_injector": {
+		"name": "Mana injector",
+		"family": "usable",
+		"use": "mana",
+		"potency": 1.0,
+		"quality_level": 1,
+		"drop_weight": 1,
+		"size": [
+			1,
+			1
+		],
+		"value": 50,
+		"d1": "Potion of Mana"
+	},
+	"full_mana_injector": {
+		"name": "Full mana injector",
+		"family": "usable",
+		"use": "full_mana",
+		"potency": 1.0,
+		"quality_level": 1,
+		"drop_weight": 1,
+		"size": [
+			1,
+			1
+		],
+		"value": 150,
+		"d1": "Potion of Full Mana"
+	},
+	"full_restore_injector": {
+		"name": "Full-restore injector",
+		"family": "usable",
+		"use": "full_rejuv",
+		"potency": 1.0,
+		"quality_level": 7,
+		"drop_weight": 1,
+		"size": [
+			1,
+			1
+		],
+		"value": 600,
+		"d1": "Potion of Full Rejuvenation"
+	},
+	"serum_str": {
+		"name": "Stat serum (Strength)",
+		"family": "usable",
+		"use": "serum",
+		"stat": "str",
+		"quality_level": 15,
+		"drop_weight": 1,
+		"size": [
+			1,
+			1
+		],
+		"value": 5000,
+		"d1": "Elixir"
+	},
+	"serum_mag": {
+		"name": "Stat serum (Magic)",
+		"family": "usable",
+		"use": "serum",
+		"stat": "mag",
+		"quality_level": 15,
+		"drop_weight": 1,
+		"size": [
+			1,
+			1
+		],
+		"value": 5000,
+		"d1": "Elixir"
+	},
+	"serum_dex": {
+		"name": "Stat serum (Dexterity)",
+		"family": "usable",
+		"use": "serum",
+		"stat": "dex",
+		"quality_level": 15,
+		"drop_weight": 1,
+		"size": [
+			1,
+			1
+		],
+		"value": 5000,
+		"d1": "Elixir"
+	},
+	"serum_vit": {
+		"name": "Stat serum (Vitality)",
+		"family": "usable",
+		"use": "serum",
+		"stat": "vit",
+		"quality_level": 20,
+		"drop_weight": 1,
+		"size": [
+			1,
+			1
+		],
+		"value": 5000,
+		"d1": "Elixir"
+	},
+	"scroll_mend": {
+		"name": "Pattern scroll",
+		"family": "usable",
+		"use": "scroll",
+		"pattern": "mend",
+		"quality_level": 1,
+		"drop_weight": 1,
+		"size": [
+			1,
+			1
+		],
+		"value": 50,
+		"req_mag": 0,
+		"d1": "Scroll of Healing"
+	},
+	"scroll_conduit": {
+		"name": "Pattern scroll",
+		"family": "usable",
+		"use": "scroll",
+		"pattern": "conduit",
+		"quality_level": 4,
+		"drop_weight": 1,
+		"size": [
+			1,
+			1
+		],
+		"value": 150,
+		"req_mag": 0,
+		"d1": "Scroll of Lightning"
+	},
+	"scroll_threshold": {
+		"name": "Pattern scroll",
+		"family": "usable",
+		"use": "scroll",
+		"pattern": "threshold",
+		"quality_level": 4,
+		"drop_weight": 1,
+		"size": [
+			1,
+			1
+		],
+		"value": 400,
+		"req_mag": 17,
+		"d1": "Scroll of Fire Wall"
+	},
+	"scroll_pulse": {
+		"name": "Pattern scroll",
+		"family": "usable",
+		"use": "scroll",
+		"pattern": "pulse",
+		"quality_level": 6,
+		"drop_weight": 1,
+		"size": [
+			1,
+			1
+		],
+		"value": 500,
+		"req_mag": 21,
+		"d1": "Scroll of Flash"
+	},
+	"data_core_1": {
+		"name": "Data-core",
+		"family": "data_core",
+		"quality_level": 2,
+		"drop_weight": 1,
+		"size": [
+			2,
+			2
+		],
+		"value": 0,
+		"d1": "Book"
+	},
+	"data_core_2": {
+		"name": "Data-core",
+		"family": "data_core",
+		"quality_level": 8,
+		"drop_weight": 1,
+		"size": [
+			2,
+			2
+		],
+		"value": 0,
+		"d1": "Book"
+	},
+	"data_core_3": {
+		"name": "Data-core",
+		"family": "data_core",
+		"quality_level": 14,
+		"drop_weight": 1,
+		"size": [
+			2,
+			2
+		],
+		"value": 0,
+		"d1": "Book"
+	},
+	"data_core_4": {
+		"name": "Data-core",
+		"family": "data_core",
+		"quality_level": 20,
+		"drop_weight": 1,
+		"size": [
+			2,
+			2
+		],
+		"value": 0,
+		"d1": "Book"
+	},
+	"canteen_sign": {
+		"name": "Mags's canteen sign",
+		"family": "quest",
+		"quality_level": 0,
+		"drop_weight": 0,
+		"size": [
+			2,
+			2
+		],
+		"value": 0,
+		"d1": "Tavern Sign (Ogden's Sign)"
+	},
+	"analysis_scan": {
+		"name": "Analysis scan",
+		"family": "usable",
+		"use": "identify",
+		"quality_level": 1,
+		"drop_weight": 1,
+		"size": [
+			1,
+			1
+		],
+		"value": 100,
+		"d1": "Scroll of Identify"
+	},
+	"recall_beacon": {
+		"name": "Recall beacon",
+		"family": "usable",
+		"use": "portal",
+		"quality_level": 4,
+		"drop_weight": 1,
+		"size": [
+			1,
+			1
+		],
+		"value": 200,
+		"d1": "Scroll of Town Portal"
+	},
+	"gold": {
+		"name": "Credits",
+		"family": "gold",
+		"size": [
+			1,
+			1
+		],
+		"stack_max": 5000,
+		"drop_weight": 0,
+		"quality_level": 1,
+		"value": 1
+	},
+	"zahir": {
+		"family": "quest",
+		"quality_level": 0,
+		"drop_weight": 0,
+		"value": 0,
+		"name": "The Zahir",
+		"size": [
+			2,
+			2
+		],
+		"d1": "(SUBSTRATA; the Horadric Cube's role comes with the recipes)",
+		"bound": true
+	},
+	"pure_crystal": {
+		"family": "quest",
+		"quality_level": 0,
+		"drop_weight": 0,
+		"value": 0,
+		"name": "Pure crystal",
+		"size": [
+			1,
+			1
+		],
+		"d1": "Magic Rock"
+	},
+	"squad_recorder": {
+		"family": "quest",
+		"quality_level": 0,
+		"drop_weight": 0,
+		"value": 0,
+		"name": "Squad recorder",
+		"size": [
+			1,
+			1
+		],
+		"d1": "Blood Stone"
+	},
+	"fungal_sample": {
+		"family": "quest",
+		"quality_level": 0,
+		"drop_weight": 0,
+		"value": 0,
+		"size": [
+			1,
+			1
+		],
+		"name": "Living fungal sample",
+		"d1": "Black Mushroom"
+	},
+	"choir_gland": {
+		"family": "quest",
+		"quality_level": 0,
+		"drop_weight": 0,
+		"value": 0,
+		"size": [
+			1,
+			1
+		],
+		"name": "Acolyte's pineal gland",
+		"d1": "Brain"
+	},
+	"power_coil": {
+		"family": "quest",
+		"quality_level": 0,
+		"drop_weight": 0,
+		"value": 0,
+		"size": [
+			1,
+			1
+		],
+		"name": "Alien power coil",
+		"d1": "Anvil of Fury"
+	},
+	"clear_serum": {
+		"name": "Clear serum",
+		"family": "usable",
+		"use": "spectral",
+		"quality_level": 0,
+		"drop_weight": 0,
+		"size": [
+			1,
+			1
+		],
+		"value": 0,
+		"d1": "Spectral Elixir",
+		"amount": 3
+	},
+	"gold_seal": {
+		"family": "quest",
+		"quality_level": 0,
+		"drop_weight": 0,
+		"value": 0,
+		"size": [
+			1,
+			1
+		],
+		"name": "Gold Seal serum",
+		"d1": "Golden Elixir",
+		"flavor": "HALCYON MEDICAL. GOLD SEAL. ADMINISTER ONLY AT END OF DUTY."
+	},
+	"chipped_ember_shard": {
+		"family": "shard",
+		"name": "Chipped Ember Shard",
+		"shard_type": "ember",
+		"grade": 0,
+		"quality_level": 1,
+		"drop_weight": 0,
+		"value": 100,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Ruby gem)"
+	},
+	"flawed_ember_shard": {
+		"family": "shard",
+		"name": "Flawed Ember Shard",
+		"shard_type": "ember",
+		"grade": 1,
+		"quality_level": 5,
+		"drop_weight": 0,
+		"value": 300,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Ruby gem)"
+	},
+	"ember_shard": {
+		"family": "shard",
+		"name": "Ember Shard",
+		"shard_type": "ember",
+		"grade": 2,
+		"quality_level": 12,
+		"drop_weight": 0,
+		"value": 750,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Ruby gem)"
+	},
+	"perfect_ember_shard": {
+		"family": "shard",
+		"name": "Perfect Ember Shard",
+		"shard_type": "ember",
+		"grade": 3,
+		"quality_level": 15,
+		"drop_weight": 0,
+		"value": 1500,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Ruby gem)"
+	},
+	"cosmic_ember_shard": {
+		"family": "shard",
+		"name": "Cosmic Ember Shard",
+		"shard_type": "ember",
+		"grade": 4,
+		"quality_level": 18,
+		"drop_weight": 0,
+		"value": 3000,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Ruby gem)"
+	},
+	"chipped_static_shard": {
+		"family": "shard",
+		"name": "Chipped Static Shard",
+		"shard_type": "static",
+		"grade": 0,
+		"quality_level": 1,
+		"drop_weight": 0,
+		"value": 100,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Topaz gem)"
+	},
+	"flawed_static_shard": {
+		"family": "shard",
+		"name": "Flawed Static Shard",
+		"shard_type": "static",
+		"grade": 1,
+		"quality_level": 5,
+		"drop_weight": 0,
+		"value": 300,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Topaz gem)"
+	},
+	"static_shard": {
+		"family": "shard",
+		"name": "Static Shard",
+		"shard_type": "static",
+		"grade": 2,
+		"quality_level": 12,
+		"drop_weight": 0,
+		"value": 750,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Topaz gem)"
+	},
+	"perfect_static_shard": {
+		"family": "shard",
+		"name": "Perfect Static Shard",
+		"shard_type": "static",
+		"grade": 3,
+		"quality_level": 15,
+		"drop_weight": 0,
+		"value": 1500,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Topaz gem)"
+	},
+	"cosmic_static_shard": {
+		"family": "shard",
+		"name": "Cosmic Static Shard",
+		"shard_type": "static",
+		"grade": 4,
+		"quality_level": 18,
+		"drop_weight": 0,
+		"value": 3000,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Topaz gem)"
+	},
+	"chipped_umbral_shard": {
+		"family": "shard",
+		"name": "Chipped Umbral Shard",
+		"shard_type": "umbral",
+		"grade": 0,
+		"quality_level": 1,
+		"drop_weight": 0,
+		"value": 100,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Sapphire damage as void; resist as D2 resist gems; pattern damage SUBSTRATA gem)"
+	},
+	"flawed_umbral_shard": {
+		"family": "shard",
+		"name": "Flawed Umbral Shard",
+		"shard_type": "umbral",
+		"grade": 1,
+		"quality_level": 5,
+		"drop_weight": 0,
+		"value": 300,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Sapphire damage as void; resist as D2 resist gems; pattern damage SUBSTRATA gem)"
+	},
+	"umbral_shard": {
+		"family": "shard",
+		"name": "Umbral Shard",
+		"shard_type": "umbral",
+		"grade": 2,
+		"quality_level": 12,
+		"drop_weight": 0,
+		"value": 750,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Sapphire damage as void; resist as D2 resist gems; pattern damage SUBSTRATA gem)"
+	},
+	"perfect_umbral_shard": {
+		"family": "shard",
+		"name": "Perfect Umbral Shard",
+		"shard_type": "umbral",
+		"grade": 3,
+		"quality_level": 15,
+		"drop_weight": 0,
+		"value": 1500,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Sapphire damage as void; resist as D2 resist gems; pattern damage SUBSTRATA gem)"
+	},
+	"cosmic_umbral_shard": {
+		"family": "shard",
+		"name": "Cosmic Umbral Shard",
+		"shard_type": "umbral",
+		"grade": 4,
+		"quality_level": 18,
+		"drop_weight": 0,
+		"value": 3000,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Sapphire damage as void; resist as D2 resist gems; pattern damage SUBSTRATA gem)"
+	},
+	"chipped_marrow_shard": {
+		"family": "shard",
+		"name": "Chipped Marrow Shard",
+		"shard_type": "marrow",
+		"grade": 0,
+		"quality_level": 1,
+		"drop_weight": 0,
+		"value": 100,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Skull gem)"
+	},
+	"flawed_marrow_shard": {
+		"family": "shard",
+		"name": "Flawed Marrow Shard",
+		"shard_type": "marrow",
+		"grade": 1,
+		"quality_level": 5,
+		"drop_weight": 0,
+		"value": 300,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Skull gem)"
+	},
+	"marrow_shard": {
+		"family": "shard",
+		"name": "Marrow Shard",
+		"shard_type": "marrow",
+		"grade": 2,
+		"quality_level": 12,
+		"drop_weight": 0,
+		"value": 750,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Skull gem)"
+	},
+	"perfect_marrow_shard": {
+		"family": "shard",
+		"name": "Perfect Marrow Shard",
+		"shard_type": "marrow",
+		"grade": 3,
+		"quality_level": 15,
+		"drop_weight": 0,
+		"value": 1500,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Skull gem)"
+	},
+	"cosmic_marrow_shard": {
+		"family": "shard",
+		"name": "Cosmic Marrow Shard",
+		"shard_type": "marrow",
+		"grade": 4,
+		"quality_level": 18,
+		"drop_weight": 0,
+		"value": 3000,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Skull gem)"
+	},
+	"chipped_lens_shard": {
+		"family": "shard",
+		"name": "Chipped Lens Shard",
+		"shard_type": "lens",
+		"grade": 0,
+		"quality_level": 1,
+		"drop_weight": 0,
+		"value": 100,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Amethyst to-hit gem)"
+	},
+	"flawed_lens_shard": {
+		"family": "shard",
+		"name": "Flawed Lens Shard",
+		"shard_type": "lens",
+		"grade": 1,
+		"quality_level": 5,
+		"drop_weight": 0,
+		"value": 300,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Amethyst to-hit gem)"
+	},
+	"lens_shard": {
+		"family": "shard",
+		"name": "Lens Shard",
+		"shard_type": "lens",
+		"grade": 2,
+		"quality_level": 12,
+		"drop_weight": 0,
+		"value": 750,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Amethyst to-hit gem)"
+	},
+	"perfect_lens_shard": {
+		"family": "shard",
+		"name": "Perfect Lens Shard",
+		"shard_type": "lens",
+		"grade": 3,
+		"quality_level": 15,
+		"drop_weight": 0,
+		"value": 1500,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Amethyst to-hit gem)"
+	},
+	"cosmic_lens_shard": {
+		"family": "shard",
+		"name": "Cosmic Lens Shard",
+		"shard_type": "lens",
+		"grade": 4,
+		"quality_level": 18,
+		"drop_weight": 0,
+		"value": 3000,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Amethyst to-hit gem)"
+	},
+	"chipped_lotus_shard": {
+		"family": "shard",
+		"name": "Chipped Lotus Shard",
+		"shard_type": "lotus",
+		"grade": 0,
+		"quality_level": 1,
+		"drop_weight": 0,
+		"value": 100,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Diamond gem)"
+	},
+	"flawed_lotus_shard": {
+		"family": "shard",
+		"name": "Flawed Lotus Shard",
+		"shard_type": "lotus",
+		"grade": 1,
+		"quality_level": 5,
+		"drop_weight": 0,
+		"value": 300,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Diamond gem)"
+	},
+	"lotus_shard": {
+		"family": "shard",
+		"name": "Lotus Shard",
+		"shard_type": "lotus",
+		"grade": 2,
+		"quality_level": 12,
+		"drop_weight": 0,
+		"value": 750,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Diamond gem)"
+	},
+	"perfect_lotus_shard": {
+		"family": "shard",
+		"name": "Perfect Lotus Shard",
+		"shard_type": "lotus",
+		"grade": 3,
+		"quality_level": 15,
+		"drop_weight": 0,
+		"value": 1500,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Diamond gem)"
+	},
+	"cosmic_lotus_shard": {
+		"family": "shard",
+		"name": "Cosmic Lotus Shard",
+		"shard_type": "lotus",
+		"grade": 4,
+		"quality_level": 18,
+		"drop_weight": 0,
+		"value": 3000,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 Diamond gem)"
+	},
+	"chipped_nova_shard": {
+		"family": "shard",
+		"name": "Chipped Nova Shard",
+		"shard_type": "nova",
+		"grade": 0,
+		"quality_level": 1,
+		"drop_weight": 0,
+		"value": 100,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 GDD Prism role gem)"
+	},
+	"flawed_nova_shard": {
+		"family": "shard",
+		"name": "Flawed Nova Shard",
+		"shard_type": "nova",
+		"grade": 1,
+		"quality_level": 5,
+		"drop_weight": 0,
+		"value": 300,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 GDD Prism role gem)"
+	},
+	"nova_shard": {
+		"family": "shard",
+		"name": "Nova Shard",
+		"shard_type": "nova",
+		"grade": 2,
+		"quality_level": 12,
+		"drop_weight": 0,
+		"value": 750,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 GDD Prism role gem)"
+	},
+	"perfect_nova_shard": {
+		"family": "shard",
+		"name": "Perfect Nova Shard",
+		"shard_type": "nova",
+		"grade": 3,
+		"quality_level": 15,
+		"drop_weight": 0,
+		"value": 1500,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 GDD Prism role gem)"
+	},
+	"cosmic_nova_shard": {
+		"family": "shard",
+		"name": "Cosmic Nova Shard",
+		"shard_type": "nova",
+		"grade": 4,
+		"quality_level": 18,
+		"drop_weight": 0,
+		"value": 3000,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 GDD Prism role gem)"
+	},
+	"aen_glyph": {
+		"family": "glyph",
+		"name": "Aen Glyph",
+		"glyph": "aen",
+		"glyph_index": 0,
+		"quality_level": 2,
+		"drop_weight": 0,
+		"value": 100,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 rune)"
+	},
+	"vor_glyph": {
+		"family": "glyph",
+		"name": "Vor Glyph",
+		"glyph": "vor",
+		"glyph_index": 1,
+		"quality_level": 4,
+		"drop_weight": 0,
+		"value": 400,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 rune)"
+	},
+	"kesh_glyph": {
+		"family": "glyph",
+		"name": "Kesh Glyph",
+		"glyph": "kesh",
+		"glyph_index": 2,
+		"quality_level": 6,
+		"drop_weight": 0,
+		"value": 900,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 rune)"
+	},
+	"ruul_glyph": {
+		"family": "glyph",
+		"name": "Ruul Glyph",
+		"glyph": "ruul",
+		"glyph_index": 3,
+		"quality_level": 8,
+		"drop_weight": 0,
+		"value": 1600,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 rune)"
+	},
+	"siva_glyph": {
+		"family": "glyph",
+		"name": "Siva Glyph",
+		"glyph": "siva",
+		"glyph_index": 4,
+		"quality_level": 10,
+		"drop_weight": 0,
+		"value": 2500,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 rune)"
+	},
+	"drex_glyph": {
+		"family": "glyph",
+		"name": "Drex Glyph",
+		"glyph": "drex",
+		"glyph_index": 5,
+		"quality_level": 13,
+		"drop_weight": 0,
+		"value": 3600,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 rune)"
+	},
+	"nul_glyph": {
+		"family": "glyph",
+		"name": "Nul Glyph",
+		"glyph": "nul",
+		"glyph_index": 6,
+		"quality_level": 16,
+		"drop_weight": 0,
+		"value": 4900,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 rune)"
+	},
+	"qath_glyph": {
+		"family": "glyph",
+		"name": "Qath Glyph",
+		"glyph": "qath",
+		"glyph_index": 7,
+		"quality_level": 19,
+		"drop_weight": 0,
+		"value": 6400,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 rune)"
+	},
+	"ymm_glyph": {
+		"family": "glyph",
+		"name": "Ymm Glyph",
+		"glyph": "ymm",
+		"glyph_index": 8,
+		"quality_level": 22,
+		"drop_weight": 0,
+		"value": 8100,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 rune)"
+	},
+	"oruk_glyph": {
+		"family": "glyph",
+		"name": "Oruk Glyph",
+		"glyph": "oruk",
+		"glyph_index": 9,
+		"quality_level": 25,
+		"drop_weight": 0,
+		"value": 10000,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 rune)"
+	},
+	"xyth_glyph": {
+		"family": "glyph",
+		"name": "Xyth Glyph",
+		"glyph": "xyth",
+		"glyph_index": 10,
+		"quality_level": 28,
+		"drop_weight": 0,
+		"value": 12100,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 rune)"
+	},
+	"zhae_glyph": {
+		"family": "glyph",
+		"name": "Zhae Glyph",
+		"glyph": "zhae",
+		"glyph_index": 11,
+		"quality_level": 30,
+		"drop_weight": 0,
+		"value": 14400,
+		"size": [
+			1,
+			1
+		],
+		"d1": "(none in D1; D2 rune)"
+	}
+}

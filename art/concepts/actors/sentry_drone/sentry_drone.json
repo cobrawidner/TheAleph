@@ -1,0 +1,44 @@
+{
+ "name": "sentry_drone",
+ "frame": [
+  56,
+  64
+ ],
+ "anchor": [
+  28,
+  58
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "sentry_drone_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "sentry_drone_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "sentry_drone_attack.png",
+   "frames": 8
+  },
+  "hit": {
+   "file": "sentry_drone_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "sentry_drone_death.png",
+   "frames": 10
+  }
+ },
+ "recolour_of": "security_drone"
+}

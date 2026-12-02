@@ -1,0 +1,7 @@
+{"name": "weak_one",
+ "views": {"S": "../chatgpt/sheets/weakone_S.png", "SW": "../chatgpt/sheets/weakone_SW.png", "W": "../chatgpt/sheets/weakone_W.png",
+           "NW": "../chatgpt/sheets/weakone_NW.png", "N": "../chatgpt/sheets/weakone_N.png"},
+ "out": "../actors/weak_one", "frame": [64, 80], "anchor": [32, 72], "height": 41, "style": "shamble",
+ "item": 1, "anatomical": true, "lead_A": ["S", "SW", "W", "NW", "N"], "item_grip": 0.3,
+ "anims": {"idle": 8, "walk": 8, "attack": 10, "talk": 6, "cower": 8, "hit": 4, "death": 12}, "brightness": 1.2,
+ "widen": {"arm": 1.25, "leg": 1.15}}

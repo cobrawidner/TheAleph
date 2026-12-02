@@ -1,0 +1,44 @@
+{
+ "name": "dark_scuttler",
+ "frame": [
+  48,
+  48
+ ],
+ "anchor": [
+  24,
+  42
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "dark_scuttler_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "dark_scuttler_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "dark_scuttler_attack.png",
+   "frames": 8
+  },
+  "hit": {
+   "file": "dark_scuttler_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "dark_scuttler_death.png",
+   "frames": 10
+  }
+ },
+ "recolour_of": "scuttler"
+}

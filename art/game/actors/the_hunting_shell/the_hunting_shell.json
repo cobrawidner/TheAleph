@@ -1,0 +1,44 @@
+{
+ "name": "the_hunting_shell",
+ "frame": [
+  72,
+  112
+ ],
+ "anchor": [
+  36,
+  102
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "the_hunting_shell_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "the_hunting_shell_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "the_hunting_shell_attack.png",
+   "frames": 12
+  },
+  "hit": {
+   "file": "the_hunting_shell_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "the_hunting_shell_death.png",
+   "frames": 14
+  }
+ },
+ "recolour_of": "dream_knight"
+}

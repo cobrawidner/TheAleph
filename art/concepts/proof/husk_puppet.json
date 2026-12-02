@@ -1,0 +1,5 @@
+{"name": "husk",
+ "views": {"S": "../chatgpt/sheets/husk_S.png", "SW": "../chatgpt/sheets/husk_SW.png", "W": "../chatgpt/sheets/husk_W.png",
+           "NW": "../chatgpt/sheets/husk_NW.png", "N": "../chatgpt/sheets/husk_N.png"},
+ "out": "../actors/husk", "frame": [64, 80], "anchor": [32, 72], "height": 46, "style": "shamble",
+ "anims": {"idle": 6, "walk": 8, "attack": 10, "hit": 4, "death": 12}, "brightness": 1.15, "swap_arms": ["N"], "widen": {"arm": 1.45, "leg": 1.15, "torso": 1.05}}

@@ -1,0 +1,43 @@
+{
+ "name": "outer_hierophant",
+ "frame": [
+  64,
+  88
+ ],
+ "anchor": [
+  32,
+  80
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "outer_hierophant_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "outer_hierophant_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "outer_hierophant_attack.png",
+   "frames": 12
+  },
+  "hit": {
+   "file": "outer_hierophant_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "outer_hierophant_death.png",
+   "frames": 14
+  }
+ }
+}

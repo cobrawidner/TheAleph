@@ -1,0 +1,44 @@
+{
+ "name": "frost_stalker",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "frost_stalker_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "frost_stalker_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "frost_stalker_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "frost_stalker_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "frost_stalker_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "cryo_revenant"
+}

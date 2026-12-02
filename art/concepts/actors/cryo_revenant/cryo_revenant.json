@@ -1,0 +1,43 @@
+{
+ "name": "cryo_revenant",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "cryo_revenant_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "cryo_revenant_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "cryo_revenant_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "cryo_revenant_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "cryo_revenant_death.png",
+   "frames": 12
+  }
+ }
+}

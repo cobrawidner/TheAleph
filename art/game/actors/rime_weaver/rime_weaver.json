@@ -1,0 +1,44 @@
+{
+ "name": "rime_weaver",
+ "frame": [
+  64,
+  80
+ ],
+ "anchor": [
+  32,
+  72
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "rime_weaver_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "rime_weaver_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "rime_weaver_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "rime_weaver_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "rime_weaver_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "cryo_revenant"
+}

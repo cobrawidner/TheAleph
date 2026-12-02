@@ -1,0 +1,36 @@
+{
+ "name": "miner",
+ "frame": [
+  64,
+  48
+ ],
+ "anchor": [
+  32,
+  40
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "miner_idle.png",
+   "frames": 8
+  },
+  "talk": {
+   "file": "miner_talk.png",
+   "frames": 6
+  },
+  "death": {
+   "file": "miner_death.png",
+   "frames": 8
+  }
+ },
+ "note": "the dying miner lies in one pose; all 8 rows identical. idle = breathing on his back, talk = propped on an elbow reaching up, death 8 = sinks back and goes still"
+}

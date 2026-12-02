@@ -1,0 +1,151 @@
+{
+ "size": [
+  14,
+  14
+ ],
+ "floor_set": "../world/town/floor_regolith_set.json",
+ "floor": [
+  "../world/town/floor_regolith"
+ ],
+ "walls": "../world/town/wall_module",
+ "light": [
+  7,
+  7,
+  14
+ ],
+ "pillars": [],
+ "sprites": [
+  {
+   "png": "../world/town/props/shaft_head.png",
+   "anchor": [
+    70,
+    132
+   ],
+   "tile": [
+    4,
+    3
+   ]
+  },
+  {
+   "png": "../world/town/props/transit_lift.png",
+   "anchor": [
+    52,
+    82
+   ],
+   "tile": [
+    9,
+    3
+   ]
+  },
+  {
+   "png": "../world/town/props/hab_dome.png",
+   "anchor": [
+    96,
+    73
+   ],
+   "tile": [
+    3,
+    9
+   ]
+  },
+  {
+   "png": "../world/town/props/hab_module.png",
+   "anchor": [
+    79,
+    73
+   ],
+   "tile": [
+    9,
+    9
+   ]
+  },
+  {
+   "png": "frames/burn_barrel_f0.png",
+   "anchor": [
+    10,
+    35
+   ],
+   "tile": [
+    6,
+    6
+   ]
+  },
+  {
+   "png": "../world/town/props/generator.png",
+   "anchor": [
+    20,
+    27
+   ],
+   "tile": [
+    11,
+    6
+   ]
+  },
+  {
+   "png": "../world/town/props/cable_spool.png",
+   "anchor": [
+    13,
+    24
+   ],
+   "tile": [
+    7,
+    8
+   ]
+  },
+  {
+   "png": "../world/town/props/bunk_bed.png",
+   "anchor": [
+    22,
+    39
+   ],
+   "tile": [
+    12,
+    10
+   ]
+  },
+  {
+   "png": "../world/town/props/crate.png",
+   "anchor": [
+    10,
+    17
+   ],
+   "tile": [
+    6,
+    9
+   ]
+  },
+  {
+   "png": "../world/town/props/oil_drums.png",
+   "anchor": [
+    12,
+    21
+   ],
+   "tile": [
+    11,
+    8
+   ]
+  },
+  {
+   "png": "frames/town_mags_idle.png",
+   "anchor": [
+    32,
+    72
+   ],
+   "tile": [
+    6,
+    7
+   ]
+  },
+  {
+   "png": "frames/town_dunn_idle.png",
+   "anchor": [
+    32,
+    72
+   ],
+   "tile": [
+    7,
+    5
+   ]
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+{
+ "corpse_1": {
+  "file": "corpse_1.png",
+  "size": [
+   36,
+   32
+  ],
+  "anchor": [
+   18,
+   22
+  ]
+ },
+ "corpse_2": {
+  "file": "corpse_2.png",
+  "size": [
+   36,
+   28
+  ],
+  "anchor": [
+   18,
+   18
+  ]
+ },
+ "corpse_3": {
+  "file": "corpse_3.png",
+  "size": [
+   31,
+   30
+  ],
+  "anchor": [
+   15,
+   21
+  ]
+ },
+ "corpse_4": {
+  "file": "corpse_4.png",
+  "size": [
+   23,
+   24
+  ],
+  "anchor": [
+   11,
+   17
+  ]
+ },
+ "rubble_heap": {
+  "file": "rubble_heap.png",
+  "size": [
+   33,
+   28
+  ],
+  "anchor": [
+   16,
+   19
+  ]
+ },
+ "rubble_small": {
+  "file": "rubble_small.png",
+  "size": [
+   18,
+   12
+  ],
+  "anchor": [
+   8,
+   6
+  ]
+ },
+ "fallen_girder": {
+  "file": "fallen_girder.png",
+  "size": [
+   27,
+   22
+  ],
+  "anchor": [
+   13,
+   14
+  ]
+ },
+ "broken_crates": {
+  "file": "broken_crates.png",
+  "size": [
+   27,
+   20
+  ],
+  "anchor": [
+   13,
+   12
+  ]
+ },
+ "cable_coil": {
+  "file": "cable_coil.png",
+  "size": [
+   18,
+   14
+  ],
+  "anchor": [
+   8,
+   8
+  ]
+ },
+ "ore_cart": {
+  "file": "ore_cart.png",
+  "size": [
+   39,
+   34
+  ],
+  "anchor": [
+   19,
+   23
+  ]
+ },
+ "lamp_post": {
+  "file": "lamp_post.png",
+  "size": [
+   28,
+   46
+  ],
+  "anchor": [
+   14,
+   38
+  ]
+ },
+ "pa_horn": {
+  "file": "pa_horn.png",
+  "size": [
+   18,
+   40
+  ],
+  "anchor": [
+   8,
+   34
+  ]
+ },
+ "ration_crates": {
+  "file": "ration_crates.png",
+  "size": [
+   31,
+   34
+  ],
+  "anchor": [
+   15,
+   25
+  ]
+ },
+ "drill_rig_toppled": {
+  "file": "drill_rig_toppled.png",
+  "size": [
+   68,
+   40
+  ],
+  "anchor": [
+   34,
+   22
+  ]
+ },
+ "issue_counter": {
+  "file": "issue_counter.png",
+  "size": [
+   42,
+   34
+  ],
+  "anchor": [
+   20,
+   22
+  ]
+ },
+ "storeroom_shelves": {
+  "file": "storeroom_shelves.png",
+  "size": [
+   49,
+   50
+  ],
+  "anchor": [
+   24,
+   37
+  ]
+ },
+ "seated_dead": {
+  "file": "seated_dead.png",
+  "size": [
+   45,
+   34
+  ],
+  "anchor": [
+   22,
+   22
+  ]
+ },
+ "drill_head_db7": {
+  "file": "drill_head_db7.png",
+  "size": [
+   64,
+   44
+  ],
+  "anchor": [
+   32,
+   27
+  ]
+ },
+ "canteen_sign": {
+  "file": "canteen_sign.png",
+  "size": [
+   31,
+   34
+  ],
+  "anchor": [
+   15,
+   25
+  ]
+ },
+ "lift_cage": {
+  "file": "lift_cage.png",
+  "size": [
+   89,
+   76
+  ],
+  "anchor": [
+   44,
+   53
+  ]
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "name": "the_fleshmason",
+ "frame": [
+  64,
+  84
+ ],
+ "anchor": [
+  32,
+  76
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "the_fleshmason_idle.png",
+   "frames": 8
+  },
+  "walk": {
+   "file": "the_fleshmason_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "the_fleshmason_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "the_fleshmason_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "the_fleshmason_death.png",
+   "frames": 12
+  }
+ },
+ "recolour_of": "grafted_specimen"
+}

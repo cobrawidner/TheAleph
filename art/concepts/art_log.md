@@ -1,0 +1,358 @@
+# Art log (world, actors, proof)
+
+## 2026-11-22 Proof: Workings tiles, Husk, Quartermaster
+- ChatGPT project "Substrata art": empty instructions and no files (read, not changed). Every chat is in that project.
+- Textures (chatgpt/sheets): w_floor_rock, w_floor_plate, w_wall_rock -> tools/tile_project.py -> world/workings/
+  (floor_rock grid 4 shade 1.7, floor_plate 6 variants snap shade 1.6, wall_rock 6 variants top=floor_rock shade 1.7).
+- Husk: one chat, turnaround (husk_turn) then parts sheets husk_S/SW/W/NW/N as follow-ups in the same chat.
+  tools/puppet.py with proof/husk_puppet.json -> actors/husk (64x80, anchor 32,72, idle 6 / walk 8 / attack 10 / hit 4 / death 12, 8 dirs D1 order).
+  N sheet drew the bone-growth arm on the wrong side: "swap_arms": ["N"].
+- Quartermaster: one chat, qm_turn then qm_S..qm_N with a cleaver row; proof/qm_puppet.json -> actors/quartermaster
+  (96x112, anchor 48,102, height 67 = 46 x 1.45, heavy style). N: swap_arms plus lead_A (cleaver in the A hand from behind).
+- puppet.py changes: one uniform scale per view (keeps drawn proportions), per-config visible fractions, limb widening,
+  shoulder offset, swap_arms, lead_A, death stays centred on its tile.
+- Proof images in proof/: compare_room_1x/2x.png (before = mock_scene placeholder mode, after = new art, same room),
+  compare_actors_3x.png, husk_anims_3x.gif, qm_anims_2x.gif, scene_*.png.
+- Send scripts: follow-ups detect a new image by src not seen before sending (counts break when ChatGPT unmounts old images).
+
+## 2026-11-23 Walk fix (user: S/N walks slid with no steps)
+- puppet.py: front/back views now step by lifting. A leg whose knee is bent rises (hip joint up 12% of leg, shin
+  foreshortened 30%); the forward-swinging foot drifts toward the camera in S/SW (lower, slightly larger) and away in N/NW;
+  hips sway 1 px over the planted foot with a 3 degree torso counter-roll (half on the head); body dips 2.2 px on
+  contact with the planted legs flexing so a planted foot never leaves the floor. Weighted by KFS (1 at S/N, 0.55 diagonals, 0 at W).
+- Measured at 1x: Husk S lifted foot clears the floor by 8-9 px, planted foot stays at 71-73 (anchor 72);
+  Quartermaster S/N lift 9-10 px. W view unchanged.
+- Re-rendered actors/husk, actors/quartermaster, proof/husk_anims_3x.gif, qm_anims_2x.gif; new walk-only
+  proof/husk_walk_3x.gif, qm_walk_2x.gif and husk_walk_SN_strip_4x.png.
+
+## 2026-11-23 Walk fix reverted (user preferred the earlier walk)
+- puppet.py: foot lift, foot drift, hip sway with torso/head counter-roll and the S/N contact dip removed; back to the
+  pre-change walk (original 1.2 px passing bob in every view). Other puppet.py features unchanged.
+- Re-rendered actors/husk/*, actors/quartermaster/*, proof/husk_anims_3x.gif, proof/qm_anims_2x.gif.
+- Deleted proof/husk_walk_3x.gif, qm_walk_2x.gif, husk_walk_SN_strip_4x.png.
+
+## 2026-11-23 Batch 1: player classes (Marine, Scout, Psion)
+- One fresh chat each in the Substrata art project: turnaround, 5 parts sheets (S/SW/W/NW/N), bust portrait.
+  Parts prompts now label limbs anatomically (A = the character's own right, B = left, in every view, with a per-view
+  note where that falls); row 4 carries the weapon (and the Marine's shield).
+- puppet.py additions: row 4 may hold two items (weapon, shield); "anatomical" (A/B on the picture's right in NW/N);
+  "item_grip" (where the hand holds the item); shield strapped mid-forearm on the off arm, drawn in the right layer per
+  view; anims "block" and "cast"; style "rifle" (shoulder, fire with kick). Limbs raised past horizontal in S/SW/NW/N
+  now keep pointing forward (they flipped backward before); this changes the raised part of the Husk and Quartermaster
+  attacks slightly; walk frames are byte-identical (checked).
+- tools/portrait.py: bust -> 200x260 class-select portrait with the icon grade.
+- Outputs: actors/marine (idle 8, walk 8, attack 12, block 4, hit 4, death 12), actors/scout (idle 8, walk 8,
+  attack 12 rifle, hit 4, death 12), actors/psion (idle 8, walk 8, attack 12, cast 12, hit 4, death 12), all 64x80,
+  anchor (32,72), 46 px figure, 8 dirs D1 order, json per actor. classes/: *_portrait.png, portraits_sheet.png,
+  *_anims_3x.gif, scene_classes.png/_2x, *_puppet.json. Sources at full res in chatgpt/sheets (marine_*, scout_*, psion_*).
+- Send script: new images are detected by their response id (data-response-body), not the blob src, since ChatGPT
+  re-mounts old images with new blob URLs. Shipping handles up to 3 parts.
+- Tier 4 (Dreaming Flesh) queued in chatgpt/art_needs.md after Tier 3, before town.
+
+## 2026-11-23/24 Batch 2: Tier 1 families and Workings tiles
+- Chats (Substrata art project, one per character): scuttler (turn, 5 parts, a heads sheet: Snapper + Chitterjaw),
+  thrall (turn, 5 parts, blasting-charge item), overseer, foreman, weakone, lampeater (turn used; its parts sheets came
+  out already pitched for a quadruped, so the limb rig could not use them). Tile/prop chats: w_wall_panel, w_doors,
+  w_decals, w_pools, w_stairs, w_containers, w_decor1, w_decor2, w_mono1, w_mono2.
+- Actors (actors/<id>/, json per actor, 8 dirs D1 order; walk = the approved original):
+  scuttler 48x48 (32 px, skitter+hunch), snapper and scuttler_chief (head swap from the heads sheet; Chitterjaw 64x64),
+  drill_thrall 64x80, charge_thrall 64x80 (+ throw), thrall_overseer 64x88, foreman 96x112 (+ raise), weak_one 64x80
+  (+ talk, cower), lamp_eater 64x56 (new tools/creature_anim.py: whole-body trot/lunge/collapse from the turnaround).
+- Family variants by tools/recolour.py (rewritten: tint toward the monsters.json colour, brightness damped; the
+  multiply version made blue/red neon): gaunt/swollen/black husk; brood/red/dark scuttler and snapper; corpse/scorched/dread
+  thrall, charger, overseer; wick_gnawer, shadow_eater, bone_grinder.
+- puppet.py: row clustering by vertical overlap (parts of different heights in one row), head_sheet + head_scale,
+  item_sheet + item_to_forearm, styles skitter (and an unused quad experiment), hunch, poses cower/talk/raise/throw.
+  Husk walk still byte-identical.
+- Tiles (world/workings/): wall_panel (6) + wall_panel_low / wall_rock_low (16 px cutaways, tile_project --wall-height),
+  doors (bulkhead, mine gate; closed/open; L/R faces) via tile_project door kind, decals (8) via decal kind,
+  stairs_down (1 tile) and stairs_down2x2 (grid), containers/ (6 closed + 6 opened), pools/ (4), decor/ (20 props incl.
+  issue counter, shelves, seated dead, Deep Bore 7 drill head, canteen sign, lift cage), monoliths/ (all 24).
+  New tools: props.py (sheet of iso props -> sprites + props.json anchors), ground_items.py (233 ground items from art/icons
+  -> world/ground_items/).
+- Review: tier1/scene_tier1.png/_2x, tier1/*_anims_*x.gif.
+- ChatGPT showed "A temporary limit is preventing this chat from loading" a few times after the receiver hop; the
+  send script now reloads the chat when the composer is missing.
+
+## 2026-11-24 Batch 3: Tier 2, Halcyon Labs
+- Chats (one per character, Substrata art project): specimen (pipe), spine (spine launcher arm), drone (turnaround only),
+  researcher, revenant, sigma, archivist (data slate), lastmarine (long blade); tiles l_floor, l_wall, l_doors,
+  l_props1, l_props2, l_decals.
+- Actors: specimen 64x84; spine_specimen 64x80 (+ cast = spine volley); security_drone 56x64 (creature_anim, new
+  "hover" style: floats 6 px up, bob, recoil, falls when killed); pale_researcher 64x80 (+ cast); cryo_revenant 64x80;
+  sigma 96x112 (+ cast = arc bolt); mad_archivist 64x80 (+ cast, talk); last_marine 64x104 (+ talk; tall frame for the
+  raised blade). Variants by recolour: grafted/burnt/night specimen + spitter, sentry/riot/watch drone,
+  analyst/doctor/director, frost_stalker/unseen/rime_weaver.
+- Random uniques: 29 made by recolour from their monsters.json `base` (Tier 1-2 bases); 25 later-tier uniques wait
+  for their families.
+- Tiles (world/labs/): floor_tile (6, 4x4 ceramic, seams on tile edges), wall_lab (6) + wall_lab_low (cutaway),
+  door_{lab,security}_{closed,open}_{L,R}, decal_* (8), props/ (20: cryo pods closed/open/broken/row, terminal,
+  log terminal, gurney, specimen tank + broken, lab bench, filing cabinet, office chair, SIGMA vault closed/open,
+  checkpoint desk, autopsy table, server rack, medical cart, biohazard bin, lab sink) with props.json.
+- Review: tier2/scene_tier2.png/_2x, tier2/*_anims_*x.gif.
+
+## 2026-11-24 Batch 4: Tier 3, the Antechamber caves
+- Chats (one per character, Substrata art project): acolyte, chanter, deepone, wraith (turnaround), choirmaster (staff);
+  tiles c_floor, c_fluid, c_bridge, c_wall, c_props, c_decals.
+- Actors: choir_acolyte 64x84 (shamble; + stone = D1 gargoyle turn-to-stone/wake, new tools/stone_anim.py);
+  choir_chanter 64x88 (+ cast); deep_one 64x80 (+ cast); geometry_wraith 72x84 (creature_anim); choirmaster 96x120
+  (heavy, staff, + cast). Variants by recolour: choir_penitent/blood_penitent/choir_elder, ember/ash/high_chanter,
+  deep_spitter/deep_matriarch, angle/fractal/null_wraith.
+- Random uniques (11, recolour of their monsters.json `base`, strength 0.6): brine_mother, the_cold_choir, cantor_brass,
+  the_burning_hymn, the_drowned_voice, the_obtuse_angle, gilded_penitent, the_last_corner, the_tide_that_waits,
+  the_cold_vertex, elder_ossian. 14 Tier 4 uniques wait for batch 5.
+- Tiles (world/caves/): floor_cave (6), floor_bridge (2x2 grid, carved causeway slabs, seams on tile edges),
+  fluid_still (4) + fluid_anim_g{00,01,10,11}.png (glowing brine, 2x2 grid, 8 looping frames @6 fps, fluid_anim.json,
+  preview fluid_anim_preview.gif), wall_cave (6) + wall_cave_low (cutaway), decal_* (8: bones, blood, sigil, footprints,
+  brine_pool, crack, wax_ring, fungus), props/ (12: pillar, pillar_broken, tablet_carved, tablet_spiral, tablet_fallen,
+  stalagmites, bones, crystals, throne, altar, candles, corpse) with props.json.
+- props.py: new --close N (closing iterations) so clustered pieces (the candle ring) cut as one object.
+- Review: tier3/scene_tier3.png/_2x (proof/scene_tier3.json), tier3/*_anims_*x.gif, tier3/tier3_roster_2x.png.
+
+## 2026-11-24 Batch 5: Tier 4, the Dreaming Flesh
+- Chats (one per character, Substrata art project): dknight (greatsword), hiero, spawn, varga, avatar (turnaround;
+  its parts sheets were refused twice by ChatGPT's violence filter, so it is animated whole); tiles f_floor, f_wall,
+  f_wallface, f_props1, f_props2, f_decals ("flesh"/"tissue" wording tripped the filter on the props sheet: reworded
+  as "dark red alien organic growth" and split into two sheets of six).
+- Actors: dream_knight 72x112 (puppet, heavy, greatsword, 55 px = body_scale 1.2); outer_hierophant 64x88
+  (creature_anim, new "glide" style: robed casters drift just above the floor with a swaying hem, rise to cast; the
+  limb rig made the robe read as trousers, so the hiero_S..N parts sheets are kept as sources only);
+  spawn_of_the_sleeper 64x84 (puppet, + throw); varga 64x88 (puppet, + cast, talk); avatar 128x160 (creature_anim
+  trot, 87 px = body_scale 1.9, new "cast" move: rears up and swells). Variants by recolour: dread_knight,
+  steel_dreamer, blood_dreamer; hierophant_magistrate/cabalist/advocate; pale_spawn, deep_spawn, soul_eater_spawn.
+  Sisters: sister_open_eye (red) / sister_shut_eye (dark green) = the Spawn rig re-rendered at 51 px (body_scale 1.1,
+  tier4/sisters_puppet.json -> tier4/_build/spawn_tall) and recoloured at strength 0.75.
+- Random uniques (14): recoloured from the family root (dream_knight / outer_hierophant / spawn_of_the_sleeper) rather
+  than from their variant base, so tints do not stack: the_bent_knight, rustweaver_kade, graywake, the_hunting_shell,
+  sir_ossuary, hierophant_mute, the_last_judge, the_vizier_of_salt, the_unkind_dream, the_pale_mother, starve_eye,
+  want, the_nerve_widow, fleshdancer (graywake and the_hunting_shell with darker --color overrides; the record colours
+  washed them to white).
+- Tiles (world/flesh/): floor_flesh (6), wall_flesh (6) + wall_flesh_low (cutaway), wall_flesh_face_L/_R (a colonist's
+  face and hands pressed out of the wall, on the left or right face; relief boosted to survive 1x), decal_* (8: veins,
+  stain, membrane, teeth, void_ooze, bone_shards, blisters, sigil), props/ (12 + 1: nerve_cluster, nerve_cluster_dead
+  (the torn one), nerve_cluster_pulse (8-frame strip, glowing nodes), crate_sunk, rover_sunk, cryo_pod_sunk
+  (the half-swallowed Halcyon equipment), growth_pillar, rib_spine, flesh_pod, orb_stalks, tendril_mound,
+  growth_altar, suit_sunk) with props.json.
+- tools: creature_anim.py "glide" style and "cast" anim (trot style).
+- Not done here: the two Tier 4 icons (gold_seal, unique_sealed_helm "The Last Watch") belong to the icon pipeline
+  (art/icons, which already holds a unique_sealed_helm.png); left for the coordinator to schedule.
+- Review: tier4/scene_tier4.png/_2x (proof/scene_tier4.json), tier4/*_anims_*x.gif, tier4/tier4_roster_2x.png.
+
+## 2026-11-24 Floor feedback: brine banks + less sterile floors (all four tiers)
+- Gold Seal icon: icons/gold_seal.png (29x29, from the stat_serum 4x render: amber-gold serum, gold foil over the
+  stopper, a gold wax seal in place of the paper tag; post_v3 grade, binary alpha) + icons/gold_seal_4x.png.
+- Brine banks (new tools/brine_banks.py -> world/caves/banks/): overlays for LAND cells touching fluid. The engine draws
+  the fluid tile on the cell, then the overlay: transparent where the brine reaches in, then murky scummed shallows,
+  green slime lip, mottled mineral crust with salt rings, an eroded rock lip lit from the upper left, a darker damp band,
+  then plain cave floor. Irregular shoreline inside the tile, fixed depth on tile boundaries so every variant joins.
+  All 46 reduced 8-neighbour cases x 2 variants (brine_bank_MMM_V.png); brine_bank.json gives bits, the reduce rule,
+  by_mask, and the 12 named pieces (edge_SE/SW/NW/NE, outer_S/E/N/W, inner_S/E/N/W).
+- Brine itself murkier: fluid_anim_g* and fluid_still_* darkened x0.72 and desaturated 25%.
+- Floor wear (new tools/floor_wear.py): per tier 8 worn tiles (3 busy) + 3 2x2 feature pieces painted in ground space,
+  with <floor>_set.json weights (plain 10, worn 4, busy 2; features at feature_chance 6 per 100 2x2 blocks):
+  workings/floor_rock_* (oil with sheen, rust bloom, gravel, cracks, scuffed paths), labs/floor_tile_* (missing and
+  broken ceramic tiles with dark subfloor and chipped edges, grime in the grout, water-damage rings),
+  caves/floor_cave_* (uneven rock relief, pebbles, damp patches, a fissure feature), flesh/floor_flesh_* (veins,
+  wet sheen). Plain tiles stay the common base; decals unchanged.
+- mock_scene.py: "floor_set" (weighted tiles + features) and "fluid" (cells + anim + bank overlays) keys.
+- Re-rendered tier1..4/scene_tierN.png/_2x; scene_tier3 now has an irregular brine pool with banks.
+
+## 2026-11-24 Batch 6: town (Kessler's Reach) and townsfolk
+- Chats (one per person, Substrata art project): tn_<name>_turn + tn_<name>_portrait (same chat) for bram, reyes,
+  crane, mags, dunn, ama; tn_miner (three lying poses), tn_miner_portrait, tn_archive_portrait; tiles t_regolith,
+  t_plating, t_domefloor, t_wall, t_props1, t_props2, t_backdrop.
+- Townsfolk (actors/, ids from data/town.json): fabricator (Bram Okafor), medic (Dr. Nadia Reyes), crane, mags, dunn,
+  ama: 64x80, 8 dirs, idle 8 + talk 6, animated whole from the turnaround (creature_anim; new "talk" move: weight
+  shift and nod; they never walk). miner: 64x48, all 8 rows the same lying pose: idle 8 (breathing), talk 6 (propped on
+  an elbow reaching up), death 8 (sinks back, goes still). Configs town/*_anim.json.
+- Portraits 120x150 (town/portraits/): fabricator, medic, crane, mags, dunn, ama, miner, archive (the terminal's
+  scanline face). Sheet: town/portraits_sheet.png.
+- Tiles (world/town/): floor_regolith (8) + _set (wear, 2 features), floor_plating (6, seams on tile edges) + _set,
+  floor_dome (6) + _set, wall_module (6) + wall_module_low, void (4 starfield tiles) + void_edge/ (crumbling rock lip
+  over the void, all 46 neighbour cases x 2, same auto-tile json as the brine banks: brine_banks.py --style void),
+  void_anim.json (void as a 2x2 set for mock_scene).
+- Props (world/town/props/, props.json): canteen, fabricator_bench, medic_bay, crane_tent, archive_terminal,
+  transit_lift (106x110), lamp_post, floodlight, antenna_mast, sat_dish, crate_stack, crate, oil_drums, fuel_tank,
+  sandbags, mine_cart, pipe_stack, crate_bench.
+- Backdrop: ui/backdrop_gas_giant.png (640x480, graded).
+- Review: town/scene_town.png/_2x (proof/scene_town.json), town/townsfolk_idle_3x.gif, town/portraits_sheet.png.
+
+## 2026-11-24 Batch 7: UI and effects
+- Chats (Substrata art project): ui_steel, ui_glass (material textures), ui_vial, ui_hand, ui_title, ui_death,
+  ui_loading, ui_classbg.
+- UI (new tools/ui_build.py -> ui/, geometry read from ui/inventory/inventory_panel.gd, ui/hud/*.gd): inventory_panel
+  296x304 (wells exactly at SLOT_RECTS, 10x4 grid of 29 px at (3,184), smoked-glass wells in a worn riveted gunmetal
+  frame), character/patterns/quest/store panels (same frame, title bar, recessed glass page; store has a divider),
+  hud_bar 640x60 at y=420 (8 belt wells at screen (204,426), vial sockets), vials (vial_empty, vial_frame with the
+  24x92 glass cut out, vial_fill_mask, vial_highlight, fill_biogel, fill_psi; draw order in ui.json), cursors
+  (cursor_hand from the gauntlet painting with a 1 px dark outline, cursor_hand_held, cursor_target reticle; hotspots
+  in ui.json), screens 640x480 (title, death, loading, class_select_bg), backdrop_gas_giant. Fonts stay engine-side
+  (not ChatGPT), as planned. Review: ui/mock_screen.png/_2x (scene + HUD + vials + open inventory + cursor).
+- Effects (new tools/fx.py -> fx/, 31, procedural additive glow at 4x, binary alpha; fx.json lists frame size,
+  frames, dirs, anchors): ember_lance / arc_spark / conduit_bolt / void_bolt (16 dirs x 6, + 6-frame impacts),
+  pulse_burst (96x48 iso ring, 10), threshold (64x88 fire wall on one tile: rise 6 / loop 6 / fade 6), recall_portal
+  (64x96 loop 10), mend / analyze (48x64 rising motes, 8), muzzle_flash (16, 3), tracer (16 dirs), thrown_charge
+  (16, 4), explosion (64, 10), hit_sparks + hit_sparks_psi (24, 5), blood_<family> sprays (32, 6) and splat_<family>
+  floor decals (3 variants) for red/ichor/void/brine/oil/pale (family map in fx.json). Reviewed: threshold redone as
+  dense tongues spread over the tile diamond (first pass read as two bonfires on a V), portal given a dark swirling
+  fill, thrown charge darkened (read as a white bar), blood sprays enlarged. Contact sheet: fx/fx_contact_2x.png.
+
+## 2026-11-24 UI frames redone (ornate: D1 x Giger x Borges)
+- Chats (fresh each): uix_border (gunmetal moulding with ribbed tube, fused vertebrae, ossified cable, engraved
+  meander), uix_corner (bone-and-steel corner boss with a labyrinth roundel), uix_glass (etched smoked glass), uix_vellum
+  (dark vellum), uix_housing (biomechanical vial cradle). uix_field came back as a second corner boss (unused); the field
+  is ui_steel with a procedural engraved hexagonal-gallery pattern instead.
+- New tools/ui_ornate.py -> ui/: inventory_panel (296x304: 7 px mouldings, 50 px corner bosses, vertebra arms along the
+  top, vertebral spines in the gaps beside the body slot, bone-knotted divider over the pack, bronze-lipped glass wells
+  with bone rivets at SLOT_RECTS, carved pack cells at (3,184)); character_panel and store_panel (etched glass page;
+  store has a divider at y=200), patterns_panel and quest_panel (dark vellum page): 300x304 (the game code's size; the
+  old art was 296), blank title band y 7-25 for the new font, page from (9,32), meander marginalia inside the page
+  edges, small bosses on the left (text starts at x=10), big boss and vertebrae top right. hud_bar is now 640x130 placed
+  at y=350: the band (screen 416-480) with belt cells at (204,426), the readied-pattern plate at (440,426), a clean
+  centre for the info line, and two biomechanical housings rising around the vials' 24x92 glass at (16,368)/(600,368);
+  transparent elsewhere. ui.json updated (screen positions, sizes, title bands, pages).
+- Review: ui/mock_screen.png/_2x (town, store + inventory open, HUD, vials, cursor), ui/frames_sheet.png/_2x.
+- Text-fit pass (coordinator): store_panel divider removed (plain page; divider_y dropped from ui.json); title arm
+  shortened to 30 px and the top-left boss cut to 12 px, so every text panel has "title_text" [14, 8, 200, 17] free of
+  ornament (titles up to 13 px, left-aligned); inventory gets an engraved credits plate "credits" [98, 164, 100, 14]
+  under the body slot between the rings (pack divider moved down 2 px to y=179, spines shortened 6 px; slots, grid
+  and cells unchanged). Tested with 13/11 px text; mock_screen and frames_sheet re-rendered.
+- Alignment pass (coordinator: "janky"): tools/ui_ornate.py rebuilt around one frame family for all five panels:
+  8 px moulding on every edge, the same 22 px bone-and-steel boss on all four corners, a 2 px inner bevel, and an
+  ornament mask that every ui.json rect is checked against (3 px lip clearance). inventory_panel grew to 316x336 at
+  screen (318,8) so the whole panel, pack included, sits inside one continuous frame; slots re-laid (sizes unchanged):
+  head (129,14), amulet (198,16), hands (30,50)/(228,50), body (129,80), rings (59,146)/(228,146), credits plate
+  (108,172,100,14), grid origin (13,196); a full-width rib at y=189 divides paper-doll and pack. Text panels 300x304:
+  title_text (24,11,251,17), page (12,34,276,246). Floating vertebra arms removed. hud_bar now 640x170 at y=310: band
+  from y=412 (belt at (204,426) clears its moulding), housings scaled so their windows hold the vial glass (glass at
+  (27,347) and (590,347)), the band's top moulding runs into each housing's flank, readied plate (440,426,123,29)
+  stops short of the right housing. Check overlays (every rect in 1 px magenta, 1x and 3x): ui/check/*_rects_*.png;
+  automated check reports 0 crossings and both vial glasses inside their windows.
+- Paper-doll pass: the two spines are replaced by one engraved silhouette of an armoured colonist sunk into the plate
+  (helmet round the head well, neck seal, cuirass with seams behind the body well, pauldrons, arms out to gauntlets
+  behind the hand wells, thighs cut off by the rib), dark low relief with a cut upper-left edge and a lit lower-right
+  catch. Slots re-laid on the figure (sizes unchanged): head (129,13), amulet (196,48) at the right collarbone, body
+  (129,82) (6 px clear of the head well), hands (26,56)/(232,56), rings centred under the hands (40,150)/(247,150),
+  credits plate centred (108,176,100,14) with the divider rib broken round it. One well style everywhere (carved
+  bronze lip, no corner studs). Check: 0 crossings; ui/check/inventory_panel_rects_1x/3x.png and
+  ui/check/inventory_items_1x/3x.png (helmet, riot armour, knife, ballistic shield, two neural rings, glyph sigil).
+- Silhouette from ChatGPT (user: the code-drawn one looked bad): chats uix_figure (marine relief, arms down; hands too
+  low for the slot layout, kept as a source) and uix_figure2 (same bas-relief marine, arms out level at chest height,
+  used). Fitted at 0.2065 scale with the helmet inside the head well and the hands centred in the hand wells,
+  graded toward the plate's gunmetal (dark, low contrast), 4x box filter + hard edge, a 1 px cut line round it, cropped
+  above the pack divider. Slots moved to the figure: hands (17,29)/(241,29), rings (32,124)/(256,124), amulet (196,46);
+  head (129,13), body (129,82), credits (108,176,100,14), grid (13,196) unchanged. Check: 0 crossings;
+  ui/check/inventory_panel_rects_*, ui/check/inventory_items_*.
+- Silhouette v3 (user: arms down, crop at mid-thigh, a human soldier, not a robot): uix_figure3 (human marine, arms
+  close to the body; hands landed under the body well, so kept as a source) and uix_figure4 (same marine in a relaxed
+  A-pose, worn vest and webbing, raised visor, breathing mask with hoses; used). The receiver stored the previous chat's
+  image for uix_figure3 at first; re-fetched from the page and re-shipped (both sources checked by eye).
+  Fitted at 0.1364 (helmet top y 15, mid-thigh at the divider), D1 layout: hand wells beside the torso over the arms
+  (50,48)/(208,48) with the hands showing just below them, rings under the hands (65,150)/(222,150), amulet by the
+  right shoulder (194,13), head (129,13), body (129,82), credits (108,176), grid (13,196). 0 crossings.
+
+## 2026-11-25 The Zahir (tesseract) icon redone
+- Chat sheet_zahir (fresh, Substrata art project, the standard icon style preamble): a hand-sized casket of pitted dark
+  metal fused with old bone, one corner folding inward, a face receding into nested hexagonal frames, a dim depth, no
+  glow. Stored from the page directly (the receiver's stale-image glitch), then tools/chatgpt_pipeline.py at 2x2
+  (manifest chatgpt/manifest_zahir.json, out chatgpt/out_zahir/misc/): 4x render, box filter to 1x, binary alpha,
+  the icon grade. New icons/tesseract.png (58x58) + tesseract_4x.png; the old art/icons/tesseract.png (29x29) kept as
+  icons/tesseract_old.png. Ground version world/ground_items/tesseract.png (32x16, ground_items.lay; old kept as
+  tesseract_old.png; ground_items.json updated). Comparison: icons/tesseract_compare.png (old, new, healing injector,
+  cosmic ember shard, riot shield, stat serum at 1x and 3x; old/new ground versions).
+- Zahir variants (user: casket didn't land). Fresh chats zahir_a/b/c, each source captured straight from the chat page
+  (sx_js_cap) and checked by eye, then chatgpt_pipeline.py at 2x2 (manifest chatgpt/manifest_zahir_abc.json):
+  A = worn iron-and-wood puzzle box, a panel slid open on an impossibly deep stair corridor; B = battered brass pocket
+  compass, lid open, cracked glass, seven needles over a labyrinth dial; C = a bone-and-blackened-iron ammonite whose
+  spiral winds inward to a bottomless hole, an iron band round it. icons/tesseract_a/_b/_c.png (+_4x).
+  Comparison on inventory cells at 1x and 3x: icons/tesseract_variants_compare.png. tesseract.png not replaced.
+- Zahir box variants 2 (user picked the box; the sliding door read cheesy): fresh chats zahir_d/e/f, closed boxes only.
+  D = iron-banded dark-wood box whose bands and faces join in an impossible Escher way; E = reliquary box whose lid is
+  carved with a square labyrinth that sinks below the surface, a tiny keyhole at its heart; F = box bound in riveted
+  bands and rusted chain with bone ribs and vertebrae growing out of the seams over the iron. The transfer glitch
+  struck again (F first came through as a byte-identical copy of D): sx_js_cap now fetches the image's own blob URL
+  instead of redrawing the <img>, F re-captured and checked by md5 and by eye. icons/tesseract_d/_e/_f.png (+_4x);
+  compare sheet icons/tesseract_variants_compare2.png (current, A, D, E, F, injector, shard, riot shield, serum).
+- Zahir wrong-geometry iterations (push D): fresh chats zahir_g/h/i, simpler builds, strong lit-top / dark-side values.
+  G = Penrose-loop iron frame (ChatGPT drew it nearly as a normal framed cube; the loop doesn't read at 1x);
+  H = tesseract box: outer iron-and-wood shell, solid inner cube, diagonal iron struts corner to corner, dark gap;
+  I = Escher box with the near corner turned inward (reads at 1x as a notched block). Sources captured from the chat
+  page and md5-checked (all nine Zahir sources distinct). icons/tesseract_g/_h/_i.png (+_4x);
+  icons/tesseract_variants_compare3.png (current, D, G, H, I, then neighbours, 1x and 3x). Pick: H.
+- Zahir D aged/cosmic surfaces (user: D's geometry is fine): fresh chats zahir_j/k/l with D attached as the reference
+  image (new sx_js_attach pastes the stored zahir_d sheet into the composer before the prompt), surface only:
+  J = worn non-human glyphs along the iron bands catching a faint cold light; K = star chart of pinpricks and fine
+  lines in tarnished silver inlay on the wood faces; L = concentric rings of minute script spiralling round a sigil on
+  the top face, iron pitted with verdigris. Shape and impossible joins held close to D in all three. md5-checked, eyed.
+  icons/tesseract_j/_k/_l.png (+_4x); icons/tesseract_variants_compare4.png. Pick at real size: L.
+- Zahir final: L promoted. icons/tesseract.png (+_4x) = tesseract_l; the casket kept as icons/tesseract_casket_old.png
+  (+_4x) and world/ground_items/tesseract_casket_old.png. New ground item world/ground_items/tesseract.png via
+  ground_items.lay (same rotate/squash/0.9 darken/binary alpha as the rest), ground_items.json entry updated.
+  Check: world/ground_items/check_tesseract.png/_3x (beside riot shield, healing injector, cosmic ember shard on cave floor).
+
+## 2026-11-30 Bunk locker (player stash, Mags's canteen)
+- Fresh chat t_locker (town-props preamble, same iso camera and upper-left key light): a tall single-door mining-camp
+  crew locker, dented, louvred vents, padlock hasp, half-scraped stencil number, rust and grime at the foot, a faint
+  organic stain at one seam, door open a crack. Captured from the chat page (md5-checked), cut with props.py at 56 px
+  tall -> world/town/props/bunk_locker.png (18x56, anchor (8,50) = floor point at its foot) + props.json entry.
+  Proof: world/town/props/check_bunk_locker.png/_3x (dome floor, beside crate, oil drums and Mags).
+
+## 2026-11-30 Kessler's Reach large structures
+- Fresh chats (town-props preamble, same iso camera / upper-left key light): t_shaft, t_dome, t_dome2, t_module,
+  t_quonset, t_small (bunk, generator, cable drum, burn barrel). Each captured from the chat page and md5-checked.
+- world/town/props/ + props.json (file, size, anchor = footprint floor centre, footprint for multi-tile):
+  shaft_head 140x168 [3,3] (open riveted A-frame headframe, winding wheel, cables into a dark square shaft, grated
+  landing with a hazard rail open at the front corner, caged lamp); hab_dome 192x122 [3,3] (segmented shell, round
+  hatch, warm round window, conduits, banked regolith, stencil); hab_dome_2 192x180 [3,3] (older, taller, half-buried,
+  salvaged patch plates, radio blister and bent aerial, dead lamp, square hatch); hab_module 159x114 [3,2] and
+  hab_module_long 191x126 [4,2] (Quonset) mirrored so their long axis runs along x; bunk_bed 46x52 [1,2] (mirrored so
+  it runs along y); generator 40x38; cable_spool 27x32; burn_barrel 21x40, 3 frames side by side ("frames": 3, fps 8),
+  procedural flame flicker over the painted fire.
+- Proof: world/town/props/check_structures.png/_2x (proof/scene_town_structures.json): shaft_head, hab_dome,
+  hab_module beside transit_lift with burn barrel, generator, cable drum, bunk, crate, drums, Mags and Dunn.
+
+## 2026-12-01 Transit lift redrawn in true 2:1
+- Fresh chat t_lift2 (open cage, winch, lamp, control box, hazard floor plate; gate and threshold on the front-left /
+  +y side). ChatGPT's camera was rotated off 45 deg (floor edges ~1:4.4 on the left, ~1:2.2 on the right), so new
+  tools/iso_fix.py re-projects it from its three visible base corners: a separate horizontal scale each side of the
+  front corner (verticals stay vertical) plus a matching vertical shear, giving an exact 128x64 base diamond, then the
+  usual 4x box filter, binary alpha and prop grade. world/town/props/transit_lift.png 141x147, anchor (70,125) = centre
+  of the footprint's front tile, footprint [2,2], base corners in props.json; old sprite kept as transit_lift_old.png.
+  Checks: world/town/props/check_transit_lift_1x.png and _3x (on regolith tiles with a magenta 2:1 diamond overlay).
+- Transit lift, no warp (user: iso_fix changed the proportions). New chat t_lift3 with a canvas-drawn 2:1 wireframe box
+  attached as the camera reference ("classic 2:1 dimetric, like Diablo 1 / Fallout 1"). Raw base edges measured from
+  the silhouette's bottom profile: left 1:2.06, right 1:1.93, spans 412 vs 403 px (t_lift2 had been 1:3.04 / 1:1.88,
+  563 vs 351). Only a uniform scale (0.1569) to the 128 px base: transit_lift.png 128x147, anchor (64,130), footprint
+  [2,2], base corners in props.json. The warped one kept as transit_lift_warped.png (entry transit_lift_warped).
+  iso_fix.py stays in tools but is not used for this sprite. Check: check_transit_lift_1x/_3x.png (final on floor with
+  the 2:1 overlay, the raw generation at the same scale, the old warped version).
+
+## 2026-12-01 Transit lift at 0.7x
+- User asked for the cage at 0.7x its size. transit_lift.png is t_lift3 (the uniform-scale version) resized to 0.7 (Lanczos, binary alpha), centred on its 2 x 2 footprint; the full-size one is transit_lift_full.png. Done by the main session.
+
+## 2026-12-01 Front-end menus (D1 flow)
+- Fresh chats m_title (near-black sky, far headframe with one lamp on the horizon), m_menu (dark smoke over rock strata),
+  m_sigil (the Sleeper's sign: a 3-fold hooked spiral in tarnished gold), m_logo (ALEPH wordmark; logo on hold while
+  the wording is decided, source kept). New tools/menu_build.py -> ui/menu/: title_bg, menu_bg (centre darkened for
+  text), select_bg (ui_ornate moulding and bosses OUTSIDE each rect, dark etched glass inside: title band 24-616 x
+  18-58, left panel 24-244 x 82-412 with a bronze-lipped portrait well 44-224 x 98-198 and stats area below, right
+  panel 266-616 x 82-412, button strip 266-616 x 420-466), sigil (12 x 30x30, a 120-degree turn of the 3-fold sign so
+  it loops), button / button_hot (100x30), hero_marine/scout/psion (180x100 from the class busts, padded with their
+  black ground for head and shoulders). menu.json lists sizes, frames and the select rects.
+  Mocks: ui/menu/check/mock_title, mock_menu, mock_select, sigil_4x. m_logo first came through as a copy of m_title
+  (stale capture), re-captured and checked.
+- Logo dropped (user: the texture reads as AI-generated; the wordmark becomes code-set small caps). No logo.png. A
+  "THE ALEPH" lockup was generated in chat m_logo2 before the change but not captured or processed. menu.json updated.
+  The delivered menu art stays in ui/menu/ for reference while the menus move to plain D1-flat backdrops and frames.
+
+## 2026-12-01 Sigil recoloured cold cyan
+- The user picked cold cyan as the menu accent. sigil.png is the gold sigil (kept as sigil_gold.png) with its brightness mapped onto a dark-teal / cyan / near-white ramp. Done by the main session.
+- 2026-12-01: sigil.png recoloured again to the Ficciones cover duotone (#223545 / #5B7C92 / #C2E6F7), the user's palette reference.
+
+## logo_fx (title wordmark ghost-fire)
+- tools/logo_fx.py -> ui/menu/logo_fx.png: 16 frames of 480x200 in a horizontal strip (7680x200), 12 fps, transparent with soft alpha (max about 0.66). No letters, effect layer only; aligned to wordmark_mask.png and drawn behind the code-set type.
+- Look: about 80 smooth tongues, one every 5 px along the tops of the ALEPH capitals. Each starts 3 px inside the letter top, rises 26-54 px with height-growing sway, and lengthens and shortens on a sine cycle that fits 1 or 2 times into 16 frames. A soft rising noise varies the brightness and loops every 64 px (4 px a frame). The loop is exact by construction, with no cross-fade.
+- Colour: mauve #A868A7 at the roots to steel #A6C9DA at the tips, desaturated by 20%. The tongues pass behind THE and fade out above it; the top 30 rows are empty.
+- An earlier stretched-noise version read as speckle and was replaced.
+- menu.json: "logo_fx": {"frames": 16, "fps": 12, "frame": [480,200], "file": "logo_fx.png"}.
+- Checks: ui/menu/check/mock_logo_fx.png (1x title_bg + fx + bronze mask letters at 80,60), logo_fx_contact.png, logo_fx_preview.gif.

@@ -1,0 +1,44 @@
+{
+ "name": "bone_grinder",
+ "frame": [
+  64,
+  56
+ ],
+ "anchor": [
+  32,
+  48
+ ],
+ "dirs": [
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "N",
+  "NE",
+  "E",
+  "SE"
+ ],
+ "anims": {
+  "idle": {
+   "file": "bone_grinder_idle.png",
+   "frames": 6
+  },
+  "walk": {
+   "file": "bone_grinder_walk.png",
+   "frames": 8
+  },
+  "attack": {
+   "file": "bone_grinder_attack.png",
+   "frames": 10
+  },
+  "hit": {
+   "file": "bone_grinder_hit.png",
+   "frames": 4
+  },
+  "death": {
+   "file": "bone_grinder_death.png",
+   "frames": 10
+  }
+ },
+ "recolour_of": "lamp_eater"
+}
