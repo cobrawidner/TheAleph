@@ -143,7 +143,7 @@ func _rebuild() -> void:
 						by_speaker[who] = []
 					by_speaker[who].append(id)
 			for who: String in by_speaker:
-				_rows.append({ "text": who, "color": GOLD, "header": true })
+				_rows.append({ "text": Story.fill(who), "color": GOLD, "header": true })
 				for id: String in by_speaker[who]:
 					_rows.append({ "id": id, "text": "  " + str(logs[id]["name"]), "color": TEXT })
 		"people":
@@ -242,7 +242,7 @@ func detail() -> Dictionary:
 		"bestiary": return bestiary_detail(id, codex())
 		"logs":
 			var log: Dictionary = GameData.table("logs")[id]
-			return { "title": log["name"], "lines": [{ "text": str(log.get("speaker", "")), "color": GOLD }, { "text": log["text"], "color": TEXT }] }
+			return { "title": log["name"], "lines": [{ "text": Story.fill(str(log.get("speaker", ""))), "color": GOLD }, { "text": Story.fill(log["text"]), "color": TEXT }] }
 		"people":
 			var lines: Array = []
 			for t: String in codex().heard[id]:

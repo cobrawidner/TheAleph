@@ -207,12 +207,26 @@
 		"avatar_sealed": "The tissue here is sealed tight. Three nerve clusters pulse somewhere on this level, keeping it shut.",
 		"nerves_open": "The last cluster goes slack. In the middle of the level, the flesh unclenches.",
 		"avatar_dead": "Across the level, the tissue goes still.",
-		"marine_3": "Gold Seal. You found it. Thank you. I can... stop now. Take my helmet. Keep watch for me."
+		"marine_3": "Gold Seal. You found it. Thank you. I can... stop now. Take my helmet. Keep watch for me.",
+		"slip_fold": "The canteen clock is three days ahead of your suit. Your suit insists it isn't.",
+		"slip_threshold": "Your suit's log has a gap in it. Six hours, no minutes, no seconds. Exactly.",
+		"mags_lost_time": "Where've you been? Three days. Dunn had people looking. ...You don't know, do you. Sit down.",
+		"reyes_lost_time": "Look at the light. Tell me the last thing you remember. No, before that. ...Your eyes say you haven't slept in three days. Your chart says you left this morning. I'm writing down both.",
+		"recollection": "Codex: an entry in your own handwriting. You don't remember writing it.",
+		"flesh_entered": "You understand that you were expected. You understand that it was never a question of whether.",
+		"avatar_level": "You understand that it has been waiting. You understand that waiting is not the word for what it has been doing.",
+		"avatar_seen": "You understand that it is glad. You understand that it does not have a word for you, because you are the word.",
+		"dunn_t4": "Dunn looks at a point just past your shoulder. \"You've got it behind your eyes now. Hale had it, at the end. I'm not saying it to be cruel.\"",
+		"mags_t4": "Eat. No, I don't want to hear it. The last one who told me about it, I couldn't stop hearing it. Just eat.",
+		"ama_t4": "The voice on the low band has started reading out names. Last night it read yours. Then it read it again, slower, like it was learning how.",
+		"reyes_t4": "I can close the cuts. I can't do anything about what you're carrying. Don't tell me. I mean it. Don't.",
+		"bunk_visit": "Someone is standing in the corner of the bunkhouse. Very tall. You can't move. You can't look away. Then there is no one there."
 	},
 	"ending": [
-		"The colony's lights come back on, one dome at a time. Far below, the reactor hums.",
-		"The shuttle lifts off. You sit alone in the cockpit.",
-		"In the cockpit glass your reflection looks back. Behind its eyes, faintly, something glows.",
-		"On the radio the distress beacon starts up again. This time the voice is yours."
+		"The tissue goes still. For one breath you see all of it at once: every corridor from every side, the colony, the moon, the dark it hangs in, and in the middle of it, very small, yourself, looking.",
+		"Then it is only a cave again.",
+		"The colony's lights come back on, one dome at a time. Mags asks what you saw. You open your mouth and find you can't hold it. It goes the way a dream goes.",
+		"The shuttle lifts off. You sit alone in the cockpit and try to remember. You remember that you saw everything. You can't remember any of it.",
+		"On the radio the distress beacon starts up again. This time the voice is yours. It says {name}. It says it slowly, like it is learning how."
 	]
 }

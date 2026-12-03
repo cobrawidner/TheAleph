@@ -26,6 +26,8 @@ var monster_types: Array[String] = []
 var stairs_up: Stairs
 var stairs_down: Stairs
 var loot_rng: GameRng
+## Traps' rolls: their damage, to-hit and Disarm (D1 draws these as it goes).
+var trap_rng := GameRng.new(1)
 var is_town := false
 ## Named arrival tiles in hand-made maps ("lift", "portal").
 var arrival_points: Dictionary = {}
@@ -51,6 +53,10 @@ var transit: Stairs
 var quiet := true
 var _tint: Dictionary = {}  # Vector2i -> Color (the fouled reclamation works)
 var _next_spawn_index := 0
+## Wall launchers by the tile of the door or chest they're wired to.
+var _wall_traps: Dictionary = {}
+## Triggers whose trap has been sprung or disarmed (saved: the seed re-traps them).
+var _sprung: Dictionary = {}
 
 var floor_color := Color(0.36, 0.29, 0.22)
 var lamp_tint := Color(1.0, 0.86, 0.66)
@@ -173,6 +179,7 @@ func _build_grid(new_layout: LevelLayout, tier: Dictionary, new_dlvl: int, rng: 
 	size = layout.size
 	tier_number = int(tier.get("tier", 1))
 	loot_rng = rng.derive("loot")
+	trap_rng = rng.derive("trap_rolls")
 	floor_color = Color(tier["floor_color"])
 	fluid_color = Color(tier.get("fluid_color", "#40d0a0"))
 	lamp_tint = Color(tier["lamp_tint"])
@@ -236,6 +243,7 @@ func populate(rng: GameRng, pieces: Array[Dictionary] = []) -> void:
 		box.seed_value = spec["seed"]
 		add_fixture(box, spec["tile"])
 		blocked[spec["tile"]] = true
+	_place_traps(rng.derive("traps"))
 	_place_monoliths(rng.derive("monoliths"), blocked)
 	monster_types = Population.choose_monster_types(dlvl, rng.derive("types"))
 	_place_uniques(rng.derive("uniques"), blocked)
@@ -318,6 +326,90 @@ func _place_pack(boss: Monster, data: Dictionary, rng: GameRng, blocked: Diction
 			blocked[spot] = true
 			placed += 1
 		spot += Iso.DIRECTIONS[rng.range_int(0, 7)]
+
+
+## D1 AddObjTraps then AddChestTraps. Each door, chest and body bag may get
+## a wall launcher: a coin picks -x or -y, the search runs along open floor
+## to the first wall, which must be more than a tile off and bare. Then a
+## tenth of the chests (below the Workings) are trapped themselves.
+func _place_traps(rng: GameRng) -> void:
+	if is_town:
+		return
+	var triggers: Array = _fixtures.values().filter(func(f: Fixture) -> bool: return Traps.can_be_trapped(f))
+	triggers.sort_custom(func(a: Fixture, b: Fixture) -> bool: return a.tile.y < b.tile.y or (a.tile.y == b.tile.y and a.tile.x < b.tile.x))
+	if tier_number in Traps.WALL_TRAP_TIERS:
+		var percent := Traps.wall_trap_percent(dlvl)
+		for f: Fixture in triggers:
+			if rng.percent() >= percent:
+				continue
+			var axis := Vector2i(-1, 0) if rng.range_int(0, 1) == 0 else Vector2i(0, -1)
+			var p := f.tile + axis
+			while in_bounds(p) and layout.is_walkable(p):
+				p += axis
+			if not in_bounds(p) or not is_wall(p) or (f.tile - p).length() <= 1.0 or _fixtures.has(p):
+				continue
+			var trap := WallTrap.new()
+			trap.trigger = f.tile
+			trap.kind = Traps.wall_trap_kind(dlvl, rng)
+			trap.facing = -axis
+			add_fixture(trap, p)
+			_wall_traps[f.tile] = trap
+			f.trapped = true
+	if tier_number in Traps.CHEST_TRAP_TIERS:
+		for f: Fixture in triggers:
+			if Traps.is_chest(f) and rng.percent() < Traps.CHEST_TRAP_PERCENT:
+				f.trapped = true
+				f.trap_kind = Traps.chest_trap_kind(tier_number, rng)
+
+
+func wall_trap_for(trigger: Fixture) -> WallTrap:
+	return _wall_traps.get(trigger.tile)
+
+
+## D1 OperateChest's trap and UpdateTrap: a trapped chest fires at the hero
+## from itself; a wired wall launcher fires at a hero in the 3 x 3 around the
+## trigger, else at the trigger. Either way it's done with.
+func spring_trap(trigger: Fixture) -> void:
+	var near_hero := player != null and player.is_alive() \
+		and maxi(absi(player.tile.x - trigger.tile.x), absi(player.tile.y - trigger.tile.y)) <= 1
+	if trigger.trap_kind != "":
+		Sfx.play("sfx/trap_trigger", trigger.position)
+		Missile.launch_trap(self, trigger.trap_kind, trigger.tile, player.tile if player != null else trigger.tile)
+	var launcher := wall_trap_for(trigger)
+	if launcher != null and not launcher.spent:
+		launcher.fire(player.tile if near_hero else trigger.tile)
+	if trigger.trapped or trigger.trap_kind != "":
+		_sprung[trigger.tile] = true
+	trigger.trapped = false
+	trigger.trap_kind = ""
+
+
+## D1 TryDisarm on the door or chest at (or next to) `at`: a success spends
+## its launcher and clears the trap; a failure changes nothing. True on success.
+func try_disarm(at: Vector2i, by: Player) -> bool:
+	var target: Fixture = null
+	for d in [Vector2i.ZERO, Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1), Vector2i(1, 1), Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 1)]:
+		var f: Fixture = _fixtures.get(at + d)
+		if f != null and Traps.can_be_trapped(f) and shade_at(f.tile) > 0.0:
+			target = f
+			break
+	if target == null or not target.trapped:
+		return false
+	if not Traps.try_disarm(by.stats, dlvl, trap_rng):
+		return false
+	_disarm(target)
+	Sfx.play("sfx/ui_place", target.position, -4.0)
+	return true
+
+
+func _disarm(trigger: Fixture) -> void:
+	var launcher := wall_trap_for(trigger)
+	if launcher != null:
+		launcher.spent = true
+		launcher.queue_redraw()
+	trigger.trapped = false
+	trigger.trap_kind = ""
+	_sprung[trigger.tile] = true
 
 
 ## 1-3 monoliths of the types this tier allows (picked evenly, as D1 picks
@@ -549,7 +641,7 @@ func fixture_at_point(point: Vector2) -> Fixture:
 	var tile := Iso.to_tile(point)
 	for t in [tile, tile + Vector2i(1, 1), tile + Vector2i(1, 0), tile + Vector2i(0, 1)]:
 		var fixture: Fixture = _fixtures.get(t)
-		if fixture is Decor:
+		if fixture is Decor or fixture is WallTrap:
 			continue
 		if fixture != null and fixture.visible and not (fixture is Door and t != tile and fixture.open):
 			if fixture is LootContainer and fixture.opened:
@@ -755,12 +847,15 @@ func save_state() -> Dictionary:
 			opened.append([fixture.tile.x, fixture.tile.y])
 		if fixture is Door and fixture.lock_line != "" and not fixture.locked:
 			unlocked.append([fixture.tile.x, fixture.tile.y])
+	var sprung: Array = []
+	for t: Vector2i in _sprung:
+		sprung.append([t.x, t.y])
 	var items: Array = []
 	for node: GroundItem in _ground.values():
 		if not node.is_queued_for_deletion():
 			items.append({ "tile": [node.tile.x, node.tile.y], "item": node.item.to_dict() })
 	return {
-		"monsters": monster_states, "planned": planned_monsters, "opened": opened, "doors": doors, "unlocked": unlocked, "items": items,
+		"monsters": monster_states, "planned": planned_monsters, "opened": opened, "doors": doors, "unlocked": unlocked, "items": items, "sprung": sprung,
 		"explored": Marshalls.raw_to_base64(explored.compress(FileAccess.COMPRESSION_DEFLATE)) if not explored.is_empty() else "",
 		"portal": [portal.tile.x, portal.tile.y, portal.destination] if portal != null else null,
 	}
@@ -804,6 +899,10 @@ func load_state(state: Dictionary) -> void:
 			fixture.is_torn = true
 		elif fixture is WallFace:
 			fixture.whispered = true
+	for t: Array in state.get("sprung", []):
+		var trigger: Fixture = _fixtures.get(Vector2i(int(t[0]), int(t[1])))
+		if trigger != null:
+			_disarm(trigger)
 	if str(state.get("explored", "")) != "":
 		var packed: PackedByteArray = Marshalls.base64_to_raw(state["explored"])
 		explored = packed.decompress(size.x * size.y, FileAccess.COMPRESSION_DEFLATE)
@@ -911,12 +1010,14 @@ func shade_at(tile: Vector2i) -> float:
 
 
 ## The painted art is already dark (D1's palette); the lamp lifts it a little
-## so the falloff reads instead of sinking into black.
-const ART_LIGHT_GAIN := 1.35
+## so the falloff reads instead of sinking into black (combat.json art_light_gain).
+var _art_gain := -1.0
 
 
 func light_color(shade: float) -> Color:
-	var s := shade * (0.2 if dim_ticks > 0 else 1.0) * (ART_LIGHT_GAIN if not art.is_empty() else 1.0)
+	if _art_gain < 0.0:
+		_art_gain = float(GameData.combat().get("art_light_gain", 1.12))
+	var s := shade * (0.2 if dim_ticks > 0 else 1.0) * (_art_gain if not art.is_empty() else 1.0)
 	return Color(lamp_tint.r * s, lamp_tint.g * s, lamp_tint.b * s)
 
 
@@ -924,8 +1025,8 @@ func light_color(shade: float) -> Color:
 ## blocked by walls and closed doors. Unlit tiles are black and anything on
 ## them is hidden. Only tiles near the old and new lamp position can change,
 ## so only walls, objects and items there are touched (a full pass after relight()).
-func update_light(center: Vector2i) -> void:
-	if center == _light_center:
+func update_light(center: Vector2i, force := false, also: Array = []) -> void:
+	if center == _light_center and not force:
 		return
 	var old_center := _light_center
 	var full := old_center == Vector2i(-9999, -9999)
@@ -944,6 +1045,7 @@ func update_light(center: Vector2i) -> void:
 		shade = floorf(shade * SHADE_STEPS) / SHADE_STEPS
 		if shade > _shade.get(tile, 0.0):
 			_shade[tile] = shade
+	_add_unique_lights(center)
 	if full:
 		for tile: Vector2i in _walls:
 			_light_tile(tile, center)
@@ -952,9 +1054,13 @@ func update_light(center: Vector2i) -> void:
 		for tile: Vector2i in _ground:
 			_light_tile(tile, center)
 	else:
-		var reach := r
 		var seen := {}
-		for c in [old_center, center]:
+		var spots: Array = [[old_center, r], [center, r]]
+		for g: Vector2i in also:
+			spots.append([g, int(GameData.combat()["unique_light_radius"]) + 1])
+		for spot: Array in spots:
+			var c: Vector2i = spot[0]
+			var reach: int = spot[1]
 			for y in range(maxi(c.y - reach, 0), mini(c.y + reach + 1, size.y)):
 				for x in range(maxi(c.x - reach, 0), mini(c.x + reach + 1, size.x)):
 					var tile := Vector2i(x, y)
@@ -962,6 +1068,63 @@ func update_light(center: Vector2i) -> void:
 						seen[tile] = true
 						_light_tile(tile, center)
 	queue_redraw()
+
+
+## Where each living unique's light was last drawn (D1 gives them a radius-3 light).
+var _glow_tiles: Dictionary = {}  # Monster -> Vector2i
+
+
+func _glowing_uniques() -> Array[Monster]:
+	var result: Array[Monster] = []
+	if is_town:
+		return result
+	for m in monsters():
+		if m.is_unique() and m.is_alive() and not m.faded and not m.data.get("ally", false):
+			result.append(m)
+	return result
+
+
+## D1 PlaceUniqueMonst's light: radius 3, full at the monster, through its own
+## line of sight, on whatever of that the hero can see from the lamp.
+func _add_unique_lights(center: Vector2i) -> void:
+	var glowing := _glowing_uniques()
+	_glow_tiles.clear()
+	if glowing.is_empty():
+		return
+	var gr := int(GameData.combat()["unique_light_radius"])
+	var sight_r := int(GameData.combat()["sight_radius"])
+	var sight: Dictionary = {}
+	for m in glowing:
+		_glow_tiles[m] = m.tile
+		if maxi(absi(m.tile.x - center.x), absi(m.tile.y - center.y)) > sight_r + gr:
+			continue
+		if sight.is_empty():
+			sight = _visible_from(center, sight_r)
+		for tile: Vector2i in _visible_from(m.tile, gr):
+			if not sight.has(tile) or layout.get_tile(tile) == LevelLayout.Tile.VOID:
+				continue
+			var shade := clampf(1.0 - Vector2(tile - m.tile).length() / (gr + 1.0), 0.0, 1.0)
+			shade = floorf(shade * SHADE_STEPS) / SHADE_STEPS
+			if shade > _shade.get(tile, 0.0):
+				_shade[tile] = shade
+
+
+## A unique moved, died or faded: relight around where its light was and is.
+func _physics_process(_delta: float) -> void:
+	if is_town or player == null or _light_center == Vector2i(-9999, -9999):
+		return
+	var glowing := _glowing_uniques()
+	var moved: Array = []
+	for m in glowing:
+		if _glow_tiles.get(m, Vector2i(-9999, -9999)) != m.tile:
+			moved.append(m.tile)
+			if _glow_tiles.has(m):
+				moved.append(_glow_tiles[m])
+	for m: Monster in _glow_tiles:
+		if not glowing.has(m):
+			moved.append(_glow_tiles[m])
+	if not moved.is_empty():
+		update_light(_light_center, true, moved)
 
 
 ## Tiles the lamp reaches, D1-style (DoVision): rays cast from the center to
@@ -1010,13 +1173,16 @@ func _cast_ray(from: Vector2i, to: Vector2i, seen: Dictionary) -> void:
 func _light_tile(tile: Vector2i, center: Vector2i) -> void:
 	var shade: float = _shade.get(tile, 0.0)
 	var wall: WallBlock = _walls.get(tile)
+	var cut := false
 	if wall != null:
 		var in_front := tile.x + tile.y > center.x + center.y
 		var near := maxi(absi(tile.x - center.x), absi(tile.y - center.y)) <= 2
-		wall.apply_light(light_color(shade), in_front and near)
+		cut = in_front and near
+		wall.apply_light(light_color(shade), cut)
 	var fixture: Fixture = _fixtures.get(tile)
 	if fixture != null:
-		fixture.visible = shade > 0.0
+		# A launcher goes with its wall when the wall is cut down in front of the hero.
+		fixture.visible = shade > 0.0 and not (fixture is WallTrap and cut)
 		fixture.modulate = light_color(shade)
 	var node: GroundItem = _ground.get(tile)
 	if node != null:

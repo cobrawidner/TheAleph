@@ -21,7 +21,7 @@ static func quest(id: String) -> Dictionary:
 
 
 static func line(key: String) -> String:
-	return cfg()["lines"].get(key, "")
+	return Story.fill(cfg()["lines"].get(key, ""))
 
 
 ## D1 InitialiseQuestPools: every quest starts waiting, then one per group is ruled out.

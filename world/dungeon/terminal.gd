@@ -23,7 +23,7 @@ func is_solid() -> bool:
 
 
 func interact(_player: Player) -> void:
-	room.message.emit(data()["text"])
+	room.message.emit(Story.fill(data()["text"]))
 	Sfx.play("sfx/monolith", position, -8.0)
 	if not was_read:
 		was_read = true

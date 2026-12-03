@@ -30,6 +30,8 @@ var interact_target: Fixture
 var keep_attacking := false
 ## Ticks left in which nothing can hurt the player (Pulse).
 var invulnerable_ticks := 0
+## Held still (Player.hold): no moving or acting until it runs out.
+var held_ticks := 0
 ## Null Shell from a Shielding Monolith: damage drains psi first, until the level changes.
 var null_shell := false
 ## The Exo-Golem this player has out (D1: one at a time; casting again unmakes it).
@@ -120,6 +122,12 @@ func refresh_equipment() -> void:
 	if room != null:
 		room.set_light_radius(stats.light_radius())
 	equipment_changed.emit()
+
+
+## Can't move or act for `ticks` (the bunkhouse visit): orders given meanwhile are dropped.
+func hold(ticks: int) -> void:
+	held_ticks = ticks
+	clear_orders()
 
 
 func clear_orders() -> void:
@@ -277,6 +285,8 @@ func receive_damage(amount: float, attacker: Monster = null) -> void:
 
 func _physics_process(delta: float) -> void:
 	super(delta)
+	if held_ticks > 0:
+		held_ticks -= 1
 	if _block_ticks > 0:
 		_block_ticks -= 1
 	if invulnerable_ticks > 0:
@@ -308,6 +318,9 @@ func start_attack(direction: Vector2i) -> void:
 
 
 func _think() -> void:
+	if held_ticks > 0:
+		clear_orders()
+		return
 	if not _queued_cast.is_empty():
 		var order := _queued_cast
 		_queued_cast = {}
@@ -615,7 +628,8 @@ func _make_effect(id: String, level: int, at: Vector2i) -> bool:
 		"recharge":
 			item_target_requested.emit("recharge")
 		"disarm":
-			said.emit("There is nothing here to disarm.")
+			# D1 TryDisarm: nothing says whether it worked; the Scout sees "Trapped" go.
+			room.try_disarm(at, self)
 		"stasis":
 			return _stasis(at, level)
 		"dark_sight":

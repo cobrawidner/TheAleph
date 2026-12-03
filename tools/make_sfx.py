@@ -198,4 +198,8 @@ gen = (np.sin(2 * np.pi * 60 * tt) * 0.15 + np.sin(2 * np.pi * 120 * tt) * 0.05)
 town = wind * 2.0 + gen
 town[:fade] = town[:fade] * np.linspace(0, 1, fade) + town[-fade:] * np.linspace(1, 0, fade)
 save("ambient/town", town[:-fade], peak=0.45, bits=12)
+# D1 IS_TRAP: a catch let go, then the spring's twang and the shot leaving the wall.
+tw = t(0.6)
+twang = tone(np.full(len(tw), 190.0) * (1 + 0.03 * np.sin(2 * np.pi * 14 * tw)), 0.6, "saw") * np.exp(-tw * 7) * 0.5
+save("sfx/trap_trigger", mix(clank(0.1, [1400, 2300]) * 0.8, np.concatenate([np.zeros(int(SR * 0.04)), lowpass(twang, 1800)]), np.concatenate([np.zeros(int(SR * 0.06)), swish(0.3, 2500, 600) * 0.7])))
 print("done")

@@ -39,7 +39,7 @@ func _physics_process(_delta: float) -> void:
 	while _labels.size() < mini(shown, _lines.size() + 1):
 		var label := Label.new()
 		var i := _labels.size()
-		label.text = str(_lines[i]) if i < _lines.size() else "(any key)"
+		label.text = Story.fill(str(_lines[i])) if i < _lines.size() else "(any key)"
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD
 		label.add_theme_font_override("font", UiFont.at(13))
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

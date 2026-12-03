@@ -14,7 +14,7 @@ func data() -> Dictionary:
 
 
 func display_name() -> String:
-	return data()["name"]
+	return trap_label(data()["name"])
 
 
 ## Chests stay in the way once opened; crates and drums are smashed flat.
@@ -31,6 +31,7 @@ func interact(player: Player) -> void:
 	room.open_container(self, player)
 	room.refresh_tile(tile)
 	queue_redraw()
+	room.spring_trap(self)
 
 
 func _draw() -> void:

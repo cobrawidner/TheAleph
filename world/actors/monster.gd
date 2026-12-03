@@ -1007,6 +1007,8 @@ func _distance(other: Actor) -> int:
 
 
 func _draw() -> void:
+	if is_unique() and is_alive() and not faded and not data.get("ally", false):
+		_draw_halo()
 	if (stone or petrified_ticks > 0) and is_alive():
 		var real := body_color
 		body_color = Color(0.42, 0.4, 0.42)
@@ -1019,3 +1021,13 @@ func _draw() -> void:
 		super()
 	if shield_ticks > 0 and is_alive():
 		draw_arc(Vector2(0, -22 * body_scale), 24.0 * body_scale, 0.0, TAU, 24, Color(0.55, 0.8, 1.0, 0.75), 2.0)
+
+
+## A named monster's light (Room gives it D1's radius-3 light) pooled at its
+## feet: a soft gold halo, breathing slowly, so it reads in a crowd.
+func _draw_halo() -> void:
+	var pulse := 0.8 + 0.2 * sin(Time.get_ticks_msec() / 450.0)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.5))
+	for i in 6:
+		draw_circle(Vector2.ZERO, (36.0 - i * 5.0) * body_scale, Color(Item.NAME_GOLD, 0.075 * pulse))
+	draw_set_transform(Vector2.ZERO)

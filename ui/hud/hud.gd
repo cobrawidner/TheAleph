@@ -3,6 +3,8 @@ extends Control
 ## Placeholder HUD: biogel (life) and psi-fluid (mana) vials, level line,
 ## hovered monster or floor item name, short messages, death screen.
 
+## D1 shows "Trapped" objects to the Rogue in red.
+const TRAPPED_COLOR := Color(0.85, 0.2, 0.15)
 const LIFE_COLOR := Color(0.62, 0.06, 0.05)
 const MANA_COLOR := Color(0.12, 0.22, 0.68)
 const TEXT_COLOR := Color(0.82, 0.78, 0.68)
@@ -26,7 +28,12 @@ func _ready() -> void:
 
 func show_message(text: String) -> void:
 	_message = text
-	_message_time = 3.0
+	_message_time = message_seconds(text)
+
+
+## How long a message stays: 3 s, longer for a long one (story lines).
+static func message_seconds(text: String) -> float:
+	return maxf(3.0, text.length() / 26.0)
 
 
 func _process(delta: float) -> void:
@@ -76,10 +83,16 @@ func _draw() -> void:
 		var item := hovered_ground.item
 		draw_string(UiFont.at(14), Vector2(0, 22), item.display_name(), HORIZONTAL_ALIGNMENT_CENTER, view.x, 14, item.name_color())
 	elif hovered_fixture != null and is_instance_valid(hovered_fixture):
-		draw_string(UiFont.at(14), Vector2(0, 22), hovered_fixture.display_name(), HORIZONTAL_ALIGNMENT_CENTER, view.x, 14, TEXT_COLOR)
+		draw_string(UiFont.at(14), Vector2(0, 22), hovered_fixture.display_name(), HORIZONTAL_ALIGNMENT_CENTER, view.x, 14,
+			TRAPPED_COLOR if hovered_fixture.shows_trapped() else TEXT_COLOR)
 	if _message_time > 0.0:
 		var fade := Color(TEXT_COLOR, clampf(_message_time, 0.0, 1.0))
-		draw_string(UiFont.at(12), Vector2(0, MESSAGE_Y if hud_bar != null else view.y - 64), _message, HORIZONTAL_ALIGNMENT_CENTER, view.x, 12, fade)
+		# Wrapped between the vials; a long line grows upward from the usual spot.
+		var font := UiFont.at(12)
+		var width := view.x - 150.0
+		var lines: float = font.get_multiline_string_size(_message, HORIZONTAL_ALIGNMENT_CENTER, width, 12).y / font.get_height(12)
+		var y: float = (MESSAGE_Y if hud_bar != null else view.y - 64) - (roundi(lines) - 1) * font.get_height(12)
+		draw_multiline_string(font, Vector2(75, y), _message, HORIZONTAL_ALIGNMENT_CENTER, width, 12, -1, fade)
 	if not player.is_alive():
 		draw_rect(Rect2(Vector2.ZERO, view), Color(0, 0, 0, 0.45))
 		var painting := Art.tex("ui/death.png")

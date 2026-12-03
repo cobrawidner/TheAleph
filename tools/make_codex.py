@@ -211,6 +211,8 @@ ABILITIES = {
 # item base, or "deepest" a dungeon level reached. Each line is said once per
 # game; what it teaches goes in the codex (shared by every character).
 ARCHIVE = [
+    {"id": "archive_file", "when": {"flag": "roster_seen"},
+     "text": "ARCHIVE HAS LOCATED A FILE ON {NAME}. IT IS THE OLDEST FILE ARCHIVE HOLDS. IT IS OLDER THAN THE COLONY. IT IS OLDER THAN ARCHIVE. IT IS STILL BEING WRITTEN. THE LATEST ENTRY IS THIS CONVERSATION."},
     {"id": "archive_zahir", "when": {"flag": "zahir_found"}, "teaches_recipe": "open_sockets",
      "text": "THAT BOX. ARCHIVE HAS NO RECORD OF IT. ARCHIVE HAS 900 RECORDS OF IT. EACH SAYS IT IS SOMETHING ELSE. FILE: A SHARD OF THE LENS AND A NOVA SHARD BESIDE A PLAIN ITEM. THE BOX OPENS IT."},
     {"id": "archive_sign", "when": {"carrying": "canteen_sign"},
@@ -237,6 +239,8 @@ ARCHIVE = [
      "text": "THERE IS A FILE ARCHIVE WAS TOLD NEVER TO OPEN. ARCHIVE HAS OPENED IT. AN ANOMALOUS OR SET ITEM, AND A COSMIC UMBRAL SHARD. OFFER THEM. SOMETHING ANSWERS. ARCHIVE WILL NOT RECORD WHAT."},
     {"id": "archive_varga", "when": {"flag": "varga_dead"},
      "text": "DR VARGA'S RECORD IS CLOSED. ARCHIVE HAS A SECOND RECORD FOR HER. IN IT SHE IS STILL ALIVE AND STILL WRITING. ARCHIVE WILL KEEP BOTH."},
+    {"id": "archive_visit", "when": {"flag": "visited"},
+     "text": "ARCHIVE HAS NO RECORD OF ANYONE IN THE BUNKHOUSE AT 03:12. ARCHIVE HAS NO RECORD OF 03:12. THE CLOCK WENT FROM 03:11 TO 03:13. ARCHIVE HAS CHECKED FOUR TIMES."},
 ]
 
 # Who wrote each found log (codex logs are grouped by speaker).
@@ -247,6 +251,12 @@ LOG_SPEAKERS = {
     "varga_office": "Dr. Ilse Varga",
     "antechamber_scale": "Inscriptions",
     "survey_camp": "Places",
+    "halcyon_roster": "Dr. Ostrava",
+    # Written in the hero's own voice: the header shows their name.
+    "rec_fold": "{name}",
+    "rec_threshold": "{name}",
+    "rec_varga": "{name}",
+    "rec_eye": "{name}",
 }
 
 

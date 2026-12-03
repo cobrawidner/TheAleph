@@ -44,5 +44,41 @@
 		"kind": "camp",
 		"text": "A Halcyon survey camp, a meal half-eaten. Their map of these levels shows corridors you never walked, and none of the ones you did.",
 		"speaker": "Places"
+	},
+	"halcyon_roster": {
+		"name": "Halcyon personnel file",
+		"level": 5,
+		"flag": "roster_seen",
+		"text": "LOG 0127, Dr. Ostrava: Recovery asset for the deep descent confirmed: {name}, {class}. Expected in about four years. Do not make contact. Do not send for them. They come down on their own. They always have.",
+		"speaker": "Dr. Ostrava"
+	},
+	"_recollections": "Recollections are logs no terminal holds (level -1): the codex records them when their story flag is set, in the hero's voice (Experiencers' 'downloads': knowing what you never learned).",
+	"rec_fold": {
+		"name": "A note in your own hand",
+		"level": -1,
+		"kind": "recollection",
+		"text": "On six there is a box, and the team who found it are lying around it, facing outward. They weren't guarding it. They were trying not to look at it. I will look at it.",
+		"speaker": "{name}"
+	},
+	"rec_threshold": {
+		"name": "A note in your own hand",
+		"level": -1,
+		"kind": "recollection",
+		"text": "There are steps on twelve where something will notice me. I have to keep walking when it does. I know this the way I know my own hands. I have never been to twelve.",
+		"speaker": "{name}"
+	},
+	"rec_varga": {
+		"name": "A note in your own hand",
+		"level": -1,
+		"kind": "recollection",
+		"text": "Varga will tell me it has been waiting for me specifically. She will be telling the truth. Don't let her finish the word.",
+		"speaker": "{name}"
+	},
+	"rec_eye": {
+		"name": "A note in your own hand",
+		"level": -1,
+		"kind": "recollection",
+		"text": "At the bottom there is a point that holds every other point. I have seen it. I am going to see it. I can no longer find the difference between those two sentences.",
+		"speaker": "{name}"
 	}
 }

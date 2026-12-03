@@ -20,6 +20,11 @@
 	"stat_points_per_level": 5,
 	"level_cap": 50,
 	"player_light_radius": 10,
+	"_art_light_gain": "The painted art is already dark (D1's palette); the lamp lifts it by this much at full light.",
+	"art_light_gain": 1.12,
+	"_unique_light_radius": "D1 PlaceUniqueMonst: every unique carries a light of radius 3 (seen wherever the hero has a line of sight within sight_radius).",
+	"unique_light_radius": 3,
+	"sight_radius": 15,
 	"resistance_cap": 75,
 	"_difficulty_note": "D1 single-player scaling (user ruling 2026-11-13: match D1, not the GDD table), checked against DevilutionX InitMonster 2026-12-01: life = life * life_mult + life_add; damage (and special damage) = damage * damage_mult + damage_add; armour + armor_add; to-hit + to_hit_add; level + monster_level_add (so item levels rise); xp = (xp + xp_add) * xp_mult. Awakening (D1 Hell) swaps in each type's hell_immunities / hell_resistances. gold_level_add: D1 rolls gold as if 16 / 32 levels deeper. resist_penalty: 0, D1's rule (user ruling 2026-12-01; the GDD's -20/-50 is D2's). unlocked_by: killing the Avatar on that difficulty (GDD).",
 	"difficulties": {

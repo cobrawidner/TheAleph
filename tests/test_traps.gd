@@ -1,0 +1,202 @@
+extends RefCounted
+## D1 traps: wall launchers wired to doors, chests and body bags, trapped
+## chests, the Scout's trap sense and Disarm, their saving; and the light
+## every unique carries.
+
+var runner
+
+
+func _level(dlvl: int, seed_value: int) -> Room:
+	var tier := GameData.tier(dlvl)
+	var rng := GameRng.new(seed_value)
+	var layout: LevelLayout
+	match str(tier.get("generator", "rooms")):
+		"labs": layout = LabGen.generate(tier, rng.derive("layout"))
+		"caves": layout = CaveGen.generate(tier, rng.derive("layout"))
+		"flesh": layout = FleshGen.generate(tier, dlvl, rng.derive("layout"))
+		_: layout = LevelGen.generate(tier, rng.derive("layout"))
+	var r := Room.new()
+	r.build(layout, tier, dlvl, rng)
+	r.populate(rng.derive("population"))
+	return r
+
+
+func _player(r: Room, class_id := "marine") -> Player:
+	var player := Player.new()
+	player.setup(CharacterStats.new(class_id), GameRng.new(8))
+	r.player = player
+	r.add_actor(player, r.arrival_tile(r.stairs_up))
+	return player
+
+
+func _launchers(r: Room) -> Array:
+	return r.fixtures().filter(func(f: Fixture) -> bool: return f is WallTrap)
+
+
+## Steps every missile in flight until they're all gone (rooms aren't in the tree here).
+func _fly(r: Room) -> void:
+	for tick in 200:
+		var flying := r.entities.get_children().filter(func(n: Node) -> bool: return n is Missile and not n.is_queued_for_deletion())
+		if flying.is_empty():
+			return
+		for m: Missile in flying:
+			m._physics_process(0.05)
+
+
+## Moves the player onto a free tile beside `tile`.
+func _stand_beside(r: Room, player: Player, tile: Vector2i) -> void:
+	for d in Iso.DIRECTIONS:
+		var t: Vector2i = tile + d
+		if r.is_passable(t) and r.occupant(t) == null:
+			r.vacate(player, player.tile)
+			player.tile = t
+			r.occupy(player, t)
+			return
+
+
+func test_d1_numbers() -> void:
+	runner.check_eq([Traps.wall_trap_percent(1), Traps.wall_trap_percent(2), Traps.wall_trap_percent(5), Traps.wall_trap_percent(7), Traps.wall_trap_percent(12)],
+		[10, 15, 20, 25, 25], "wall trap odds by level (AddObjTraps)")
+	var rng := GameRng.new(5)
+	var shallow := {}
+	var deep := {}
+	for i in 300:
+		shallow[Traps.wall_trap_kind(2, rng)] = true
+		deep[Traps.wall_trap_kind(8, rng)] = true
+	runner.check_eq(shallow.keys(), ["arrow"], "levels 1-2 only shoot arrows")
+	runner.check(deep.has("firebolt") and deep.has("lightning"), "level 8 adds firebolts and lightning")
+	var labs := {}
+	for i in 200:
+		labs[Traps.chest_trap_kind(2, rng)] = true
+	runner.check(not labs.has("nova"), "no nova chests in the labs (the Catacombs)")
+	runner.check_eq(Traps.disarm_chance(30, 1), 55, "Disarm: 2 x Dex - 5 x level")
+	runner.check_eq(Traps.hit_chance("arrow", 20, 3, 1), 84, "an arrow hits 100 - AC/2 - 2 x distance")
+	runner.check_eq(Traps.hit_chance("firebolt", 0, 1, 1), 40, "anything else 40")
+	runner.check_eq(Traps.hit_chance("arrow", 300, 3, 16), 30, "never under the level's floor")
+	runner.check_eq(Traps.damage_range("arrow", 4, rng), Vector2(4, 8), "arrow trap damage: level to 2 x level")
+
+
+func test_launchers_sit_in_line_with_their_trigger() -> void:
+	var count := 0
+	for seed_value in [3, 4, 5, 6]:
+		var r := _level(3, seed_value)
+		for trap: WallTrap in _launchers(r):
+			count += 1
+			var trigger := r.fixture_at(trap.trigger)
+			runner.check(trigger != null and Traps.can_be_trapped(trigger) and trigger.trapped, "wired to a trapped door, chest or body bag")
+			runner.check(r.is_wall(trap.tile), "set in a wall")
+			var off := trap.trigger - trap.tile
+			runner.check((off.x == 0 or off.y == 0) and maxi(off.x, off.y) > 1 and mini(off.x, off.y) >= 0, "behind it on -x or -y, more than a tile off")
+		runner.check(r.fixtures().filter(func(f: Fixture) -> bool: return f.trap_kind != "").is_empty(), "no trapped chests in the Workings")
+		r.free()
+	runner.check(count > 0, "the Workings have wall traps (%d over 4 levels)" % count)
+
+
+func test_tiers_follow_d1() -> void:
+	var chests := 0
+	for seed_value in [3, 4, 5, 6, 7, 8]:
+		var r := _level(6, seed_value)
+		chests += r.fixtures().filter(func(f: Fixture) -> bool: return f.trap_kind != "").size()
+		r.free()
+	runner.check(chests > 0, "the labs have trapped chests (%d over 6 levels)" % chests)
+	var hell := _level(14, 3)
+	runner.check(_launchers(hell).is_empty(), "no wall traps in the Flesh (D1's Hell)")
+	hell.free()
+
+
+func test_opening_springs_the_launcher_at_you() -> void:
+	var r := _level(3, 4)
+	var player := _player(r)
+	var trap: WallTrap = _launchers(r)[0]
+	var trigger := r.fixture_at(trap.trigger)
+	_stand_beside(r, player, trigger.tile)
+	trigger.interact(player)
+	runner.check(trap.spent and not trigger.trapped, "it fires once and is spent")
+	var flying := r.entities.get_children().filter(func(n: Node) -> bool: return n is Missile)
+	runner.check_eq(flying.size(), 1, "one missile leaves the wall")
+	_fly(r)
+	# Ten more shots from the same wall: they must reach the hero, not die in their own wall.
+	var before := player.stats.life
+	for i in 10:
+		Missile.launch_trap(r, "arrow", trap.tile, player.tile)
+		_fly(r)
+	runner.check(player.stats.life < before, "arrows from the wall reach and hurt the hero")
+	r.free()
+
+
+func test_trapped_chest_fires_from_itself() -> void:
+	var r := _level(6, 3)
+	var player := _player(r)
+	var chest: LootContainer = null
+	for f in r.fixtures():
+		if f.trap_kind != "" and r.wall_trap_for(f) == null:
+			chest = f
+			break
+	if chest == null:
+		runner.check(false, "found a trapped chest")
+		r.free()
+		return
+	_stand_beside(r, player, chest.tile)
+	chest.interact(player)
+	var flying := r.entities.get_children().filter(func(n: Node) -> bool: return n is Missile)
+	runner.check(flying.size() >= 1 and flying[0].start_tile == chest.tile, "the chest itself fires")
+	runner.check(chest.trap_kind == "" and not chest.trapped, "and is safe after")
+	r.free()
+
+
+func test_scout_senses_and_disarms() -> void:
+	var r := _level(3, 4)
+	var trap: WallTrap = _launchers(r)[0]
+	var trigger := r.fixture_at(trap.trigger)
+	var marine := _player(r)
+	runner.check(not trigger.display_name().begins_with("Trapped"), "a Marine doesn't see the trap")
+	r.remove_actor(marine)
+	var scout := _player(r, "scout")
+	runner.check(trigger.display_name().begins_with("Trapped") and trigger.shows_trapped(), "the Scout sees \"Trapped\"")
+	r.relight()
+	scout.stats.base_dex = 0
+	runner.check(not r.try_disarm(trigger.tile, scout), "hopeless with no Dexterity")
+	runner.check(trigger.trapped, "a failed Disarm changes nothing")
+	scout.stats.base_dex = 200
+	r._shade[trigger.tile] = 1.0
+	runner.check(r.try_disarm(trigger.tile, scout), "a deft Scout disarms it")
+	runner.check(trap.spent and not trigger.trapped and not trigger.display_name().begins_with("Trapped"), "the launcher is spent and the label gone")
+	_stand_beside(r, scout, trigger.tile)
+	trigger.interact(scout)
+	runner.check(r.entities.get_children().filter(func(n: Node) -> bool: return n is Missile).is_empty(), "opening it fires nothing")
+	var state := r.save_state()
+	var at := trap.trigger
+	r.free()
+	var again := _level(3, 4)
+	again.load_state(state)
+	var restored := again.fixture_at(at)
+	runner.check(not restored.trapped and again.wall_trap_for(restored).spent, "still disarmed after a reload")
+	again.free()
+
+
+func test_uniques_carry_a_light() -> void:
+	# Somewhere the hero can see past the lamp: a dark floor tile in sight 11-15 tiles off.
+	for seed_value in [4, 5, 6, 7, 8, 9]:
+		var r := _level(3, seed_value)
+		var player := _player(r)
+		r.relight()
+		var spot := Vector2i(-1, -1)
+		for t in r.layout.floor_tiles():
+			var d := maxi(absi(t.x - player.tile.x), absi(t.y - player.tile.y))
+			if d >= 11 and d <= 15 and r.shade_at(t) == 0.0 and r.occupant(t) == null and r.fixture_at(t) == null 					and r._has_line_of_sight(player.tile, t):
+				spot = t
+				break
+		if spot == Vector2i(-1, -1):
+			r.free()
+			continue
+		var boss := Monster.new()
+		boss.setup("snipjaw", GameRng.new(2))
+		r.add_monster(boss, spot)
+		r._physics_process(0.05)
+		runner.check(r.shade_at(spot) > 0.0, "a unique lights its own tile out past the lamp")
+		boss.become_corpse()
+		r._physics_process(0.05)
+		runner.check_eq(r.shade_at(spot), 0.0, "and the light goes out when it dies")
+		r.free()
+		return
+	runner.check(false, "found a dark tile in sight")

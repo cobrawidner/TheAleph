@@ -5,10 +5,25 @@ extends Node2D
 
 var tile: Vector2i
 var room: Room
+## D1 _oTrapFlag: opening this springs a trap (a wall launcher wired to it, or
+## for a trapped chest, `trap_kind` fired from the chest itself).
+var trapped := false
+var trap_kind := ""
 
 
 func display_name() -> String:
 	return ""
+
+
+## D1 GetObjectStr: "Trapped ..." for a hero with trap sense (the Scout).
+func trap_label(name: String) -> String:
+	if trapped and room != null and room.player != null and Traps.senses_traps(room.player.stats):
+		return "Trapped " + name
+	return name
+
+
+func shows_trapped() -> bool:
+	return trap_label("") != ""
 
 
 func is_solid() -> bool:

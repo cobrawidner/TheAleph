@@ -159,6 +159,7 @@ func _make_player(stats: CharacterStats, inventory: Inventory) -> void:
 		ui.begin_item_action(action)
 		if not inventory_panel.visible:
 			toggle_inventory())
+	Story.set_hero(stats)
 	ui.player = player
 	hud.player = player
 	director.quests = quests
@@ -373,10 +374,12 @@ func go_to_level(dlvl: int, arrival: String, saved_tile := Vector2i.ZERO) -> voi
 	if room.is_town:
 		if from_dungeon:
 			_refresh_town_stock()
+			director.on_town_arrival()
 		hud.show_message(GameData.table("town")["name"])
 		save_game()
 	else:
 		hud.show_message("%s, level %d" % [GameData.tier(dlvl)["name"], dlvl])
+		director.on_arrived(room)
 
 
 func _create_level(dlvl: int) -> Room:
@@ -586,6 +589,9 @@ func _on_recall_requested(beacon: Item) -> void:
 
 ## The bunk locker: the stash opens on the left, beside the inventory.
 func _open_stash() -> void:
+	# Once a game, after the Flesh, something is in the bunkhouse first.
+	if director.try_visit(player.room):
+		return
 	if store_panel.visible:
 		store_panel.close()
 	character_panel.visible = false

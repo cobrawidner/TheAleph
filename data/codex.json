@@ -450,6 +450,13 @@
 	},
 	"archive": [
 		{
+			"id": "archive_file",
+			"when": {
+				"flag": "roster_seen"
+			},
+			"text": "ARCHIVE HAS LOCATED A FILE ON {NAME}. IT IS THE OLDEST FILE ARCHIVE HOLDS. IT IS OLDER THAN THE COLONY. IT IS OLDER THAN ARCHIVE. IT IS STILL BEING WRITTEN. THE LATEST ENTRY IS THIS CONVERSATION."
+		},
+		{
 			"id": "archive_zahir",
 			"when": {
 				"flag": "zahir_found"
@@ -544,6 +551,13 @@
 				"flag": "varga_dead"
 			},
 			"text": "DR VARGA'S RECORD IS CLOSED. ARCHIVE HAS A SECOND RECORD FOR HER. IN IT SHE IS STILL ALIVE AND STILL WRITING. ARCHIVE WILL KEEP BOTH."
+		},
+		{
+			"id": "archive_visit",
+			"when": {
+				"flag": "visited"
+			},
+			"text": "ARCHIVE HAS NO RECORD OF ANYONE IN THE BUNKHOUSE AT 03:12. ARCHIVE HAS NO RECORD OF 03:12. THE CLOCK WENT FROM 03:11 TO 03:13. ARCHIVE HAS CHECKED FOUR TIMES."
 		}
 	]
 }

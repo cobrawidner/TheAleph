@@ -20,7 +20,7 @@ var key_quest := ""
 func display_name() -> String:
 	if locked:
 		return "Sealed door"
-	return "Open door" if open else "Door"
+	return "Open door" if open else trap_label("Door")
 
 
 func is_solid() -> bool:
@@ -44,6 +44,8 @@ func interact(player: Player) -> void:
 	Sfx.play("sfx/door_open" if open else "sfx/door_close", position)
 	room.refresh_tile(tile)
 	queue_redraw()
+	if open:
+		room.spring_trap(self)
 
 
 func _draw() -> void:

@@ -22,6 +22,12 @@ extends RefCounted
 ##   Varga's Ritual (D1 Lazarus, always): starts on level 15; the way down stays shut until she dies.
 ##   The Sleeper's Avatar (D1 Diablo, always): starts on level 16; tearing out the three nerve
 ##     clusters (D1's levers) unseals its chamber; its death is the ending.
+## The theme (experiencers' accounts, under the Aleph): the game knew the hero
+## before they came (Story.fill, the Halcyon roster log, ARCHIVE's file), time
+## goes missing (slips on coming up to town), the codex holds notes in the
+## hero's hand written before they happen (recollections), the Sleeper speaks
+## without words, the town stops wanting to hear it, and once a game something
+## stands in the bunkhouse (try_visit).
 ## Story flags (GDD beats: t2_entered, zahir_found, reyes_pod_seen, t2_complete, ...)
 ## live in quests.vars["story"]; found logs set them.
 
@@ -33,6 +39,9 @@ var quests: QuestLog
 var player: Player
 ## Deepest dungeon level reached (Mags only mentions her sign once you've seen level 3).
 var deepest := 0
+## Lines waiting their turn behind the level's name, one every few seconds.
+var _pending: Array[String] = []
+var _pending_wait := 0
 
 
 func _rng() -> GameRng:
@@ -124,6 +133,7 @@ func _on_killed(monster: Monster, quest: String) -> void:
 				set_flag("varga_dead")
 				quests.finish("vargas_ritual")
 				said.emit(QuestLog.line("varga_dead"))
+				_recollect("rec_eye")
 				var down := monster.room.stairs_down
 				if down != null and down.kind == Stairs.Kind.SEALED:
 					down.kind = Stairs.Kind.DOWN
@@ -228,6 +238,12 @@ func _on_any_death(monster: Monster) -> void:
 ## Every tick: the Threshold on level 12 notices the player once (GDD), and in
 ## town the dying miner dies once the player walks away after talking (D1).
 func tick(room: Room) -> void:
+	if not _pending.is_empty():
+		_pending_wait -= 1
+		if _pending_wait <= 0:
+			var text: String = _pending.pop_front()
+			said.emit(text)
+			_pending_wait = _gap(text)
 	if room.dim_ticks > 0:
 		room.dim_ticks -= 1
 		if room.dim_ticks == 0:
@@ -239,6 +255,7 @@ func tick(room: Room) -> void:
 		room.relight()
 		Sfx.play("sfx/boss_pa", null, 4.0)
 		said.emit(QuestLog.line("threshold"))
+		_recollect("rec_varga")
 		return
 	if not room.is_town or not quests.get_var("quartermaster", "miner_talked", false) \
 			or quests.get_var("quartermaster", "miner_dead", false):
@@ -318,6 +335,10 @@ func on_talk(npc: Townsperson) -> String:
 				return QuestLog.line("mags_foreman")
 			if deepest >= 3 and quests.start("canteen_sign"):
 				return QuestLog.line("mags_sign")
+			if flag("zahir_found") and _once("mags_lost_time"):
+				return QuestLog.line("mags_lost_time")
+			if flag("t4_entered") and _once("mags_t4"):
+				return QuestLog.line("mags_t4")
 			if flag("t3_complete") and _once("mags_t3"):
 				return QuestLog.line("mags_t3")
 			if flag("t1_complete") and _once("mags_t2"):
@@ -346,6 +367,8 @@ func on_talk(npc: Townsperson) -> String:
 				return QuestLog.line("dunn_squad")
 			if flag("t1_complete") and _once("dunn_halcyon"):
 				return QuestLog.line("dunn_halcyon")
+			if flag("t4_entered") and _once("dunn_t4"):
+				return QuestLog.line("dunn_t4")
 			if flag("t3_complete") and _once("dunn_t3"):
 				return QuestLog.line("dunn_t3")
 		"crane":
@@ -366,6 +389,8 @@ func on_talk(npc: Townsperson) -> String:
 		"ama":
 			if flag("t2_entered") and _once("ama_t2"):
 				return QuestLog.line("ama_t2")
+			if flag("t4_entered") and _once("ama_t4"):
+				return QuestLog.line("ama_t4")
 		"medic":
 			var gland := _carried("choir_gland")
 			if gland != null and quests.is_available("cranes_request") and not quests.is_done("cranes_request"):
@@ -375,6 +400,10 @@ func on_talk(npc: Townsperson) -> String:
 				return QuestLog.line("reyes_gland")
 			if flag("reyes_pod_seen") and _once("reyes_pod"):
 				return QuestLog.line("reyes_pod")
+			if flag("zahir_found") and _once("reyes_lost_time"):
+				return QuestLog.line("reyes_lost_time")
+			if flag("t4_entered") and _once("reyes_t4"):
+				return QuestLog.line("reyes_t4")
 			if quests.is_done("feed_line") and not quests.get_var("feed_line", "rewarded", false):
 				quests.set_var("feed_line", "rewarded", true)
 				_give(ItemGen.make_relic("filtration_loop", _rng()))
@@ -403,8 +432,92 @@ func _archive_talk() -> String:
 			player.learn_hronir(entry["teaches_hronir"])
 		if entry.has("teaches_recipe") and Codex.active != null and Codex.active.note("recipes", entry["teaches_recipe"]):
 			said.emit("Codex: Zahir recipe recorded (%s)." % Zahir.recipe_name(entry["teaches_recipe"]))
-		return entry["text"]
+		return Story.fill(entry["text"])
 	return ""
+
+
+## The player has just arrived on a dungeon level (its name is on screen).
+func on_arrived(room: Room) -> void:
+	if room.dlvl >= 5:
+		_recollect("rec_fold")
+	if room.dlvl >= 9:
+		_recollect("rec_threshold")
+	if room.dlvl >= 13 and _once("flesh_entered"):
+		_later(QuestLog.line("flesh_entered"))
+	if room.dlvl == 16 and _once("avatar_level"):
+		_later(QuestLog.line("avatar_level"))
+
+
+## Up in town from the dungeon: time went missing down there (once each).
+func on_town_arrival() -> void:
+	if flag("zahir_found") and _once("slip_fold"):
+		_later(QuestLog.line("slip_fold"))
+	elif flag("t3_complete") and _once("slip_threshold"):
+		_later(QuestLog.line("slip_threshold"))
+
+
+## A recollection (logs.json kind "recollection"): a note in the hero's own
+## hand about what hasn't happened yet. Goes in the codex; said once a game.
+func _recollect(id: String) -> void:
+	if not _once("rec_" + id):
+		return
+	Codex.record("logs", id)
+	_later(QuestLog.line("recollection"))
+
+
+## Once a game, after the Flesh: the first use of the bunk locker finds
+## someone very tall standing in the bunkhouse. The lights drop, the hero
+## can't move for two seconds, then no one is there (ARCHIVE has no record).
+## True if it happened; the stash stays shut this time.
+func try_visit(room: Room) -> bool:
+	if room == null or not room.is_town or player == null or not flag("t4_entered") or flag("visited"):
+		return false
+	var spot := _visit_spot(room)
+	if spot == Vector2i(-1, -1):
+		return false
+	set_flag("visited")
+	var tps := int(GameData.combat()["ticks_per_second"])
+	var visitor := Visitor.new()
+	visitor.position = Iso.to_world(spot)
+	room.entities.add_child(visitor)
+	visitor.face(player.tile - spot)
+	room.dim_ticks = 3 * tps
+	room.relight()
+	player.hold(2 * tps)
+	Sfx.play("sfx/monolith", visitor.position, -4.0)
+	said.emit(QuestLog.line("bunk_visit"))
+	return true
+
+
+## A lit, empty floor tile 2-3 steps from the hero, in the open, toward the bunkhouse corner.
+func _visit_spot(room: Room) -> Vector2i:
+	var best := Vector2i(-1, -1)
+	for dy in range(-3, 4):
+		for dx in range(-3, 4):
+			var t := player.tile + Vector2i(dx, dy)
+			if maxi(absi(dx), absi(dy)) < 2 or not room.is_passable(t) or room.occupant(t) != null \
+					or room.fixture_at(t) != null or room.shade_at(t) <= 0.0:
+				continue
+			# In the open, so it stands clear of walls and props in plain sight.
+			if not Iso.DIRECTIONS.all(func(d: Vector2i) -> bool: return room.is_passable(t + d)):
+				continue
+			if best == Vector2i(-1, -1) or t.x + t.y < best.x + best.y:
+				best = t
+	return best
+
+
+## Queues a line to show after whatever is on screen now.
+func _later(text: String) -> void:
+	if text == "":
+		return
+	if _pending.is_empty():
+		_pending_wait = _gap()
+	_pending.append(text)
+
+
+## The next line waits until `showing` (a HUD message, 3 s or more) has had its time.
+func _gap(showing := "") -> int:
+	return int((Hud.message_seconds(showing) + 0.2) * float(GameData.combat()["ticks_per_second"]))
 
 
 func _carried(base_id: String) -> Item:
