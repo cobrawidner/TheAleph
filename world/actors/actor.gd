@@ -65,6 +65,7 @@ func _physics_process(_delta: float) -> void:
 		State.IDLE:
 			_think()
 		State.WALK:
+			_stride += 1
 			var t := minf(float(state_tick) / walk_ticks, 1.0)
 			_draw_to = Iso.to_world(_walk_from).lerp(Iso.to_world(tile), t)
 			if state_tick >= walk_ticks:
@@ -163,13 +164,17 @@ var sprite_scale := 1.0
 ## Colour multiplied into the sprite (stone, hit flash) on top of the light.
 var sprite_tint := Color.WHITE
 var _clock := 0
+## Ticks spent walking, kept across steps: a walk cycle (both legs) spans
+## STRIDE_TILES tiles, one step per tile, so figures don't scurry.
+var _stride := 0
+const STRIDE_TILES := 2
 
 
 ## The animation and frame to show now: [name, frame]. Player and Monster add theirs.
 func _anim() -> Array:
 	match state:
 		State.WALK:
-			return ["walk", _frame_of("walk", walk_ticks)]
+			return ["walk", _stride_frame()]
 		State.ATTACK:
 			return ["attack", _frame_of("attack", attack_ticks)]
 		State.HIT_RECOVERY:
@@ -179,6 +184,14 @@ func _anim() -> Array:
 		State.DEAD:
 			return ["death", 999]
 	return ["idle", _clock / IDLE_TICKS_PER_FRAME]
+
+
+func _stride_frame() -> int:
+	if not sprite["anims"].has("walk"):
+		return 0
+	var frames: int = sprite["anims"]["walk"]["frames"]
+	var cycle := maxi(walk_ticks * STRIDE_TILES, 1)
+	return (_stride % cycle) * frames / cycle
 
 
 ## The frame of `anim` reached after state_tick of `ticks`.

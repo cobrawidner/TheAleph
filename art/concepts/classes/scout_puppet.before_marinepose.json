@@ -1,0 +1,7 @@
+{"name": "scout",
+ "views": {"S": "../chatgpt/sheets/scout_S.png", "SW": "../chatgpt/sheets/scout_SW.png", "W": "../chatgpt/sheets/scout_W.png",
+           "NW": "../chatgpt/sheets/scout_NW.png", "N": "../chatgpt/sheets/scout_N.png"},
+ "out": "../actors/scout", "frame": [64, 80], "anchor": [32, 72], "height": 46, "style": "rifle",
+ "item": 1, "anatomical": true, "lead_A": ["S", "SW", "W", "NW", "N"], "item_grip": 0.2,
+ "anims": {"idle": 8, "walk": 8, "attack": 12, "hit": 4, "death": 12}, "brightness": 1.2,
+ "visible": {"torso": 0.68}, "widen": {"arm": 1.2, "leg": 1.08}}

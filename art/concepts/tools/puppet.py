@@ -16,7 +16,8 @@ shrinks to the frame with binary alpha and the icon grade.
 Usage: python puppet.py CONFIG.json
 CONFIG: {"name": "husk", "views": {"S": "sheets/x.png", ...}, "out": "dir", "frame": [64, 80], "anchor": [32, 72],
          "height": 46, "style": "shamble" | "heavy" | "normal", "anims": {"idle": 6, "walk": 8, "attack": 10, "hit": 4, "death": 12},
-         "item_len": 0.9, "brightness": 1.0}
+         "item_len": 0.9, "brightness": 1.0,
+         "grip": 50 (a hilt held across the fist: degrees forward of the forearm)}
 """
 import json
 import math
@@ -37,6 +38,13 @@ KFS = {"S": 1.0, "SW": 0.55, "W": 0.0, "NW": 0.55, "N": 1.0}
 # skeleton in px for a 46 px figure, feet at (0, 0), y up is negative
 SHOULDER_X = {"S": 7.0, "SW": 5.0, "W": 1.2, "NW": 5.0, "N": 7.0}
 HIP_X = {"S": 3.8, "SW": 2.8, "W": 0.8, "NW": 2.8, "N": 3.8}
+# A forearm shield: its long axis is always at right angles to the forearm. At rest the elbow is bent and the
+# forearm angles forward and down, so the shield leans top-forward at his side; raised to block, the forearm
+# comes level and the shield stands upright in front of him.
+SHIELD_REST = {"S": 0.6, "SW": 0.75, "W": 0.9, "NW": 0.75, "N": 0.6}      # how wide its face shows, by view
+SHIELD_BLOCK = {"S": 1.0, "SW": 0.85, "W": 0.5, "NW": 0.85, "N": 1.0}
+SHIELD_REST_FA = 40.0      # extra elbow bend on the shield arm: the forearm rests about 45 degrees forward
+SPLAY = 25.0                        # degrees a held blade angles out from the leg in front/back views
 
 
 def grade(rgb):
@@ -132,11 +140,32 @@ def cut_row_item(path, row, col, per_row):
 
 
 # ------------------------------------------------------------- skeleton ----
+# Hand-posed walk (tests/walk_editor.tscn): 4 keyframes for the first half of the stride, in pose_curve's terms
+# (A = the shield / off arm, B = the weapon arm; legs A and B). The second half is the first with A and B swapped.
+WALK_KEYS = None
+WALK_FIELDS = ("thA", "shA", "thB", "shB", "uaA", "faA", "uaB", "faB", "lean", "dy", "dx", "head")
+WALK_SWAP = {"thA": "thB", "thB": "thA", "shA": "shB", "shB": "shA", "uaA": "uaB", "uaB": "uaA", "faA": "faB", "faB": "faA"}
+
+
+def walk_from_keys(keys, f, n):
+    """The walk's joint angles at frame f of n, between the hand-posed keys (8 per cycle, 4 posed + 4 mirrored)."""
+    def key(i):
+        i %= 8
+        k = keys[i % 4]
+        if i < 4:
+            return k
+        return {fld: k[WALK_SWAP.get(fld, fld)] for fld in WALK_FIELDS}
+    x = 8.0 * f / n
+    i = int(math.floor(x)); w = x - i
+    a, b = key(i), key(i + 1)
+    return {fld: a[fld] * (1 - w) + b[fld] * w for fld in WALK_FIELDS}
+
+
 def pose_curve(anim, f, n, style):
     """Joint angles in degrees (positive = forward swing) and body offsets for frame f of n."""
     p = 2 * math.pi * f / n
     t = f / max(1, n - 1)
-    P = dict(thrown=0, aim=0, thA=0, shA=0, thB=0, shB=0, uaA=0, faA=8, uaB=0, faB=8, lean=0, dx=0, dy=0, head=0, fall=0, squash=1.0, item=0)
+    P = dict(thrown=0, aim=0, thA=0, shA=0, thB=0, shB=0, uaA=0, faA=8, uaB=0, faB=8, lean=0, dx=0, dy=0, head=0, fall=0, squash=1.0, item=0, wrist=0)
     shamble = style == "shamble"
     skitter = style == "skitter"
     quad = style == "quad"                         # on all fours: body pitched forward, forelimbs walk with the legs
@@ -153,6 +182,8 @@ def pose_curve(anim, f, n, style):
         P["dy"] = -0.6 * (1 - math.cos(p)) / 2
         P["uaA"] += 3 * math.sin(p); P["uaB"] -= 3 * math.sin(p)
         P["head"] += 2 * math.sin(p)
+    elif anim == "walk" and WALK_KEYS:
+        P.update(walk_from_keys(WALK_KEYS, f, n))
     elif anim == "walk":
         amp = 16 if shamble else (20 if heavy else (30 if skitter else 26))
         P["thA"] = amp * math.sin(p); P["thB"] = -amp * math.sin(p)
@@ -171,18 +202,21 @@ def pose_curve(anim, f, n, style):
         kick = math.exp(-((t - 0.45) / 0.06) ** 2)
         P["uaB"] = 80 * up; P["faB"] = 5 * up + 8 * (1 - up); P["uaA"] = 70 * up; P["faA"] = 30 * up + 8 * (1 - up)
         P["lean"] -= 8 * kick; P["dx"] = 1.5 * kick; P["head"] -= 3 * kick
-        P["item"] = 0; P["aim"] = up
+        P["item"] = 0; P["aim"] = up; P["kick"] = kick
     elif anim == "attack":
         if t < 0.45:
             k = t / 0.45
             P["uaB"] = P["uaB"] + (150 - P["uaB"]) * k; P["faB"] = 30 * k + 8; P["lean"] -= 6 * k
             P["uaA"] += 20 * k
+            P["wrist"] = 50 * k                    # the blade cocks back over the shoulder
         elif t < 0.65:
             k = (t - 0.45) / 0.2
             P["uaB"] = 150 - 170 * k; P["faB"] = 30 - 25 * k; P["lean"] += 16 * k - 6; P["dx"] = -2 * k
+            P["wrist"] = 50 - 70 * k               # and whips through ahead of the arm
         else:
             k = (t - 0.65) / 0.35
             P["uaB"] = -20 + (20 + P["uaB"]) * k; P["lean"] += 10 * (1 - k); P["dx"] = -2 * (1 - k)
+            P["wrist"] = -20 * (1 - k)
         P["item"] = 1
     elif anim == "block":                          # shield arm (A before any lead swap) comes up and across
         k = math.sin(math.pi * min(1.0, t * 1.4))
@@ -217,6 +251,7 @@ def pose_curve(anim, f, n, style):
             k = (t - 0.4) / 0.6
             P.update(thA=35, thB=35, shA=-70, shB=-70, dy=7, lean=P["lean"] + 15, head=P["head"] + 15)
             P["fall"] = 82 * (k ** 1.6); P["squash"] = 1.0 - 0.22 * k; P["dx"] = 6 * k
+    P["anim"] = anim; P["t"] = t
     return P
 
 
@@ -232,6 +267,14 @@ class Rig:
     def __init__(self, parts, view, height, item_len, widen=None, k=None):
         """One uniform scale per view, so the parts keep the proportions they were drawn with."""
         self.p = parts; self.v = view; self.h = height; self.item_len = item_len
+        self.shield_pose = None                    # {"rest": {...}, "block": {...}} placed by hand (tools/shield_editor)
+        self.hide_shield = False                   # the shield editor's body frames are drawn without it
+        self.kb = 0.0                              # how far into a block this frame is
+        self.shield_info = None                    # where the shield went this frame, relative to its forearm
+        self.weapon_pose = None                    # {"rest", "windup", "strike"} placed by hand, like the shield
+        self.hide_item = False
+        self.weapon_info = None
+        self.item_behind = None
         self.widen = widen or {}                   # thicken limbs so they survive 1x ({"arm": 1.4, "leg": 1.15})
         H = lambda k: parts[k].size[1]
         legs = lambda a, b: (H(a) + H(b)) / 2
@@ -243,6 +286,8 @@ class Rig:
         self.lead = "B"
         self.anatomical = False                    # parts labelled A = his right, B = his left in every view
         self.item_grip = None                      # where the hand holds the item, fraction from its top (None: at the top)
+        self.grip = None                           # degrees the item stands forward of the forearm (a fist holds a hilt
+                                                   # across the forearm, not in line with it); None: in line (claws, tools)
         self.hunch = 1.0                           # front-view torso height factor for hunched creatures
         self.shoulder_y = 0.07                     # shoulder joint below the neck, fraction of the torso length                     # e.g. {"torso": 0.66} when an apron or coat hangs below the hips
         src = H("head") * self.k["head"] + H("torso") * self.k["torso"] + thigh * self.k["thigh"] + shin * self.k["shin"]
@@ -255,6 +300,14 @@ class Rig:
         self.neck = self.hip_y - self.L["torso"]
         tw = parts["torso"].size[0] * self.s
         self.sx = tw * self.SX[view]; self.hx = tw * self.HX[view]
+
+    def src_part(self, name):
+        """A part image at this view's scale, 4x the frame's pixels (what shield and weapon quads warp)."""
+        cache = self.__dict__.setdefault("_src", {})
+        if name not in cache:
+            im = self.p[name]; k = self.s * SS
+            cache[name] = im.resize((max(1, int(im.size[0] * k)), max(1, int(im.size[1] * k))), Image.LANCZOS)
+        return cache[name]
 
     def bone(self, start, ang_world, length, fs):
         """Bone from start; ang_world = forward swing in degrees (forward is -x on screen).
@@ -299,9 +352,16 @@ class Rig:
     def frame(self, P):
         """List of draw ops (image, pivot-in-image, pivot-in-figure, angle) in back-to-front order."""
         u = self.u; v = self.v
+        self.shield_info = self.weapon_info = None
         if self.lead == "A":                       # the held item and the attack belong to the A arm in this view
             P = dict(P)
             P["uaA"], P["uaB"], P["faA"], P["faB"] = P["uaB"], P["uaA"], P["faB"], P["faA"]
+        if "shield" in self.p and self.grip is not None:
+            g = "B" if self.lead == "A" else "A"
+            P = dict(P)
+            kb = min(1.0, max(0.0, P["ua" + g] / 65.0))      # how far into a block (its upper arm reaches 65)
+            P["fa" + g] += SHIELD_REST_FA * (1 - kb) - 20.0 * kb   # blocking: forearm level, shield upright
+            self.kb = kb
         sx, hx = self.sx, self.hx
         lean = P["lean"] * KROT[v]
         base = (P["dx"] * u, P["dy"] * u)
@@ -325,18 +385,80 @@ class Rig:
             ops["uarm" + limb] = self.placed("uarm" + limb, sh, a1, self.L["uarm"], s1) + (sh,)
             ops["farm" + limb] = self.placed("farm" + limb, elbow, a2, self.L["farm"], s2) + (elbow,)
             if limb == self.lead and "item" in self.p and not (P.get("thrown") and not P["item"]):
-                ia = P[upk] + P[lok] + (25 if P["item"] else 0)
+                if self.grip is not None:
+                    ia = P[upk] + P[lok] + self.grip + P["wrist"]
+                    ia = (ia + 180) % 360 - 180
+                else:
+                    ia = P[upk] + P[lok] + (25 if P["item"] else 0)
                 end, a3, s3 = self.bone(wrist, ia, self.L["farm"] * self.item_len * 2.2, 1)
                 im3, piv3, ang3 = self.placed("item", wrist, a3, self.L["farm"] * self.item_len * 2.2, s3)
                 if self.item_grip is not None:
                     gy = self.item_grip * im3.size[1]
                     piv3 = (piv3[0], im3.size[1] - gy if s3 < 0 else gy)
-                ops["item"] = (im3, piv3, ang3, wrist)
-            if limb != self.lead and "shield" in self.p:     # strapped to the forearm, stays upright
-                mid = ((elbow[0] + wrist[0]) / 2, (elbow[1] + wrist[1]) / 2)
+                if self.grip is not None:          # a hilt held out from the hip, not along the leg, in front views
+                    ang3 -= SPLAY * KFS[v] * (1 if wrist[0] < neck[0] else -1)
+                fdx, fdy = wrist[0] - elbow[0], wrist[1] - elbow[1]
+                flen = max(1e-6, math.hypot(fdx, fdy)); fa_ang = math.atan2(fdy, fdx)
+                self.weapon_info = {"along": 1.0, "across": 0.0, "rel": -math.radians(ang3) - fa_ang, "sx": 1.0,
+                                    "sy": max(0.3, abs(s3)), "elbow": elbow, "wrist": wrist}
+                self.item_behind = None
+                if self.weapon_pose:
+                    q, near = weapon_blend(self.weapon_pose, P)
+                    self.item_behind = bool(near.get("behind", v in ("N", "NW")))
+                    px, py = -fdy / flen, fdx / flen
+                    gp = (elbow[0] + fdx * q["along"] + px * q["across"], elbow[1] + fdy * q["along"] + py * q["across"])
+                    itm = self.p["item"]; ss = self.s * SS
+                    src = itm.resize((max(1, int(itm.size[0] * ss)), max(1, int(itm.size[1] * ss))), Image.LANCZOS)
+                    quad = shield_quad(src.size[0], src.size[1], q["sx"], q["sy"], q["yaw"], q["pitch"],
+                                       bool(near.get("flip", False)), fa_ang + q["rel"], (0.5, self.item_grip or 0.0))
+                    im3, piv3 = warp_quad(src, quad)
+                    ang3 = 0.0; wrist_at = gp
+                else:
+                    wrist_at = wrist
+                if not self.hide_item:
+                    ops["item"] = (im3, piv3, ang3, wrist_at)
+            if limb != self.lead and "shield" in self.p:
+                # Long axis at right angles to the forearm, in the plane the arm swings in: the forearm points
+                # (forward sin fw, down cos fw), so the shield's top points (forward cos fw, up sin fw).
+                fw = P[upk] + P[lok]
+                mid = (elbow[0] + (wrist[0] - elbow[0]) * 0.6, elbow[1] + (wrist[1] - elbow[1]) * 0.6)
                 sim = self.p["shield"]; ss = self.s * SS
-                sim = sim.resize((max(1, int(sim.size[0] * ss)), max(1, int(sim.size[1] * ss))), Image.LANCZOS)
-                ops["shield"] = (sim, (sim.size[0] / 2, sim.size[1] / 2), 0.0, mid)
+                r = math.radians(fw)
+                lx, ly = -math.cos(r) * KROT[v], -math.sin(r)            # on screen: forward is -x, up is -y
+                tall = max(0.45, math.hypot(lx, ly * (1 - 0.28 * KFS[v] * abs(math.cos(r)))))
+                ang = math.degrees(math.atan2(-lx, -ly))                 # PIL turns counter-clockwise
+                k = min(1.0, max(0.0, (fw - 45) / 60.0))
+                w = SHIELD_REST[v] * (1 - k) + SHIELD_BLOCK[v] * k
+                # The same placement relative to the forearm: along it (0 elbow, 1 wrist), across it (px, to the
+                # forearm's clockwise side), turned `rel` radians from it (clockwise), width and height factors.
+                fdx, fdy = wrist[0] - elbow[0], wrist[1] - elbow[1]
+                flen = max(1e-6, math.hypot(fdx, fdy)); fa_ang = math.atan2(fdy, fdx)
+                self.shield_info = {"along": 0.6, "across": 0.0, "rel": -math.radians(ang) - fa_ang, "sx": w, "sy": tall,
+                                    "elbow": elbow, "wrist": wrist}
+                self.shield_behind = None
+                if self.shield_pose:
+                    q, near = blend_place(self.shield_pose["rest"], self.shield_pose["block"], self.kb)
+                    self.shield_behind = bool(near.get("behind", v == "NW"))
+                    px, py = -fdy / flen, fdx / flen
+                    mid = (elbow[0] + fdx * q["along"] + px * q["across"], elbow[1] + fdy * q["along"] + py * q["across"])
+                    src = sim.resize((max(1, int(sim.size[0] * ss)), max(1, int(sim.size[1] * ss))), Image.LANCZOS)
+                    quad = shield_quad(src.size[0], src.size[1], q["sx"], q["sy"], q["yaw"], q["pitch"],
+                                       bool(near.get("flip", False)), fa_ang + q["rel"])
+                    img, piv = warp_quad(src, quad)
+                    if q["yaw"]:                       # turned away from the light, its face shows darker
+                        arr = np.asarray(img).astype(np.float32)
+                        arr[..., :3] *= 0.7 + 0.3 * abs(math.cos(q["yaw"]))
+                        img = Image.fromarray(arr.astype(np.uint8), "RGBA")
+                    if not self.hide_shield:
+                        ops["shield"] = (img, piv, 0.0, mid)
+                    continue
+                sim = sim.resize((max(1, int(sim.size[0] * ss * w)), max(1, int(sim.size[1] * ss * tall))), Image.LANCZOS)
+                if w < 1.0:                        # the face turned away from the light shows darker
+                    arr = np.asarray(sim).astype(np.float32)
+                    arr[..., :3] *= 0.7 + 0.3 * w
+                    sim = Image.fromarray(arr.astype(np.uint8), "RGBA")
+                if not self.hide_shield:
+                    ops["shield"] = (sim, (sim.size[0] / 2, sim.size[1] / 2), ang, mid)
         # torso: top pinned at the neck, length to the hips
         tim, tpiv, _ = self.placed("torso", neck, lean, 0, tsy)
         ops["torso"] = (tim, (tpiv[0], tpiv[1] * 0.4), lean, neck)
@@ -352,7 +474,13 @@ class Rig:
             order = ["thighA", "thighB", "shinA", "shinB", "torso", "uarmA", "uarmB", "farmA", "farmB", "head", "item"]
             if v == "N":
                 order = ["item", "farmA", "farmB", "thighA", "thighB", "shinA", "shinB", "torso", "head", "uarmA", "uarmB"]
-        if "shield" in ops:
+        if "shield" in ops and self.shield_pose:
+            fa = "farm" + ("A" if self.lead == "B" else "B")
+            if self.shield_behind:
+                order = ["shield"] + order
+            else:
+                order.insert(order.index(fa) + 1, "shield")
+        elif "shield" in ops:
             fa = "farm" + ("A" if self.lead == "B" else "B")
             if v == "NW":
                 order = ["shield"] + order
@@ -360,16 +488,13 @@ class Rig:
                 order.insert(order.index(fa), "shield")
             else:
                 order.insert(order.index(fa) + 1, "shield")
+        if "item" in ops and self.weapon_pose:
+            order = [k for k in order if k != "item"]
+            order = ["item"] + order if self.item_behind else order + ["item"]
         return [ops[k] for k in order if k in ops], P
 
 
-def render(rig, P, frame_wh, anchor, brightness):
-    fw, fh = frame_wh
-    W4, H4 = fw * SS, fh * SS
-    canvas = Image.new("RGBA", (W4, H4), (0, 0, 0, 0))
-    ops, P = rig.frame(P)
-    ax, ay = anchor[0] * SS, anchor[1] * SS
-    fig = Image.new("RGBA", (W4, H4), (0, 0, 0, 0))
+def paste_ops(fig, ops, ax, ay):
     for im, piv, ang, at in ops:
         # rotate around the pivot: pad the image so the pivot is its centre
         pw, ph = im.size
@@ -379,10 +504,64 @@ def render(rig, P, frame_wh, anchor, brightness):
         pad.paste(im, (int(R - cx), int(R - cy)))
         pad = pad.rotate(ang, resample=Image.BICUBIC)
         fig.alpha_composite(pad, (int(ax + at[0] * SS - R), int(ay + at[1] * SS - R)))
+
+
+def piece_op(src, pivot, elbow, wrist, q, flip):
+    """A shield or weapon placed by hand relative to its forearm: a draw op (image, pivot, 0, where)."""
+    fdx, fdy = wrist[0] - elbow[0], wrist[1] - elbow[1]
+    flen = max(1e-6, math.hypot(fdx, fdy)); fa_ang = math.atan2(fdy, fdx)
+    px, py = -fdy / flen, fdx / flen
+    at = (elbow[0] + fdx * q["along"] + px * q["across"], elbow[1] + fdy * q["along"] + py * q["across"])
+    img, piv = warp_quad(src, shield_quad(src.size[0], src.size[1], q["sx"], q["sy"], q["yaw"], q["pitch"], flip,
+                                          fa_ang + q["rel"], pivot))
+    if q["yaw"]:                                   # turned away from the light, its face shows darker
+        arr = np.asarray(img).astype(np.float32)
+        arr[..., :3] *= 0.7 + 0.3 * abs(math.cos(q["yaw"]))
+        img = Image.fromarray(arr.astype(np.uint8), "RGBA")
+    return (img, piv, 0.0, at)
+
+
+def render(rig, P, frame_wh, anchor, brightness, mirrored=None):
+    """One frame. `mirrored` (for NE/E/SE): {"shield": pose, "weapon": pose} - the body is the W-side view
+    flipped, but a piece with a hand placement for this direction is drawn onto the flipped body from it (so
+    the shield stays on the same arm); "hide" leaves it out; None keeps it in the flipped body."""
+    fw, fh = frame_wh
+    W4, H4 = fw * SS, fh * SS
+    ax, ay = anchor[0] * SS, anchor[1] * SS
+    fig = Image.new("RGBA", (W4, H4), (0, 0, 0, 0))
+    fall_sign = 1
+    if mirrored is None:
+        ops, P = rig.frame(P)
+        paste_ops(fig, ops, ax, ay)
+    else:
+        rig.hide_shield = mirrored.get("shield") is not None
+        rig.hide_item = mirrored.get("weapon") is not None
+        ops, P = rig.frame(P)
+        rig.hide_shield = rig.hide_item = False
+        body = Image.new("RGBA", (W4, H4), (0, 0, 0, 0))
+        paste_ops(body, ops, (fw - anchor[0]) * SS, ay)
+        body = body.transpose(Image.FLIP_LEFT_RIGHT)
+        mir = lambda p: (-p[0], p[1])
+        behind, front = [], []
+        sp, wp = mirrored.get("shield"), mirrored.get("weapon")
+        if isinstance(sp, dict) and rig.shield_info:
+            q, near = blend_place(sp["rest"], sp["block"], rig.kb)
+            op = piece_op(rig.src_part("shield"), (0.5, 0.5), mir(rig.shield_info["elbow"]), mir(rig.shield_info["wrist"]),
+                          q, bool(near.get("flip", False)))
+            (behind if near.get("behind") else front).append(op)
+        if isinstance(wp, dict) and rig.weapon_info:
+            q, near = weapon_blend(wp, P)
+            op = piece_op(rig.src_part("item"), (0.5, rig.item_grip or 0.0), mir(rig.weapon_info["elbow"]),
+                          mir(rig.weapon_info["wrist"]), q, bool(near.get("flip", False)))
+            (behind if near.get("behind") else front).append(op)
+        paste_ops(fig, behind, ax, ay)
+        fig.alpha_composite(body)
+        paste_ops(fig, front, ax, ay)
+        fall_sign = -1                             # the fall happens after the flip here, so it mirrors too
     if P["fall"] or P["squash"] != 1.0:
         # fall over backwards around the feet, then squash toward the floor (lying in iso)
-        pad = fig.rotate(-P["fall"], resample=Image.BICUBIC, center=(ax, ay),
-                         translate=(-0.45 * rig.h * SS * math.sin(math.radians(P["fall"])), 0))
+        pad = fig.rotate(-P["fall"] * fall_sign, resample=Image.BICUBIC, center=(ax, ay),
+                         translate=(-0.45 * rig.h * SS * math.sin(math.radians(P["fall"])) * fall_sign, 0))
         sq = pad.resize((W4, max(1, int(H4 * P["squash"]))), Image.LANCZOS)
         fig = Image.new("RGBA", (W4, H4), (0, 0, 0, 0))
         fig.alpha_composite(sq, (0, int(ay - ay * P["squash"])))
@@ -395,6 +574,206 @@ def render(rig, P, frame_wh, anchor, brightness):
     col = grade(np.clip(col * brightness, 0, 1))
     solid = cov >= 0.5
     return Image.fromarray(np.dstack([(col * 255).astype(np.uint8), (solid * 255).astype(np.uint8)]), "RGBA")
+
+
+def swap_hands(rig, on):
+    """NE/E/SE are the W-side views flipped, and a flip turns his right hand into his left. So those are drawn
+    with the weapon and shield on the other arms before the flip: sword in the right hand, shield on the left."""
+    if not hasattr(rig, "_lead"):
+        rig._lead = rig.lead
+    rig.lead = ({"A": "B", "B": "A"}[rig._lead]) if on else rig._lead
+
+
+def mirror_place(q, elbow, wrist):
+    """A placement relative to a forearm, as it is in the mirror image (relative to the mirrored forearm)."""
+    dx, dy = wrist[0] - elbow[0], wrist[1] - elbow[1]
+    n = max(1e-6, math.hypot(dx, dy))
+    c = (elbow[0] + dx * q["along"] - dy / n * q["across"], elbow[1] + dy * q["along"] + dx / n * q["across"])
+    rot = math.atan2(dy, dx) + q["rel"]
+    e2, c2, rot2 = (-elbow[0], elbow[1]), (-c[0], c[1]), -rot
+    d2 = (-dx, dy)
+    off = (c2[0] - e2[0], c2[1] - e2[1])
+    out = dict(q)
+    out["along"] = (off[0] * d2[0] + off[1] * d2[1]) / (n * n)
+    out["across"] = off[0] * (-d2[1] / n) + off[1] * (d2[0] / n)
+    out["rel"] = rot2 - math.atan2(d2[1], d2[0])
+    out["flip"] = not bool(q.get("flip", False))
+    return out
+
+
+def blend_place(a, b, k):
+    """Between two hand placements: numbers blend (angles the short way), on/off choices switch halfway."""
+    q = {key: a.get(key, 0.0) * (1 - k) + b.get(key, 0.0) * k for key in ("along", "across", "sx", "sy", "yaw", "pitch")}
+    q["rel"] = a["rel"] + ((b["rel"] - a["rel"] + math.pi) % (2 * math.pi) - math.pi) * k
+    return q, (a if k < 0.5 else b)
+
+
+def weapon_blend(pose, P):
+    """The weapon's placement this frame: rest, or through the swing rest -> windup -> strike -> rest
+    (the attack curve's own phases)."""
+    t = P.get("t", 0.0)
+    if "aim" in P:      # rifle: rest -> shouldered ("windup") as it comes up, -> recoil ("strike") with the kick
+        q, src = blend_place(pose["rest"], pose["windup"], P["aim"])
+        base = dict(src); base.update(q)
+        return blend_place(base, pose["strike"], P.get("kick", 0.0))
+    if P.get("anim") != "attack":
+        return blend_place(pose["rest"], pose["rest"], 0.0)
+    if t < 0.45:
+        return blend_place(pose["rest"], pose["windup"], t / 0.45)
+    if t < 0.65:
+        return blend_place(pose["windup"], pose["strike"], (t - 0.45) / 0.2)
+    return blend_place(pose["strike"], pose["rest"], (t - 0.65) / 0.35)
+
+
+def shield_quad(w, h, sx, sy, yaw, pitch, flip, rot, pivot=(0.5, 0.5)):
+    """Corners (TL, TR, BR, BL) of a w x h shield (or weapon) around its pivot (fractions of w, h): turned in depth (yaw about its long axis,
+    pitch tipping its top toward you), seen in mild perspective, scaled, mirrored, then turned `rot` radians
+    clockwise on screen. tests/shield_editor.gd draws it with the same sums."""
+    D = 2.5 * max(w, h)
+    out = []
+    l, r, top, bot = -pivot[0] * w, (1 - pivot[0]) * w, -pivot[1] * h, (1 - pivot[1]) * h
+    for u, t in ((l, top), (r, top), (r, bot), (l, bot)):
+        x = u * math.cos(yaw); z = u * math.sin(yaw)
+        y = t * math.cos(pitch); z -= t * math.sin(pitch)
+        f = D / (D - z)
+        x *= f * sx; y *= f * sy
+        if flip:
+            x = -x
+        out.append((x * math.cos(rot) - y * math.sin(rot), x * math.sin(rot) + y * math.cos(rot)))
+    return out
+
+
+def warp_quad(src, quad):
+    """src stretched onto quad (corners relative to the centre); returns the image and the centre within it."""
+    xs = [p[0] for p in quad]; ys = [p[1] for p in quad]
+    x0, y0 = math.floor(min(xs)), math.floor(min(ys))
+    W, H = max(1, math.ceil(max(xs)) - x0), max(1, math.ceil(max(ys)) - y0)
+    dst = [(p[0] - x0, p[1] - y0) for p in quad]
+    sw, sh = src.size
+    srcp = [(0, 0), (sw, 0), (sw, sh), (0, sh)]
+    A, B = [], []
+    for (x, y), (u, t) in zip(dst, srcp):        # output pixel -> source pixel (PIL's PERSPECTIVE)
+        A.append([x, y, 1, 0, 0, 0, -u * x, -u * y]); B.append(u)
+        A.append([0, 0, 0, x, y, 1, -t * x, -t * y]); B.append(t)
+    c = np.linalg.solve(np.array(A, dtype=float), np.array(B, dtype=float))
+    img = src.transform((W, H), Image.PERSPECTIVE, tuple(c), resample=Image.BICUBIC)
+    return img, (-x0, -y0)
+
+
+# The poses the gear editor shows: standing, the peak of a block, the top of the wind-up, the end of the strike.
+EDITOR_POSES = {"rest": ("idle", 0, 8), "block": ("block", 1, 4), "windup": ("attack", 5, 12), "strike": ("attack", 7, 12)}
+# A rifle has no swing: "windup" is shouldered and aimed, "strike" the recoil of the shot.
+RIFLE_EDITOR_POSES = {"rest": ("idle", 0, 8), "block": ("block", 1, 4), "windup": ("attack", 4, 12), "strike": ("attack", 5, 12)}
+
+
+def editor_poses(cfg):
+    return RIFLE_EDITOR_POSES if cfg.get("style") == "rifle" else EDITOR_POSES
+SHIELD_POSES = ("rest", "block")
+WEAPON_POSES = ("rest", "windup", "strike")
+
+
+def export_shield_editor(rigs, cfg, frame_wh, anchor, out, pose_path, weapon_path=None):
+    """Writes what tests/shield_editor.tscn needs: per view and pose, the frame without shield or weapon, where
+    each one's forearm runs (frame px), and their placements now (hand-placed where there is a pose file)."""
+    os.makedirs(out, exist_ok=True)
+    poses = json.load(open(pose_path)) if pose_path and os.path.exists(pose_path) else {}
+    wposes = json.load(open(weapon_path)) if weapon_path and os.path.exists(weapon_path) else {}
+    meta = {"name": cfg["name"], "frame": list(frame_wh), "anchor": anchor, "save_to": pose_path,
+            "weapon_save_to": weapon_path, "item_grip": cfg.get("item_grip", 0.0), "views": {}}
+    ax, ay = anchor
+    pt = lambda p: [ax + p[0], ay + p[1]]
+    keys = ("along", "across", "rel", "sx", "sy")
+    figs = {}
+    for v in VIEWS:
+        rig = rigs[v]
+        rig.shield_pose = poses.get(v); rig.weapon_pose = wposes.get(v)
+        meta["views"][v] = {}
+        for pose, (anim, f, n) in editor_poses(cfg).items():
+            P = pose_curve(anim, f, n, cfg.get("style", "normal"))
+            rig.hide_shield = rig.hide_item = True
+            im = render(rig, P, frame_wh, anchor, cfg.get("brightness", 1.0))
+            rig.hide_shield = rig.hide_item = False
+            name = f"{v}_{pose}.png"
+            im.save(os.path.join(out, name))
+            e = {"body": name}
+            si, wi = rig.shield_info, rig.weapon_info
+            if si:
+                e["shield_arm"] = [pt(si["elbow"]), pt(si["wrist"])]
+                e["shield"] = {k: si[k] for k in keys}
+                if rig.shield_pose and pose in SHIELD_POSES:
+                    e["shield"] = dict(rig.shield_pose[pose])
+            if wi:
+                e["weapon_arm"] = [pt(wi["elbow"]), pt(wi["wrist"])]
+                e["weapon"] = {k: wi[k] for k in keys}
+                if rig.weapon_pose and pose in WEAPON_POSES:
+                    e["weapon"] = dict(rig.weapon_pose[pose])
+            meta["views"][v][pose] = e
+            figs[(v, pose)] = (si, wi, e)
+    # NE/E/SE: the W-side body flipped; each piece starts as the mirror image of its W-side placement.
+    for d, v in MIRROR.items():
+        rig = rigs[v]
+        meta["views"][d] = {}
+        for pose, (anim, f, n) in editor_poses(cfg).items():
+            P = pose_curve(anim, f, n, cfg.get("style", "normal"))
+            swap_hands(rig, True)
+            im = render(rig, P, frame_wh, anchor, cfg.get("brightness", 1.0), mirrored={"shield": "hide", "weapon": "hide"})
+            si, wi = rig.shield_info, rig.weapon_info
+            swap_hands(rig, False)
+            name = f"{d}_{pose}.png"
+            im.save(os.path.join(out, name))
+            ssi, swi, src = figs[(v, pose)]
+            e = {"body": name}
+            for part, info, sinfo, file_poses, allowed in (("shield", si, ssi, poses, SHIELD_POSES),
+                                                           ("weapon", wi, swi, wposes, WEAPON_POSES)):
+                if not info:
+                    continue
+                el, wr = info["elbow"], info["wrist"]
+                e[part + "_arm"] = [pt((-el[0], el[1])), pt((-wr[0], wr[1]))]
+                if d in file_poses and pose in allowed:
+                    e[part] = dict(file_poses[d][pose])
+                else:
+                    # Start from the W-side placement, mirrored, on this view's arm for that piece (the other arm
+                    # than in the W-side frame, which is the far one here: the shield starts behind him).
+                    e[part] = mirror_place(src[part], sinfo["elbow"], sinfo["wrist"]) if sinfo else dict(src[part])
+                    if part == "shield":
+                        e[part]["behind"] = not bool(src[part].get("behind", False))
+            meta["views"][d][pose] = e
+    for part in ("shield", "item"):
+        if part in rigs["S"].p:
+            im = rigs["S"].p[part]; k = rigs["S"].s * SS
+            im.resize((max(1, int(im.size[0] * k)), max(1, int(im.size[1] * k))), Image.LANCZOS).save(os.path.join(out, part + ".png"))
+    meta["part_scale"] = 1.0 / SS                   # shield.png / item.png are drawn at 4x the frame's pixels
+    json.dump(meta, open(os.path.join(out, "editor.json"), "w"), indent=1)
+    print("wrote", out)
+
+
+def export_walk_editor(rigs, cfg, frame_wh, anchor, out, walk_path, pose_path, weapon_path):
+    """Writes what tests/walk_editor.tscn needs to draw the puppet live: every view's parts and skeleton numbers,
+    the shield and weapon placements, and the walk keys (hand-posed if there is a walk file)."""
+    os.makedirs(out, exist_ok=True)
+    keys = json.load(open(walk_path)) if walk_path and os.path.exists(walk_path) else None
+    if not keys:
+        global WALK_KEYS
+        saved, WALK_KEYS = WALK_KEYS, None
+        keys = [{fld: pose_curve("walk", f, 8, cfg.get("style", "normal"))[fld] for fld in WALK_FIELDS} for f in range(4)]
+        WALK_KEYS = saved
+    load = lambda p: json.load(open(p)) if p and os.path.exists(p) else {}
+    meta = {"name": cfg["name"], "frame": list(frame_wh), "anchor": anchor, "save_to": walk_path, "keys": keys,
+            "KROT": KROT, "KFS": KFS, "SS": SS, "shield_rest_fa": SHIELD_REST_FA, "splay": SPLAY,
+            "shield_pose": load(pose_path), "weapon_pose": load(weapon_path), "mirror": MIRROR, "views": {}}
+    for v in VIEWS:
+        rig = rigs[v]
+        parts = {}
+        for name, im in rig.p.items():
+            fn = f"{v}_{name}.png"
+            im.save(os.path.join(out, fn))
+            parts[name] = fn
+        meta["views"][v] = {"parts": parts, "s": rig.s, "u": rig.u, "L": rig.L, "hip_y": rig.hip_y, "neck": rig.neck,
+            "sx": rig.sx, "hx": rig.hx, "shoulder_y": rig.shoulder_y, "hunch": rig.hunch, "k": rig.k, "widen": rig.widen,
+            "lead": getattr(rig, "_lead", rig.lead), "anatomical": rig.anatomical, "item_grip": rig.item_grip or 0.0,
+            "grip": rig.grip, "item_len": rig.item_len}
+    json.dump(meta, open(os.path.join(out, "walk.json"), "w"), indent=1)
+    print("wrote", out)
 
 
 def main():
@@ -424,8 +803,31 @@ def main():
         rig.shoulder_y = sh.get("y", rig.shoulder_y); rig.sx *= sh.get("x", 1.0)
         rig.hunch = cfg.get("hunch", 1.0)
         rig.anatomical = cfg.get("anatomical", False); rig.item_grip = cfg.get("item_grip", rig.item_grip)
+        rig.grip = cfg.get("grip", rig.grip)
         if v in cfg.get("lead_A", []):
             rig.lead = "A"
+    pose_path = rel(cfg["shield_pose"]) if cfg.get("shield_pose") else None
+    weapon_path = rel(cfg["weapon_pose"]) if cfg.get("weapon_pose") else None
+    walk_path = rel(cfg["walk_keys"]) if cfg.get("walk_keys") else None
+    global WALK_KEYS
+    if walk_path and os.path.exists(walk_path):
+        WALK_KEYS = json.load(open(walk_path))
+    if "--walk-editor" in sys.argv:
+        export_walk_editor(rigs, cfg, (fw, fh), anchor, rel(sys.argv[sys.argv.index("--walk-editor") + 1]), walk_path, pose_path, weapon_path)
+        return
+    if "--shield-editor" in sys.argv:
+        export_shield_editor(rigs, cfg, (fw, fh), anchor, rel(sys.argv[sys.argv.index("--shield-editor") + 1]), pose_path, weapon_path)
+        return
+    hand_poses = {}                                # NE/E/SE: {"shield": pose, "weapon": pose} placed by hand
+    for path, attr, part in ((pose_path, "shield_pose", "shield"), (weapon_path, "weapon_pose", "weapon")):
+        if path and os.path.exists(path):
+            poses = json.load(open(path))
+            for v in VIEWS:
+                if v in poses:
+                    setattr(rigs[v], attr, poses[v])
+            for d in MIRROR:
+                if d in poses:
+                    hand_poses.setdefault(d, {})[part] = poses[d]
     meta = {"name": cfg["name"], "frame": [fw, fh], "anchor": anchor, "dirs": DIRS, "anims": {}}
     for anim, n in anims.items():
         sheet = Image.new("RGBA", (fw * n, fh * 8), (0, 0, 0, 0))
@@ -433,9 +835,15 @@ def main():
             v = MIRROR.get(d, d)
             for f in range(n):
                 P = pose_curve(anim, f, n, cfg.get("style", "normal"))
-                fr = render(rigs[v], P, (fw, fh), (fw - anchor[0], anchor[1]) if d in MIRROR else anchor, cfg.get("brightness", 1.0))
-                if d in MIRROR:
-                    fr = fr.transpose(Image.FLIP_LEFT_RIGHT)
+                mp = hand_poses.get(d)
+                swap_hands(rigs[v], d in MIRROR)
+                if d in MIRROR and mp:
+                    fr = render(rigs[v], P, (fw, fh), anchor, cfg.get("brightness", 1.0), mirrored=mp)
+                else:
+                    fr = render(rigs[v], P, (fw, fh), (fw - anchor[0], anchor[1]) if d in MIRROR else anchor, cfg.get("brightness", 1.0))
+                    if d in MIRROR:
+                        fr = fr.transpose(Image.FLIP_LEFT_RIGHT)
+                swap_hands(rigs[v], False)
                 sheet.alpha_composite(fr, (f * fw, r * fh))
         p = os.path.join(out, f"{cfg['name']}_{anim}.png")
         sheet.save(p)
