@@ -66,6 +66,8 @@ func _ready() -> void:
 	get_window().title = MenuStyle.TITLE
 	Settings.load_settings()
 	_build_ui()
+	fade = ScreenFade.new()
+	add_child(fade)
 	Codex.active = SaveGame.read_codex()
 	var launch := Launch.mode
 	Launch.mode = ""
@@ -77,6 +79,50 @@ func _ready() -> void:
 		_new_game(auto_class)
 	else:
 		class_select.visible = true
+	# D1 fades in on every game it starts (harnesses with auto_class skip it).
+	if room != null and auto_class == "":
+		fade.set_black()
+		fade.from_black()
+
+
+## The screen fade (D1 PaletteFadeOut / In; art research L8).
+var fade: ScreenFade
+var _changing := false
+
+
+## A level change the player made (stairs, lift, portal): fade to black, go,
+## fade back in, the game held still meanwhile. `then` runs on arrival, under
+## the black. Harnesses call go_to_level directly and get no fade.
+func change_level(dlvl: int, arrival: String, then := Callable()) -> void:
+	if _changing:
+		return
+	_changing = true
+	_held = false
+	_held_cast = false
+	var was_paused := get_tree().paused
+	get_tree().paused = true
+	await fade.to_black()
+	go_to_level(dlvl, arrival)
+	if then.is_valid():
+		then.call()
+	# Building the level is one long frame; let it pass so the fade in isn't
+	# swallowed by it in a single step.
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await fade.from_black()
+	get_tree().paused = was_paused
+	_changing = false
+
+
+## Fades to black, then reloads (Load Game, Enter after death, beginning again).
+func _fade_then_reload() -> void:
+	if _changing:
+		return
+	_changing = true
+	get_tree().paused = true
+	await fade.to_black()
+	get_tree().paused = false
+	get_tree().reload_current_scene()
 
 
 ## D1 hero creation: the class picked on the selection screen.
@@ -446,7 +492,7 @@ func _on_difficulty_chosen(difficulty: String) -> void:
 	if difficulty == "":
 		if _lift_pending:
 			_lift_pending = false
-			go_to_level(room.dlvl + 1, "up_stairs")
+			change_level(room.dlvl + 1, "up_stairs")
 		return
 	_lift_pending = false
 	begin_again(difficulty)
@@ -458,7 +504,7 @@ func _on_difficulty_chosen(difficulty: String) -> void:
 func begin_again(difficulty: String) -> void:
 	save_game()
 	SaveGame.write(SaveGame.fresh_game(SaveGame.read(), difficulty, randi() if forced_seed < 0 else forced_seed + 1))
-	get_tree().reload_current_scene()
+	_fade_then_reload()
 
 
 ## D1's game menu.
@@ -475,7 +521,7 @@ func _on_game_menu(action: String) -> void:
 			hud.show_message("Game saved.")
 		"load":
 			# The last save, as D1's Load Game (and Enter after death).
-			get_tree().reload_current_scene()
+			_fade_then_reload()
 		"new_game":
 			# D1: back to the main menu, to pick a hero and a game.
 			save_game()
@@ -536,14 +582,13 @@ func _notification(what: int) -> void:
 func _on_used_exit(exit: Fixture) -> void:
 	if exit is Portal:
 		if exit.destination == "town":
-			go_to_level(TOWN, "portal")
+			change_level(TOWN, "portal")
 		else:
-			var back := portal_dlvl
-			go_to_level(back, "portal")
 			# D1: coming back through the portal closes it.
-			levels[TOWN].close_portal()
-			room.close_portal()
-			portal_dlvl = -1
+			change_level(portal_dlvl, "portal", func() -> void:
+				levels[TOWN].close_portal()
+				room.close_portal()
+				portal_dlvl = -1)
 		return
 	var stairs := exit as Stairs
 	match stairs.kind:
@@ -557,16 +602,16 @@ func _on_used_exit(exit: Fixture) -> void:
 				if target < 0:
 					hud.show_message("The transit lift won't go further than you have. Reach level %d on foot first." % stairs.target_dlvl)
 					return
-				go_to_level(target, "up_stairs")
+				change_level(target, "up_stairs")
 				return
 			# The Sleeper sleeps: the shaft lift offers to begin again (GDD).
 			if room.is_town and director.flag("avatar_dead"):
 				_lift_pending = true
 				difficulty_select.open(player.stats.difficulty_unlocked, "Ride down (this game)")
 				return
-			go_to_level(room.dlvl + 1, "up_stairs")
+			change_level(room.dlvl + 1, "up_stairs")
 		Stairs.Kind.UP:
-			go_to_level(TOWN if room.dlvl == 1 else room.dlvl - 1, "lift" if room.dlvl == 1 else "down_stairs")
+			change_level(TOWN if room.dlvl == 1 else room.dlvl - 1, "lift" if room.dlvl == 1 else "down_stairs")
 		Stairs.Kind.SEALED:
 			var why := stairs.sealed_message if stairs.sealed_message != "" else str(GameData.tier(room.dlvl).get("sealed_message", "The way down is sealed."))
 			hud.show_message(why)
@@ -778,7 +823,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	match key.keycode:
 		KEY_ENTER:
 			if not player.is_alive():
-				get_tree().reload_current_scene()
+				_fade_then_reload()
 		KEY_I:
 			toggle_inventory()
 		KEY_C:

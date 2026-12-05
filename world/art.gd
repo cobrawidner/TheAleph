@@ -11,6 +11,10 @@ extends RefCounted
 ## NW, N, NE, E, SE: the same order as Iso.DIRECTIONS) and one column per frame.
 
 const ROOT := "res://art/game/"
+## ALEPH_ART_ROOT=res://art/game_c1/ (say) reads art from there first, falling
+## back to ROOT for anything it lacks: to look at a reworked copy of the art
+## (the C1 palette preview) without touching the real one.
+static var alt_root := OS.get_environment("ALEPH_ART_ROOT")
 
 static var _tex := {}
 static var _json := {}
@@ -25,6 +29,8 @@ static func tex(path: String) -> Texture2D:
 	if _tex.has(path):
 		return _tex[path]
 	var full := ROOT + path
+	if alt_root != "" and ResourceLoader.exists(alt_root + path):
+		full = alt_root + path
 	var t: Texture2D = load(full) if enabled and ResourceLoader.exists(full) else null
 	_tex[path] = t
 	return t

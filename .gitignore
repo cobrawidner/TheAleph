@@ -8,3 +8,6 @@ __pycache__/
 
 # Exports (the release workflow builds into build/)
 build/
+
+# C1 palette preview (art/concepts/tools/ramp_palette.py); not the game art
+art/game_c1/
