@@ -18,6 +18,11 @@ static func theme(unique_id: String, tier_id: String) -> Dictionary:
 		return {}
 	var t: Dictionary = cfg["families"][family].duplicate()
 	t.merge(t.get("by_tier", {}).get(tier_id, {}), true)
+	# Art research L5: a lair is lit in its tier's accent, not its family's
+	# hue; a unique's own light (the burning ones) still wins. Decals capped.
+	if t.get("light") != null and cfg.get("tier_light", {}).has(tier_id):
+		t["light"] = cfg["tier_light"][tier_id]
+	t["decal_percent"] = mini(int(t.get("decal_percent", 40)), int(cfg.get("max_decal_percent", 100)))
 	t.merge(cfg["uniques"].get(unique_id, {}), true)
 	return t
 
@@ -76,8 +81,14 @@ static func dress(layout: LevelLayout, room: Rect2i, floors: Array[Vector2i], ce
 	if t.has("ring"):
 		var ring: Dictionary = t["ring"]
 		var r := float(ring["radius"])
+		# jitter: one seat left empty and the rest nudged, so it reads abandoned, not arranged.
+		var skip := rng.range_int(0, int(ring["count"]) - 1) if ring.get("jitter", false) else -1
 		for k in int(ring["count"]):
+			if k == skip:
+				continue
 			var a := TAU * k / float(ring["count"]) + PI / 4.0
+			if ring.get("jitter", false):
+				a += rng.range_float(-0.3, 0.3)
 			add.call(center + Vector2i(roundi(cos(a) * r), roundi(sin(a) * r)), ring["prop"], ring.get("solid", true))
 	var scatter: Array = t.get("scatter", [])
 	var solid_set: Array = t.get("solid", [])
@@ -99,9 +110,14 @@ static func dress(layout: LevelLayout, room: Rect2i, floors: Array[Vector2i], ce
 				placed += 1
 	var decals: Array = t.get("decals", [])
 	if not decals.is_empty():
-		var percent := int(t.get("decal_percent", 40))
+		# Densest at the middle, thinning to the walls (half to one and a half
+		# times decal_percent), so stains gather where things happened.
+		var percent := float(t.get("decal_percent", 40))
+		var far := 1.0
 		for f in floors:
-			if rng.range_int(0, 99) < percent:
+			far = maxf(far, Vector2(f - center).length())
+		for f in floors:
+			if rng.range_int(0, 99) < percent * (1.5 - Vector2(f - center).length() / far):
 				out["decals"][f] = decals[rng.range_int(0, decals.size() - 1)]
 	if t.has("wall_props"):
 		# Along the back walls (north-west), facing out: a row of the dead, racks.

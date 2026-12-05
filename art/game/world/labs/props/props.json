@@ -218,27 +218,5 @@
    14,
    32
   ]
- },
- "archive_desk": {
-  "file": "archive_desk.png",
-  "size": [
-   44,
-   36
-  ],
-  "anchor": [
-   22,
-   24
-  ]
- },
- "archive_desk_off": {
-  "file": "archive_desk_off.png",
-  "size": [
-   44,
-   36
-  ],
-  "anchor": [
-   22,
-   24
-  ]
  }
 }

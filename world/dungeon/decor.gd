@@ -22,6 +22,23 @@ const PROPS := {
 }
 
 
+## A lit prop's emissive layer; a dead lamp has none.
+func glow_prop() -> Dictionary:
+	if not lit:
+		return {}
+	if prop_ref != "":
+		var parts := prop_ref.split(":")
+		return Art.prop("world/" + parts[0], parts[1])
+	if PROPS.has(kind):
+		var ids: Array = PROPS[kind][1]
+		return Art.prop(PROPS[kind][0], ids[absi(hash(tile)) % ids.size()])
+	return {}
+
+
+func glow_frame() -> int:
+	return _prop_frame() if _anim == 1 else 0
+
+
 ## An archive's lamps stand in the way, like D1's book candles; so do a lair's solid props.
 func is_solid() -> bool:
 	return kind == "archive_lamp" or solid
@@ -45,6 +62,8 @@ func _physics_process(_delta: float) -> void:
 	_anim_tick += 1
 	if _anim_tick % 3 == 0:
 		queue_redraw()
+		if _glow_layer != null and _glow_layer.visible:
+			_glow_layer.queue_redraw()
 
 
 func _prop_frame() -> int:

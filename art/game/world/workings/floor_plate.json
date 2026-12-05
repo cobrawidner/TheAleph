@@ -5,12 +5,66 @@
   32,
   16
  ],
+ "tier": "workings",
+ "_note": "floor_plate v2 (art director 2026-12-04, review 7.1): cold grey deck steel, one plate per tile, seams on the tile edges. Plain tiles weight 10, worn 4 (as floor_rock_set). files[] kept for the old loader.",
+ "tiles": [
+  {
+   "file": "floor_plate_00.png",
+   "weight": 10,
+   "kind": "plain",
+   "look": "plain"
+  },
+  {
+   "file": "floor_plate_01.png",
+   "weight": 10,
+   "kind": "plain",
+   "look": "split"
+  },
+  {
+   "file": "floor_plate_02.png",
+   "weight": 10,
+   "kind": "plain",
+   "look": "hatch"
+  },
+  {
+   "file": "floor_plate_03.png",
+   "weight": 10,
+   "kind": "plain",
+   "look": "tread"
+  },
+  {
+   "file": "floor_plate_04.png",
+   "weight": 10,
+   "kind": "plain",
+   "look": "patch"
+  },
+  {
+   "file": "floor_plate_05.png",
+   "weight": 10,
+   "kind": "plain",
+   "look": "quartered"
+  },
+  {
+   "file": "floor_plate_wear_00.png",
+   "weight": 4,
+   "kind": "worn",
+   "look": "worn_oil"
+  },
+  {
+   "file": "floor_plate_wear_01.png",
+   "weight": 4,
+   "kind": "worn",
+   "look": "worn_rust"
+  }
+ ],
  "files": [
   "floor_plate_00.png",
   "floor_plate_01.png",
   "floor_plate_02.png",
   "floor_plate_03.png",
   "floor_plate_04.png",
-  "floor_plate_05.png"
+  "floor_plate_05.png",
+  "floor_plate_wear_00.png",
+  "floor_plate_wear_01.png"
  ]
 }

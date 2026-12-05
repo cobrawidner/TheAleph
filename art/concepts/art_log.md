@@ -367,3 +367,52 @@
   sparse tier lamps (half dead), longer deaths plus a low-shade silhouette gate, D1-kit themed rooms, lair light tint
   0.85 -> ~0.6 with tier accents only, then sub-tile light.
 - Appended "2026-12-04 D1 research additions" to chatgpt/art_needs.md. No game code, data or art/game touched.
+
+## 2026-12-04 Review of the D1 recommendations as built
+- Wrote review_2026-12-04.md from the in-game shots (spell lights, C1, themes, plated floors, light_compare, archive,
+  lairs). No lamp_shot_*.png exist in user://, so the lamps were reviewed from data and incidental shots.
+- Main finding: Room.glow_tint multiplies by the light colour, so coloured lights (spells, lairs, themes) darken what
+  they light. The spell on/off diff shows G/B down 2-3 levels with up to -8 around the hero, and it is a large part of
+  why the Growth Vat is dark. Proposed a luminance-normalised tint applied by the share of light above the lamp.
+- floor_plate measures the same colour as floor_rock ((65,55,41) vs (70,60,46)). 00=03 and 01=02 are duplicates, and
+  the variants' value spread (L 53-61) makes a patchwork. A redo is asked (art_needs R2).
+- Pushed for falloff 2.2 (per-tier override, after the tint fix and lamps); C1 adopt after a v2 (accent ramps, no
+  Bayer grid on flat areas, Workings first); theme guard cap, per-tier theme dressing, L5 lair tints still pending.
+- Appended "NEW 2026-12-04 review additions" (R1-R4) to chatgpt/art_needs.md. No game code, data or art/game touched.
+
+## 2026-12-05 Acting on the review: glow masks, floor_plate v2, C1 v2, theme-prop prompts
+- Glow layers (review 2.1/2.3, art_needs R1): new tools/glow_masks.py writes art/concepts/glow/<path under art/game>/X_glow.png
+  (same size as X.png, whole strip for animations, binary alpha, emissive pixels only, brightened). Picked from the
+  source: floodlight heads, burn_barrel flames (3 frames, holes filled), town lamp_post, archive_desk screen, cryo_pod
+  open/broken indicators, crystals, checkpoint_desk screens, nerve_cluster_pulse nodes (8 frames). Painted where the
+  stand-in has no lit part: Workings lamp_post globe (sodium ramp, hot spot upper left), candle flames on the 7 wicks,
+  orb_stalks' 6 orbs (flesh-rose ramp). Check: out/glow_check.png.
+- floor_plate v2 (review 7.1, art_needs R2): tools/deck_plate.py, procedural seamless deck steel, one plate per tile,
+  seams on the tile edges, rust only in seams and at bolts; looks plain, split, hatch, tread, welded patch, quartered,
+  plus worn oil and worn rust. Projected with tile_project.floor_tile and mean-matched. world/workings/floor_plate_v2/
+  (floor_plate.json with tiles/weight/kind plus files[]). Mean (59,60,58), sat 0.03, spread 2.5%; colour distance
+  15.4 from floor_rock (the old plate: 3.9). Preview: out/floor_plate_v2_preview.png.
+- tools/floor_check.py (review 7.4): per-tile mean L vs the plain median (±3% plain, ±6% worn), duplicates, and contrast
+  between sets. floor_rock_set fails: rock_02/06 +3.0/+3.9%, the worn tiles down to -18%. The old floor_plate fails:
+  duplicates 00=03 and 01=02, spread 15%. v2 passes.
+- C1 v2 (review 4): tools/ramp_palette_v2.py: v1's base ramps (steps packed toward dark, gamma 1.45), 4 hand-seeded
+  accent ramps per tier, distance dL²+2.5·dab², dither by 3x3 local contrast (none on flat areas), modes bayer and
+  ed (serpentine Floyd-Steinberg on L only, gain by texture, clamped). Rendered Workings + town + ground_items (+ plate
+  v2) to out/game_c1_bayer and out/game_c1_ed. Means held within 1 level. The first v2 pass turned the plate brown (no
+  cool ramp) and Labs blue-grey; fixed with a cold-steel Workings ramp and the measured Labs floor cast #6e7c72.
+  Sheets: out/c1v2_compare_{workings,labs}.png, out/c1v2_closeup_{workings,labs}.png (tools/c1_compare.py).
+- Theme-prop prompts (suit rack, weapon locker in colony and overgrown looks, pyre, growth vat, kneeling husks,
+  Workings wall lamp) appended to chatgpt/proof_prompts.md, dated, with an edit-pass workflow for lit/dead pairs.
+  Not run yet.
+
+- 2026-12-05 (developer): user feedback "the lamps are just a giant orange ball". Replaced lamp_post_glow (workings/decor) and orb_stalks_glow (flesh/props) by hand: a hot core above centre fading out through the glass, semi-transparent alpha, dark 1-px rim kept. Rule for future masks: a lit globe is a bulb seen through glass, not a filled disc; rerunning tools/glow_masks.py would overwrite these two.
+
+- 2026-12-05 (developer, art director's method): ran the theme-prop prompts in the "Substrata art" ChatGPT project
+  (style bible preamble, one chat per group, lit/looted states as edits of the intact image). Sheets saved to
+  chatgpt/sheets/aleph_*.png. tools/theme_props.py cuts them: suit_rack(+_open), weapon_locker(+_open)
+  (workings/containers), husk_kneel_1..3 and wall_lamp(+_dead, _r mirrors, glow) (workings/decor), pyre (2-frame
+  flicker from the lit sheet's phases 3-4; the sheet came back as an ignition sequence) + pyre_burnt (caves/props),
+  growth_vat (lit) + growth_vat_dormant (flesh/props). Glows are soft-alpha from the lit sprite (smoothstep on
+  brightness, warm or pink test), per the hand rule above. Wall lamp anchor puts its plate on the north-west wall
+  face ~30 px up; the _r mirror is for a lamp on the north-east wall. Not done: the overgrown armoury variants.
+  In-game: out/theme_props_ingame.png.

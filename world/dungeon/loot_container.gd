@@ -35,6 +35,13 @@ func interact(player: Player) -> void:
 	room.spring_trap(self)
 
 
+## An unread reading console's screen glows.
+func glow_prop() -> Dictionary:
+	if kind == "reading_console" and not opened:
+		return Art.prop("world/labs/props", "archive_desk")
+	return {}
+
+
 func _draw() -> void:
 	if kind in ["archive_shelf", "reading_console"]:
 		_draw_archive()
@@ -42,7 +49,9 @@ func _draw() -> void:
 	var id := kind
 	if opened:
 		id += "_broken" if kind in ["cargo_crate", "fuel_drum"] else "_open"
-	# The rack and locker borrow the locker and cabinet art for now.
+	if Art.draw_prop(self, Art.prop("world/workings/containers", id)):
+		return
+	# Without their own art the rack and locker borrow the locker and cabinet.
 	id = id.replace("suit_rack", "locker").replace("weapon_locker", "supply_cabinet")
 	if Art.draw_prop(self, Art.prop("world/workings/containers", id)):
 		return

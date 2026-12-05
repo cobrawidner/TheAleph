@@ -181,6 +181,6 @@ func test_level_state_round_trip() -> void:
 	runner.check(not b.monsters()[0].is_alive(), "dead monster stays dead")
 	runner.check_eq(b.monsters().size(), a.monsters().size(), "same monsters")
 	runner.check((b.fixture_at(box.tile) as LootContainer).opened, "opened container stays open")
-	runner.check_eq(b.ground_items().size(), 1, "item on the floor restored")
+	runner.check_eq(b.ground_items().size(), a.ground_items().size(), "items on the floor restored, not doubled")
 	a.free()
 	b.free()

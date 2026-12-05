@@ -8,6 +8,22 @@ extends Fixture
 var id := ""
 var is_pool := false
 var used := false
+## A themed room's own shrine art ("folder:id" under art/game/world; the growth vat),
+## and its art once used (dark). Empty: the monolith's own art.
+var art_ref := ""
+var art_used_ref := ""
+
+
+func _art(ref: String) -> Dictionary:
+	var parts := ref.split(":")
+	return Art.prop("world/" + parts[0], parts[1])
+
+
+## A themed shrine glows until used (the vat's fluid).
+func glow_prop() -> Dictionary:
+	if art_ref == "" or (used and not _reusable()):
+		return {}
+	return _art(art_ref)
 
 
 func data() -> Dictionary:
@@ -190,7 +206,10 @@ func _swap(inv: Inventory, item: Item, cell: Vector2i, base_id: String) -> void:
 
 func _draw() -> void:
 	var dark := used and not _reusable()
-	var p := Art.prop("world/workings/pools", "pool_" + id.split("_")[0]) if is_pool \
+	if art_ref != "":
+		if Art.draw_prop(self, _art(art_used_ref if dark else art_ref)):
+			return
+	var p :=Art.prop("world/workings/pools", "pool_" + id.split("_")[0]) if is_pool \
 		else Art.prop("world/workings/monoliths", id)
 	if Art.draw_prop(self, p, Vector2.ZERO, 0, Color(0.45, 0.45, 0.45) if dark else Color.WHITE):
 		return

@@ -144,5 +144,27 @@
   "frames": 8,
   "fps": 6,
   "note": "pulsing nodes; frame strip, same anchor as nerve_cluster"
+ },
+ "growth_vat_dormant": {
+  "file": "growth_vat_dormant.png",
+  "size": [
+   58,
+   56
+  ],
+  "anchor": [
+   28,
+   40
+  ]
+ },
+ "growth_vat": {
+  "file": "growth_vat.png",
+  "size": [
+   58,
+   56
+  ],
+  "anchor": [
+   28,
+   40
+  ]
  }
 }

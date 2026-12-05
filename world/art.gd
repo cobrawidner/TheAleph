@@ -119,6 +119,11 @@ static func prop(folder: String, id: String) -> Dictionary:
 			result = { "tex": t, "anchor": Vector2(doc[id]["anchor"][0], doc[id]["anchor"][1]),
 				"frames": int(doc[id].get("frames", 1)),
 				"size": Vector2(doc[id]["size"][0], doc[id]["size"][1]) }
+			# An emissive layer (art director review 2-1): X_glow.png beside X.png,
+			# the same size, only the bulb / flame / screen / fluid.
+			var g := tex(folder + "/" + str(doc[id]["file"]).get_basename() + "_glow.png")
+			if g != null:
+				result["glow"] = g
 	_json[key] = result
 	return result
 
@@ -133,6 +138,15 @@ static func draw_prop(ci: CanvasItem, p: Dictionary, at := Vector2.ZERO, frame :
 		ci.draw_texture_rect_region(p["tex"], Rect2(at - p["anchor"], size),
 			Rect2(Vector2(posmod(frame, int(p["frames"])) * size.x, 0), size), color)
 	return true
+
+
+## The prop's glow layer as a prop of its own (same anchor and frames), or {}.
+static func glow_of(p: Dictionary) -> Dictionary:
+	if not p.has("glow"):
+		return {}
+	var g := p.duplicate()
+	g["tex"] = p["glow"]
+	return g
 
 
 ## Draws only the screen columns x0..x1 of a prop (both relative to `origin`,

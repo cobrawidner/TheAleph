@@ -11,3 +11,9 @@ build/
 
 # C1 palette preview (art/concepts/tools/ramp_palette.py); not the game art
 art/game_c1/
+art/game_c1_bayer/
+art/game_c1_ed/
+art/concepts/out/game_c1_bayer/
+art/concepts/out/game_c1_ed/
+art/concepts/out/c1v2_labs_tmp/
+art/concepts/out/*.npz

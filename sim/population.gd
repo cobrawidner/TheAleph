@@ -204,7 +204,8 @@ static func plan_themes(layout: LevelLayout, tier_id: String, dlvl: int, rooms: 
 				kind = options[i]
 				break
 		used[kind] = true
-		var t: Dictionary = cfg["kinds"][kind]
+		var t: Dictionary = cfg["kinds"][kind].duplicate()
+		t.merge(t.get("by_tier", {}).get(tier_id, {}), true)
 		var center := Lairs._middle(layout, room, floors)
 		var theme := { "kind": kind, "room": room, "center": center, "prefer": t.get("prefer", ""),
 			"chest": {}, "monolith": Vector2i(-1, -1), "treasure": [], "pit_item": {}, "guards": [] }
@@ -220,7 +221,8 @@ static func plan_themes(layout: LevelLayout, tier_id: String, dlvl: int, rooms: 
 			theme["monolith"] = cp
 			taken[cp] = true
 		if t.get("light") != null:
-			theme["lights"].append([center, int(cfg["light_radius"]), 1.0, Color(t["light"]), float(cfg["light_tint"])])
+			theme["lights"].append([center, int(t.get("light_radius", cfg["light_radius"])), 1.0, Color(t["light"]),
+				float(t.get("light_tint", cfg["light_tint"]))])
 		if t.get("pit_item", false):
 			theme["pit_item"] = { "tile": center, "seed": rng.range_int(0, 1 << 30) }
 		if t.get("treasure", false):
@@ -229,10 +231,16 @@ static func plan_themes(layout: LevelLayout, tier_id: String, dlvl: int, rooms: 
 				if not taken.has(f) and f != center and rng.range_int(0, one_in - 1) == 0:
 					theme["treasure"].append({ "tile": f, "item": rng.range_int(0, int(cfg["treasure_item_one_in"]) - 1) == 0,
 						"seed": rng.range_int(0, 1 << 30) })
-		var g := int(cfg["guard_one_in"].get(tier_id, 5))
+		# D1 PlaceThemeMonsts, capped (art director review 2026-12-04: D1's 1 in 3
+		# on the Antechamber buried the dressing under ~30 monsters). None next
+		# to the centerpiece, so the room's composition reads.
+		var g := int(t.get("guard_one_in", cfg["guard_one_in"].get(tier_id, 5)))
 		for f in floors:
-			if not taken.has(f) and f != center and not _near_stairs(f, layout, safe) and rng.range_int(0, g - 1) == 0:
+			if not taken.has(f) and maxi(absi(f.x - center.x), absi(f.y - center.y)) > 1 and not _near_stairs(f, layout, safe) and rng.range_int(0, g - 1) == 0:
 				theme["guards"].append(f)
+		var cap := int(t.get("max_guards", cfg["max_guards"]))
+		while cap >= 0 and theme["guards"].size() > cap:
+			theme["guards"].remove_at(rng.range_int(0, theme["guards"].size() - 1))
 		theme.erase("taken")
 		result.append(theme)
 	return result
@@ -317,6 +325,7 @@ static func plan_level_lamps(layout: LevelLayout, tier_id: String, rng: GameRng,
 	if not cfg["tiers"].has(tier_id):
 		return result
 	var spots: Array[Vector2i] = []
+	var backs := {}
 	var seen := {}
 	for room in layout.rooms:
 		for f in _room_floor(layout, room):
@@ -328,6 +337,7 @@ static func plan_level_lamps(layout: LevelLayout, tier_id: String, rng: GameRng,
 			for back: Vector2i in [Vector2i(0, -1), Vector2i(-1, 0)]:
 				if _lamp_fits(layout, f, back, taken):
 					spots.append(f)
+					backs[f] = back
 					break
 	var span: Array = cfg["count"]
 	var want := rng.range_int(int(span[0]), int(span[1]))
@@ -338,7 +348,7 @@ static func plan_level_lamps(layout: LevelLayout, tier_id: String, rng: GameRng,
 		if placed.any(func(p: Vector2i) -> bool: return maxi(absi(p.x - tile.x), absi(p.y - tile.y)) < spacing):
 			continue
 		placed.append(tile)
-		result.append({ "tile": tile, "lit": rng.range_int(0, 99) >= int(cfg["dead_percent"]) })
+		result.append({ "tile": tile, "lit": rng.range_int(0, 99) >= int(cfg["dead_percent"]), "back": backs[tile] })
 	return result
 
 

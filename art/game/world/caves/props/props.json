@@ -130,5 +130,29 @@
    20,
    15
   ]
+ },
+ "pyre_burnt": {
+  "file": "pyre_burnt.png",
+  "size": [
+   39,
+   64
+  ],
+  "anchor": [
+   19,
+   53
+  ]
+ },
+ "pyre": {
+  "file": "pyre.png",
+  "size": [
+   32,
+   70
+  ],
+  "anchor": [
+   16,
+   62
+  ],
+  "frames": 2,
+  "fps": 5
  }
 }

@@ -3,7 +3,10 @@
 	"room_tiles_min": 30,
 	"light_radius": 5,
 	"light_strength": 1.0,
-	"light_tint": 0.85,
+	"light_tint": 0.6,
+	"_tier_light": "Art research L5 / art director review 2026-12-04: a lair is lit in its tier's accent (the level lamps' colours), not its family's hue; a unique's own light still wins. Lair decals are capped at max_decal_percent and gather toward the middle.",
+	"tier_light": { "workings": "#ffb04a", "halcyon": "#bfe8ff", "antechamber": "#d8e88a", "dreaming_flesh": "#e8606a" },
+	"max_decal_percent": 25,
 	"flank_light_radius": 3,
 	"flank_light_strength": 0.7,
 	"families": {

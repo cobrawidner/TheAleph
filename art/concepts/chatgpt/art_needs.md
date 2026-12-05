@@ -215,3 +215,18 @@ upper-left key light, lit neutral, graded with `post_v3.grade()`. Lit/dead pairs
 - Re-render actor sheets with death 16 (standard), 20-24 (big and bosses), hit 6, attack 12; walk stays 8.
 - Low-shade silhouette contact sheets (shade 15/6/3 on black) for every family.
 - Optional master-palette quantize with light ordered dither (A/B first); a saturation-budget check per tier.
+
+## NEW 2026-12-04 review additions (art director; see `art/concepts/review_2026-12-04.md`)
+New asks from the in-game review. They take priority over the rest of the 2026-12-04 D1 list above, in the order given.
+
+| # | Asset | Pixel format | Variants | How it is cut and assembled |
+|---|---|---|---|---|
+| R1 | **NEW (stand-in masks done 2026-12-05: art/concepts/glow/). Glow layers for lit fixtures** (`<prop>_glow.png`: only the bulb, flame, screen or fluid, drawn unshaded by the engine, review 2.1). First cut from the stand-ins: workings lamp_post, labs floodlight, caves candles, flesh orb_stalks, town burn_barrel, archive lamp, reading console. Then every new lit prop ships with one. | same frame and anchor as the prop | 1 per lit state (flame props: 1 per frame) | mask cut from the prop in my tools; binary alpha |
+| R2 | **NEW (procedural v2 done 2026-12-05: art/concepts/world/workings/floor_plate_v2/). `floor_plate` redo (Workings):** cold grey oiled deck steel, mean about (60,60,58), saturation 0.10 or less, heavy dark seams, bolt heads, rust only in the seams. Replaces the current set (same colour as floor_rock; 00=03 and 01=02 are duplicates). | 64x32 diamonds | 6 unique (mean L within ±2) + 2 wear | tile_project.py; new mean-match check |
+| R3 | **NEW. Plate-to-rock sill strips:** a thin steel edge where a plated room meets rock. | 64x32 decal, edge only | 4 orientations x 2 | tile_project.py edge mask |
+| R4 | **NEW (variant of themed items 9 and 10).** Suit rack and weapon locker in two looks: colony (Workings and Labs) and overgrown (Antechamber and Flesh: the same rack grown over), so the all-tier themes stop using Workings props. | <= 40x60 / <= 48x56 | 2 looks x (full, looted) | props.py |
+| - | **Re-prioritised** (no change to the specs above): suit rack, weapon locker, Choir pyre, growth vat (its fluid gets an R1 glow layer), kneeling husk (match the living husks' palette and scale so the player can't tell which will rise), Workings caged wall lamp. | | | |
+
+Tool work, no new ChatGPT art: C1 v2 in `tools/ramp_palette.py` (hand-seeded accent ramps, 4 per tier, chroma-weighted
+matching; contrast-scaled dither; Bayer against error-diffusion A/B; quantize from untouched sources only; Workings
+first). A floor-variant mean-match check (within ±3%) for every floor set.

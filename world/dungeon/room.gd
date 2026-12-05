@@ -52,6 +52,7 @@ var transit: Stairs
 ## Silent while being built or restored; main turns sound on once the level is shown.
 var quiet := true
 var _tint: Dictionary = {}  # Vector2i -> Color (the fouled reclamation works)
+var _plate_tint: Dictionary = {}  # the room-floor stop-gap tint, kept when a set piece runs clean
 var _next_spawn_index := 0
 ## Wall launchers by the tile of the door or chest they're wired to.
 var _wall_traps: Dictionary = {}
@@ -74,6 +75,8 @@ var fluid_color := Color(0.25, 0.8, 0.6)
 var dim_ticks := 0
 var _light_center := Vector2i(-9999, -9999)
 var _light_radius := 10
+## The hero's light curve (combat.json player_light_falloff, or the tier's own).
+var _falloff := float(GameData.combat().get("player_light_falloff", 1.0))
 var _astar := AStarGrid2D.new()
 
 
@@ -185,6 +188,7 @@ func _build_grid(new_layout: LevelLayout, tier: Dictionary, new_dlvl: int, rng: 
 	lamp_tint = Color(tier["lamp_tint"])
 	_wall_colors = PackedColorArray([Color(tier["wall_top"]), Color(tier["wall_left"]), Color(tier["wall_right"])])
 	_light_radius = int(GameData.combat()["player_light_radius"])
+	_falloff = float(tier.get("player_light_falloff", GameData.combat().get("player_light_falloff", 1.0)))
 	process_physics_priority = 1  # after the missiles move, so their lights keep up
 	entities = Node2D.new()
 	entities.y_sort_enabled = true
@@ -357,11 +361,14 @@ func _place_level_lamps(rng: GameRng, reserved: Dictionary) -> void:
 		var decor := Decor.new()
 		decor.kind = "level_lamp"
 		decor.prop_ref = tier["prop"]
-		decor.solid = true
+		decor.solid = tier.get("solid", true)
 		decor.lit = lamp["lit"]
 		if not decor.lit:
 			decor.prop_ref = tier.get("dead_prop", tier["prop"])
 			decor.dead_shade = float(cfg["dead_shade"]) if not tier.has("dead_prop") else 1.0
+		# A wall-hung lamp's art faces the north-west wall; its mirror hangs on the north-east one.
+		if tier.has("mirror_suffix") and lamp["back"] == Vector2i(0, -1):
+			decor.prop_ref += str(tier["mirror_suffix"])
 		add_fixture(decor, lamp["tile"])
 
 
@@ -411,7 +418,8 @@ var themed_rooms: Array[Dictionary] = []
 ## Builds a themed room: its dressing, its chest or monolith, and the loot
 ## lying in it (a treasure room's gold and items, a pit's one item).
 func _build_theme(theme: Dictionary, rng: GameRng) -> void:
-	themed_rooms.append({ "kind": theme["kind"], "room": theme["room"], "center": theme["center"] })
+	themed_rooms.append({ "kind": theme["kind"], "room": theme["room"], "center": theme["center"],
+		"guards": theme["guards"].size() })
 	_build_dressing(theme)
 	if not theme["chest"].is_empty():
 		var chest := LootContainer.new()
@@ -428,6 +436,9 @@ func _build_theme(theme: Dictionary, rng: GameRng) -> void:
 		if not allowed.is_empty():
 			var mono := Monolith.new()
 			mono.id = allowed[rng.range_int(0, allowed.size() - 1)]
+			var kind: Dictionary = GameData.table("levels")["themes"]["kinds"][theme["kind"]]
+			mono.art_ref = str(kind.get("monolith_art", ""))
+			mono.art_used_ref = str(kind.get("monolith_art_used", mono.art_ref))
 			add_fixture(mono, theme["monolith"])
 	for t: Dictionary in theme["treasure"]:
 		var trng := GameRng.new(t["seed"])
@@ -708,12 +719,12 @@ func spawn_minion(tag: String, at: Vector2i, rng: GameRng) -> bool:
 
 ## The fouled floor of a set piece runs clean again.
 func clear_tint() -> void:
-	_tint.clear()
+	_tint = _plate_tint.duplicate()
 	queue_redraw()
 
 
 func is_tinted() -> bool:
-	return not _tint.is_empty()
+	return _tint != _plate_tint
 
 
 func add_fixture(fixture: Fixture, tile: Vector2i) -> void:
@@ -1251,8 +1262,9 @@ func update_light(center: Vector2i, force := false, also: Array = []) -> void:
 	if _opaque.is_empty():
 		_rebuild_opacity()
 	_shade = _ambient_shade().duplicate()
+	_lamp_shade = {}
 	var r := _light_radius
-	var falloff := float(GameData.combat().get("player_light_falloff", 1.0))
+	var falloff := _falloff
 	if explored.size() != size.x * size.y:
 		explored.resize(size.x * size.y)
 	for tile: Vector2i in _visible_from(center, r):
@@ -1261,6 +1273,7 @@ func update_light(center: Vector2i, force := false, also: Array = []) -> void:
 		explored[tile.y * size.x + tile.x] = 1
 		var shade := pow(clampf(1.0 - Vector2(tile - center).length() / (r + 1.0), 0.0, 1.0), falloff)
 		shade = floorf(shade * SHADE_STEPS) / SHADE_STEPS
+		_lamp_shade[tile] = shade
 		if shade > _shade.get(tile, 0.0):
 			_shade[tile] = shade
 	_sight_tiles = {}
@@ -1288,6 +1301,10 @@ func update_light(center: Vector2i, force := false, also: Array = []) -> void:
 						seen[tile] = true
 						_light_tile(tile, center)
 	queue_redraw()
+
+
+## The hero's lamp alone on each tile it reaches (for glow_tint).
+var _lamp_shade: Dictionary = {}
 
 
 ## Where each living unique's light was last drawn (D1 gives them a radius-3 light).
@@ -1378,7 +1395,7 @@ func _add_moving_lights(center: Vector2i) -> void:
 			if shade > _shade.get(tile, 0.0):
 				_shade[tile] = shade
 			if color != null and shade > (_moving_glow[tile][1] if _moving_glow.has(tile) else 0.0):
-				_moving_glow[tile] = [Color.WHITE.lerp(color, tint), shade]
+				_moving_glow[tile] = [Color.WHITE.lerp(lit_hue(color), tint), shade]
 
 
 ## A unique or a missile's light moved, died or faded: relight around where
@@ -1461,7 +1478,7 @@ func _light_tile(tile: Vector2i, center: Vector2i) -> void:
 	if fixture != null:
 		# A launcher goes with its wall when the wall is cut down in front of the hero.
 		fixture.visible = shade > 0.0 and not (fixture is WallTrap and cut)
-		fixture.modulate = light_color(shade) * glow_tint(tile)
+		fixture.apply_light(light_color(shade) * glow_tint(tile))
 	var node: GroundItem = _ground.get(tile)
 	if node != null:
 		_light_ground_item(node)
@@ -1528,11 +1545,22 @@ func _add_fixed_light(at: Vector2i, radius: int, strength: float, color: Color, 
 		if s > _ambient_cache.get(t, 0.0):
 			_ambient_cache[t] = s
 		if s > (_glow[t][1] if _glow.has(t) else 0.0):
-			_glow[t] = [Color.WHITE.lerp(color, tint), s]
+			_glow[t] = [Color.WHITE.lerp(lit_hue(color), tint), s]
 
 
-## How a tile's coloured fixed light tints it: by that light's share of all
-## the light on the tile, so the hero's lamp washes it out up close.
+## A light's colour at luminance 1, so tinting by it shifts the hue without
+## darkening (art director review 2026-12-04: a plain multiply by orange only
+## took green and blue away). Channels are capped at 2.
+static func lit_hue(color: Color) -> Color:
+	var luma := 0.2126 * color.r + 0.7152 * color.g + 0.0722 * color.b
+	if luma <= 0.001:
+		return Color.WHITE
+	return Color(minf(color.r / luma, 2.0), minf(color.g / luma, 2.0), minf(color.b / luma, 2.0))
+
+
+## How a tile's coloured light tints it: by the share of that light that is
+## above the hero's lamp there, so where it only matches the lamp the tile
+## keeps the lamp's colour, and past the pool it is fully its own colour.
 func glow_tint(tile: Vector2i) -> Color:
 	var g: Array = _glow.get(tile, [])
 	var m: Array = _moving_glow.get(tile, [])
@@ -1540,7 +1568,8 @@ func glow_tint(tile: Vector2i) -> Color:
 		g = m
 	if g.is_empty():
 		return Color.WHITE
-	var share := clampf(float(g[1]) / maxf(_shade.get(tile, 0.0), 0.001), 0.0, 1.0)
+	var s := float(g[1])
+	var share := clampf((s - float(_lamp_shade.get(tile, 0.0))) / maxf(s, 0.001), 0.0, 1.0)
 	return Color.WHITE.lerp(g[0], share)
 
 
@@ -1716,8 +1745,10 @@ func _prepare_art(tier: Dictionary) -> void:
 	var zoned := {}
 	var room_doc: Variant = Art.json(dir + "/" + str(art.get("room_floor", "")))
 	if room_doc is Dictionary:
-		var files: Array = room_doc["files"]
-		var room_set := _floor_choices(dir, files.map(func(f: String) -> Dictionary: return { "file": f, "weight": 1, "kind": "worn" }))
+		var tiles: Array = room_doc.get("tiles", [])
+		if tiles.is_empty():
+			tiles = room_doc["files"].map(func(f: String) -> Dictionary: return { "file": f, "weight": 1, "kind": "worn" })
+		var room_set := _floor_choices(dir, tiles)
 		for r: Rect2i in layout.rooms:
 			if _art_hash(r.position, 11) % 100 >= int(art.get("room_floor_percent", 0)):
 				continue
@@ -1725,6 +1756,10 @@ func _prepare_art(tier: Dictionary) -> void:
 				for x in range(r.position.x, r.end.x):
 					if layout.get_tile(Vector2i(x, y)) == LevelLayout.Tile.FLOOR:
 						zoned[Vector2i(x, y)] = room_set
+						# A stop-gap colour for the room floor until its own art reads apart.
+						if art.has("room_floor_modulate"):
+							_tint[Vector2i(x, y)] = Color(art["room_floor_modulate"])
+							_plate_tint[Vector2i(x, y)] = _tint[Vector2i(x, y)]
 	for y in size.y:
 		for x in size.x:
 			var tile := Vector2i(x, y)

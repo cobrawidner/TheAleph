@@ -130,5 +130,49 @@
    11,
    11
   ]
+ },
+ "suit_rack": {
+  "file": "suit_rack.png",
+  "size": [
+   29,
+   56
+  ],
+  "anchor": [
+   14,
+   48
+  ]
+ },
+ "weapon_locker": {
+  "file": "weapon_locker.png",
+  "size": [
+   39,
+   50
+  ],
+  "anchor": [
+   19,
+   39
+  ]
+ },
+ "suit_rack_open": {
+  "file": "suit_rack_open.png",
+  "size": [
+   29,
+   56
+  ],
+  "anchor": [
+   14,
+   48
+  ]
+ },
+ "weapon_locker_open": {
+  "file": "weapon_locker_open.png",
+  "size": [
+   39,
+   50
+  ],
+  "anchor": [
+   19,
+   39
+  ]
  }
 }

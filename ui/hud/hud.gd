@@ -31,6 +31,13 @@ func show_message(text: String) -> void:
 	_message_time = message_seconds(text)
 
 
+## Gives the current message its full time again (a level change shows its
+## caption under the black; the clock restarts once the fade-in is done).
+func restart_message() -> void:
+	if _message != "":
+		_message_time = message_seconds(_message)
+
+
 ## How long a message stays: 3 s, longer for a long one (story lines).
 static func message_seconds(text: String) -> float:
 	return maxf(3.0, text.length() / 26.0)

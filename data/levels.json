@@ -39,7 +39,7 @@
 			"art": {
 				"dir": "world/workings",
 				"floor_set": "floor_rock_set.json",
-				"_room_floor_note": "Art research A2: room_floor_percent of rooms are floored in room_floor (all of the room's floor), corridors keep floor_set. Other tiers have no second floor yet (art_needs item 13).",
+				"_room_floor_note": "Art research A2: room_floor_percent of rooms are floored in room_floor (all of the room's floor), corridors keep floor_set; room_floor_modulate, if set, tints it (a stop-gap knob). Workings uses the art director's cold steel plate v2. Other tiers have no second floor yet (art_needs item 13).",
 				"room_floor": "floor_plate.json",
 				"room_floor_percent": 40,
 				"walls": "wall_panel",
@@ -212,15 +212,15 @@
 		"safe_radius": 10
 	},
 	"level_lamps": {
-		"_note": "Fixed tier lamps (D1: the Cathedral scatters 5-10 lamps of light radius 5; art research L2, 2026-12-04). Each level gets count [min, max] lamps against a back wall of a room (wall to the north-west, a straight run of wall, no door beside it), at least spacing tiles apart, kept out of lairs, archives and set pieces, placed after everything else so older levels keep their layout. About dead_percent of them are dead: same art, drawn at dead_shade, no light (the colony failed; the lit ones are precious). A lit lamp is a fixed light of radius, full at the lamp, in color, tinting by tint. prop is \"folder:id\" under art/game/world; dead_prop replaces the darkened art once the art director's lit / dead pairs exist (art_needs: Fixed tier lamps).",
+		"_note": "Fixed tier lamps (D1: the Cathedral scatters 5-10 lamps of light radius 5; art research L2, 2026-12-04). Each level gets count [min, max] lamps against a back wall of a room (wall to the north-west, a straight run of wall, no door beside it), at least spacing tiles apart, kept out of lairs, archives and set pieces, placed after everything else so older levels keep their layout. About dead_percent of them are dead: same art, drawn at dead_shade, no light (the colony failed; the lit ones are precious). A lit lamp is a fixed light of radius, full at the lamp, in color, tinting by tint. prop is \"folder:id\" under art/game/world; dead_prop is the dead lamp's own art (else the lit art drawn at dead_shade); mirror_suffix names the mirrored art for a lamp on the north-east wall (wall-hung art faces north-west); solid false lets a wall lamp leave its tile walkable.",
 		"count": [4, 8],
 		"spacing": 8,
 		"dead_percent": 50,
-		"dead_shade": 0.45,
+		"dead_shade": 1.0,
 		"radius": 5,
 		"tint": 0.5,
 		"tiers": {
-			"workings": { "prop": "workings/decor:lamp_post", "color": "#ffb04a" },
+			"workings": { "prop": "workings/decor:wall_lamp", "dead_prop": "workings/decor:wall_lamp_dead", "mirror_suffix": "_r", "solid": false, "color": "#ffb04a" },
 			"halcyon": { "prop": "town/props:floodlight", "color": "#bfe8ff" },
 			"antechamber": { "prop": "caves/props:candles", "color": "#d8e88a" },
 			"dreaming_flesh": { "prop": "flesh/props:orb_stalks", "color": "#e8606a" }
@@ -231,6 +231,8 @@
 		"guard_one_in": { "workings": 5, "halcyon": 7, "antechamber": 3, "dreaming_flesh": 9 },
 		"treasure_one_in": { "workings": 4, "halcyon": 9, "antechamber": 7, "dreaming_flesh": 10 },
 		"treasure_item_one_in": 3,
+		"_max_guards": "At most this many guards a themed room (art director review 2026-12-04); a kind may set its own max_guards (-1: no cap) or guard_one_in. No guard stands within 1 tile of the middle. by_tier replaces a kind's fields on that tier (props and decals from that tier's art); light_radius and light_tint override the defaults.",
+		"max_guards": 10,
 		"light_radius": 5,
 		"light_tint": 0.6,
 		"kinds": {
@@ -238,7 +240,7 @@
 				"name": "Last Shift", "d1": "Skeleton room",
 				"tiers": ["workings", "halcyon"], "weight": 2, "one_per_level": true,
 				"centerpiece": "town/props:burn_barrel", "light": "#ff8a3a",
-				"ring": { "prop": "workings/decor:seated_dead", "radius": 2, "count": 5, "solid": false },
+				"ring": { "prop": "workings/decor:seated_dead", "radius": 2, "count": 5, "solid": false, "jitter": true },
 				"scatter": ["workings/decor:ration_crates", "workings/decor:cable_coil", "workings/decor:corpse_2"],
 				"scatter_count": [1, 3],
 				"decals": ["workings:oil", "workings:papers", "workings:scorch"], "decal_percent": 20,
@@ -251,13 +253,13 @@
 				"scatter": ["labs/props:gurney", "labs/props:biohazard_bin", "labs/props:specimen_tank_broken", "labs/props:lab_sink"],
 				"solid": ["labs/props:gurney", "labs/props:biohazard_bin", "labs/props:specimen_tank_broken", "labs/props:lab_sink"],
 				"scatter_count": [3, 5],
-				"decals": ["labs:blood_hands", "labs:chemical", "labs:glass", "labs:drain"], "decal_percent": 35,
+				"decals": ["labs:blood_hands", "labs:chemical", "labs:glass", "labs:drain"], "decal_percent": 20,
 				"prefer": "specimens"
 			},
 			"husk_shrine": {
 				"name": "Husk Shrine", "d1": "Decapitated bodies (dark)",
 				"tiers": ["workings"], "weight": 2,
-				"wall_props": { "props": ["workings/decor:seated_dead"], "count": [4, 7] },
+				"wall_props": { "props": ["workings/decor:husk_kneel_1", "workings/decor:husk_kneel_2", "workings/decor:husk_kneel_3"], "count": [4, 7] },
 				"scatter": ["workings/decor:corpse_1", "workings/decor:corpse_3", "workings/decor:corpse_4"],
 				"scatter_count": [2, 4],
 				"decals": ["workings:blood", "workings:oil"], "decal_percent": 30,
@@ -266,7 +268,8 @@
 			"pyre": {
 				"name": "Pyre", "d1": "Burning crosses",
 				"tiers": ["antechamber"], "weight": 2, "one_per_level": true,
-				"centerpiece": "caves/props:candles", "flank": "caves/props:candles", "light": "#ff8a3a",
+				"guard_one_in": 6, "max_guards": 8,
+				"centerpiece": "caves/props:pyre", "flank": "caves/props:candles", "light": "#ff8a3a",
 				"ring": { "prop": "caves/props:tablet_fallen", "radius": 3, "count": 6 },
 				"scatter": ["caves/props:bones", "caves/props:corpse"], "scatter_count": [2, 4],
 				"decals": ["caves:wax_ring", "caves:crack", "caves:bones"], "decal_percent": 30
@@ -274,6 +277,7 @@
 			"choir_altar": {
 				"name": "Choir Altar", "d1": "Goat shrine",
 				"tiers": ["antechamber"], "weight": 2, "one_per_level": true,
+				"guard_one_in": 6, "max_guards": 8,
 				"centerpiece": "caves/props:altar", "flank": "caves/props:candles", "light": "#ffb347",
 				"scatter": ["caves/props:tablet_carved", "caves/props:candles"], "solid": ["caves/props:tablet_carved"],
 				"scatter_count": [2, 3],
@@ -284,18 +288,28 @@
 				"name": "Suit Rack", "d1": "Armour stand (not on level 1)",
 				"tiers": ["workings", "halcyon", "antechamber", "dreaming_flesh"], "weight": 1, "one_per_level": true, "min_dlvl": 2,
 				"chest": "suit_rack",
-				"scatter": ["workings/decor:corpse_2", "workings/decor:rubble_small"], "scatter_count": [1, 2]
+				"scatter": ["workings/decor:corpse_2", "workings/decor:rubble_small"], "scatter_count": [1, 2],
+				"by_tier": {
+					"halcyon": { "scatter": ["labs/props:filing_cabinet", "labs/props:office_chair"], "decals": ["labs:papers", "labs:glass", "labs:burnt"] },
+					"antechamber": { "scatter": ["caves/props:bones", "caves/props:corpse"], "decals": ["caves:bones", "caves:footprints", "caves:crack"] },
+					"dreaming_flesh": { "scatter": ["flesh/props:crate_sunk", "flesh/props:suit_sunk"], "decals": ["flesh:stain", "flesh:bone_shards", "flesh:veins"] }
+				}
 			},
 			"weapon_locker": {
 				"name": "Armoury", "d1": "Weapon rack (not on level 1)",
 				"tiers": ["workings", "halcyon", "antechamber", "dreaming_flesh"], "weight": 1, "one_per_level": true, "min_dlvl": 2,
 				"chest": "weapon_locker",
-				"scatter": ["workings/decor:corpse_1", "workings/decor:broken_crates"], "scatter_count": [1, 2]
+				"scatter": ["workings/decor:corpse_1", "workings/decor:broken_crates"], "scatter_count": [1, 2],
+				"by_tier": {
+					"halcyon": { "scatter": ["labs/props:filing_cabinet", "labs/props:office_chair"], "decals": ["labs:papers", "labs:glass", "labs:burnt"] },
+					"antechamber": { "scatter": ["caves/props:bones", "caves/props:corpse"], "decals": ["caves:bones", "caves:footprints", "caves:crack"] },
+					"dreaming_flesh": { "scatter": ["flesh/props:crate_sunk", "flesh/props:suit_sunk"], "decals": ["flesh:stain", "flesh:bone_shards", "flesh:veins"] }
+				}
 			},
 			"growth_vat": {
 				"name": "Growth Vat", "d1": "Cauldron (Hell only; works as a shrine)",
 				"tiers": ["dreaming_flesh"], "weight": 2, "one_per_level": true,
-				"monolith": true, "flank": "flesh/props:flesh_pod", "light": "#e8606a",
+				"monolith": true, "monolith_art": "flesh/props:growth_vat", "monolith_art_used": "flesh/props:growth_vat_dormant", "flank": "flesh/props:flesh_pod", "light": "#ffc8b8", "light_tint": 0.35, "light_radius": 6,
 				"ring": { "prop": "flesh/props:tendril_mound", "radius": 3, "count": 5 },
 				"decals": ["flesh:void_ooze", "flesh:membrane", "flesh:veins"], "decal_percent": 40
 			},
@@ -304,13 +318,23 @@
 				"tiers": ["workings", "halcyon", "antechamber", "dreaming_flesh"], "weight": 1, "one_per_level": true,
 				"treasure": true,
 				"scatter": ["workings/decor:broken_crates", "workings/decor:ration_crates"], "scatter_count": [1, 3],
-				"decals": ["workings:papers"], "decal_percent": 15
+				"decals": ["workings:papers"], "decal_percent": 15,
+				"by_tier": {
+					"halcyon": { "scatter": ["labs/props:filing_cabinet", "labs/props:office_chair"], "decals": ["labs:papers", "labs:glass", "labs:burnt"] },
+					"antechamber": { "scatter": ["caves/props:bones", "caves/props:corpse"], "decals": ["caves:bones", "caves:footprints", "caves:crack"] },
+					"dreaming_flesh": { "scatter": ["flesh/props:crate_sunk", "flesh/props:suit_sunk"], "decals": ["flesh:stain", "flesh:bone_shards", "flesh:veins"] }
+				}
 			},
 			"pit": {
 				"name": "Pit", "d1": "Monster pit: one item, the room full of one kind",
 				"tiers": ["workings", "halcyon", "antechamber", "dreaming_flesh"], "weight": 1, "min_tiles": 16,
-				"pit_item": true,
-				"decals": ["workings:blood", "workings:rubble"], "decal_percent": 25
+				"pit_item": true, "max_guards": -1,
+				"decals": ["workings:blood", "workings:rubble"], "decal_percent": 25,
+				"by_tier": {
+					"halcyon": { "decals": ["labs:blood_hands", "labs:burnt"] },
+					"antechamber": { "decals": ["caves:blood", "caves:bones"] },
+					"dreaming_flesh": { "decals": ["flesh:stain", "flesh:teeth"] }
+				}
 			}
 		}
 	},

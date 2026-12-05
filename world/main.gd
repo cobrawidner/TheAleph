@@ -110,6 +110,7 @@ func change_level(dlvl: int, arrival: String, then := Callable()) -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	await fade.from_black()
+	hud.restart_message()  # the caption lands on the new level, not under the black
 	get_tree().paused = was_paused
 	_changing = false
 

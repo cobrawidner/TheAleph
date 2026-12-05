@@ -216,7 +216,8 @@ func test_levels_have_lamps_half_dead() -> void:
 				var f: Fixture = r._fixtures[t]
 				if f is Decor and f.kind == "level_lamp":
 					n += 1
-					runner.check(f.is_solid(), "a lamp stands in the way")
+					var lamp_tier: Dictionary = GameData.table("levels")["level_lamps"]["tiers"][GameData.tier_id(dlvl)]
+					runner.check(f.is_solid() == bool(lamp_tier.get("solid", true)), "a floor lamp stands in the way; a wall lamp doesn't")
 					var walled := r.layout.get_tile(t + Vector2i(0, -1)) == LevelLayout.Tile.WALL  or r.layout.get_tile(t + Vector2i(-1, 0)) == LevelLayout.Tile.WALL
 					runner.check(walled, "against a back wall")
 					if f.lit:
@@ -326,6 +327,9 @@ func test_themed_rooms_follow_their_rules() -> void:
 				runner.check(dlvl >= int(rule.get("min_dlvl", 1)), "%s not above dlvl %d" % [k, int(rule.get("min_dlvl", 1))])
 				if rule.get("one_per_level", false):
 					runner.check(count[k] <= 1, "one %s a level" % k)
+				var cap := int(rule.get("max_guards", GameData.table("levels")["themes"]["max_guards"]))
+				if cap >= 0:
+					runner.check(int(t["guards"]) <= cap, "%s keeps to %d guards (%d)" % [k, cap, int(t["guards"])])
 			r.free()
 	print("  theme kinds seen ", " ".join(seen.keys()))
 	runner.check(total >= 24, "themed rooms are common (%d over 48 levels)" % total)
