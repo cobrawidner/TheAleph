@@ -177,3 +177,41 @@ Palette: deep red and violet; walls and floors of living tissue.
 Fixtures: pulsing nerve cluster (and torn), colonist's face pressed out of a wall, Halcyon crate/vehicle half-sunk in tissue.
 Icons: gold_seal (gold-sealed medical serum, quest item; borrows stat_serum for now); unique_sealed_helm "The Last Watch"
 (relic helm in D1 Veil of Steel's role, a novel design, not the base sealed helm).
+
+---
+
+## 2026-12-04 D1 research additions (art director; see `art/concepts/d1_art_research.md`)
+Implied by the D1 research recommendations (the code side is a proposal to the coordinator). Same conventions as above: binary alpha,
+upper-left key light, lit neutral, graded with `post_v3.grade()`. Lit/dead pairs share one drawing, and "lit" adds only the glowing part.
+
+### Fixed tier lamps (rec L2: 4-8 per level, about half dead)
+| Asset | Pixel format | Variants | How it is cut and assembled |
+|---|---|---|---|
+| Workings caged sodium wall lamp | wall-mounted prop ~20x28 on the 56-px face, L and R | lit, dead | props.py, mirrored for R; anchor on the wall face |
+| Labs ceiling light panel (fallen-light floor decal) and emergency strip lamp | 64x32 decal; strip ~24x16 wall prop L/R | lit, flickering-dead, dead | decal via tile_project; strip via props.py |
+| Antechamber brazier (candles already exist) | <= 32x40 | lit (3 frames), cold | props.py, frames side by side like burn_barrel |
+| Flesh wall "lantern" growth (nerve_cluster_pulse exists) | wall prop ~24x32 L/R | lit, dead | props.py |
+
+### Themed rooms (rec A1: D1 themes.cpp kits; only the burning ones give light)
+| Asset | Pixel format | Variants | How it is cut and assembled |
+|---|---|---|---|
+| Last Shift: burn barrel (reuse town burn_barrel), seated dead (exists) | - | reuse | - |
+| Vivisection restraint frame, instrument tray (Labs) | <= 48x56 | 2 each | props.py |
+| Husk shrine figure: a husk kneeling to a wall (prop) | <= 40x48 | 3 poses | props.py |
+| Choir pyre (Antechamber) | <= 48x64 | lit (3-4 frames), burnt out | props.py, frames side by side |
+| Suit rack, a hardsuit on a stand (tiers 2+) | <= 40x60 | intact, looted | props.py |
+| Armoury weapon locker or rack (tiers 2+) | <= 48x56 | full, looted | props.py |
+| Growth vat (Flesh, D1 cauldron) | <= 56x56 | 1 plus a 4-frame bubble loop | props.py |
+| Treasure cache, colony strongroom shelf | <= 48x56 | 1 | props.py |
+
+### Level kit (recs A2, A3, A5)
+| Asset | Pixel format | Variants | How it is cut and assembled |
+|---|---|---|---|
+| Second floor set: Labs grating, Antechamber packed silt, Flesh bone plate | 64x32 diamonds | 6 + wear each | tile_project.py, as the existing sets |
+| Arch (open) and grille (barred: sight passes, feet don't) wall pieces | 64x88, low 64x48, L and R | 2 kinds x 4 tiers | tile_project.py faces plus cut-out opening |
+| TEST ONLY: tall back wall, wall_rock at 88 px | 64x120 | 6 | tile_project.py; judge in tests/art_shot before any more |
+
+### Tool work, no new ChatGPT art (recs S1, S2, C1, C2)
+- Re-render actor sheets with death 16 (standard), 20-24 (big and bosses), hit 6, attack 12; walk stays 8.
+- Low-shade silhouette contact sheets (shade 15/6/3 on black) for every family.
+- Optional master-palette quantize with light ordered dither (A/B first); a saturation-budget check per tier.

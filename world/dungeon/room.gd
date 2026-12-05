@@ -185,6 +185,7 @@ func _build_grid(new_layout: LevelLayout, tier: Dictionary, new_dlvl: int, rng: 
 	lamp_tint = Color(tier["lamp_tint"])
 	_wall_colors = PackedColorArray([Color(tier["wall_top"]), Color(tier["wall_left"]), Color(tier["wall_right"])])
 	_light_radius = int(GameData.combat()["player_light_radius"])
+	process_physics_priority = 1  # after the missiles move, so their lights keep up
 	entities = Node2D.new()
 	entities.y_sort_enabled = true
 	add_child(entities)
@@ -237,7 +238,45 @@ func populate(rng: GameRng, pieces: Array[Dictionary] = []) -> void:
 		for y in range(area.position.y, area.end.y):
 			for x in range(area.position.x, area.end.x):
 				blocked[Vector2i(x, y)] = true
-	for spec in Population.plan_containers(layout, rng.derive("containers"), blocked):
+	monster_types = Population.choose_monster_types(dlvl, rng.derive("types"))
+	# Lairs first: each named monster's room is dressed for it and kept clear
+	# of archives and containers (`reserved`); other monsters may still wander in.
+	var reserved := blocked.duplicate()
+	_lair_spots.clear()
+	for lair in Lairs.plan(layout, GameData.tier_id(dlvl), str(GameData.tier(dlvl)["generator"]), _uniques_here(),
+			rng.derive("lairs"), blocked):
+		_build_lair(lair)
+		for t in Population._room_floor(layout, lair["room"]):
+			reserved[t] = true
+		for p: Dictionary in lair["props"]:
+			blocked[p["tile"]] = true
+	var guard_tiles: Array[Vector2i] = []
+	for archive in Population.plan_archives(layout, GameData.tier_id(dlvl), rng.derive("archives"), reserved):
+		var shelf := LootContainer.new()
+		shelf.kind = "archive_shelf"
+		shelf.seed_value = archive["seed"]
+		add_fixture(shelf, archive["shelf"])
+		blocked[archive["shelf"]] = true
+		reserved[archive["shelf"]] = true
+		for lamp_tile: Vector2i in archive["lamps"]:
+			var lamp := Decor.new()
+			lamp.kind = "archive_lamp"
+			add_fixture(lamp, lamp_tile)
+			blocked[lamp_tile] = true
+			reserved[lamp_tile] = true
+		for c: Dictionary in archive["consoles"]:
+			var console := LootContainer.new()
+			console.kind = "reading_console"
+			console.seed_value = c["seed"]
+			console.opened = c["spent"]
+			add_fixture(console, c["tile"])
+			blocked[c["tile"]] = true
+			reserved[c["tile"]] = true
+		for g: Vector2i in archive["guards"]:
+			guard_tiles.append(g)
+			blocked[g] = true
+			reserved[g] = true
+	for spec in Population.plan_containers(layout, rng.derive("containers"), reserved):
 		var box := LootContainer.new()
 		box.kind = spec["kind"]
 		box.seed_value = spec["seed"]
@@ -245,8 +284,15 @@ func populate(rng: GameRng, pieces: Array[Dictionary] = []) -> void:
 		blocked[spec["tile"]] = true
 	_place_traps(rng.derive("traps"))
 	_place_monoliths(rng.derive("monoliths"), blocked)
-	monster_types = Population.choose_monster_types(dlvl, rng.derive("types"))
 	_place_uniques(rng.derive("uniques"), blocked)
+	# D1 PlaceThemeMonsts: one monster type of the level guards each archive.
+	if not guard_tiles.is_empty() and not monster_types.is_empty():
+		var guard_rng := rng.derive("archive_guards")
+		var guard_type: String = monster_types[guard_rng.range_int(0, monster_types.size() - 1)]
+		for i in guard_tiles.size():
+			var guard := Monster.new()
+			guard.setup(guard_type, rng.derive("archive_guard:%d" % i))
+			add_monster(guard, guard_tiles[i])
 	var index := 0
 	for spec in Population.plan_monsters(layout, dlvl, monster_types, rng.derive("monsters"), blocked):
 		var monster := Monster.new()
@@ -263,11 +309,13 @@ func populate(rng: GameRng, pieces: Array[Dictionary] = []) -> void:
 func _place_uniques(rng: GameRng, blocked: Dictionary) -> void:
 	var floors := layout.floor_tiles()
 	var safe := int(GameData.table("levels")["population"]["safe_radius"])
-	for id in GameData.ids("monsters"):
+	for id in _uniques_here():
 		var data := GameData.monster(id)
-		if not data.get("random_unique", false) or int(data["placed_dlvl"]) != dlvl or not data["base"] in monster_types:
-			continue
-		var spot := _unique_spot(floors, blocked, safe, rng)
+		var spot: Vector2i = _lair_spots.get(id, Vector2i(-1, -1))
+		if spot != Vector2i(-1, -1) and (blocked.has(spot) or occupant(spot) != null):
+			spot = Vector2i(-1, -1)
+		if spot == Vector2i(-1, -1):
+			spot = _unique_spot(floors, blocked, safe, rng)
 		if spot == Vector2i(-1, -1):
 			continue
 		var boss := Monster.new()
@@ -276,6 +324,45 @@ func _place_uniques(rng: GameRng, blocked: Dictionary) -> void:
 		blocked[spot] = true
 		if data["pack"] != "none":
 			_place_pack(boss, data, rng.derive("pack:" + id), blocked, safe)
+
+
+## The named monsters D1 places on this level: those whose base type lives here.
+func _uniques_here() -> Array[String]:
+	var result: Array[String] = []
+	for id in GameData.ids("monsters"):
+		var data := GameData.monster(id)
+		if data.get("random_unique", false) and int(data["placed_dlvl"]) == dlvl and data["base"] in monster_types:
+			result.append(id)
+	return result
+
+
+## Where each named monster's lair is: id -> the tile it stands on.
+var _lair_spots: Dictionary = {}
+## Fixed lights the lairs add: [tile, radius, strength, color].
+var _lair_lights: Array = []
+
+
+## Dresses a lair (Lairs.plan): its props, floor decals and lights.
+func _build_lair(lair: Dictionary) -> void:
+	_lair_spots[lair["id"]] = lair["center"]
+	for p: Dictionary in lair["props"]:
+		var prop := Decor.new()
+		prop.kind = "prop"
+		prop.prop_ref = p["prop"]
+		prop.solid = p["solid"]
+		add_fixture(prop, p["tile"])
+	var decal_files := {}
+	for tile: Vector2i in lair["decals"]:
+		var parts: PackedStringArray = str(lair["decals"][tile]).split(":")
+		if not decal_files.has(parts[0]):
+			var doc: Variant = Art.json("world/%s/decal.json" % parts[0])
+			decal_files[parts[0]] = doc["files"] if doc is Dictionary else {}
+		var file: String = decal_files[parts[0]].get(parts[1], "")
+		var tex := Art.tex("world/%s/%s" % [parts[0], file]) if file != "" else null
+		if tex != null:
+			_decal_tex[tile] = tex
+	for l: Array in lair["lights"]:
+		_lair_lights.append(l)
 
 
 ## D1 GetUniqueMonstPosition: a random floor tile with at least 9 open tiles
@@ -767,6 +854,17 @@ func open_container(box: LootContainer, opener: Player) -> void:
 				else:
 					item = ItemGen.roll_useful(dlvl, rng)
 				drop_item(item, box.tile)
+		"reading_console", "archive_shelf":
+			# D1 OperateBookStand / OperateBookcase.
+			var arch: Dictionary = GameData.table("levels")["archives"]
+			var kind := "core"
+			if box.kind == "reading_console" and rng.range_int(0, int(arch["core_one_in"]) - 1) != 0:
+				kind = "scroll"
+			var found := ItemGen.roll_archive_item(kind, dlvl, rng)
+			if found != null:
+				drop_item(found, box.tile)
+			if box.kind == "reading_console":
+				reset_fixed_lights()
 		"cargo_crate", "body_bag":
 			var roll := rng.range_int(0, 9)
 			if roll <= int(c["loot_roll_max"]):
@@ -921,6 +1019,10 @@ func load_state(state: Dictionary) -> void:
 	var p: Variant = state.get("portal")
 	if p != null:
 		open_portal(Vector2i(int(p[0]), int(p[1])), p[2])
+	# Read consoles no longer glow.
+	_ambient_cache.clear()
+	_ambient_built = false
+	_glow.clear()
 
 
 # --- floor items ------------------------------------------------------------
@@ -1045,7 +1147,9 @@ func update_light(center: Vector2i, force := false, also: Array = []) -> void:
 		shade = floorf(shade * SHADE_STEPS) / SHADE_STEPS
 		if shade > _shade.get(tile, 0.0):
 			_shade[tile] = shade
+	_sight_tiles = {}
 	_add_unique_lights(center)
+	_add_moving_lights(center)
 	if full:
 		for tile: Vector2i in _walls:
 			_light_tile(tile, center)
@@ -1056,8 +1160,8 @@ func update_light(center: Vector2i, force := false, also: Array = []) -> void:
 	else:
 		var seen := {}
 		var spots: Array = [[old_center, r], [center, r]]
-		for g: Vector2i in also:
-			spots.append([g, int(GameData.combat()["unique_light_radius"]) + 1])
+		for g: Variant in also:
+			spots.append(g if g is Array else [g, int(GameData.combat()["unique_light_radius"]) + 1])
 		for spot: Array in spots:
 			var c: Vector2i = spot[0]
 			var reach: int = spot[1]
@@ -1093,13 +1197,11 @@ func _add_unique_lights(center: Vector2i) -> void:
 		return
 	var gr := int(GameData.combat()["unique_light_radius"])
 	var sight_r := int(GameData.combat()["sight_radius"])
-	var sight: Dictionary = {}
 	for m in glowing:
 		_glow_tiles[m] = m.tile
 		if maxi(absi(m.tile.x - center.x), absi(m.tile.y - center.y)) > sight_r + gr:
 			continue
-		if sight.is_empty():
-			sight = _visible_from(center, sight_r)
+		var sight := _sight(center)
 		for tile: Vector2i in _visible_from(m.tile, gr):
 			if not sight.has(tile) or layout.get_tile(tile) == LevelLayout.Tile.VOID:
 				continue
@@ -1109,12 +1211,72 @@ func _add_unique_lights(center: Vector2i) -> void:
 				_shade[tile] = shade
 
 
-## A unique moved, died or faded: relight around where its light was and is.
+## What the hero can see from the lamp (sight_radius), worked out once per relight.
+var _sight_tiles: Dictionary = {}
+
+
+func _sight(center: Vector2i) -> Dictionary:
+	if _sight_tiles.is_empty():
+		_sight_tiles = _visible_from(center, int(GameData.combat()["sight_radius"]))
+	return _sight_tiles
+
+
+## Lights that move (D1 missile lights): every node in the MOVING_LIGHT group
+## under `entities` answers light_spots() -> [[tile, radius, color or null], ...].
+const MOVING_LIGHT := "moving_light"
+var _moving: Array = []  # the spots as last lit
+var _moving_glow: Dictionary = {}  # Vector2i -> [Color, strength] of the strongest coloured moving light
+
+
+func _moving_spots() -> Array:
+	var spots: Array = []
+	if entities == null:
+		return spots
+	for n in entities.get_children():
+		if not n.is_in_group(MOVING_LIGHT) or n.is_queued_for_deletion():
+			continue
+		spots.append_array(n.light_spots())
+	return spots
+
+
+## Like a unique's light, through the light's own line of sight, on what the
+## hero can see; a coloured one tints what it lights by missile_light_tint.
+func _add_moving_lights(center: Vector2i) -> void:
+	_moving_glow.clear()
+	if _moving.is_empty():
+		return
+	var sight_r := int(GameData.combat()["sight_radius"])
+	var tint := float(GameData.combat()["missile_light_tint"])
+	for spot: Array in _moving:
+		var at: Vector2i = spot[0]
+		var r: int = spot[1]
+		if r <= 0 or maxi(absi(at.x - center.x), absi(at.y - center.y)) > sight_r + r:
+			continue
+		var sight := _sight(center)
+		var color: Variant = spot[2]
+		for tile: Vector2i in _visible_from(at, r):
+			if not sight.has(tile) or layout.get_tile(tile) == LevelLayout.Tile.VOID:
+				continue
+			var shade := clampf(1.0 - Vector2(tile - at).length() / (r + 1.0), 0.0, 1.0)
+			shade = floorf(shade * SHADE_STEPS) / SHADE_STEPS
+			if shade > _shade.get(tile, 0.0):
+				_shade[tile] = shade
+			if color != null and shade > (_moving_glow[tile][1] if _moving_glow.has(tile) else 0.0):
+				_moving_glow[tile] = [Color.WHITE.lerp(color, tint), shade]
+
+
+## A unique or a missile's light moved, died or faded: relight around where
+## its light was and is. Runs after the missiles have moved this tick.
 func _physics_process(_delta: float) -> void:
 	if is_town or player == null or _light_center == Vector2i(-9999, -9999):
 		return
-	var glowing := _glowing_uniques()
 	var moved: Array = []
+	var spots := _moving_spots()
+	if spots != _moving:
+		for s: Array in _moving + spots:
+			moved.append([s[0], int(s[1]) + 1])
+		_moving = spots
+	var glowing := _glowing_uniques()
 	for m in glowing:
 		if _glow_tiles.get(m, Vector2i(-9999, -9999)) != m.tile:
 			moved.append(m.tile)
@@ -1178,12 +1340,12 @@ func _light_tile(tile: Vector2i, center: Vector2i) -> void:
 		var in_front := tile.x + tile.y > center.x + center.y
 		var near := maxi(absi(tile.x - center.x), absi(tile.y - center.y)) <= 2
 		cut = in_front and near
-		wall.apply_light(light_color(shade), cut)
+		wall.apply_light(light_color(shade) * glow_tint(tile), cut)
 	var fixture: Fixture = _fixtures.get(tile)
 	if fixture != null:
 		# A launcher goes with its wall when the wall is cut down in front of the hero.
 		fixture.visible = shade > 0.0 and not (fixture is WallTrap and cut)
-		fixture.modulate = light_color(shade)
+		fixture.modulate = light_color(shade) * glow_tint(tile)
 	var node: GroundItem = _ground.get(tile)
 	if node != null:
 		_light_ground_item(node)
@@ -1191,6 +1353,7 @@ func _light_tile(tile: Vector2i, center: Vector2i) -> void:
 
 var _ambient_cache: Dictionary = {}
 var _ambient_built := false
+var _glow: Dictionary = {}  # Vector2i -> [Color, strength] of the strongest coloured fixed light
 var _opaque := PackedByteArray()
 
 
@@ -1203,6 +1366,18 @@ func _ambient_shade() -> Dictionary:
 				for x in size.x:
 					if layout.get_tile(Vector2i(x, y)) != LevelLayout.Tile.VOID:
 						_ambient_cache[Vector2i(x, y)] = ambient
+		# Archive lamps (D1 book candles) and unread consoles: fixed lights in
+		# their own colour, through their own sight.
+		var arch: Dictionary = GameData.table("levels")["archives"]
+		var lair_tint := float(GameData.table("lairs")["light_tint"])
+		for l: Array in _lair_lights:
+			_add_fixed_light(l[0], l[1], l[2], l[3], lair_tint)
+		for f: Vector2i in _fixtures:
+			var fx: Fixture = _fixtures[f]
+			if fx is Decor and fx.kind == "archive_lamp":
+				_add_fixed_light(f, int(arch["lamp_light_radius"]), 1.0, Color(arch["lamp_light_color"]), float(arch["lamp_tint_strength"]))
+			elif fx is LootContainer and fx.kind == "reading_console" and not fx.opened:
+				_add_fixed_light(f, int(arch["console_light_radius"]), float(arch["console_light"]), Color(arch["console_light_color"]), float(arch["console_tint_strength"]))
 		# Fixed light (GDD lighting): glowing fluid lights itself and the tiles
 		# around it, so whatever stands by a river can be seen from afar.
 		var glow := float(GameData.combat()["fluid_glow"])
@@ -1223,6 +1398,45 @@ func _ambient_shade() -> Dictionary:
 	return _ambient_cache
 
 
+## A fixed coloured light: lights tiles like the lamp does (strength at its
+## tile, falling off to nothing past `radius`) and tints them its colour.
+func _add_fixed_light(at: Vector2i, radius: int, strength: float, color: Color, tint: float) -> void:
+	for t: Vector2i in _visible_from(at, radius):
+		if layout.get_tile(t) == LevelLayout.Tile.VOID:
+			continue
+		var s := floorf(strength * clampf(1.0 - Vector2(t - at).length() / (radius + 1.0), 0.0, 1.0) * SHADE_STEPS) / SHADE_STEPS
+		if s > _ambient_cache.get(t, 0.0):
+			_ambient_cache[t] = s
+		if s > (_glow[t][1] if _glow.has(t) else 0.0):
+			_glow[t] = [Color.WHITE.lerp(color, tint), s]
+
+
+## How a tile's coloured fixed light tints it: by that light's share of all
+## the light on the tile, so the hero's lamp washes it out up close.
+func glow_tint(tile: Vector2i) -> Color:
+	var g: Array = _glow.get(tile, [])
+	var m: Array = _moving_glow.get(tile, [])
+	if not m.is_empty() and (g.is_empty() or float(m[1]) > float(g[1])):
+		g = m
+	if g.is_empty():
+		return Color.WHITE
+	var share := clampf(float(g[1]) / maxf(_shade.get(tile, 0.0), 0.001), 0.0, 1.0)
+	return Color.WHITE.lerp(g[0], share)
+
+
+## The light on a tile: the lamp's colour and level, tinted by any fixed light.
+func light_at(tile: Vector2i) -> Color:
+	return light_color(shade_at(tile)) * glow_tint(tile)
+
+
+## A fixed light went out (a console was read): rebuild them all.
+func reset_fixed_lights() -> void:
+	_ambient_cache.clear()
+	_ambient_built = false
+	_glow.clear()
+	relight()
+
+
 func _rebuild_opacity() -> void:
 	_opaque.resize(size.x * size.y)
 	for y in size.y:
@@ -1237,7 +1451,7 @@ func _opaque_at(x: int, y: int) -> bool:
 func _light_ground_item(node: GroundItem) -> void:
 	var shade := shade_at(node.tile)
 	node.visible = shade > 0.0
-	node.modulate = light_color(maxf(shade, 0.35))
+	node.modulate = light_color(maxf(shade, 0.35)) * glow_tint(node.tile)
 
 
 ## Walls and closed doors block sight, including a diagonal squeeze between
@@ -1500,7 +1714,7 @@ func _draw() -> void:
 		if layout.get_tile(tile) == LevelLayout.Tile.FLUID:
 			_draw_fluid(tile, at)
 			continue
-		var color := light_color(_shade[tile])
+		var color := light_color(_shade[tile]) * glow_tint(tile)
 		if _tint.has(tile):
 			color *= _tint[tile]
 		color.a = 1.0
@@ -1534,7 +1748,7 @@ func _draw_placeholder_floor() -> void:
 		if _walls.has(tile):
 			continue
 		var grime := 0.9 + float(hash(tile) % 16) / 100.0
-		var color := floor_color * grime * light_color(_shade[tile])
+		var color := floor_color * grime * light_color(_shade[tile]) * glow_tint(tile)
 		if layout.get_tile(tile) == LevelLayout.Tile.FLUID:
 			color = fluid_color * (0.75 + float(hash(tile) % 25) / 100.0)
 		if _tint.has(tile):

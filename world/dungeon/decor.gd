@@ -4,6 +4,9 @@ extends Fixture
 ## storeroom. Can't be used or selected; doesn't block.
 
 var kind := "corpse"
+## kind "prop": any prop, "folder:id" under art/game/world (a lair's dressing).
+var prop_ref := ""
+var solid := false
 
 
 ## Each kind's prop images (folder, ids); one is picked by where it lies.
@@ -12,10 +15,22 @@ const PROPS := {
 	"tablet": ["world/caves/props", ["tablet_carved", "tablet_spiral"]],
 	"swallowed": ["world/flesh/props", ["crate_sunk", "rover_sunk", "cryo_pod_sunk", "suit_sunk"]],
 	"camp": ["world/workings/decor", ["ration_crates"]],
+	"archive_lamp": ["world/workings/decor", ["lamp_post"]],
 }
 
 
+## An archive's lamps stand in the way, like D1's book candles; so do a lair's solid props.
+func is_solid() -> bool:
+	return kind == "archive_lamp" or solid
+
+
 func _draw() -> void:
+	if prop_ref != "":
+		var parts := prop_ref.split(":")
+		if Art.draw_prop(self, Art.prop("world/" + parts[0], parts[1])):
+			return
+		draw_rect(Rect2(-8, -16, 16, 16), Color(0.35, 0.3, 0.28))
+		return
 	if PROPS.has(kind):
 		var ids: Array = PROPS[kind][1]
 		if Art.draw_prop(self, Art.prop(PROPS[kind][0], ids[absi(hash(tile)) % ids.size()])):

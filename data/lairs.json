@@ -1,0 +1,215 @@
+{
+	"_note": "Lairs: the room a named monster (random unique) is placed in, dressed for its family so it reads as its den, not any room. A lair takes a room of at least room_tiles_min floor tiles without stairs or a set piece; the unique stands at its middle (D1 places them on any open tile; this is THE ALEPH's own). Props are \"folder:id\" under art/game/world (props.json there); decals \"folder:name\" from that folder's decal.json. centerpiece stands one tile behind the unique with a flank on each side; ring stands `count` solid props on a circle of `radius`; scatter lays `scatter_count` [min, max] props about the room (solid ones need open ground around them). light is a fixed light at the middle in that colour; flank_light lights each flank too. by_tier replaces fields on that tier; uniques replaces fields for one monster.",
+	"room_tiles_min": 30,
+	"light_radius": 5,
+	"light_strength": 1.0,
+	"light_tint": 0.85,
+	"flank_light_radius": 3,
+	"flank_light_strength": 0.7,
+	"families": {
+		"drill_thralls": {
+			"_theme": "The dig face where the crew stopped: a toppled rig, carts, coiled cable, the crew.",
+			"light": "#ffc27a",
+			"decals": ["workings:rubble", "workings:oil", "workings:cables", "workings:blood"],
+			"decal_percent": 45,
+			"centerpiece": "workings/decor:drill_rig_toppled",
+			"flank": "workings/decor:lamp_post",
+			"flank_light": true,
+			"scatter": ["workings/decor:corpse_1", "workings/decor:corpse_2", "workings/decor:corpse_3", "workings/decor:ore_cart", "workings/decor:cable_coil", "workings/decor:rubble_small"],
+			"solid": ["workings/decor:ore_cart"],
+			"scatter_count": [5, 8],
+			"by_tier": {
+				"halcyon": {
+					"decals": ["labs:burnt", "labs:blood_hands", "labs:papers"],
+					"centerpiece": "labs/props:checkpoint_desk",
+					"scatter": ["workings/decor:corpse_1", "workings/decor:corpse_4", "labs/props:office_chair", "labs/props:filing_cabinet"],
+					"solid": ["labs/props:filing_cabinet"]
+				}
+			}
+		},
+		"scuttlers": {
+			"_theme": "A nest dug into a storeroom: smashed crates heaped into walls, what's left of the people.",
+			"light": "#c8553d",
+			"decals": ["workings:blood", "workings:rubble", "workings:bricks"],
+			"decal_percent": 55,
+			"centerpiece": "workings/decor:rubble_heap",
+			"flank": "workings/decor:broken_crates",
+			"ring": { "prop": "workings/decor:broken_crates", "radius": 4, "count": 6 },
+			"scatter": ["workings/decor:corpse_2", "workings/decor:corpse_3", "workings/decor:corpse_4", "workings/decor:rubble_small"],
+			"scatter_count": [4, 6],
+			"by_tier": {
+				"halcyon": {
+					"decals": ["labs:blood_hands", "labs:glass", "labs:chemical"],
+					"centerpiece": "labs/props:biohazard_bin",
+					"flank": "labs/props:medical_cart",
+					"ring": { "prop": "labs/props:biohazard_bin", "radius": 4, "count": 5 }
+				}
+			}
+		},
+		"husks": {
+			"_theme": "A charnel room: the dead laid out in rows and heaps, the floor black with it.",
+			"light": "#b9c46a",
+			"decals": ["workings:blood", "workings:oil", "workings:papers"],
+			"decal_percent": 60,
+			"centerpiece": "workings/decor:seated_dead",
+			"flank": "workings/decor:corpse_1",
+			"scatter": ["workings/decor:corpse_1", "workings/decor:corpse_2", "workings/decor:corpse_3", "workings/decor:corpse_4", "workings/decor:seated_dead"],
+			"scatter_count": [8, 12]
+		},
+		"lamp_eaters": {
+			"_theme": "Where the lights went out: lamps torn down, cable chewed, nothing lit. No light of its own.",
+			"light": null,
+			"decals": ["workings:scorch", "workings:cables", "workings:oil"],
+			"decal_percent": 50,
+			"ring": { "prop": "workings/decor:lamp_post", "radius": 3, "count": 6 },
+			"scatter": ["workings/decor:cable_coil", "workings/decor:fallen_girder", "workings/decor:corpse_2", "workings/decor:rubble_small"],
+			"solid": ["workings/decor:fallen_girder"],
+			"scatter_count": [4, 6]
+		},
+		"cryo_revenants": {
+			"_theme": "A cryo bay thawed from the inside: pods open or shattered, frost across the floor.",
+			"light": "#8fd0ff",
+			"decals": ["labs:frost", "labs:glass", "labs:drain"],
+			"decal_percent": 55,
+			"centerpiece": "labs/props:cryo_pod_broken",
+			"flank": "labs/props:cryo_pod_open",
+			"flank_light": true,
+			"scatter": ["labs/props:cryo_pod_open", "labs/props:cryo_pod_broken", "labs/props:gurney"],
+			"solid": ["labs/props:cryo_pod_open", "labs/props:cryo_pod_broken", "labs/props:gurney"],
+			"scatter_count": [3, 5],
+			"by_tier": {
+				"workings": { "decals": ["labs:frost", "workings:oil", "workings:cables"] }
+			}
+		},
+		"specimens": {
+			"_theme": "The experiment room it came out of: tanks broken from within, the table it lay on.",
+			"light": "#7cf08a",
+			"decals": ["labs:chemical", "labs:glass", "labs:blood_hands"],
+			"decal_percent": 55,
+			"centerpiece": "labs/props:autopsy_table",
+			"flank": "labs/props:specimen_tank_broken",
+			"flank_light": true,
+			"scatter": ["labs/props:medical_cart", "labs/props:specimen_tank_broken", "labs/props:gurney", "labs/props:biohazard_bin", "labs/props:lab_bench"],
+			"solid": ["labs/props:medical_cart", "labs/props:specimen_tank_broken", "labs/props:gurney", "labs/props:biohazard_bin", "labs/props:lab_bench"],
+			"scatter_count": [3, 5]
+		},
+		"deep_ones": {
+			"_theme": "A flooded room: drains backed up, brine standing on the floor, things laid out by the water.",
+			"light": "#3fd6c4",
+			"decals": ["labs:drain", "labs:chemical", "labs:frost"],
+			"decal_percent": 65,
+			"centerpiece": "labs/props:lab_sink",
+			"flank": "labs/props:biohazard_bin",
+			"scatter": ["workings/decor:corpse_1", "workings/decor:corpse_3", "labs/props:gurney"],
+			"solid": ["labs/props:gurney"],
+			"scatter_count": [3, 5],
+			"by_tier": {
+				"antechamber": {
+					"decals": ["caves:brine_pool", "caves:footprints", "caves:fungus"],
+					"centerpiece": "caves/props:altar",
+					"flank": "caves/props:stalagmites",
+					"scatter": ["caves/props:bones", "caves/props:corpse", "caves/props:stalagmites"],
+					"solid": ["caves/props:stalagmites"]
+				}
+			}
+		},
+		"choir_acolytes": {
+			"_theme": "A chapel the Choir made: an altar, candles in rings of wax, sigils chalked on the floor.",
+			"light": "#ffb347",
+			"decals": ["caves:wax_ring", "caves:sigil", "labs:papers"],
+			"decal_percent": 45,
+			"centerpiece": "caves/props:altar",
+			"flank": "caves/props:candles",
+			"flank_light": true,
+			"ring": { "prop": "caves/props:candles", "radius": 3, "count": 6 },
+			"scatter": ["caves/props:tablet_carved", "caves/props:corpse"],
+			"solid": ["caves/props:tablet_carved"],
+			"scatter_count": [2, 4],
+			"by_tier": {
+				"antechamber": { "decals": ["caves:wax_ring", "caves:sigil", "caves:footprints"] }
+			}
+		},
+		"geometry_wraiths": {
+			"_theme": "Wrong angles: a ring of pillars, crystals grown out of the floor, a sigil at the middle.",
+			"light": "#b08cff",
+			"decals": ["caves:sigil", "caves:crack"],
+			"decal_percent": 40,
+			"centerpiece": "caves/props:crystals",
+			"flank": "caves/props:crystals",
+			"flank_light": true,
+			"ring": { "prop": "caves/props:pillar", "radius": 3, "count": 8 },
+			"scatter": ["caves/props:crystals", "caves/props:pillar_broken"],
+			"solid": ["caves/props:crystals", "caves/props:pillar_broken"],
+			"scatter_count": [2, 4]
+		},
+		"dream_knights": {
+			"_theme": "A hall of state: a throne, the bones of those who came before it.",
+			"light": "#d8423a",
+			"decals": ["caves:bones", "caves:blood", "caves:crack"],
+			"decal_percent": 50,
+			"centerpiece": "caves/props:throne",
+			"flank": "caves/props:candles",
+			"flank_light": true,
+			"ring": { "prop": "caves/props:pillar", "radius": 4, "count": 6 },
+			"scatter": ["caves/props:bones", "caves/props:corpse", "caves/props:pillar_broken"],
+			"solid": ["caves/props:pillar_broken"],
+			"scatter_count": [3, 5],
+			"by_tier": {
+				"dreaming_flesh": {
+					"decals": ["flesh:bone_shards", "flesh:stain", "flesh:teeth"],
+					"centerpiece": "flesh/props:growth_altar",
+					"flank": "flesh/props:rib_spine",
+					"ring": { "prop": "flesh/props:growth_pillar", "radius": 4, "count": 6 },
+					"scatter": ["flesh/props:suit_sunk", "flesh/props:rib_spine", "caves/props:bones"],
+					"solid": ["flesh/props:rib_spine"]
+				}
+			}
+		},
+		"outer_hierophants": {
+			"_theme": "A court: an altar ringed by tablets of law, sigils underfoot.",
+			"light": "#f2e1a0",
+			"decals": ["caves:sigil", "caves:wax_ring"],
+			"decal_percent": 45,
+			"centerpiece": "caves/props:altar",
+			"flank": "caves/props:tablet_spiral",
+			"flank_light": true,
+			"ring": { "prop": "caves/props:tablet_carved", "radius": 3, "count": 6 },
+			"scatter": ["caves/props:tablet_fallen", "caves/props:candles"],
+			"solid": ["caves/props:tablet_fallen"],
+			"scatter_count": [2, 3],
+			"by_tier": {
+				"dreaming_flesh": {
+					"decals": ["flesh:sigil", "flesh:membrane"],
+					"centerpiece": "flesh/props:growth_altar",
+					"ring": { "prop": "flesh/props:orb_stalks", "radius": 3, "count": 6 }
+				}
+			}
+		},
+		"sleeper_spawn": {
+			"_theme": "A brood chamber: pods and tendrils grown up from the floor, the walls breathing.",
+			"light": "#e05ad8",
+			"decals": ["flesh:membrane", "flesh:veins", "flesh:blisters", "flesh:void_ooze"],
+			"decal_percent": 60,
+			"centerpiece": "flesh/props:flesh_pod",
+			"flank": "flesh/props:orb_stalks",
+			"flank_light": true,
+			"ring": { "prop": "flesh/props:tendril_mound", "radius": 3, "count": 5 },
+			"scatter": ["flesh/props:flesh_pod", "flesh/props:tendril_mound", "flesh/props:cryo_pod_sunk"],
+			"solid": ["flesh/props:flesh_pod", "flesh/props:tendril_mound"],
+			"scatter_count": [3, 5],
+			"by_tier": {
+				"antechamber": { "decals": ["caves:fungus", "caves:crack", "caves:blood"] }
+			}
+		}
+	},
+	"uniques": {
+		"specimen_ignis": { "light": "#ff7a2e", "decals": ["labs:burnt", "labs:chemical", "labs:glass"] },
+		"subject_thirty_one": { "light": "#ff7a2e", "decals": ["labs:burnt", "labs:blood_hands"] },
+		"scorchface": { "light": "#ff7a2e", "decals": ["workings:scorch", "workings:rubble", "workings:oil"] },
+		"cinder_mallory": { "light": "#ff7a2e", "decals": ["workings:scorch", "workings:oil"] },
+		"the_cold_choir": { "light": "#8fd0ff", "decals": ["labs:frost", "caves:wax_ring"] },
+		"the_cold_vertex": { "light": "#8fd0ff", "decals": ["caves:crack", "caves:sigil"] },
+		"the_burning_hymn": { "light": "#ff7a2e" },
+		"cantor_brass": { "light": "#ff9e3d" }
+	}
+}

@@ -36,7 +36,18 @@ func start(new_room: Room, new_caster: Player, toward: Vector2i, level: int) -> 
 				break
 			_add(t)
 	z_index = 1
+	add_to_group(Room.MOVING_LIGHT)
 	room.entities.add_child(self)
+
+
+## Every other flame of the wave lights its way (the whole line would be one blaze anyway).
+func light_spots() -> Array:
+	var r := LightFlash.radius_of("wave")
+	var spots: Array = []
+	for i in _segments.size():
+		if i % 2 == 0:
+			spots.append([Iso.to_tile(_segments[i]["pos"]), r, Color(1.0, 0.5, 0.15)])
+	return spots
 
 
 func _add(t: Vector2i) -> void:

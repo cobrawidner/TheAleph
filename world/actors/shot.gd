@@ -31,6 +31,7 @@ var _spark_step := 0
 var _turn_in := 0
 var _already_hit := {}
 var _pierced := 0
+var _light_r := 0
 
 
 ## Starts the shot from the caster toward `toward`, adds it to the room.
@@ -60,7 +61,18 @@ func launch(new_room: Room, new_caster: Player, new_kind: Kind, toward: Vector2i
 		Kind.VOID: color = Color(0.55, 0.3, 0.75)
 		Kind.FIREBALL: color = Color(1.0, 0.55, 0.15)
 		Kind.RING: color = Color(0.6, 0.8, 1.0)
+	# D1 missile lights: a spell lights its way; rounds (arrows) and Ring balls (Nova) don't.
+	_light_r = LightFlash.radius_of(LIGHT_KIND.get(kind, ""))
+	if _light_r > 0:
+		add_to_group(Room.MOVING_LIGHT)
 	room.entities.add_child(self)
+
+
+const LIGHT_KIND := { Kind.LANCE: "lance", Kind.SPARK: "spark", Kind.VOID: "void", Kind.FIREBALL: "fireball" }
+
+
+func light_spots() -> Array:
+	return [[tile, _light_r, color]]
 
 
 func _process(_delta: float) -> void:
@@ -125,6 +137,7 @@ func _explode(at: Vector2i) -> void:
 			if m != null and m.is_alive() and not m.data.get("ally", false):
 				tile = at + Vector2i(dx, dy)
 				_hit(m)
+	LightFlash.burst(room, at, LightFlash.radius_of("explosion"), color, LightFlash.radius_of("explosion_ticks"))
 	if FxOnce.play(room, "explosion", Iso.to_world(at)) != null:
 		return
 	var flash := BurstFlash.new()
@@ -139,6 +152,8 @@ const FX := { Kind.ROUND: "tracer", Kind.LANCE: "ember_lance", Kind.SPARK: "arc_
 
 func _impact(at: Vector2) -> void:
 	var id: String = FX[kind] + "_impact" if kind != Kind.ROUND else "hit_sparks"
+	if _light_r > 0:
+		LightFlash.burst(room, Iso.to_tile(at), LightFlash.radius_of("impact"), color, LightFlash.radius_of("impact_ticks"))
 	FxOnce.play(room, id, at + Vector2(0, -22))
 
 

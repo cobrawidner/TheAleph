@@ -152,7 +152,7 @@ func _on_hit_recovery_done() -> void:
 func _update_light() -> void:
 	var shade := room.shade_at(tile)
 	visible = shade > 0.0
-	modulate = room.light_color(shade)
+	modulate = room.light_color(shade) * room.glow_tint(tile)
 
 
 ## Ticks per idle frame (idle animations loop on their own clock).

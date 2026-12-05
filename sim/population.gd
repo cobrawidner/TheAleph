@@ -110,6 +110,78 @@ static func plan_containers(layout: LevelLayout, rng: GameRng, blocked: Dictiona
 	return result
 
 
+## D1 THEME_LIBRARY: the level's archive rooms (levels.json "archives").
+## Returns [{ room, shelf, lamps, consoles: [{ tile, seed, spent }], guards: [tile] }];
+## empty on tiers without archives.
+static func plan_archives(layout: LevelLayout, tier_id: String, rng: GameRng, blocked: Dictionary) -> Array[Dictionary]:
+	var cfg: Dictionary = GameData.table("levels")["archives"]
+	var result: Array[Dictionary] = []
+	if not cfg["tiers"].has(tier_id):
+		return result
+	var t: Dictionary = cfg["tiers"][tier_id]
+	var safe := int(_config()["safe_radius"])
+	var candidates: Array[Rect2i] = []
+	for room in layout.rooms:
+		var floors := _room_floor(layout, room)
+		if floors.size() < int(cfg["room_tiles_min"]) or floors.size() > int(cfg["room_tiles_max"]):
+			continue
+		if room.grow(1).has_point(layout.stairs_up) or room.grow(1).has_point(layout.stairs_down):
+			continue
+		if floors.any(func(f: Vector2i) -> bool: return blocked.has(f)):
+			continue
+		candidates.append(room)
+	var themed := 0
+	while not candidates.is_empty() and themed < int(cfg["themed_rooms_max"]):
+		var room: Rect2i = candidates.pop_at(rng.range_int(0, candidates.size() - 1))
+		themed += 1
+		if rng.range_int(0, int(cfg["theme_one_in"]) - 1) != 0:
+			continue
+		var taken := blocked.duplicate()
+		var spots := _shelf_spots(layout, room, taken)
+		if spots.is_empty():
+			continue
+		var spot: Array = spots[rng.range_int(0, spots.size() - 1)]
+		var archive := { "room": room, "shelf": spot[0], "seed": rng.range_int(0, 1 << 30), "lamps": [spot[1], spot[2]],
+			"consoles": [], "guards": [] }
+		for p: Vector2i in spot:
+			taken[p] = true
+		var c := int(t["console_one_in"])
+		for tile in _room_floor(layout, room):
+			if _area_ok(layout, tile, taken, 1) and rng.range_int(0, c - 1) == 0:
+				taken[tile] = true
+				archive["consoles"].append({ "tile": tile, "seed": rng.range_int(0, 1 << 30),
+					"spent": rng.range_int(0, 2 * c - 1) != 0 })
+		var g := int(t["guard_one_in"])
+		for tile in _room_floor(layout, room):
+			if not taken.has(tile) and not _near_stairs(tile, layout, safe) and rng.range_int(0, g - 1) == 0:
+				archive["guards"].append(tile)
+		result.append(archive)
+	return result
+
+
+static func _room_floor(layout: LevelLayout, room: Rect2i) -> Array[Vector2i]:
+	var floors: Array[Vector2i] = []
+	for y in range(room.position.y, room.end.y):
+		for x in range(room.position.x, room.end.x):
+			if layout.get_tile(Vector2i(x, y)) == LevelLayout.Tile.FLOOR:
+				floors.append(Vector2i(x, y))
+	return floors
+
+
+## Where the shelf can stand (D1 TFit_Shrine): against a back wall, open floor
+## in front, room for a lamp on each side. [[shelf, lamp, lamp], ...]
+static func _shelf_spots(layout: LevelLayout, room: Rect2i, taken: Dictionary) -> Array[Array]:
+	var spots: Array[Array] = []
+	var open := func(p: Vector2i) -> bool:
+		return layout.get_tile(p) == LevelLayout.Tile.FLOOR and not taken.has(p) and not _next_to_door(layout, p)
+	for tile in _room_floor(layout, room):
+		for side: Vector2i in [Vector2i(0, -1), Vector2i(-1, 0)]:
+			var along := Vector2i(side.y, side.x).abs()
+			if layout.get_tile(tile + side) == LevelLayout.Tile.WALL and open.call(tile) and open.call(tile - side) 					and open.call(tile + along) and open.call(tile - along) 					and open.call(tile + along - side) and open.call(tile - along - side):
+				spots.append([tile, tile - along, tile + along])
+	return spots
+
+
 ## D1 PreSpawnSkeleton: a thrall type that already lives on this level, or any allowed here.
 static func thrall_type(level_types: Array[String], dlvl: int, rng: GameRng) -> String:
 	var options := level_types.filter(func(id: String) -> bool: return GameData.monster(id)["family"] == "drill_thralls")

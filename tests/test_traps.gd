@@ -200,3 +200,79 @@ func test_uniques_carry_a_light() -> void:
 		r.free()
 		return
 	runner.check(false, "found a dark tile in sight")
+
+
+func test_every_lit_spell_lights_its_way() -> void:
+	# Conduit, Thermal Wave, Threshold, Pulse, a lance and a monster's fire bolt
+	# each put a light in the room while they last, and it goes with them.
+	var r := _level(3, 4)
+	var player := _player(r, "psion")
+	r.relight()
+	var toward := player.tile + Vector2i(4, 0)
+	var casts: Array[Callable] = [
+		func() -> void: ConduitBolt.new().start(r, player, toward, 5),
+		func() -> void: ThermalWave.new().start(r, player, toward, 5),
+		func() -> void:
+			var spot := ThresholdWall.find_spot(r, player.tile, toward)
+			if spot != Vector2i(-1, -1):
+				ThresholdWall.new().start(r, player, spot, 5),
+		func() -> void: PulseBurst.new().start(r, player, 5),
+		func() -> void: Shot.new().launch(r, player, Shot.Kind.LANCE, toward, Patterns.bolt_speed(5)),
+		func() -> void:
+			var caster := Monster.new()
+			caster.setup("pale_researcher", GameRng.new(3))
+			var m := Missile.new()
+			m.room = r
+			m.launch(r, caster, player.tile)
+			caster.free(),
+	]
+	for i in casts.size():
+		casts[i].call()
+		var lit := false
+		for tick in 1200:  # Threshold burns 10 x (level + 1) x 16 ticks
+			for n in r.entities.get_children():
+				if n.is_in_group(Room.MOVING_LIGHT) and not n.is_queued_for_deletion():
+					n._physics_process(0.05)
+			for n in r.entities.get_children():
+				if n.is_queued_for_deletion():
+					r.entities.remove_child(n)
+					n.free()
+			r._physics_process(0.05)
+			lit = lit or not r._moving.is_empty()
+			if r._moving.is_empty() and lit:
+				break
+		runner.check(lit, "spell %d lights the room" % i)
+		runner.check(r._moving.is_empty(), "and its light goes when it does (%d)" % i)
+	r.free()
+
+
+func test_spells_carry_a_light() -> void:
+	# D1 missile lights: a burst out past the lamp lights the dark around it,
+	# tinted its colour, and dies away to nothing.
+	for seed_value in [4, 5, 6, 7, 8, 9]:
+		var r := _level(3, seed_value)
+		var player := _player(r)
+		r.relight()
+		var spot := Vector2i(-1, -1)
+		for t in r.layout.floor_tiles():
+			var d := maxi(absi(t.x - player.tile.x), absi(t.y - player.tile.y))
+			if d >= 11 and d <= 15 and r.shade_at(t) == 0.0 and r._has_line_of_sight(player.tile, t):
+				spot = t
+				break
+		if spot == Vector2i(-1, -1):
+			r.free()
+			continue
+		LightFlash.burst(r, spot, 8, Color(1.0, 0.45, 0.12), 4)
+		r._physics_process(0.05)
+		runner.check(r.shade_at(spot) > 0.0, "a burst lights its tile out past the lamp")
+		var tint := r.glow_tint(spot)
+		runner.check(tint.r > tint.b, "in its own colour")
+		for n in r.entities.get_children():
+			if n is LightFlash:
+				r.entities.remove_child(n)
+				n.free()
+		r._physics_process(0.05)
+		runner.check_eq(r.shade_at(spot), 0.0, "and the light goes when it does")
+		r.free()
+		return
+	runner.check(false, "found a dark tile in sight")

@@ -208,6 +208,25 @@
 		"max_types": 16,
 		"safe_radius": 10
 	},
+	"archives": {
+		"_note": "D1 THEME_LIBRARY (DevilutionX themes.cpp / objects.cpp, 2026-12-04). Rooms of 9-100 floor tiles can be themed (D1's Cathedral limit); up to themed_rooms_max per level, each an archive one in theme_one_in times (D1 picks the library from ThemeGood's four). Not on cave or flesh levels (D1: not Caves or Hell). An archive is a shelf against a back wall with a lamp each side (bookcase between two book candles, light radius 5), then reading consoles on every open tile whose 3x3 is clear, one in console_one_in per tile (D1 librnd: 1 Cathedral, 2 Catacombs); a console is unread one in 2 x console_one_in, the rest already spent. A console gives a data-core one in core_one_in, else a consumable scroll; the shelf always gives a data-core (D1 bookstand / bookcase). Guards: one monster type of the level on each open tile, one in guard_one_in (D1 monstrnd: 5 Cathedral, 7 Catacombs).",
+		"tiers": {
+			"workings": { "console_one_in": 1, "guard_one_in": 5, "shelf_art": "storeroom_shelves" },
+			"halcyon": { "console_one_in": 2, "guard_one_in": 7, "shelf_art": "server_rack" }
+		},
+		"room_tiles_min": 9,
+		"room_tiles_max": 100,
+		"themed_rooms_max": 3,
+		"theme_one_in": 4,
+		"core_one_in": 5,
+		"lamp_light_radius": 5,
+		"lamp_light_color": "#ff9e3d",
+		"console_light_radius": 2,
+		"console_light": 0.45,
+		"console_light_color": "#5af270",
+		"lamp_tint_strength": 0.6,
+		"console_tint_strength": 0.3
+	},
 	"containers": {
 		"_note": "D1 Cathedral counts: small chests 5-9, medium 3-5, large 1-4 (0..1/0..2/0..3 drops; 7 in 8 a random item, else a consumable). Barrel groups 3-7, 1 in 4 explosive (1 in 5 for the rest of a group); 2 in 10 hold loot, 2 in 10 hide a skeleton. Sarcophagi 10-14: 3 in 10 loot, 2 in 10 a skeleton.",
 		"locker": {
@@ -258,6 +277,14 @@
 			"count_max": 14,
 			"loot_roll_max": 2,
 			"thrall_roll_min": 8
+		},
+		"archive_shelf": {
+			"name": "Archive shelf",
+			"d1": "Bookcase (library)"
+		},
+		"reading_console": {
+			"name": "Reading console",
+			"d1": "Book stand (library)"
 		},
 		"chest_item_one_in": 8
 	}

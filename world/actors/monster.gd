@@ -996,7 +996,7 @@ func _update_light() -> void:
 		return
 	if room.dark_sight_ticks > 0 and is_alive():
 		visible = true
-		modulate = Color(1.0, 0.45, 0.4) if room.shade_at(tile) <= 0.0 else room.light_color(room.shade_at(tile))
+		modulate = Color(1.0, 0.45, 0.4) if room.shade_at(tile) <= 0.0 else room.light_at(tile)
 		return
 	super()
 

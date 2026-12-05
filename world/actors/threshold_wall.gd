@@ -58,7 +58,31 @@ func start(new_room: Room, new_caster: Player, spot: Vector2i, new_level: int) -
 	_grow_ticks = int(Patterns.effects()["wall_reach"])
 	_ignite(spot)
 	z_index = 1  # spans many tiles, so it draws over the sorted scenery
+	add_to_group(Room.MOVING_LIGHT)
 	room.entities.add_child(self)
+
+
+## D1 Fire Wall: each flame's light grows as it rises and dies down as it
+## goes out (every wall_every-th flame, so a long wall stays cheap).
+func light_spots() -> Array:
+	var lights: Dictionary = GameData.combat()["missile_lights"]
+	var lo := int(lights["wall_min"])
+	var hi := int(lights["wall_max"])
+	var every := maxi(int(lights["wall_every"]), 1)
+	var full := Patterns.wall_ticks(level)
+	var spots: Array = []
+	for i in _flames.size():
+		if i % every != 0:
+			continue
+		var flame: Dictionary = _flames[i]
+		var age: int = full - int(flame["ticks"])
+		var r := hi
+		if age < 12:
+			r = lo + (hi - lo) * age / 12
+		elif int(flame["ticks"]) < 12:
+			r = lo + (hi - lo) * int(flame["ticks"]) / 12
+		spots.append([flame["tile"], r, Color(1.0, 0.45, 0.12)])
+	return spots
 
 
 func _ignite(t: Vector2i) -> void:

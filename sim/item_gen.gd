@@ -170,6 +170,25 @@ static func roll_useful(dlvl: int, rng: GameRng) -> Item:
 	return item
 
 
+## D1 CreateTypeItem for a library's book stand or bookcase: a random data-core
+## ("core") or consumable scroll ("scroll") among bases allowed at twice the
+## dungeon level, made at that level.
+static func roll_archive_item(kind: String, dlvl: int, rng: GameRng) -> Item:
+	var level := dlvl * 2
+	var pool: Array[String] = []
+	for id in GameData.ids("items"):
+		var b := GameData.item_base(id)
+		if int(b.get("drop_weight", 0)) <= 0 or int(b["quality_level"]) > level:
+			continue
+		if kind == "core" and b["family"] == "data_core":
+			pool.append(id)
+		elif kind == "scroll" and b["family"] == "usable" and b.get("use", "") in ["scroll", "identify", "portal"]:
+			pool.append(id)
+	if pool.is_empty():
+		return null
+	return generate(pool[rng.range_int(0, pool.size() - 1)], level, rng)
+
+
 static func roll_gold_amount(dlvl: int, rng: GameRng) -> int:
 	var loot := GameData.loot()
 	# D1: on Nightmare and Hell gold rolls as if 16 / 32 levels deeper.

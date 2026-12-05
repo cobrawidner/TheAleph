@@ -1,7 +1,8 @@
 class_name LootContainer
 extends Fixture
 ## Lockers, cabinets, strongboxes, cargo crates, fuel drums and body bags
-## (D1's chests, barrels and sarcophagi). Contents roll from the container's
+## (D1's chests, barrels and sarcophagi), and an archive's shelf and reading
+## consoles (D1's library bookcase and book stands). Contents roll from the container's
 ## own seed when it is opened, so a level replays the same.
 
 var kind: String
@@ -35,6 +36,9 @@ func interact(player: Player) -> void:
 
 
 func _draw() -> void:
+	if kind in ["archive_shelf", "reading_console"]:
+		_draw_archive()
+		return
 	var id := kind
 	if opened:
 		id += "_broken" if kind in ["cargo_crate", "fuel_drum"] else "_open"
@@ -62,6 +66,25 @@ func _draw() -> void:
 			draw_set_transform(Vector2(0, -2), 0.3, Vector2(1.0, 0.4))
 			draw_circle(Vector2.ZERO, 16.0, Color(0.16, 0.18, 0.16) if not opened else Color(0.25, 0.12, 0.1))
 			draw_set_transform(Vector2.ZERO)
+
+
+## Archive pieces reuse the labs' and Workings' props: the shelf darkens once
+## searched, the console (a desk with a monitor) goes dark once read.
+func _draw_archive() -> void:
+	if kind == "reading_console":
+		if Art.draw_prop(self, Art.prop("world/labs/props", "archive_desk_off" if opened else "archive_desk")):
+			return
+		_box(Vector2(8, 6), 26.0, Color(0.4, 0.42, 0.4))
+		draw_rect(Rect2(-5, -30, 10, 7), Color(0.1, 0.12, 0.1) if opened else Color(0.3, 0.85, 0.4))
+		return
+	var tiers: Dictionary = GameData.table("levels")["archives"]["tiers"]
+	var tid := GameData.tier_id(room.dlvl) if room != null else ""
+	var art := str(tiers.get(tid, tiers["workings"])["shelf_art"])
+	var folder := "world/labs/props" if art == "server_rack" else "world/workings/decor"
+	var shade := Color(0.6, 0.6, 0.6) if opened else Color.WHITE
+	if Art.draw_prop(self, Art.prop(folder, art), Vector2.ZERO, 0, shade):
+		return
+	_box(Vector2(20, 10), 40.0, Color(0.42, 0.33, 0.24) * shade)
 
 
 func _box(half: Vector2, height: float, color: Color) -> void:

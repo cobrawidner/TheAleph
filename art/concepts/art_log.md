@@ -356,3 +356,14 @@
 - An earlier stretched-noise version read as speckle and was replaced.
 - menu.json: "logo_fx": {"frames": 16, "fps": 12, "frame": [480,200], "file": "logo_fx.png"}.
 - Checks: ui/menu/check/mock_logo_fx.png (1x title_bg + fx + bronze mask letters at 80,60), logo_fx_contact.png, logo_fx_preview.gif.
+
+## 2026-12-04 D1 art research
+- Wrote d1_art_research.md: why D1's art and its tech work, from DevilutionX source (light_tables.cpp: 16 ramp-shift
+  tables, the last pitch black, linear falloff (r+1)*8; lighting.cpp sub-tile origin; objects.cpp light radii 3/5/8;
+  missiles.cpp firebolt 8 / lightning 4 / fire wall pulse 2-12; palette.cpp cycling and fades; themes.cpp 17 themes;
+  monstdat.tsv frame counts), Brevik (X-Com origin; Gartner's smooth lighting), Craddock/GamesBeat, Boris the Brave's
+  generator write-up, Arne Jansson's critique, Maher (filfre), Uelmen, the Darkening of Tristram and D2R. Reddit not used.
+- Recommendations mapped to room.gd lighting, tier art, puppet sheets, UI, tagged P0-P2. Top: projectile/spell light,
+  sparse tier lamps (half dead), longer deaths plus a low-shade silhouette gate, D1-kit themed rooms, lair light tint
+  0.85 -> ~0.6 with tier accents only, then sub-tile light.
+- Appended "2026-12-04 D1 research additions" to chatgpt/art_needs.md. No game code, data or art/game touched.

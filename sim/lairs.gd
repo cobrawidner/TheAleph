@@ -1,0 +1,134 @@
+class_name Lairs
+extends RefCounted
+## Where each named monster lives (data/lairs.json): a room of its own,
+## dressed for its family (props, a ring or a centerpiece, floor decals and a
+## light in its colour) so a unique reads as being at home, not in any room.
+## Returns plain data; the room turns it into nodes.
+
+
+static func _config() -> Dictionary:
+	return GameData.table("lairs")
+
+
+## A unique's theme: its family's, with that tier's and its own changes on top.
+static func theme(unique_id: String, tier_id: String) -> Dictionary:
+	var cfg := _config()
+	var family := str(GameData.monster(GameData.monster(unique_id)["base"])["family"])
+	if not cfg["families"].has(family):
+		return {}
+	var t: Dictionary = cfg["families"][family].duplicate()
+	t.merge(t.get("by_tier", {}).get(tier_id, {}), true)
+	t.merge(cfg["uniques"].get(unique_id, {}), true)
+	return t
+
+
+## One lair per unique in `uniques`, each in its own room. Returns
+## [{ id, room, center, props: [{ tile, prop, solid }], decals: { tile: "folder:name" },
+## lights: [[tile, radius, strength, color]] }]. A unique with no room left gets none.
+static func plan(layout: LevelLayout, tier_id: String, generator: String, uniques: Array[String],
+		rng: GameRng, blocked: Dictionary) -> Array[Dictionary]:
+	var cfg := _config()
+	var result: Array[Dictionary] = []
+	var used := {}
+	for id in uniques:
+		var t := theme(id, tier_id)
+		if t.is_empty():
+			continue
+		var room := _pick_room(layout, generator, rng, blocked, used)
+		if room == Rect2i():
+			continue
+		var floors := Population._room_floor(layout, room)
+		for f in floors:
+			used[f] = true
+		var center := _middle(layout, room, floors)
+		var lair := { "id": id, "room": room, "center": center, "props": [], "decals": {}, "lights": [] }
+		var taken := { center: true }
+		var add := func(tile: Vector2i, prop: String, solid: bool) -> bool:
+			if layout.get_tile(tile) != LevelLayout.Tile.FLOOR or taken.has(tile) or blocked.has(tile) \
+					or not room.has_point(tile) or Population._next_to_door(layout, tile):
+				return false
+			taken[tile] = true
+			lair["props"].append({ "tile": tile, "prop": prop, "solid": solid })
+			return true
+		var flank_light: bool = t.get("flank_light", false)
+		if t.get("centerpiece", "") != "":
+			var cp := center + Vector2i(-1, -1)
+			if add.call(cp, t["centerpiece"], true) and t.get("flank", "") != "":
+				for side: Vector2i in [Vector2i(1, -1), Vector2i(-1, 1)]:
+					if add.call(cp + side, t["flank"], true) and flank_light and t.get("light") != null:
+						lair["lights"].append([cp + side, int(cfg["flank_light_radius"]), float(cfg["flank_light_strength"]), Color(t["light"])])
+		if t.has("ring"):
+			var ring: Dictionary = t["ring"]
+			var r := float(ring["radius"])
+			for k in int(ring["count"]):
+				var a := TAU * k / float(ring["count"]) + PI / 4.0
+				add.call(center + Vector2i(roundi(cos(a) * r), roundi(sin(a) * r)), ring["prop"], true)
+		var scatter: Array = t.get("scatter", [])
+		var solid_set: Array = t.get("solid", [])
+		if not scatter.is_empty():
+			var span: Array = t.get("scatter_count", [3, 5])
+			var want := rng.range_int(int(span[0]), int(span[1]))
+			var placed := 0
+			for attempt in want * 20:
+				if placed >= want:
+					break
+				var tile: Vector2i = floors[rng.range_int(0, floors.size() - 1)]
+				if maxi(absi(tile.x - center.x), absi(tile.y - center.y)) <= 1:
+					continue
+				var prop: String = scatter[rng.range_int(0, scatter.size() - 1)]
+				var solid := solid_set.has(prop)
+				if solid and not _clear_around(layout, tile, taken):
+					continue
+				if add.call(tile, prop, solid):
+					placed += 1
+		var decals: Array = t.get("decals", [])
+		if not decals.is_empty():
+			var percent := int(t.get("decal_percent", 40))
+			for f in floors:
+				if rng.range_int(0, 99) < percent:
+					lair["decals"][f] = decals[rng.range_int(0, decals.size() - 1)]
+		if t.get("light") != null:
+			lair["lights"].append([center, int(cfg["light_radius"]), float(cfg["light_strength"]), Color(t["light"])])
+		result.append(lair)
+	return result
+
+
+## A random room among the larger half of those big enough, with no stairs,
+## set piece or other lair in it. The Flesh's middle chamber is the Avatar's.
+static func _pick_room(layout: LevelLayout, generator: String, rng: GameRng, blocked: Dictionary, used: Dictionary) -> Rect2i:
+	var options: Array[Array] = []
+	for i in layout.rooms.size():
+		if generator == "flesh" and i == 0:
+			continue
+		var room := layout.rooms[i]
+		if room.grow(1).has_point(layout.stairs_up) or room.grow(1).has_point(layout.stairs_down):
+			continue
+		var floors := Population._room_floor(layout, room)
+		if floors.size() < int(_config()["room_tiles_min"]):
+			continue
+		if floors.any(func(f: Vector2i) -> bool: return blocked.has(f) or used.has(f)):
+			continue
+		options.append([floors.size(), room])
+	if options.is_empty():
+		return Rect2i()
+	options.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0])
+	var top := maxi(1, options.size() / 2)
+	return options[rng.range_int(0, top - 1)][1]
+
+
+## The floor tile nearest the room's middle.
+static func _middle(layout: LevelLayout, room: Rect2i, floors: Array[Vector2i]) -> Vector2i:
+	var mid := room.get_center()
+	var best := floors[0]
+	for f in floors:
+		if (f - mid).length_squared() < (best - mid).length_squared():
+			best = f
+	return best
+
+
+## A solid prop needs open floor all round, so it never closes a way through.
+static func _clear_around(layout: LevelLayout, tile: Vector2i, taken: Dictionary) -> bool:
+	for d in Iso.DIRECTIONS:
+		if layout.get_tile(tile + d) != LevelLayout.Tile.FLOOR or taken.has(tile + d):
+			return false
+	return true

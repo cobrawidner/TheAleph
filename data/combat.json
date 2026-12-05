@@ -24,6 +24,16 @@
 	"art_light_gain": 1.12,
 	"_unique_light_radius": "D1 PlaceUniqueMonst: every unique carries a light of radius 3 (seen wherever the hero has a line of sight within sight_radius).",
 	"unique_light_radius": 3,
+	"_missile_lights": "D1 missiles.cpp: spells and shots carry a light of their own (AddLight), full at the missile and falling off like the lamp, seen wherever the hero has a line of sight within sight_radius. Radius by kind: firebolt, fireball, bone spirit and magma ball 8, charged bolt 5, lightning 4, fire wall growing as it rises; arrows and Nova none. A burst's light shrinks away with it (D1 ExpLight). wall_* are Threshold's radius as it rises and while it burns; wall_every lights every that-many flames. missile_light_tint: how much of the shot's colour it lends what it lights.",
+	"missile_lights": {
+		"lance": 8, "spark": 5, "void": 8, "fireball": 8,
+		"conduit": 4, "wave": 5, "pulse": 5,
+		"wall_min": 2, "wall_max": 6, "wall_every": 3,
+		"impact": 4, "impact_ticks": 6, "explosion": 8, "explosion_ticks": 12,
+		"monster_thermal": 8, "monster_arc": 5, "monster_void": 8, "monster_magic": 8,
+		"trap_firebolt": 8, "trap_lightning": 4
+	},
+	"missile_light_tint": 0.55,
 	"sight_radius": 15,
 	"resistance_cap": 75,
 	"_difficulty_note": "D1 single-player scaling (user ruling 2026-11-13: match D1, not the GDD table), checked against DevilutionX InitMonster 2026-12-01: life = life * life_mult + life_add; damage (and special damage) = damage * damage_mult + damage_add; armour + armor_add; to-hit + to_hit_add; level + monster_level_add (so item levels rise); xp = (xp + xp_add) * xp_mult. Awakening (D1 Hell) swaps in each type's hell_immunities / hell_resistances. gold_level_add: D1 rolls gold as if 16 / 32 levels deeper. resist_penalty: 0, D1's rule (user ruling 2026-12-01; the GDD's -20/-50 is D2's). unlocked_by: killing the Avatar on that difficulty (GDD).",

@@ -18,7 +18,12 @@ func start(new_room: Room, new_caster: Player, new_level: int) -> void:
 	damage = Patterns.pulse_damage_64(caster.stats, new_level, caster.rng) / 64.0
 	caster.invulnerable_ticks = ticks
 	position = Iso.to_world(center)
+	add_to_group(Room.MOVING_LIGHT)
 	room.entities.add_child(self)
+
+
+func light_spots() -> Array:
+	return [[center, LightFlash.radius_of("pulse"), Color(0.6, 0.8, 1.0)]]
 
 
 func _physics_process(_delta: float) -> void:

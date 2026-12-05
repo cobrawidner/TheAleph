@@ -30,7 +30,14 @@ func start(new_room: Room, new_caster: Player, toward: Vector2i, new_level: int)
 	_velocity = aim.normalized() * float(Patterns.effects()["lightning_speed"])
 	_head_ticks = int(Patterns.effects()["max_flight_ticks"])
 	z_index = 1  # spans many tiles, so it draws over the sorted scenery
+	add_to_group(Room.MOVING_LIGHT)
 	room.entities.add_child(self)
+
+
+## D1 Lightning: each arc carries a light of radius 4.
+func light_spots() -> Array:
+	var r := LightFlash.radius_of("conduit")
+	return _arcs.map(func(a: Dictionary) -> Array: return [a["tile"], r, Color(0.6, 0.8, 1.0)])
 
 
 func _physics_process(_delta: float) -> void:

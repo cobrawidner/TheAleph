@@ -21,6 +21,8 @@ var trap_kind := ""
 var trap_damage := Vector2.ONE
 ## Nova balls share this so one nova hits the hero once.
 var shared_hits: Dictionary = {}
+## D1 missile lights: magic bolts and trap firebolts / lightning light their way.
+var _light_r := 0
 
 
 ## D1 AddMissile(..., TARGET_PLAYERS, -1): a trap firing from `from` toward
@@ -57,6 +59,7 @@ func _start_trap(new_room: Room, kind: String, damage: Vector2, from: Vector2i, 
 		aim = Vector2(1, 0)
 	velocity = aim.normalized() * float(spec["speed"])
 	max_distance = (6.0 if kind == "nova" else 20.0) * Iso.TILE_W / 2.0
+	_set_light(LightFlash.radius_of("trap_" + kind))
 	room.entities.add_child(self)
 
 
@@ -74,7 +77,20 @@ func launch(new_room: Room, thrower: Monster, target: Vector2i) -> void:
 	var aim := Iso.to_world(target) - position
 	velocity = aim.normalized() * float(spec["speed"])
 	max_distance = float(spec["range"]) * Iso.TILE_W / 2.0
+	if spec.get("magic", false):
+		var r := LightFlash.radius_of("monster_" + str(spec.get("element", "")))
+		_set_light(r if r > 0 else LightFlash.radius_of("monster_magic"))
 	room.entities.add_child(self)
+
+
+func _set_light(r: int) -> void:
+	_light_r = r
+	if r > 0:
+		add_to_group(Room.MOVING_LIGHT)
+
+
+func light_spots() -> Array:
+	return [[tile, _light_r, color]]
 
 
 func _process(_delta: float) -> void:
@@ -91,7 +107,7 @@ func _physics_process(_delta: float) -> void:
 	var fixture := room.fixture_at(tile) if room.in_bounds(tile) else null
 	var stopped := tile != start_tile and (room.is_opaque(tile) or (fixture != null and fixture.is_solid() and not fixture is LootContainer))
 	if traveled > max_distance or not room.in_bounds(tile) or stopped:
-		queue_free()
+		_end()
 		return
 	var player := room.occupant(tile) as Player
 	if player != null and player.is_alive():
@@ -111,12 +127,12 @@ func _physics_process(_delta: float) -> void:
 			player.on_blocked()
 		elif roll["hit"]:
 			player.receive_damage(roll["damage"])
-		queue_free()
+		_end()
 	queue_redraw()
 
 
 func _trap_hit(player: Player, distance: int) -> void:
-	queue_free()
+	_end()
 	if shared_hits.has(player):
 		return
 	shared_hits[player] = true
@@ -145,3 +161,11 @@ func _draw() -> void:
 		return
 	draw_line(lift, lift - velocity * 0.8, Color(color, 0.4), 2.0)
 	draw_circle(lift, 2.5, color)
+
+
+## Gone: a lit missile's light dies away where it stopped (D1 ExpLight).
+func _end() -> void:
+	if _light_r > 0:
+		LightFlash.burst(room, tile if room.in_bounds(tile) and not room.is_opaque(tile) else Iso.to_tile(_draw_from),
+			LightFlash.radius_of("impact"), color, LightFlash.radius_of("impact_ticks"))
+	queue_free()
