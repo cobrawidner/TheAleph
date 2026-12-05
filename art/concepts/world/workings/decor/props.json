@@ -255,47 +255,47 @@
  "wall_lamp_dead": {
   "file": "wall_lamp_dead.png",
   "size": [
-   41,
-   47
+   33,
+   42
   ],
   "anchor": [
    16,
-   46
+   41
   ],
   "note": "hangs on the wall to its north-west (tile - (1,0)); _r for tile - (0,1)"
  },
  "wall_lamp_dead_r": {
   "file": "wall_lamp_dead_r.png",
   "size": [
-   41,
-   47
+   33,
+   42
   ],
   "anchor": [
-   24,
-   46
+   16,
+   41
   ]
  },
  "wall_lamp": {
   "file": "wall_lamp.png",
   "size": [
-   41,
-   47
+   33,
+   42
   ],
   "anchor": [
    16,
-   46
+   41
   ],
   "note": "hangs on the wall to its north-west (tile - (1,0)); _r for tile - (0,1)"
  },
  "wall_lamp_r": {
   "file": "wall_lamp_r.png",
   "size": [
-   41,
-   47
+   33,
+   42
   ],
   "anchor": [
-   24,
-   46
+   16,
+   41
   ]
  }
 }

@@ -143,7 +143,7 @@ def main():
     # bottom-left corner, so the plate hangs on the north-west wall face at head height.
     for state, name in (("dead", "wall_lamp_dead"), ("lit", "wall_lamp")):
         (obj,) = objects("walllamp_" + state, close=6)
-        im = props.shrink_to(*obj, 40)
+        im = props.shrink_to(*obj, 28)   # the art director's ~28 px (40 read too big in game)
         h_img = im.size[1]
         al = np.asarray(im)[..., 3] > 0
         cols = np.nonzero(al.any(0))[0]
