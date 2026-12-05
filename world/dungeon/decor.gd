@@ -27,11 +27,40 @@ func is_solid() -> bool:
 	return kind == "archive_lamp" or solid
 
 
+## Animated props (a theme room's burn barrel) step at their props.json fps.
+var _anim := -1
+var _anim_tick := 0
+
+
+func _physics_process(_delta: float) -> void:
+	if _anim == 0:
+		set_physics_process(false)
+		return
+	if prop_ref == "":
+		return
+	if _anim < 0:
+		var parts := prop_ref.split(":")
+		_anim = 1 if int(Art.prop("world/" + parts[0], parts[1]).get("frames", 1)) > 1 else 0
+		return
+	_anim_tick += 1
+	if _anim_tick % 3 == 0:
+		queue_redraw()
+
+
+func _prop_frame() -> int:
+	var parts := prop_ref.split(":")
+	var doc: Variant = Art.json("world/" + parts[0] + "/props.json")
+	var fps := 8.0
+	if doc is Dictionary and doc.has(parts[1]):
+		fps = float(doc[parts[1]].get("fps", 8))
+	return int(Time.get_ticks_msec() / 1000.0 * fps) + absi(hash(tile)) % 3
+
+
 func _draw() -> void:
 	if prop_ref != "":
 		var parts := prop_ref.split(":")
 		var shade := Color(dead_shade, dead_shade, dead_shade)
-		if Art.draw_prop(self, Art.prop("world/" + parts[0], parts[1]), Vector2.ZERO, 0, shade):
+		if Art.draw_prop(self, Art.prop("world/" + parts[0], parts[1]), Vector2.ZERO, _prop_frame() if _anim == 1 else 0, shade):
 			return
 		draw_rect(Rect2(-8, -16, 16, 16), Color(0.35, 0.3, 0.28))
 		return

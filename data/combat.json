@@ -20,6 +20,8 @@
 	"stat_points_per_level": 5,
 	"level_cap": 50,
 	"player_light_radius": 10,
+	"_player_light_falloff": "The hero's light falls off as (1 - d / (r + 1)) ^ this: 1 is D1's straight falloff; above 1 the light hugs the hero and the edge of the radius sinks toward dark (same radius for sight and waking).",
+	"player_light_falloff": 1.6,
 	"_art_light_gain": "The painted art is already dark (D1's palette); the lamp lifts it by this much at full light.",
 	"art_light_gain": 1.12,
 	"_unique_light_radius": "D1 PlaceUniqueMonst: every unique carries a light of radius 3 (seen wherever the hero has a line of sight within sight_radius).",

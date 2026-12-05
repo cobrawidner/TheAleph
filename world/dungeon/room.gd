@@ -251,7 +251,8 @@ func populate(rng: GameRng, pieces: Array[Dictionary] = []) -> void:
 		for p: Dictionary in lair["props"]:
 			blocked[p["tile"]] = true
 	var guard_tiles: Array[Vector2i] = []
-	for archive in Population.plan_archives(layout, GameData.tier_id(dlvl), rng.derive("archives"), reserved):
+	var other_rooms: Array[Rect2i] = []
+	for archive in Population.plan_archives(layout, GameData.tier_id(dlvl), rng.derive("archives"), reserved, other_rooms):
 		var shelf := LootContainer.new()
 		shelf.kind = "archive_shelf"
 		shelf.seed_value = archive["seed"]
@@ -276,6 +277,20 @@ func populate(rng: GameRng, pieces: Array[Dictionary] = []) -> void:
 			guard_tiles.append(g)
 			blocked[g] = true
 			reserved[g] = true
+	# D1's other themes in the themed rooms archives didn't take.
+	var themes := Population.plan_themes(layout, GameData.tier_id(dlvl), dlvl, other_rooms, rng.derive("themes"), reserved)
+	for theme in themes:
+		_build_theme(theme, rng.derive("theme_loot:%d" % themes.find(theme)))
+		for t in Population._room_floor(layout, theme["room"]):
+			reserved[t] = true
+		for p: Dictionary in theme["props"]:
+			blocked[p["tile"]] = true
+		for g: Vector2i in theme["guards"]:
+			blocked[g] = true
+		if not theme["chest"].is_empty():
+			blocked[theme["chest"]["tile"]] = true
+		if theme["monolith"] != Vector2i(-1, -1):
+			blocked[theme["monolith"]] = true
 	for spec in Population.plan_containers(layout, rng.derive("containers"), reserved):
 		var box := LootContainer.new()
 		box.kind = spec["kind"]
@@ -293,6 +308,22 @@ func populate(rng: GameRng, pieces: Array[Dictionary] = []) -> void:
 			var guard := Monster.new()
 			guard.setup(guard_type, rng.derive("archive_guard:%d" % i))
 			add_monster(guard, guard_tiles[i])
+	# D1 PlaceThemeMonsts: one type of the level guards each themed room
+	# (its preferred family when that lives here).
+	for i in themes.size():
+		var theme: Dictionary = themes[i]
+		if theme["guards"].is_empty() or monster_types.is_empty():
+			continue
+		var trng := rng.derive("theme_guards:%d" % i)
+		var kinds: Array[String] = monster_types.filter(func(id: String) -> bool:
+			return str(GameData.monster(id)["family"]) == theme["prefer"])
+		if kinds.is_empty():
+			kinds = monster_types
+		var guard_type: String = kinds[trng.range_int(0, kinds.size() - 1)]
+		for j in theme["guards"].size():
+			var guard := Monster.new()
+			guard.setup(guard_type, rng.derive("theme_guard:%d:%d" % [i, j]))
+			add_monster(guard, theme["guards"][j])
 	var index := 0
 	for spec in Population.plan_monsters(layout, dlvl, monster_types, rng.derive("monsters"), blocked):
 		var monster := Monster.new()
@@ -373,9 +404,51 @@ var _lair_spots: Dictionary = {}
 var _lair_lights: Array = []
 
 
+## The themed rooms on this level (Population.plan_themes): kind, room, center.
+var themed_rooms: Array[Dictionary] = []
+
+
+## Builds a themed room: its dressing, its chest or monolith, and the loot
+## lying in it (a treasure room's gold and items, a pit's one item).
+func _build_theme(theme: Dictionary, rng: GameRng) -> void:
+	themed_rooms.append({ "kind": theme["kind"], "room": theme["room"], "center": theme["center"] })
+	_build_dressing(theme)
+	if not theme["chest"].is_empty():
+		var chest := LootContainer.new()
+		chest.kind = theme["chest"]["kind"]
+		chest.seed_value = theme["chest"]["seed"]
+		add_fixture(chest, theme["chest"]["tile"])
+	if theme["monolith"] != Vector2i(-1, -1):
+		var cfg := GameData.table("monoliths")
+		var allowed: Array[String] = []
+		for id: String in cfg["monoliths"]:
+			var m: Dictionary = cfg["monoliths"][id]
+			if m.get("built", true) and int(m["from_tier"]) <= tier_number:
+				allowed.append(id)
+		if not allowed.is_empty():
+			var mono := Monolith.new()
+			mono.id = allowed[rng.range_int(0, allowed.size() - 1)]
+			add_fixture(mono, theme["monolith"])
+	for t: Dictionary in theme["treasure"]:
+		var trng := GameRng.new(t["seed"])
+		var item: Item = ItemGen.generate(ItemGen.pick_base(2 * dlvl, trng), 2 * dlvl, trng) if t["item"] else ItemGen.make_gold(ItemGen.roll_gold_amount(dlvl, trng))
+		if item != null:
+			drop_item(item, t["tile"])
+	if not theme["pit_item"].is_empty():
+		var prng := GameRng.new(theme["pit_item"]["seed"])
+		var base := ItemGen.pick_base(2 * dlvl, prng)
+		if base != "":
+			drop_item(ItemGen.generate(base, 2 * dlvl, prng), theme["pit_item"]["tile"])
+
+
 ## Dresses a lair (Lairs.plan): its props, floor decals and lights.
 func _build_lair(lair: Dictionary) -> void:
 	_lair_spots[lair["id"]] = lair["center"]
+	_build_dressing(lair)
+
+
+## Props, floor decals and lights from Lairs.dress (lairs and themed rooms).
+func _build_dressing(lair: Dictionary) -> void:
 	for p: Dictionary in lair["props"]:
 		var prop := Decor.new()
 		prop.kind = "prop"
@@ -905,6 +978,12 @@ func open_container(box: LootContainer, opener: Player) -> void:
 				_spawn_thrall(box.tile, rng)
 		"fuel_drum":
 			_explode(box, opener, rng)
+		"suit_rack", "weapon_locker":
+			# D1 OperateArmorStand / OperateWeaponRack: one good piece.
+			var fams: Array = ["suit"] if box.kind == "suit_rack" else ["blade", "breaker", "cutter", "firearm"]
+			var piece := ItemGen.roll_family_item(fams, 2 * dlvl, rng)
+			if piece != null:
+				drop_item(piece, box.tile)
 
 
 func _spawn_thrall(near: Vector2i, rng: GameRng) -> void:
@@ -1044,6 +1123,11 @@ func load_state(state: Dictionary) -> void:
 		if door != null:
 			door.open = true
 			refresh_tile(door.tile)
+	# The save lists every item lying here, those generation dropped included
+	# (set pieces, treasure rooms): clear those first so they aren't doubled.
+	if state.has("items"):
+		for node: GroundItem in _ground.values():
+			remove_ground_item(node)
 	for entry: Dictionary in state.get("items", []):
 		var tile := Vector2i(int(entry["tile"][0]), int(entry["tile"][1]))
 		drop_item(Item.from_dict(entry["item"]), tile)
@@ -1168,13 +1252,14 @@ func update_light(center: Vector2i, force := false, also: Array = []) -> void:
 		_rebuild_opacity()
 	_shade = _ambient_shade().duplicate()
 	var r := _light_radius
+	var falloff := float(GameData.combat().get("player_light_falloff", 1.0))
 	if explored.size() != size.x * size.y:
 		explored.resize(size.x * size.y)
 	for tile: Vector2i in _visible_from(center, r):
 		if layout.get_tile(tile) == LevelLayout.Tile.VOID:
 			continue
 		explored[tile.y * size.x + tile.x] = 1
-		var shade := clampf(1.0 - Vector2(tile - center).length() / (r + 1.0), 0.0, 1.0)
+		var shade := pow(clampf(1.0 - Vector2(tile - center).length() / (r + 1.0), 0.0, 1.0), falloff)
 		shade = floorf(shade * SHADE_STEPS) / SHADE_STEPS
 		if shade > _shade.get(tile, 0.0):
 			_shade[tile] = shade
@@ -1313,7 +1398,7 @@ func _physics_process(_delta: float) -> void:
 			moved.append(m.tile)
 			if _glow_tiles.has(m):
 				moved.append(_glow_tiles[m])
-	for m: Monster in _glow_tiles:
+	for m: Variant in _glow_tiles:  # untyped: a freed unique still has its old tile
 		if not glowing.has(m):
 			moved.append(_glow_tiles[m])
 	if not moved.is_empty():
@@ -1402,7 +1487,7 @@ func _ambient_shade() -> Dictionary:
 		var arch: Dictionary = GameData.table("levels")["archives"]
 		var lair_tint := float(GameData.table("lairs")["light_tint"])
 		for l: Array in _lair_lights:
-			_add_fixed_light(l[0], l[1], l[2], l[3], lair_tint)
+			_add_fixed_light(l[0], l[1], l[2], l[3], float(l[4]) if l.size() > 4 else lair_tint)
 		for f: Vector2i in _fixtures:
 			var fx: Fixture = _fixtures[f]
 			if fx is Decor and fx.kind == "level_lamp":
@@ -1625,24 +1710,26 @@ func _prepare_art(tier: Dictionary) -> void:
 	if not fs is Dictionary:
 		art = {}
 		return
-	var weights: Array[int] = []
-	var picks: Array[Texture2D] = []
-	var total := 0
-	for e: Dictionary in fs["tiles"]:
-		var t := Art.tex(dir + "/" + str(e["file"]))
-		if t != null:
-			total += int(e["weight"])
-			weights.append(total)
-			picks.append(t)
+	var base_set := _floor_choices(dir, fs["tiles"])
+	# Art research A2 (D1's room floors): some rooms get a second floor
+	# material; corridors and the rest keep the tier's base floor.
+	var zoned := {}
+	var room_doc: Variant = Art.json(dir + "/" + str(art.get("room_floor", "")))
+	if room_doc is Dictionary:
+		var files: Array = room_doc["files"]
+		var room_set := _floor_choices(dir, files.map(func(f: String) -> Dictionary: return { "file": f, "weight": 1, "kind": "worn" }))
+		for r: Rect2i in layout.rooms:
+			if _art_hash(r.position, 11) % 100 >= int(art.get("room_floor_percent", 0)):
+				continue
+			for y in range(r.position.y, r.end.y):
+				for x in range(r.position.x, r.end.x):
+					if layout.get_tile(Vector2i(x, y)) == LevelLayout.Tile.FLOOR:
+						zoned[Vector2i(x, y)] = room_set
 	for y in size.y:
 		for x in size.x:
 			var tile := Vector2i(x, y)
 			if layout.is_walkable(tile) or layout.get_tile(tile) == LevelLayout.Tile.DOOR:
-				var v := _art_hash(tile, 1) % maxi(total, 1)
-				for i in weights.size():
-					if v < weights[i]:
-						_floor_tex[tile] = picks[i]
-						break
+				_floor_tex[tile] = _pick_floor(tile, zoned.get(tile, base_set))
 	_floor_overrides(tier, dir)
 	var features: Array = fs.get("features", [])
 	if not features.is_empty():
@@ -1650,7 +1737,7 @@ func _prepare_art(tier: Dictionary) -> void:
 			for x in range(0, size.x - 1, 2):
 				var at := Vector2i(x, y)
 				var cells := [at, at + Vector2i(1, 0), at + Vector2i(0, 1), at + Vector2i(1, 1)]
-				if not cells.all(func(c: Vector2i) -> bool: return layout.get_tile(c) == LevelLayout.Tile.FLOOR):
+				if not cells.all(func(c: Vector2i) -> bool: return layout.get_tile(c) == LevelLayout.Tile.FLOOR and not zoned.has(c)):
 					continue
 				if _art_hash(at, 2) % 100 >= int(fs.get("feature_chance", 0)):
 					continue
@@ -1682,6 +1769,44 @@ func _prepare_art(tier: Dictionary) -> void:
 				if layout.get_tile(Vector2i(x, y)) == LevelLayout.Tile.VOID:
 					_void_tiles.append(Vector2i(x, y))
 		_edges(dir + "/" + str(art.get("void_edge", "")), LevelLayout.Tile.VOID)
+
+
+## A floor set's tiles as [{ tex, kind }], each repeated `weight` times so a
+## hash picks by weight.
+func _floor_choices(dir: String, tiles: Array) -> Array:
+	var out := []
+	for e: Dictionary in tiles:
+		var t := Art.tex(dir + "/" + str(e["file"]))
+		if t != null:
+			for i in int(e.get("weight", 1)):
+				out.append({ "tex": t, "kind": str(e.get("kind", "plain")) })
+	return out
+
+
+## Art research A2 (D1 floor variety): a worn or busy variant doesn't repeat
+## within two tiles of where it already lies (tiles are picked row by row, so
+## only those above and to the left are known); a few re-rolls, then plain.
+func _pick_floor(tile: Vector2i, choices: Array) -> Texture2D:
+	if choices.is_empty():
+		return null
+	for attempt in 4:
+		var c: Dictionary = choices[_art_hash(tile, 1 + attempt * 100) % choices.size()]
+		if c["kind"] == "plain" or not _floor_near(tile, c["tex"]):
+			return c["tex"]
+	var plain := choices.filter(func(c: Dictionary) -> bool: return c["kind"] == "plain")
+	if not plain.is_empty():
+		return plain[_art_hash(tile, 3) % plain.size()]["tex"]
+	return choices[_art_hash(tile, 1) % choices.size()]["tex"]
+
+
+func _floor_near(tile: Vector2i, tex: Texture2D) -> bool:
+	for dy in range(-2, 1):
+		for dx in range(-2, 3):
+			if dy == 0 and dx >= 0:
+				break
+			if _floor_tex.get(tile + Vector2i(dx, dy)) == tex:
+				return true
+	return false
 
 
 ## Shore / rim overlays for land tiles beside `kind` (brine_bank.json format).

@@ -39,6 +39,9 @@
 			"art": {
 				"dir": "world/workings",
 				"floor_set": "floor_rock_set.json",
+				"_room_floor_note": "Art research A2: room_floor_percent of rooms are floored in room_floor (all of the room's floor), corridors keep floor_set. Other tiers have no second floor yet (art_needs item 13).",
+				"room_floor": "floor_plate.json",
+				"room_floor_percent": 40,
 				"walls": "wall_panel",
 				"walls_low": "wall_panel_low",
 				"door_dir": "world/workings",
@@ -223,6 +226,94 @@
 			"dreaming_flesh": { "prop": "flesh/props:orb_stalks", "color": "#e8606a" }
 		}
 	},
+	"themes": {
+		"_note": "D1 themes.cpp (DevilutionX, 2026-12-04; art research A1). A themed room (9-100 floor tiles, up to archives.themed_rooms_max a level, picked as for archives) that doesn't become an archive gets one of these, by weight among those its tier allows, min_dlvl reached, its room big enough (min_tiles) and, if one_per_level, not used yet on this level. Dressing as lairs.json (centerpiece / flank / ring / scatter / wall_props / decals); light is a fixed light at the middle in that colour, radius light_radius, tint light_tint (lit only by what burns: no light means a dark room). Guards (D1 PlaceThemeMonsts): one monster type of the level on each open tile, one in guard_one_in[tier] (D1 monstrnd 5 / 7 / 3 / 9), the family in prefer if it lives here. chest: a container at the centerpiece's spot. monolith: a random monolith there (D1's cauldron works as a shrine). treasure: on each open tile, one in treasure_one_in[tier] (D1 treasrnd 4 / 9 / 7 / 10) gold, or an item one in treasure_item_one_in. pit_item: one item (2 x dlvl) at the middle (D1 monster pit). Art is stand-in where art_needs section 3 items 5-12 are still to come.",
+		"guard_one_in": { "workings": 5, "halcyon": 7, "antechamber": 3, "dreaming_flesh": 9 },
+		"treasure_one_in": { "workings": 4, "halcyon": 9, "antechamber": 7, "dreaming_flesh": 10 },
+		"treasure_item_one_in": 3,
+		"light_radius": 5,
+		"light_tint": 0.6,
+		"kinds": {
+			"last_shift": {
+				"name": "Last Shift", "d1": "Skeleton room",
+				"tiers": ["workings", "halcyon"], "weight": 2, "one_per_level": true,
+				"centerpiece": "town/props:burn_barrel", "light": "#ff8a3a",
+				"ring": { "prop": "workings/decor:seated_dead", "radius": 2, "count": 5, "solid": false },
+				"scatter": ["workings/decor:ration_crates", "workings/decor:cable_coil", "workings/decor:corpse_2"],
+				"scatter_count": [1, 3],
+				"decals": ["workings:oil", "workings:papers", "workings:scorch"], "decal_percent": 20,
+				"prefer": "drill_thralls"
+			},
+			"vivisection_bay": {
+				"name": "Vivisection Bay", "d1": "Torture room (cold: no fire)",
+				"tiers": ["halcyon"], "weight": 2,
+				"centerpiece": "labs/props:autopsy_table", "flank": "labs/props:medical_cart",
+				"scatter": ["labs/props:gurney", "labs/props:biohazard_bin", "labs/props:specimen_tank_broken", "labs/props:lab_sink"],
+				"solid": ["labs/props:gurney", "labs/props:biohazard_bin", "labs/props:specimen_tank_broken", "labs/props:lab_sink"],
+				"scatter_count": [3, 5],
+				"decals": ["labs:blood_hands", "labs:chemical", "labs:glass", "labs:drain"], "decal_percent": 35,
+				"prefer": "specimens"
+			},
+			"husk_shrine": {
+				"name": "Husk Shrine", "d1": "Decapitated bodies (dark)",
+				"tiers": ["workings"], "weight": 2,
+				"wall_props": { "props": ["workings/decor:seated_dead"], "count": [4, 7] },
+				"scatter": ["workings/decor:corpse_1", "workings/decor:corpse_3", "workings/decor:corpse_4"],
+				"scatter_count": [2, 4],
+				"decals": ["workings:blood", "workings:oil"], "decal_percent": 30,
+				"prefer": "husks"
+			},
+			"pyre": {
+				"name": "Pyre", "d1": "Burning crosses",
+				"tiers": ["antechamber"], "weight": 2, "one_per_level": true,
+				"centerpiece": "caves/props:candles", "flank": "caves/props:candles", "light": "#ff8a3a",
+				"ring": { "prop": "caves/props:tablet_fallen", "radius": 3, "count": 6 },
+				"scatter": ["caves/props:bones", "caves/props:corpse"], "scatter_count": [2, 4],
+				"decals": ["caves:wax_ring", "caves:crack", "caves:bones"], "decal_percent": 30
+			},
+			"choir_altar": {
+				"name": "Choir Altar", "d1": "Goat shrine",
+				"tiers": ["antechamber"], "weight": 2, "one_per_level": true,
+				"centerpiece": "caves/props:altar", "flank": "caves/props:candles", "light": "#ffb347",
+				"scatter": ["caves/props:tablet_carved", "caves/props:candles"], "solid": ["caves/props:tablet_carved"],
+				"scatter_count": [2, 3],
+				"decals": ["caves:sigil", "caves:wax_ring", "caves:footprints"], "decal_percent": 35,
+				"prefer": "choir_acolytes"
+			},
+			"suit_rack": {
+				"name": "Suit Rack", "d1": "Armour stand (not on level 1)",
+				"tiers": ["workings", "halcyon", "antechamber", "dreaming_flesh"], "weight": 1, "one_per_level": true, "min_dlvl": 2,
+				"chest": "suit_rack",
+				"scatter": ["workings/decor:corpse_2", "workings/decor:rubble_small"], "scatter_count": [1, 2]
+			},
+			"weapon_locker": {
+				"name": "Armoury", "d1": "Weapon rack (not on level 1)",
+				"tiers": ["workings", "halcyon", "antechamber", "dreaming_flesh"], "weight": 1, "one_per_level": true, "min_dlvl": 2,
+				"chest": "weapon_locker",
+				"scatter": ["workings/decor:corpse_1", "workings/decor:broken_crates"], "scatter_count": [1, 2]
+			},
+			"growth_vat": {
+				"name": "Growth Vat", "d1": "Cauldron (Hell only; works as a shrine)",
+				"tiers": ["dreaming_flesh"], "weight": 2, "one_per_level": true,
+				"monolith": true, "flank": "flesh/props:flesh_pod", "light": "#e8606a",
+				"ring": { "prop": "flesh/props:tendril_mound", "radius": 3, "count": 5 },
+				"decals": ["flesh:void_ooze", "flesh:membrane", "flesh:veins"], "decal_percent": 40
+			},
+			"treasure_cache": {
+				"name": "Treasure Cache", "d1": "Treasure room",
+				"tiers": ["workings", "halcyon", "antechamber", "dreaming_flesh"], "weight": 1, "one_per_level": true,
+				"treasure": true,
+				"scatter": ["workings/decor:broken_crates", "workings/decor:ration_crates"], "scatter_count": [1, 3],
+				"decals": ["workings:papers"], "decal_percent": 15
+			},
+			"pit": {
+				"name": "Pit", "d1": "Monster pit: one item, the room full of one kind",
+				"tiers": ["workings", "halcyon", "antechamber", "dreaming_flesh"], "weight": 1, "min_tiles": 16,
+				"pit_item": true,
+				"decals": ["workings:blood", "workings:rubble"], "decal_percent": 25
+			}
+		}
+	},
 	"archives": {
 		"_note": "D1 THEME_LIBRARY (DevilutionX themes.cpp / objects.cpp, 2026-12-04). Rooms of 9-100 floor tiles can be themed (D1's Cathedral limit); up to themed_rooms_max per level, each an archive one in theme_one_in times (D1 picks the library from ThemeGood's four). Not on cave or flesh levels (D1: not Caves or Hell). An archive is a shelf against a back wall with a lamp each side (bookcase between two book candles, light radius 5), then reading consoles on every open tile whose 3x3 is clear, one in console_one_in per tile (D1 librnd: 1 Cathedral, 2 Catacombs); a console is unread one in 2 x console_one_in, the rest already spent. A console gives a data-core one in core_one_in, else a consumable scroll; the shelf always gives a data-core (D1 bookstand / bookcase). Guards: one monster type of the level on each open tile, one in guard_one_in (D1 monstrnd: 5 Cathedral, 7 Catacombs).",
 		"tiers": {
@@ -300,6 +391,14 @@
 		"reading_console": {
 			"name": "Reading console",
 			"d1": "Book stand (library)"
+		},
+		"suit_rack": {
+			"name": "Suit rack",
+			"d1": "Armor stand (theme): one armour, only good, item level 2 x dlvl"
+		},
+		"weapon_locker": {
+			"name": "Weapon locker",
+			"d1": "Weapon rack (theme): one weapon, only good, item level 2 x dlvl"
 		},
 		"chest_item_one_in": 8
 	}

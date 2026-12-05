@@ -113,12 +113,15 @@ static func plan_containers(layout: LevelLayout, rng: GameRng, blocked: Dictiona
 ## D1 THEME_LIBRARY: the level's archive rooms (levels.json "archives").
 ## Returns [{ room, shelf, lamps, consoles: [{ tile, seed, spent }], guards: [tile] }];
 ## empty on tiers without archives.
-static func plan_archives(layout: LevelLayout, tier_id: String, rng: GameRng, blocked: Dictionary) -> Array[Dictionary]:
+## `others` gets the themed rooms that didn't become archives (D1: a themed
+## room gets one of the other themes); on a tier with no archives every themed
+## room goes there.
+static func plan_archives(layout: LevelLayout, tier_id: String, rng: GameRng, blocked: Dictionary,
+		others: Array[Rect2i] = []) -> Array[Dictionary]:
 	var cfg: Dictionary = GameData.table("levels")["archives"]
 	var result: Array[Dictionary] = []
-	if not cfg["tiers"].has(tier_id):
-		return result
-	var t: Dictionary = cfg["tiers"][tier_id]
+	var has_archives: bool = cfg["tiers"].has(tier_id)
+	var t: Dictionary = cfg["tiers"].get(tier_id, {})
 	var safe := int(_config()["safe_radius"])
 	var candidates: Array[Rect2i] = []
 	for room in layout.rooms:
@@ -134,11 +137,16 @@ static func plan_archives(layout: LevelLayout, tier_id: String, rng: GameRng, bl
 	while not candidates.is_empty() and themed < int(cfg["themed_rooms_max"]):
 		var room: Rect2i = candidates.pop_at(rng.range_int(0, candidates.size() - 1))
 		themed += 1
+		if not has_archives:
+			others.append(room)
+			continue
 		if rng.range_int(0, int(cfg["theme_one_in"]) - 1) != 0:
+			others.append(room)
 			continue
 		var taken := blocked.duplicate()
 		var spots := _shelf_spots(layout, room, taken)
 		if spots.is_empty():
+			others.append(room)
 			continue
 		var spot: Array = spots[rng.range_int(0, spots.size() - 1)]
 		var archive := { "room": room, "shelf": spot[0], "seed": rng.range_int(0, 1 << 30), "lamps": [spot[1], spot[2]],
@@ -156,6 +164,77 @@ static func plan_archives(layout: LevelLayout, tier_id: String, rng: GameRng, bl
 			if not taken.has(tile) and not _near_stairs(tile, layout, safe) and rng.range_int(0, g - 1) == 0:
 				archive["guards"].append(tile)
 		result.append(archive)
+	return result
+
+
+## D1's other themes (levels.json "themes") for the themed rooms archives
+## didn't take. [{ kind, room, center, props, decals, lights (with tint),
+## guards: [tile], prefer, chest: { tile, kind, seed } or {}, monolith: tile or
+## (-1, -1), treasure: [{ tile, item, seed }], pit_item: { tile, seed } or {} }]
+static func plan_themes(layout: LevelLayout, tier_id: String, dlvl: int, rooms: Array[Rect2i], rng: GameRng,
+		blocked: Dictionary) -> Array[Dictionary]:
+	var cfg: Dictionary = GameData.table("levels")["themes"]
+	var result: Array[Dictionary] = []
+	var used := {}
+	var safe := int(_config()["safe_radius"])
+	for room in rooms:
+		var floors := _room_floor(layout, room)
+		if floors.is_empty() or floors.any(func(f: Vector2i) -> bool: return blocked.has(f)):
+			continue
+		var options: Array[String] = []
+		var weights: Array[int] = []
+		for kind: String in cfg["kinds"]:
+			var k: Dictionary = cfg["kinds"][kind]
+			if not tier_id in k["tiers"] or dlvl < int(k.get("min_dlvl", 1)) or floors.size() < int(k.get("min_tiles", 9)):
+				continue
+			if k.get("one_per_level", false) and used.has(kind):
+				continue
+			options.append(kind)
+			weights.append(int(k.get("weight", 1)))
+		if options.is_empty():
+			continue
+		var total := 0
+		for w in weights:
+			total += w
+		var pick := rng.range_int(0, total - 1)
+		var kind := options[-1]
+		for i in options.size():
+			pick -= weights[i]
+			if pick < 0:
+				kind = options[i]
+				break
+		used[kind] = true
+		var t: Dictionary = cfg["kinds"][kind]
+		var center := Lairs._middle(layout, room, floors)
+		var theme := { "kind": kind, "room": room, "center": center, "prefer": t.get("prefer", ""),
+			"chest": {}, "monolith": Vector2i(-1, -1), "treasure": [], "pit_item": {}, "guards": [] }
+		var dressed := Lairs.dress(layout, room, floors, center, t, rng, blocked, [3, 0.7])
+		var taken: Dictionary = dressed["taken"]
+		theme.merge(dressed)
+		var cp := center + Vector2i(-1, -1)
+		var cp_ok := layout.get_tile(cp) == LevelLayout.Tile.FLOOR and not taken.has(cp) and not blocked.has(cp) 			and room.has_point(cp) and not _next_to_door(layout, cp)
+		if t.has("chest") and cp_ok:
+			theme["chest"] = { "tile": cp, "kind": t["chest"], "seed": rng.range_int(0, 1 << 30) }
+			taken[cp] = true
+		if t.get("monolith", false) and cp_ok:
+			theme["monolith"] = cp
+			taken[cp] = true
+		if t.get("light") != null:
+			theme["lights"].append([center, int(cfg["light_radius"]), 1.0, Color(t["light"]), float(cfg["light_tint"])])
+		if t.get("pit_item", false):
+			theme["pit_item"] = { "tile": center, "seed": rng.range_int(0, 1 << 30) }
+		if t.get("treasure", false):
+			var one_in := int(cfg["treasure_one_in"].get(tier_id, 7))
+			for f in floors:
+				if not taken.has(f) and f != center and rng.range_int(0, one_in - 1) == 0:
+					theme["treasure"].append({ "tile": f, "item": rng.range_int(0, int(cfg["treasure_item_one_in"]) - 1) == 0,
+						"seed": rng.range_int(0, 1 << 30) })
+		var g := int(cfg["guard_one_in"].get(tier_id, 5))
+		for f in floors:
+			if not taken.has(f) and f != center and not _near_stairs(f, layout, safe) and rng.range_int(0, g - 1) == 0:
+				theme["guards"].append(f)
+		theme.erase("taken")
+		result.append(theme)
 	return result
 
 

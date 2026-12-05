@@ -217,7 +217,7 @@ func test_levels_have_lamps_half_dead() -> void:
 				if f is Decor and f.kind == "level_lamp":
 					n += 1
 					runner.check(f.is_solid(), "a lamp stands in the way")
-					var walled := r.layout.get_tile(t + Vector2i(0, -1)) == LevelLayout.Tile.WALL 						or r.layout.get_tile(t + Vector2i(-1, 0)) == LevelLayout.Tile.WALL
+					var walled := r.layout.get_tile(t + Vector2i(0, -1)) == LevelLayout.Tile.WALL  or r.layout.get_tile(t + Vector2i(-1, 0)) == LevelLayout.Tile.WALL
 					runner.check(walled, "against a back wall")
 					if f.lit:
 						lit += 1
@@ -304,3 +304,105 @@ func test_spells_carry_a_light() -> void:
 		r.free()
 		return
 	runner.check(false, "found a dark tile in sight")
+
+
+func test_themed_rooms_follow_their_rules() -> void:
+	# Art research A1 (D1's themed rooms): plain rooms are sometimes dressed
+	# as a tier's theme; each kind keeps to its tiers, depth and once-a-level rule.
+	var themes: Dictionary = GameData.table("levels")["themes"]["kinds"]
+	var seen := {}
+	var total := 0
+	for dlvl in [1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15]:
+		for seed_value in [21, 22, 23, 24]:
+			var r := _level(dlvl, seed_value)
+			var count := {}
+			for t: Dictionary in r.themed_rooms:
+				var k: String = t["kind"]
+				var rule: Dictionary = themes[k]
+				count[k] = int(count.get(k, 0)) + 1
+				seen[k] = true
+				total += 1
+				runner.check(GameData.tier_id(dlvl) in rule["tiers"], "%s belongs on %s" % [k, GameData.tier_id(dlvl)])
+				runner.check(dlvl >= int(rule.get("min_dlvl", 1)), "%s not above dlvl %d" % [k, int(rule.get("min_dlvl", 1))])
+				if rule.get("one_per_level", false):
+					runner.check(count[k] <= 1, "one %s a level" % k)
+			r.free()
+	print("  theme kinds seen ", " ".join(seen.keys()))
+	runner.check(total >= 24, "themed rooms are common (%d over 48 levels)" % total)
+	runner.check(seen.size() >= 7, "most kinds turn up (%d)" % seen.size())
+
+
+func test_rack_and_locker_give_one_good_piece() -> void:
+	var r := _level(5, 31)
+	var p := _player(r)
+	for kind in ["suit_rack", "weapon_locker"]:
+		var box := LootContainer.new()
+		box.kind = kind
+		box.tile = p.tile + Vector2i(1, 0)
+		box.seed_value = 7
+		var before := _ground_items(r).size()
+		r.open_container(box, p)
+		var items := _ground_items(r)
+		runner.check_eq(items.size(), before + 1, "%s gives one item" % kind)
+		var item: Item = items[-1].item
+		var fams: Array = ["suit"] if kind == "suit_rack" else ["blade", "breaker", "cutter", "firearm"]
+		runner.check(item.family() in fams, "%s gives %s (got %s)" % [kind, fams, item.family()])
+		runner.check(item.quality != Item.Quality.NORMAL, "and it's magic or better")
+		box.free()
+	r.free()
+
+
+func test_loading_a_level_does_not_double_its_drops() -> void:
+	# A themed room's treasure is dropped while the level is made; loading the
+	# saved level must replace those drops, not add to them.
+	for dlvl in [3, 6, 10, 14]:
+		var r := _level(dlvl, 41)
+		var state := r.save_state()
+		var n := _ground_items(r).size()
+		var again := _level(dlvl, 41)
+		again.load_state(state)
+		runner.check_eq(_ground_items(again).size(), n, "dlvl %d keeps %d ground items" % [dlvl, n])
+		r.free()
+		again.free()
+
+
+func _ground_items(r: Room) -> Array:
+	var out := []
+	for c in r.entities.get_children():
+		if c is GroundItem and not c.is_queued_for_deletion():
+			out.append(c)
+	return out
+
+
+func test_floor_variants_dont_cluster() -> void:
+	# Art research A2: a worn or busy floor variant never lies within two
+	# tiles of itself; some Workings rooms are plated while corridors stay rock.
+	var plated := 0
+	for dlvl in [1, 3, 5, 9, 13]:
+		var r := _level(dlvl, 51)
+		var worn := {}
+		var dir: String = r.art["dir"]
+		var fs: Dictionary = Art.json(dir + "/" + str(r.art["floor_set"]))
+		for e: Dictionary in fs["tiles"]:
+			if e["kind"] != "plain":
+				worn[Art.tex(dir + "/" + str(e["file"]))] = true
+		var bad := 0
+		for tile: Vector2i in r._floor_tex:
+			var t: Texture2D = r._floor_tex[tile]
+			if not worn.has(t):
+				continue
+			for dy in range(-2, 3):
+				for dx in range(-2, 3):
+					if (dx != 0 or dy != 0) and r._floor_tex.get(tile + Vector2i(dx, dy)) == t:
+						bad += 1
+		runner.check_eq(bad, 0, "dlvl %d: no worn variant repeats within 2 tiles" % dlvl)
+		if r.art.has("room_floor"):
+			var plates := {}
+			for f: String in Art.json(dir + "/" + str(r.art["room_floor"]))["files"]:
+				plates[Art.tex(dir + "/" + f)] = true
+			for tile: Vector2i in r._floor_tex:
+				if plates.has(r._floor_tex[tile]):
+					plated += 1
+					runner.check(r.layout.rooms.any(func(rect: Rect2i) -> bool: return rect.has_point(tile)), "plating only inside rooms")
+		r.free()
+	runner.check(plated > 0, "some Workings rooms are plated (%d tiles)" % plated)

@@ -225,6 +225,29 @@ static func pick_base(max_level: int, rng: GameRng) -> String:
 	return pool[-1]
 
 
+## D1's armour stand and weapon rack: a magic-or-better item of one of these
+## families, its base weighted by drop_weight up to `level`.
+static func roll_family_item(families: Array, level: int, rng: GameRng) -> Item:
+	var pool: Array[String] = []
+	var weights: Array[int] = []
+	var total := 0
+	for id in GameData.ids("items"):
+		var b := GameData.item_base(id)
+		var weight := int(b.get("drop_weight", 0))
+		if weight > 0 and b["family"] in families and int(b["quality_level"]) <= level:
+			pool.append(id)
+			weights.append(weight)
+			total += weight
+	if total == 0:
+		return null
+	var pick := rng.range_int(0, total - 1)
+	for i in pool.size():
+		pick -= weights[i]
+		if pick < 0:
+			return generate(pool[i], level, rng, true)
+	return generate(pool[-1], level, rng, true)
+
+
 ## A normal item with full durability and no affixes (starting gear, vendors).
 static func make_plain(base_id: String, rng: GameRng) -> Item:
 	var item := Item.create(base_id)

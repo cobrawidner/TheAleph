@@ -42,12 +42,14 @@ func _draw() -> void:
 	var id := kind
 	if opened:
 		id += "_broken" if kind in ["cargo_crate", "fuel_drum"] else "_open"
+	# The rack and locker borrow the locker and cabinet art for now.
+	id = id.replace("suit_rack", "locker").replace("weapon_locker", "supply_cabinet")
 	if Art.draw_prop(self, Art.prop("world/workings/containers", id)):
 		return
 	match kind:
-		"locker":
+		"locker", "suit_rack":
 			_box(Vector2(18, 10), 44.0, Color(0.42, 0.45, 0.4))
-		"supply_cabinet":
+		"supply_cabinet", "weapon_locker":
 			_box(Vector2(24, 14), 30.0, Color(0.45, 0.38, 0.28))
 		"strongbox":
 			_box(Vector2(22, 14), 18.0, Color(0.4, 0.38, 0.42))

@@ -41,56 +41,84 @@ static func plan(layout: LevelLayout, tier_id: String, generator: String, unique
 		for f in floors:
 			used[f] = true
 		var center := _middle(layout, room, floors)
-		var lair := { "id": id, "room": room, "center": center, "props": [], "decals": {}, "lights": [] }
-		var taken := { center: true }
-		var add := func(tile: Vector2i, prop: String, solid: bool) -> bool:
-			if layout.get_tile(tile) != LevelLayout.Tile.FLOOR or taken.has(tile) or blocked.has(tile) \
-					or not room.has_point(tile) or Population._next_to_door(layout, tile):
-				return false
-			taken[tile] = true
-			lair["props"].append({ "tile": tile, "prop": prop, "solid": solid })
-			return true
-		var flank_light: bool = t.get("flank_light", false)
-		if t.get("centerpiece", "") != "":
-			var cp := center + Vector2i(-1, -1)
-			if add.call(cp, t["centerpiece"], true) and t.get("flank", "") != "":
-				for side: Vector2i in [Vector2i(1, -1), Vector2i(-1, 1)]:
-					if add.call(cp + side, t["flank"], true) and flank_light and t.get("light") != null:
-						lair["lights"].append([cp + side, int(cfg["flank_light_radius"]), float(cfg["flank_light_strength"]), Color(t["light"])])
-		if t.has("ring"):
-			var ring: Dictionary = t["ring"]
-			var r := float(ring["radius"])
-			for k in int(ring["count"]):
-				var a := TAU * k / float(ring["count"]) + PI / 4.0
-				add.call(center + Vector2i(roundi(cos(a) * r), roundi(sin(a) * r)), ring["prop"], true)
-		var scatter: Array = t.get("scatter", [])
-		var solid_set: Array = t.get("solid", [])
-		if not scatter.is_empty():
-			var span: Array = t.get("scatter_count", [3, 5])
-			var want := rng.range_int(int(span[0]), int(span[1]))
-			var placed := 0
-			for attempt in want * 20:
-				if placed >= want:
-					break
-				var tile: Vector2i = floors[rng.range_int(0, floors.size() - 1)]
-				if maxi(absi(tile.x - center.x), absi(tile.y - center.y)) <= 1:
-					continue
-				var prop: String = scatter[rng.range_int(0, scatter.size() - 1)]
-				var solid := solid_set.has(prop)
-				if solid and not _clear_around(layout, tile, taken):
-					continue
-				if add.call(tile, prop, solid):
-					placed += 1
-		var decals: Array = t.get("decals", [])
-		if not decals.is_empty():
-			var percent := int(t.get("decal_percent", 40))
-			for f in floors:
-				if rng.range_int(0, 99) < percent:
-					lair["decals"][f] = decals[rng.range_int(0, decals.size() - 1)]
+		var lair := { "id": id, "room": room, "center": center }
+		lair.merge(dress(layout, room, floors, center, t, rng, blocked,
+			[int(cfg["flank_light_radius"]), float(cfg["flank_light_strength"])]))
 		if t.get("light") != null:
 			lair["lights"].append([center, int(cfg["light_radius"]), float(cfg["light_strength"]), Color(t["light"])])
 		result.append(lair)
 	return result
+
+
+## Dresses one room around `center` from a theme (a lair's or a themed
+## room's): centerpiece one tile behind with a flank each side, a ring of solid
+## props, scatter about the room, wall props against the back walls, floor
+## decals. Returns { props: [{ tile, prop, solid }], decals: { tile: "folder:name" },
+## lights: [[tile, radius, strength, color]] } (flank lights only; the caller
+## adds its own). `flank_light` is [radius, strength].
+static func dress(layout: LevelLayout, room: Rect2i, floors: Array[Vector2i], center: Vector2i, t: Dictionary,
+		rng: GameRng, blocked: Dictionary, flank_light: Array) -> Dictionary:
+	var out := { "props": [], "decals": {}, "lights": [] }
+	var taken := { center: true }
+	var add := func(tile: Vector2i, prop: String, solid: bool) -> bool:
+		if layout.get_tile(tile) != LevelLayout.Tile.FLOOR or taken.has(tile) or blocked.has(tile)  or not room.has_point(tile) or Population._next_to_door(layout, tile):
+			return false
+		taken[tile] = true
+		out["props"].append({ "tile": tile, "prop": prop, "solid": solid })
+		return true
+	var lit: bool = t.get("flank_light", false)
+	if t.get("centerpiece", "") != "":
+		var cp := center + Vector2i(-1, -1)
+		if add.call(cp, t["centerpiece"], t.get("centerpiece_solid", true)) and t.get("flank", "") != "":
+			for side: Vector2i in [Vector2i(1, -1), Vector2i(-1, 1)]:
+				if add.call(cp + side, t["flank"], true) and lit and t.get("light") != null:
+					out["lights"].append([cp + side, int(flank_light[0]), float(flank_light[1]), Color(t["light"])])
+	if t.has("ring"):
+		var ring: Dictionary = t["ring"]
+		var r := float(ring["radius"])
+		for k in int(ring["count"]):
+			var a := TAU * k / float(ring["count"]) + PI / 4.0
+			add.call(center + Vector2i(roundi(cos(a) * r), roundi(sin(a) * r)), ring["prop"], ring.get("solid", true))
+	var scatter: Array = t.get("scatter", [])
+	var solid_set: Array = t.get("solid", [])
+	if not scatter.is_empty():
+		var span: Array = t.get("scatter_count", [3, 5])
+		var want := rng.range_int(int(span[0]), int(span[1]))
+		var placed := 0
+		for attempt in want * 20:
+			if placed >= want:
+				break
+			var tile: Vector2i = floors[rng.range_int(0, floors.size() - 1)]
+			if maxi(absi(tile.x - center.x), absi(tile.y - center.y)) <= 1:
+				continue
+			var prop: String = scatter[rng.range_int(0, scatter.size() - 1)]
+			var solid := solid_set.has(prop)
+			if solid and not _clear_around(layout, tile, taken):
+				continue
+			if add.call(tile, prop, solid):
+				placed += 1
+	var decals: Array = t.get("decals", [])
+	if not decals.is_empty():
+		var percent := int(t.get("decal_percent", 40))
+		for f in floors:
+			if rng.range_int(0, 99) < percent:
+				out["decals"][f] = decals[rng.range_int(0, decals.size() - 1)]
+	if t.has("wall_props"):
+		# Along the back walls (north-west), facing out: a row of the dead, racks.
+		var wp: Dictionary = t["wall_props"]
+		var spots: Array[Vector2i] = []
+		for f in floors:
+			if layout.get_tile(f + Vector2i(0, -1)) == LevelLayout.Tile.WALL or layout.get_tile(f + Vector2i(-1, 0)) == LevelLayout.Tile.WALL:
+				spots.append(f)
+		var span: Array = wp.get("count", [3, 5])
+		var want := rng.range_int(int(span[0]), int(span[1]))
+		var props: Array = wp["props"]
+		while want > 0 and not spots.is_empty():
+			var tile: Vector2i = spots.pop_at(rng.range_int(0, spots.size() - 1))
+			if add.call(tile, props[rng.range_int(0, props.size() - 1)], wp.get("solid", false)):
+				want -= 1
+	out["taken"] = taken
+	return out
 
 
 ## A random room among the larger half of those big enough, with no stairs,
