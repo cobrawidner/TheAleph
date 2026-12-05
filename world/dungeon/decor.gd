@@ -7,6 +7,9 @@ var kind := "corpse"
 ## kind "prop": any prop, "folder:id" under art/game/world (a lair's dressing).
 var prop_ref := ""
 var solid := false
+## A level lamp: lit gives light; a dead one is drawn this dark (until it has dead art).
+var lit := true
+var dead_shade := 1.0
 
 
 ## Each kind's prop images (folder, ids); one is picked by where it lies.
@@ -27,7 +30,8 @@ func is_solid() -> bool:
 func _draw() -> void:
 	if prop_ref != "":
 		var parts := prop_ref.split(":")
-		if Art.draw_prop(self, Art.prop("world/" + parts[0], parts[1])):
+		var shade := Color(dead_shade, dead_shade, dead_shade)
+		if Art.draw_prop(self, Art.prop("world/" + parts[0], parts[1]), Vector2.ZERO, 0, shade):
 			return
 		draw_rect(Rect2(-8, -16, 16, 16), Color(0.35, 0.3, 0.28))
 		return

@@ -301,6 +301,37 @@ func populate(rng: GameRng, pieces: Array[Dictionary] = []) -> void:
 		index += 1
 	_spawn_set_pieces(pieces, rng.derive("set_pieces"))
 	planned_monsters = _next_spawn_index
+	_place_level_lamps(rng.derive("level_lamps"), reserved)
+
+
+## Fixed tier lamps (levels.json "level_lamps"), last of all so they only
+## take tiles nothing else wanted: half of them dead, the rest lights.
+func _place_level_lamps(rng: GameRng, reserved: Dictionary) -> void:
+	var cfg: Dictionary = GameData.table("levels")["level_lamps"]
+	var tier: Dictionary = cfg["tiers"].get(GameData.tier_id(dlvl), {})
+	if tier.is_empty():
+		return
+	var taken := reserved.duplicate()
+	for t: Vector2i in _fixtures:
+		taken[t] = true
+	for a in entities.get_children():
+		if a is Actor:
+			taken[a.tile] = true
+	for stairs in [stairs_up, stairs_down]:
+		if stairs != null:
+			for y in range(-2, 3):
+				for x in range(-2, 3):
+					taken[stairs.tile + Vector2i(x, y)] = true
+	for lamp: Dictionary in Population.plan_level_lamps(layout, GameData.tier_id(dlvl), rng, taken):
+		var decor := Decor.new()
+		decor.kind = "level_lamp"
+		decor.prop_ref = tier["prop"]
+		decor.solid = true
+		decor.lit = lamp["lit"]
+		if not decor.lit:
+			decor.prop_ref = tier.get("dead_prop", tier["prop"])
+			decor.dead_shade = float(cfg["dead_shade"]) if not tier.has("dead_prop") else 1.0
+		add_fixture(decor, lamp["tile"])
 
 
 ## D1 PlaceUniqueMonsters: each named unique whose level this is, if its base
@@ -1374,7 +1405,11 @@ func _ambient_shade() -> Dictionary:
 			_add_fixed_light(l[0], l[1], l[2], l[3], lair_tint)
 		for f: Vector2i in _fixtures:
 			var fx: Fixture = _fixtures[f]
-			if fx is Decor and fx.kind == "archive_lamp":
+			if fx is Decor and fx.kind == "level_lamp":
+				var lamps: Dictionary = GameData.table("levels")["level_lamps"]
+				if fx.lit and int(lamps["radius"]) > 0:
+					_add_fixed_light(f, int(lamps["radius"]), 1.0, Color(lamps["tiers"][GameData.tier_id(dlvl)]["color"]), float(lamps["tint"]))
+			elif fx is Decor and fx.kind == "archive_lamp":
 				_add_fixed_light(f, int(arch["lamp_light_radius"]), 1.0, Color(arch["lamp_light_color"]), float(arch["lamp_tint_strength"]))
 			elif fx is LootContainer and fx.kind == "reading_console" and not fx.opened:
 				_add_fixed_light(f, int(arch["console_light_radius"]), float(arch["console_light"]), Color(arch["console_light_color"]), float(arch["console_tint_strength"]))

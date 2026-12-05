@@ -202,6 +202,34 @@ func test_uniques_carry_a_light() -> void:
 	runner.check(false, "found a dark tile in sight")
 
 
+func test_levels_have_lamps_half_dead() -> void:
+	# Art research L2 (D1's 5-10 Cathedral lamps): every tier gets a few fixed
+	# lamps against a back wall, about half dead; a lit one lights its tile.
+	var total := 0
+	var lit := 0
+	var report := []
+	for dlvl in [1, 3, 5, 7, 9, 11, 13, 15]:
+		for seed_value in [11, 12, 13]:
+			var r := _level(dlvl, seed_value)
+			var n := 0
+			for t: Vector2i in r._fixtures:
+				var f: Fixture = r._fixtures[t]
+				if f is Decor and f.kind == "level_lamp":
+					n += 1
+					runner.check(f.is_solid(), "a lamp stands in the way")
+					var walled := r.layout.get_tile(t + Vector2i(0, -1)) == LevelLayout.Tile.WALL 						or r.layout.get_tile(t + Vector2i(-1, 0)) == LevelLayout.Tile.WALL
+					runner.check(walled, "against a back wall")
+					if f.lit:
+						lit += 1
+						runner.check(r._ambient_shade().get(t, 0.0) >= 0.99, "a lit lamp lights its own tile")
+			report.append("%d:%d" % [dlvl, n])
+			total += n
+			r.free()
+	print("  lamps per level ", " ".join(report))
+	runner.check(total >= 24 * 3, "about 4-8 lamps a level (%d over 24 levels)" % total)
+	runner.check(lit > total / 4 and lit < total * 3 / 4, "about half lit (%d of %d)" % [lit, total])
+
+
 func test_every_lit_spell_lights_its_way() -> void:
 	# Conduit, Thermal Wave, Threshold, Pulse, a lance and a monster's fire bolt
 	# each put a light in the room while they last, and it goes with them.

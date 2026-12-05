@@ -208,6 +208,21 @@
 		"max_types": 16,
 		"safe_radius": 10
 	},
+	"level_lamps": {
+		"_note": "Fixed tier lamps (D1: the Cathedral scatters 5-10 lamps of light radius 5; art research L2, 2026-12-04). Each level gets count [min, max] lamps against a back wall of a room (wall to the north-west, a straight run of wall, no door beside it), at least spacing tiles apart, kept out of lairs, archives and set pieces, placed after everything else so older levels keep their layout. About dead_percent of them are dead: same art, drawn at dead_shade, no light (the colony failed; the lit ones are precious). A lit lamp is a fixed light of radius, full at the lamp, in color, tinting by tint. prop is \"folder:id\" under art/game/world; dead_prop replaces the darkened art once the art director's lit / dead pairs exist (art_needs: Fixed tier lamps).",
+		"count": [4, 8],
+		"spacing": 8,
+		"dead_percent": 50,
+		"dead_shade": 0.45,
+		"radius": 5,
+		"tint": 0.5,
+		"tiers": {
+			"workings": { "prop": "workings/decor:lamp_post", "color": "#ffb04a" },
+			"halcyon": { "prop": "town/props:floodlight", "color": "#bfe8ff" },
+			"antechamber": { "prop": "caves/props:candles", "color": "#d8e88a" },
+			"dreaming_flesh": { "prop": "flesh/props:orb_stalks", "color": "#e8606a" }
+		}
+	},
 	"archives": {
 		"_note": "D1 THEME_LIBRARY (DevilutionX themes.cpp / objects.cpp, 2026-12-04). Rooms of 9-100 floor tiles can be themed (D1's Cathedral limit); up to themed_rooms_max per level, each an archive one in theme_one_in times (D1 picks the library from ThemeGood's four). Not on cave or flesh levels (D1: not Caves or Hell). An archive is a shelf against a back wall with a lamp each side (bookcase between two book candles, light radius 5), then reading consoles on every open tile whose 3x3 is clear, one in console_one_in per tile (D1 librnd: 1 Cathedral, 2 Catacombs); a console is unread one in 2 x console_one_in, the rest already spent. A console gives a data-core one in core_one_in, else a consumable scroll; the shelf always gives a data-core (D1 bookstand / bookcase). Guards: one monster type of the level on each open tile, one in guard_one_in (D1 monstrnd: 5 Cathedral, 7 Catacombs).",
 		"tiers": {

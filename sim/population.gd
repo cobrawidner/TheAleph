@@ -229,6 +229,53 @@ static func _area_ok(layout: LevelLayout, tile: Vector2i, taken: Dictionary, mar
 	return not _next_to_door(layout, tile)
 
 
+## Fixed tier lamps (levels.json "level_lamps"): [{ tile, lit }]. A lamp stands
+## on room floor with a straight back wall behind it (north-west), open floor
+## everywhere else around it, apart from `taken` and from the other lamps.
+static func plan_level_lamps(layout: LevelLayout, tier_id: String, rng: GameRng, taken: Dictionary) -> Array[Dictionary]:
+	var cfg: Dictionary = GameData.table("levels")["level_lamps"]
+	var result: Array[Dictionary] = []
+	if not cfg["tiers"].has(tier_id):
+		return result
+	var spots: Array[Vector2i] = []
+	var seen := {}
+	for room in layout.rooms:
+		for f in _room_floor(layout, room):
+			if seen.has(f):
+				continue
+			seen[f] = true
+			if taken.has(f) or _next_to_door(layout, f):
+				continue
+			for back: Vector2i in [Vector2i(0, -1), Vector2i(-1, 0)]:
+				if _lamp_fits(layout, f, back, taken):
+					spots.append(f)
+					break
+	var span: Array = cfg["count"]
+	var want := rng.range_int(int(span[0]), int(span[1]))
+	var spacing := int(cfg["spacing"])
+	var placed: Array[Vector2i] = []
+	while not spots.is_empty() and placed.size() < want:
+		var tile: Vector2i = spots.pop_at(rng.range_int(0, spots.size() - 1))
+		if placed.any(func(p: Vector2i) -> bool: return maxi(absi(p.x - tile.x), absi(p.y - tile.y)) < spacing):
+			continue
+		placed.append(tile)
+		result.append({ "tile": tile, "lit": rng.range_int(0, 99) >= int(cfg["dead_percent"]) })
+	return result
+
+
+## Wall behind (`back`) and along both sides of it; open, untaken floor on
+## the other five tiles round it, so a solid lamp never narrows a way through.
+static func _lamp_fits(layout: LevelLayout, tile: Vector2i, back: Vector2i, taken: Dictionary) -> bool:
+	var side := Vector2i(back.y, back.x)
+	for w in [tile + back, tile + back + side, tile + back - side]:
+		if layout.get_tile(w) != LevelLayout.Tile.WALL:
+			return false
+	for t in [tile + side, tile - side, tile - back, tile - back + side, tile - back - side]:
+		if layout.get_tile(t) != LevelLayout.Tile.FLOOR or taken.has(t):
+			return false
+	return true
+
+
 static func _next_to_door(layout: LevelLayout, tile: Vector2i) -> bool:
 	for d in Iso.DIRECTIONS:
 		if layout.get_tile(tile + d) == LevelLayout.Tile.DOOR:
