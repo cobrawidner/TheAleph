@@ -46,10 +46,16 @@ ED_CLAMP = 0.05
 ACCENTS = {
     "workings": ["#f09a18", "#7a3a18", "#a8582a", "#5c6064"],        # sodium, rust, hot rust, cold deck steel (floor_plate v2)
     "halcyon": ["#4fe6f2", "#5b7c92", "#6e7c72", "#c8ccc4"],         # sterile cyan, cold steel-teal, Labs floor cast (green-grey, measured), dirty white
-    "antechamber": ["#6ae04e", "#4a6a3a", "#c89a5a", "#5a4e5c"],     # bio green, moss, wax amber, violet-grey stone
+    "antechamber": ["#6ae04e", "#4a6a3a", "#c89a5a", "#43514c"],     # bio green, moss, wax amber, cave rock cast (measured #202322, chroma x4; was violet-grey #5a4e5c, which let the near-grey floor fall onto a warm base ramp and go brown)
     "dreaming_flesh": ["#7c1828", "#58247a", "#b06060", "#8a7a3a"],  # deep red, violet, flesh pink, bile
     "town": ["#f09a18", "#7a3a18", "#5b7c92", "#5c6064"],            # sodium, rust, Ficciones steel blue, cold steel
 }
+
+# Characters (2026-12-05): the colours the shared base ramps lost on them (measured over every
+# actor's sheet: pixels whose chroma fell by 40%+), so glows and skins keep their hue.
+ACTOR_ACCENTS = ["#c8883a", "#a8582a", "#e04848", "#5e9a48", "#6a8a4e", "#7a4ad0"]
+# brass/gold, hot rust (specimen ignis), hot red, sea green (shaft drinker), moss green
+# (drowned voice), psionic violet (avatar chest, geometry wraith core)
 
 
 def hex_lab(h):
@@ -82,6 +88,34 @@ def build_palettes(base_k=12):
     for tier, hexes in ACCENTS.items():
         pals[tier] = np.concatenate([base] + [ramp(hex_lab(h)) for h in hexes])
     return pals
+
+
+PALETTE_JSON = os.path.join(HERE, "c1_palette.json")
+
+
+def load_palettes():
+    """The frozen palettes (c1_palette.json). Built once from art/game; never rebuilt from
+    art that has already been quantized (the game copy of a rolled-out tier is)."""
+    if os.path.exists(PALETTE_JSON):
+        doc = json.load(open(PALETTE_JSON))
+        return {k: np.array(v, np.float64) for k, v in doc.items() if not k.startswith("_")}
+    pals = build_palettes()
+    json.dump({k: np.round(v, 6).tolist() for k, v in pals.items()}, open(PALETTE_JSON, "w"))
+    return pals
+
+
+ACTOR_PALETTE_JSON = os.path.join(HERE, "c1_palette_actors.json")
+
+
+def load_actor_palette():
+    """Characters: the frozen base ramps + ACTOR_ACCENTS. Its own file (c1_palette_actors.json),
+    so changing it requantizes only the actors. Delete the file after editing ACTOR_ACCENTS."""
+    if os.path.exists(ACTOR_PALETTE_JSON):
+        return np.array(json.load(open(ACTOR_PALETTE_JSON))["actors"], np.float64)
+    pal = np.concatenate([load_palettes()["base"]] + [ramp(hex_lab(h)) for h in ACTOR_ACCENTS])
+    json.dump({"_note": "C1 actor palette in Oklab: c1_palette.json base + ramp_palette_v2.ACTOR_ACCENTS.",
+               "actors": np.round(pal, 6).tolist()}, open(ACTOR_PALETTE_JSON, "w"))
+    return pal
 
 
 def local_std(L, alpha):
@@ -164,12 +198,7 @@ def main():
     ap.add_argument("--extra", nargs="*", default=[], help="SRC_DIR=REL_DIR: quantize SRC_DIR's PNGs into REL_DIR (overrides), copy its JSON")
     ap.add_argument("--actors", action="store_true", help="also quantize art/game/actors (base ramps)")
     a = ap.parse_args()
-    cache = os.path.join(CONCEPTS, "out", "c1v2_palette.npz")
-    if os.path.exists(cache):
-        pals = dict(np.load(cache))
-    else:
-        pals = build_palettes()
-        np.savez(cache, **pals)
+    pals = load_palettes()
     for k, p in pals.items():
         v1.swatch(p, os.path.join(CONCEPTS, "out", "c1v2_palette_%s.png" % k))
     jobs = []

@@ -416,3 +416,20 @@
   brightness, warm or pink test), per the hand rule above. Wall lamp anchor puts its plate on the north-west wall
   face ~30 px up; the _r mirror is for a lamp on the north-east wall. Not done: the overgrown armoury variants.
   In-game: out/theme_props_ingame.png.
+
+- 2026-12-05 (developer): user chose Bayer for C1. Rolled out to the Workings: tools/copy_art.py quantizes every
+  art/concepts/world/workings PNG (not *_glow) into art/game with ramp_palette_v2's texture-aware Bayer, from the
+  source each time (a quantized copy is newer than its source; copy2'd ones are requantized). The palettes are frozen
+  in tools/c1_palette.json so quantized game art never feeds back into k-means. Other tiers, town, ground items and
+  actors still to come (C1_FOLDERS in copy_art.py). Before/after: out/c1_workings_rollout.png.
+- 2026-12-05 (developer): C1 Bayer rolled out to every world folder (labs, caves, flesh, town, ground_items too).
+  Caves went brown: the floor is a near-grey with a faint cool cast (Oklab a -0.005) and fell onto a warm base ramp.
+  Replaced the Antechamber's violet-grey accent with a cave-rock cast ramp (#43514c: the measured floor #202322 at
+  4x chroma); copy_art now requantizes when c1_palette.json changes. Known small loss: the Labs chemical decal's
+  yellow-green is a little duller. Actors are not quantized yet. Sheet: out/c1_all_tiers_rollout.png.
+- 2026-12-05 (developer): C1 Bayer on the actors too. The base ramps alone greyed the violet glows (avatar
+  chest, geometry wraith core), the drowned voice's and shaft drinker's greens and gilded/ignis orange. Measured the
+  loss over every sheet (pixels whose chroma fell 40%+) and gave actors their own palette: base + 6 ramps
+  (ramp_palette_v2.ACTOR_ACCENTS #c8883a brass, #a8582a hot rust, #e04848 hot red, #5e9a48 sea green, #6a8a4e moss,
+  #7a4ad0 violet), frozen in tools/c1_palette_actors.json (its own file so a change requantizes only actors).
+  Sheets: out/c1_actors_preview.png, out/c1_actors_closeup.png (base only), out/c1_actors_final.png.
