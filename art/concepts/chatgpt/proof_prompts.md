@@ -187,3 +187,127 @@ face. A human is about 46 px tall, so state sizes relative to a person, as below
 - Lit and dead (or full and looted) states differ only in the changed part. `glow_masks.py` diff, then a check sheet.
 - Under the style bible palette: saturated colour only in the flame, the vat glow and the lamp. Run the saturation-budget check (research rec C2).
 - The kneeling husks against `actors/husk` idle at the same scale: they must look the same.
+
+---
+
+# 2026-12-05 Phase 3: overgrown armoury, Labs and Flesh wall lamps, second floors, vivisection props
+
+To run in the **"Substrata art"** ChatGPT project, as for the theme props. Use **one conversation per id group**. In
+every conversation, paste **Style bible A** (the shared preamble from `style_bible.md`) first, then the format block
+named below, then the request. Save each output under the sheet name given, in `art/concepts/chatgpt/sheets/`.
+`python tools/theme_props_2.py` cuts whatever has arrived and skips the rest.
+
+**Edit-pass rule.** Lit and looted states are edits of the image they come from: attach that image and say "same
+image ... change only ...". The pair then differs only in the changed part, so the glow and the looted state cut
+cleanly. Don't ask for both states in one image.
+
+**Re-roll rule.** Re-roll anything whose silhouette doesn't read at the target size (shrink the PNG to the stated
+height and look at it at 1x), anything with text or numbers, and anything lit from the wrong side (the key light is
+always upper left).
+
+| id | Output sheet | Objects (left to right) | Cut to |
+|---|---|---|---|
+| P3-A1 | `aleph_armoury_cave_intact.png` | suit rack, weapon locker | `suit_rack_cave`, `weapon_locker_cave` (56 / 50 px tall) |
+| P3-A2 | `aleph_armoury_cave_looted.png` | suit rack, weapon locker | `..._cave_open` |
+| P3-A3 | `aleph_armoury_flesh_intact.png` | suit rack, weapon locker | `suit_rack_flesh`, `weapon_locker_flesh` |
+| P3-A4 | `aleph_armoury_flesh_looted.png` | suit rack, weapon locker | `..._flesh_open` |
+| P3-B1 / B2 | `aleph_labslamp_dead.png` / `aleph_labslamp_lit.png` | 1 strip lamp | `labs_wall_lamp(_dead)` + `_r`, glow (about 26x16) |
+| P3-C1 / C2 | `aleph_fleshlamp_dead.png` / `aleph_fleshlamp_lit.png` | 1 lantern growth | `flesh_wall_lamp(_dead)` + `_r`, glow (about 24x30) |
+| P3-D1 | `aleph_tex_silt.png` | 1 seamless texture | `caves/floor_silt` set |
+| P3-D2 | `aleph_tex_boneplate.png` | 1 seamless texture | `flesh/floor_boneplate` set |
+| P3-E1 | `aleph_vivisection.png` | restraint frame, instrument tray | `restraint_frame` (52 px), `instrument_tray` (30 px) |
+
+## P3-A: overgrown armoury (edits of the colony sheets)
+
+**Setup:** Style bible A, then E with N = 2. Attach the colony sheet named in each request.
+
+**P3-A1** (attach `aleph_armoury_intact.png`) → `aleph_armoury_cave_intact.png`
+> Same image, same two objects, with exactly the same outlines, proportions, positions, camera and light. Change only the
+> surfaces: these were found deep in the Antechamber caves, abandoned for years in wet stone halls. Dark green-black moss
+> grows in the seams and on the drip tray; pale, flat shelf fungus grows from the suit's shoulders and the locker's
+> hinge side; old candle wax has run down the stand and the locker door in long pale drips; mineral crust whitens the
+> lower third; a few tiny specks of faint bio-green glow (#6ae04e) in the moss, very few and very small. The growth stays
+> inside the silhouettes and grows from within; nothing hangs off the outline. No eyes, no text.
+
+**P3-A2** (attach `aleph_armoury_looted.png` and the P3-A1 result) → `aleph_armoury_cave_looted.png`
+> Same image as the first attachment (the looted rack and locker), with exactly the same outlines, positions, camera and
+> light. Give it exactly the same moss, fungus, wax and mineral crust as the second attachment, in the same places.
+> Change nothing else.
+
+**P3-A3** (attach `aleph_armoury_intact.png`) → `aleph_armoury_flesh_intact.png`
+> Same image, same two objects, with exactly the same outlines, proportions, positions, camera and light. Change only the
+> surfaces: these stand in the Dreaming Flesh, where the hardware is being rewritten by living tissue. Wet, ribbed,
+> deep-red tissue (#7c1828) has grown in through every seam, joint and rivet line, fusing the stand's base and the locker's
+> feet into the floor; thin pale bone struts and vertebra-like ridges follow the I-beam and the door edges; a faint wet
+> sheen and a little violet (#58247a) in the deepest folds. The suit and the rifles are still recognisable. The growth
+> stays inside the silhouettes and grows from within; nothing is stuck on the front. No eyes, no faces, no gore spill.
+
+**P3-A4** (attach `aleph_armoury_looted.png` and the P3-A3 result) → `aleph_armoury_flesh_looted.png`
+> Same image as the first attachment (the looted rack and locker), with exactly the same outlines, positions, camera and
+> light. Give it exactly the same tissue, bone struts and sheen as the second attachment, in the same places. Change
+> nothing else.
+
+## P3-B: Labs emergency strip lamp (Halcyon level lamp)
+
+**Setup:** Style bible A, then E with N = 1.
+
+**P3-B1** (square 1024x1024) → `aleph_labslamp_dead.png`
+> One object: an emergency strip light from a failing sterile research lab in a mining colony, mounted on a flat wall
+> that runs from the upper left to the lower right of the picture. We see it from an isometric game camera, about 30
+> degrees down; the wall itself is not drawn, only the lamp. A long narrow steel housing, about as long as a forearm,
+> with a frosted tube behind a guard of four or five bold bars, a small junction box at one end, and a short length of
+> conduit running down out of frame. Off-white enamel chipped to bare steel, grimy, one end-cap cracked. The lamp is off:
+> the tube is dark grey. It will be shrunk to about 26x16 pixels, so keep it bold and simple.
+
+**P3-B2** (attach P3-B1) → `aleph_labslamp_lit.png`
+> Same image, same lamp, camera and light. Change only: the tube is on, glowing a cold blue-white (#bfe8ff, near-white at
+> the centre of the tube, fading to the tube's ends), with the guard bars silhouetted in front of it and a faint cold
+> spill on the housing. No rays, no lens flare, no bloom past the housing.
+
+## P3-C: Flesh lantern growth (Dreaming Flesh level lamp)
+
+**Setup:** Style bible A, then E with N = 1.
+
+**P3-C1** (square 1024x1024) → `aleph_fleshlamp_dead.png`
+> One object: a growth on a wall in the Dreaming Flesh, on a flat wall that runs from the upper left to the lower right of
+> the picture (isometric camera, about 30 degrees down; the wall itself not drawn). Out of the wall comes a short, ribbed
+> stalk of deep-red tissue (#7c1828) that has swallowed an old colony lamp bracket (two bolts and a bent arm still show
+> through), ending in a hanging, translucent sac of membrane the size of a man's head, veined, with thin bone ribs around
+> it like a lantern cage. Dormant: the sac is dark, slack, the fluid inside murky. No eyes, no face. It will be shrunk to
+> about 24x30 pixels, so the stalk, the cage ribs and the sac must be bold, simple shapes.
+
+**P3-C2** (attach P3-C1) → `aleph_fleshlamp_lit.png`
+> Same image, same growth, camera and light. Change only: the fluid inside the sac glows from within, a hot pale core
+> (#ffc8b8) above its centre fading through rose (#e8606a) to a dark membrane at the rim, as if seen through skin. The
+> bone ribs are silhouetted against it, with a faint rose spill on the stalk. No rays, no bloom past the sac.
+
+## P3-D: second floor textures (for tile_project.py)
+
+**Setup:** Style bible A, then D (the floor texture format: a square seamless tiling texture, straight down, even light
+from the upper left, nothing standing up out of it).
+
+**P3-D1** (square 1024x1024) → `aleph_tex_silt.png`
+> The floor of a deep cave hall: packed grey-ochre silt pressed flat and hard by generations of bare feet. Faint ripple
+> marks, a few small embedded stones and bone chips, shallow overlapping footprints, old wax drips gone grey, damp darker
+> patches. Low contrast and even overall value (a dark-to-mid grey-ochre, never bright), with no single feature large
+> enough to repeat visibly. It must tile seamlessly on all four edges. No cracks running edge to edge, no puddles, no text.
+
+**P3-D2** (square 1024x1024) → `aleph_tex_boneplate.png`
+> A floor of fused flat bone plates, like a vast skull's sutures or a tortoise's under-shell: exactly 2 by 2 roughly
+> square plates in a regular grid, with seams along all four image edges and through the middle both ways (straight and
+> evenly spaced, aligned with the image edges). Each plate is slightly domed, pale bone (#ae9c8e) darkened with age and
+> grime, with fine wavy suture lines inside it. The seams between plates are deep and dark, with thin wet red tissue
+> (#7c1828) showing in them. Even light; it must tile seamlessly on all four edges. No skulls, no faces, no text.
+
+## P3-E: vivisection bay props (Halcyon Labs)
+
+**Setup:** Style bible A, then E with N = 2.
+
+**P3-E1** (landscape 1536x1024) → `aleph_vivisection.png`
+> Two separate objects, left to right. (1) A restraint frame from a lab that experimented on people: an upright steel
+> examination board on a heavy hydraulic pedestal, tilted a little back, as tall as a man, with thick leather and steel
+> straps at wrist, ankle and chest height (open, empty), a padded head clamp, chipped off-white enamel, dark dried stains
+> run down the board and pool on the pedestal foot. (2) A wheeled surgical instrument tray on a stand, waist high: a steel
+> tray with a raised lip holding a bone saw, clamps, a rib spreader and scalpels laid out in a row, a drip of dried dark
+> blood off one corner, a stained cloth half over the tools. Sterile white and steel, cold and clinical; dried blood
+> dark red-brown only. No body, no gore, no text or numbers. Bold, readable silhouettes at 52 and 30 pixels tall.

@@ -1,0 +1,62 @@
+{
+ "w": 64,
+ "h": 32,
+ "anchor": [
+  32,
+  16
+ ],
+ "tier": "dreaming_flesh",
+ "_note": "Second floor for dreaming_flesh (art director, phase 3): from ChatGPT sheet aleph_tex_boneplate.png via tile_project, mean-matched. Plain weight 10, worn 4.",
+ "tiles": [
+  {
+   "file": "floor_boneplate_00.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_boneplate_01.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_boneplate_02.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_boneplate_03.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_boneplate_04.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_boneplate_05.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_boneplate_wear_00.png",
+   "weight": 4,
+   "kind": "worn"
+  },
+  {
+   "file": "floor_boneplate_wear_01.png",
+   "weight": 4,
+   "kind": "worn"
+  }
+ ],
+ "files": [
+  "floor_boneplate_00.png",
+  "floor_boneplate_01.png",
+  "floor_boneplate_02.png",
+  "floor_boneplate_03.png",
+  "floor_boneplate_04.png",
+  "floor_boneplate_05.png",
+  "floor_boneplate_wear_00.png",
+  "floor_boneplate_wear_01.png"
+ ]
+}

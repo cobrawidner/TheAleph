@@ -89,7 +89,9 @@ static func dress(layout: LevelLayout, room: Rect2i, floors: Array[Vector2i], ce
 			var a := TAU * k / float(ring["count"]) + PI / 4.0
 			if ring.get("jitter", false):
 				a += rng.range_float(-0.3, 0.3)
-			add.call(center + Vector2i(roundi(cos(a) * r), roundi(sin(a) * r)), ring["prop"], ring.get("solid", true))
+			# props: alternate round the ring (else the one prop).
+			var ring_prop: String = ring["props"][k % ring["props"].size()] if ring.has("props") else ring["prop"]
+			add.call(center + Vector2i(roundi(cos(a) * r), roundi(sin(a) * r)), ring_prop, ring.get("solid", true))
 	var scatter: Array = t.get("scatter", [])
 	var solid_set: Array = t.get("solid", [])
 	if not scatter.is_empty():
@@ -120,8 +122,10 @@ static func dress(layout: LevelLayout, room: Rect2i, floors: Array[Vector2i], ce
 			if rng.range_int(0, 99) < percent * (1.5 - Vector2(f - center).length() / far):
 				out["decals"][f] = decals[rng.range_int(0, decals.size() - 1)]
 	if t.has("wall_props"):
-		# Along the back walls (north-west), facing out: a row of the dead, racks.
+		# Along the back walls: a row of the dead, racks. Art faces the north-west wall; on
+		# the north-east wall a prop takes its mirror (wall_props.mirror_suffix), as level lamps do.
 		var wp: Dictionary = t["wall_props"]
+		var mirror: String = wp.get("mirror_suffix", "")
 		var spots: Array[Vector2i] = []
 		for f in floors:
 			if layout.get_tile(f + Vector2i(0, -1)) == LevelLayout.Tile.WALL or layout.get_tile(f + Vector2i(-1, 0)) == LevelLayout.Tile.WALL:
@@ -131,7 +135,10 @@ static func dress(layout: LevelLayout, room: Rect2i, floors: Array[Vector2i], ce
 		var props: Array = wp["props"]
 		while want > 0 and not spots.is_empty():
 			var tile: Vector2i = spots.pop_at(rng.range_int(0, spots.size() - 1))
-			if add.call(tile, props[rng.range_int(0, props.size() - 1)], wp.get("solid", false)):
+			var prop: String = props[rng.range_int(0, props.size() - 1)]
+			if layout.get_tile(tile + Vector2i(-1, 0)) != LevelLayout.Tile.WALL:
+				prop += mirror
+			if add.call(tile, prop, wp.get("solid", false)):
 				want -= 1
 	out["taken"] = taken
 	return out

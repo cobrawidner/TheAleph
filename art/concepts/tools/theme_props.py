@@ -101,9 +101,16 @@ def main():
         meta_add(cont, "suit_rack" + suffix, props.shrink_to(*suit, 56))
         meta_add(cont, "weapon_locker" + suffix, props.shrink_to(*locker, 50))
 
-    # Kneeling husks (husk shrine wall props): one height, so they read as one crowd.
+    # Kneeling husks (husk shrine wall props): one height, so they read as one crowd. All three
+    # kneel toward the north-west wall (facing up-left; the sheet's 1 and 3 face right, so they
+    # are flipped); the _r mirrors kneel toward the north-east wall (art director, 2026-12-05).
     for i, obj in enumerate(objects("husks"), 1):
-        meta_add(decor, "husk_kneel_%d" % i, props.shrink_to(*obj, 30))
+        im = props.shrink_to(*obj, 30)
+        if i in (1, 3):
+            im = im.transpose(Image.FLIP_LEFT_RIGHT)
+        e = meta_add(decor, "husk_kneel_%d" % i, im)
+        meta_add(decor, "husk_kneel_%d_r" % i, im.transpose(Image.FLIP_LEFT_RIGHT),
+                 anchor=(im.size[0] - 1 - e["anchor"][0], e["anchor"][1]))
 
     # Pyre: the burnt one, and a flame loop from the lit sheet's last two phases (the
     # sheet came back as an ignition sequence; phases 3 and 4 alternate as a flicker).

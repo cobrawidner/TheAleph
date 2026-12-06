@@ -174,5 +174,93 @@
    19,
    39
   ]
+ },
+ "suit_rack_cave": {
+  "file": "suit_rack_cave.png",
+  "size": [
+   29,
+   56
+  ],
+  "anchor": [
+   14,
+   48
+  ]
+ },
+ "weapon_locker_cave": {
+  "file": "weapon_locker_cave.png",
+  "size": [
+   39,
+   50
+  ],
+  "anchor": [
+   19,
+   39
+  ]
+ },
+ "suit_rack_cave_open": {
+  "file": "suit_rack_cave_open.png",
+  "size": [
+   29,
+   56
+  ],
+  "anchor": [
+   14,
+   48
+  ]
+ },
+ "weapon_locker_cave_open": {
+  "file": "weapon_locker_cave_open.png",
+  "size": [
+   39,
+   50
+  ],
+  "anchor": [
+   19,
+   39
+  ]
+ },
+ "suit_rack_flesh": {
+  "file": "suit_rack_flesh.png",
+  "size": [
+   29,
+   56
+  ],
+  "anchor": [
+   14,
+   48
+  ]
+ },
+ "weapon_locker_flesh": {
+  "file": "weapon_locker_flesh.png",
+  "size": [
+   40,
+   50
+  ],
+  "anchor": [
+   20,
+   39
+  ]
+ },
+ "suit_rack_flesh_open": {
+  "file": "suit_rack_flesh_open.png",
+  "size": [
+   30,
+   56
+  ],
+  "anchor": [
+   14,
+   47
+  ]
+ },
+ "weapon_locker_flesh_open": {
+  "file": "weapon_locker_flesh_open.png",
+  "size": [
+   40,
+   50
+  ],
+  "anchor": [
+   20,
+   39
+  ]
  }
 }

@@ -218,5 +218,95 @@
    14,
    32
   ]
+ },
+ "labs_wall_lamp_dead": {
+  "file": "labs_wall_lamp_dead.png",
+  "size": [
+   42,
+   48
+  ],
+  "anchor": [
+   16,
+   47
+  ],
+  "note": "hangs on the wall to its north-west (tile - (1,0)); _r for tile - (0,1)"
+ },
+ "labs_wall_lamp_dead_r": {
+  "file": "labs_wall_lamp_dead_r.png",
+  "size": [
+   42,
+   48
+  ],
+  "anchor": [
+   25,
+   47
+  ]
+ },
+ "labs_wall_lamp": {
+  "file": "labs_wall_lamp.png",
+  "size": [
+   42,
+   48
+  ],
+  "anchor": [
+   16,
+   47
+  ],
+  "note": "hangs on the wall to its north-west (tile - (1,0)); _r for tile - (0,1)"
+ },
+ "labs_wall_lamp_r": {
+  "file": "labs_wall_lamp_r.png",
+  "size": [
+   42,
+   48
+  ],
+  "anchor": [
+   25,
+   47
+  ]
+ },
+ "restraint_frame": {
+  "file": "restraint_frame.png",
+  "size": [
+   23,
+   52
+  ],
+  "anchor": [
+   11,
+   45
+  ]
+ },
+ "instrument_tray": {
+  "file": "instrument_tray.png",
+  "size": [
+   25,
+   30
+  ],
+  "anchor": [
+   12,
+   23
+  ]
+ },
+ "archive_desk": {
+  "file": "archive_desk.png",
+  "size": [
+   44,
+   36
+  ],
+  "anchor": [
+   22,
+   24
+  ]
+ },
+ "archive_desk_off": {
+  "file": "archive_desk_off.png",
+  "size": [
+   44,
+   36
+  ],
+  "anchor": [
+   22,
+   24
+  ]
  }
 }

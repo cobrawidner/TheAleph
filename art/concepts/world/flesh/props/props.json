@@ -166,5 +166,51 @@
    28,
    40
   ]
+ },
+ "flesh_wall_lamp_dead": {
+  "file": "flesh_wall_lamp_dead.png",
+  "size": [
+   35,
+   54
+  ],
+  "anchor": [
+   16,
+   53
+  ],
+  "note": "hangs on the wall to its north-west (tile - (1,0)); _r for tile - (0,1)"
+ },
+ "flesh_wall_lamp_dead_r": {
+  "file": "flesh_wall_lamp_dead_r.png",
+  "size": [
+   35,
+   54
+  ],
+  "anchor": [
+   18,
+   53
+  ]
+ },
+ "flesh_wall_lamp": {
+  "file": "flesh_wall_lamp.png",
+  "size": [
+   35,
+   54
+  ],
+  "anchor": [
+   16,
+   53
+  ],
+  "note": "hangs on the wall to its north-west (tile - (1,0)); _r for tile - (0,1)"
+ },
+ "flesh_wall_lamp_r": {
+  "file": "flesh_wall_lamp_r.png",
+  "size": [
+   35,
+   54
+  ],
+  "anchor": [
+   18,
+   53
+  ]
  }
 }

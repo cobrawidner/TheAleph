@@ -2,7 +2,7 @@ extends Node
 ## Themed rooms on screen (art research A1/A2): one shot of each theme kind,
 ## searching level seeds until every kind has turned up, plus a plated
 ## Workings room. Saves user://theme_shot_<kind>.png. Not headless.
-##   <godot> --path . res://tests/theme_shot.tscn
+##   <godot> --path . res://tests/theme_shot.tscn [-- <dlvl>...]  (only those levels)
 
 var main: Node
 var _ticks := 0
@@ -18,6 +18,9 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	SaveGame.path = "user://saves/theme_shot.json"
 	SaveGame.delete()
+	var args := OS.get_cmdline_user_args()
+	if not args.is_empty():
+		_dlvls = Array(args).map(func(a: String) -> int: return int(a))
 	for k in GameData.table("levels")["themes"]["kinds"]:
 		_todo[k] = true
 	_todo["plated"] = true
@@ -73,8 +76,10 @@ func _physics_process(_delta: float) -> void:
 	if _shot == "":
 		if _todo.has("plated") and room.art.has("room_floor"):
 			var plate := {}
-			for f: String in Art.json(str(room.art["dir"]) + "/" + str(room.art["room_floor"]))["files"]:
-				plate[Art.tex(str(room.art["dir"]) + "/" + f)] = true
+			var rf := str(room.art["room_floor"])
+			var rdir: String = str(room.art["dir"]) + ("/" + rf.get_base_dir() if rf.contains("/") else "")
+			for f: String in Art.json(str(room.art["dir"]) + "/" + rf)["files"]:
+				plate[Art.tex(rdir + "/" + f)] = true
 			for r: Rect2i in room.layout.rooms:
 				var c := r.get_center()
 				if r.size.x >= 6 and r.size.y >= 6 and _plated(room, r, plate):

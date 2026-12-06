@@ -42,10 +42,10 @@ DITHER_LO = 0.0
 ED_GAIN = 0.85
 ED_CLAMP = 0.05
 
-# Style bible accents (light and set dressing only), 4 ramps per tier.
+# Style bible accents (light and set dressing only), 4 ramps per tier (Halcyon 5: chem yellow-green added 2026-12-05).
 ACCENTS = {
     "workings": ["#f09a18", "#7a3a18", "#a8582a", "#5c6064"],        # sodium, rust, hot rust, cold deck steel (floor_plate v2)
-    "halcyon": ["#4fe6f2", "#5b7c92", "#6e7c72", "#c8ccc4"],         # sterile cyan, cold steel-teal, Labs floor cast (green-grey, measured), dirty white
+    "halcyon": ["#4fe6f2", "#5b7c92", "#6e7c72", "#c8ccc4", "#303112"],  # sterile cyan, cold steel-teal, Labs floor cast (green-grey, measured), dirty white, chem olive (decal_chemical's own colour #30311a, chroma x1.3; a bright #b8c84a ramp was never picked by its low-chroma pixels)
     "antechamber": ["#6ae04e", "#4a6a3a", "#c89a5a", "#43514c"],     # bio green, moss, wax amber, cave rock cast (measured #202322, chroma x4; was violet-grey #5a4e5c, which let the near-grey floor fall onto a warm base ramp and go brown)
     "dreaming_flesh": ["#7c1828", "#58247a", "#b06060", "#8a7a3a"],  # deep red, violet, flesh pink, bile
     "town": ["#f09a18", "#7a3a18", "#5b7c92", "#5c6064"],            # sodium, rust, Ficciones steel blue, cold steel

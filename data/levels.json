@@ -39,7 +39,7 @@
 			"art": {
 				"dir": "world/workings",
 				"floor_set": "floor_rock_set.json",
-				"_room_floor_note": "Art research A2: room_floor_percent of rooms are floored in room_floor (all of the room's floor), corridors keep floor_set; room_floor_modulate, if set, tints it (a stop-gap knob). Workings uses the art director's cold steel plate v2. Other tiers have no second floor yet (art_needs item 13).",
+				"_room_floor_note": "Art research A2: room_floor_percent of rooms are floored in room_floor (all of the room's floor), corridors keep floor_set; room_floor_modulate, if set, tints it (a stop-gap knob). Workings uses the art director's cold steel plate v2, Labs the steel grating, Antechamber packed silt, Flesh bone plate (2026-12-05; a set in a subfolder names its files from there).",
 				"room_floor": "floor_plate.json",
 				"room_floor_percent": 40,
 				"walls": "wall_panel",
@@ -84,6 +84,8 @@
 			"art": {
 				"dir": "world/labs",
 				"floor_set": "floor_tile_set.json",
+				"room_floor": "floor_grating/floor_grating.json",
+				"room_floor_percent": 30,
 				"walls": "wall_lab",
 				"walls_low": "wall_lab_low",
 				"door_dir": "world/labs",
@@ -129,6 +131,8 @@
 			"art": {
 				"dir": "world/caves",
 				"floor_set": "floor_cave_set.json",
+				"room_floor": "floor_silt/floor_silt.json",
+				"room_floor_percent": 30,
 				"walls": "wall_cave",
 				"walls_low": "wall_cave_low",
 				"door_dir": "world/workings",
@@ -192,6 +196,8 @@
 			"art": {
 				"dir": "world/flesh",
 				"floor_set": "floor_flesh_set.json",
+				"room_floor": "floor_boneplate/floor_boneplate.json",
+				"room_floor_percent": 30,
 				"walls": "wall_flesh",
 				"walls_low": "wall_flesh_low",
 				"wall_face": "wall_flesh_face",
@@ -212,7 +218,7 @@
 		"safe_radius": 10
 	},
 	"level_lamps": {
-		"_note": "Fixed tier lamps (D1: the Cathedral scatters 5-10 lamps of light radius 5; art research L2, 2026-12-04). Each level gets count [min, max] lamps against a back wall of a room (wall to the north-west, a straight run of wall, no door beside it), at least spacing tiles apart, kept out of lairs, archives and set pieces, placed after everything else so older levels keep their layout. About dead_percent of them are dead: same art, drawn at dead_shade, no light (the colony failed; the lit ones are precious). A lit lamp is a fixed light of radius, full at the lamp, in color, tinting by tint. prop is \"folder:id\" under art/game/world; dead_prop is the dead lamp's own art (else the lit art drawn at dead_shade); mirror_suffix names the mirrored art for a lamp on the north-east wall (wall-hung art faces north-west); solid false lets a wall lamp leave its tile walkable.",
+		"_note": "Fixed tier lamps (D1: the Cathedral scatters 5-10 lamps of light radius 5; art research L2, 2026-12-04). Each level gets count [min, max] lamps against a back wall of a room (wall to the north-west, a straight run of wall, no door beside it), at least spacing tiles apart, kept out of lairs, archives and set pieces, placed after everything else so older levels keep their layout. About dead_percent of them are dead: same art, drawn at dead_shade, no light (the colony failed; the lit ones are precious). A lit lamp is a fixed light of radius, full at the lamp, in color, tinting by tint. prop is \"folder:id\" under art/game/world; dead_prop is the dead lamp's own art (else the lit art drawn at dead_shade); mirror_suffix names the mirrored art for a lamp on the north-east wall (wall-hung art faces north-west); solid false lets a wall lamp leave its tile walkable. art_wall: which back wall the art faces (nw by default; ne for the Labs strip lamp and Flesh lantern, drawn against the north-east wall); mirror_suffix art goes on the other.",
 		"count": [4, 8],
 		"spacing": 8,
 		"dead_percent": 50,
@@ -221,9 +227,9 @@
 		"tint": 0.5,
 		"tiers": {
 			"workings": { "prop": "workings/decor:wall_lamp", "dead_prop": "workings/decor:wall_lamp_dead", "mirror_suffix": "_r", "solid": false, "color": "#ffb04a" },
-			"halcyon": { "prop": "town/props:floodlight", "color": "#bfe8ff" },
+			"halcyon": { "prop": "labs/props:labs_wall_lamp", "dead_prop": "labs/props:labs_wall_lamp_dead", "mirror_suffix": "_r", "art_wall": "ne", "solid": false, "color": "#bfe8ff" },
 			"antechamber": { "prop": "caves/props:candles", "color": "#d8e88a" },
-			"dreaming_flesh": { "prop": "flesh/props:orb_stalks", "color": "#e8606a" }
+			"dreaming_flesh": { "prop": "flesh/props:flesh_wall_lamp", "dead_prop": "flesh/props:flesh_wall_lamp_dead", "mirror_suffix": "_r", "art_wall": "ne", "solid": false, "color": "#e8606a" }
 		}
 	},
 	"themes": {
@@ -231,7 +237,7 @@
 		"guard_one_in": { "workings": 5, "halcyon": 7, "antechamber": 3, "dreaming_flesh": 9 },
 		"treasure_one_in": { "workings": 4, "halcyon": 9, "antechamber": 7, "dreaming_flesh": 10 },
 		"treasure_item_one_in": 3,
-		"_max_guards": "At most this many guards a themed room (art director review 2026-12-04); a kind may set its own max_guards (-1: no cap) or guard_one_in. No guard stands within 1 tile of the middle. by_tier replaces a kind's fields on that tier (props and decals from that tier's art); light_radius and light_tint override the defaults.",
+		"_max_guards": "At most this many guards a themed room (art director review 2026-12-04); a kind may set its own max_guards (-1: no cap) or guard_one_in. No guard stands within 1 tile of the middle. by_tier replaces a kind's fields on that tier (props and decals from that tier's art); light_radius and light_tint override the defaults. A ring may list props (alternating) instead of one prop. cold: { one_in, fields } gives one in one_in of a kind's rooms those fields (the burnt-out pyre: no light, no flank). wall_props.mirror_suffix: art faces the north-west wall; a prop against the north-east wall takes the mirror.",
 		"max_guards": 10,
 		"light_radius": 5,
 		"light_tint": 0.6,
@@ -249,7 +255,8 @@
 			"vivisection_bay": {
 				"name": "Vivisection Bay", "d1": "Torture room (cold: no fire)",
 				"tiers": ["halcyon"], "weight": 2,
-				"centerpiece": "labs/props:autopsy_table", "flank": "labs/props:medical_cart",
+				"centerpiece": "labs/props:autopsy_table", "flank": "labs/props:instrument_tray",
+				"wall_props": { "props": ["labs/props:restraint_frame"], "count": [1, 2], "solid": true },
 				"scatter": ["labs/props:gurney", "labs/props:biohazard_bin", "labs/props:specimen_tank_broken", "labs/props:lab_sink"],
 				"solid": ["labs/props:gurney", "labs/props:biohazard_bin", "labs/props:specimen_tank_broken", "labs/props:lab_sink"],
 				"scatter_count": [3, 5],
@@ -259,7 +266,7 @@
 			"husk_shrine": {
 				"name": "Husk Shrine", "d1": "Decapitated bodies (dark)",
 				"tiers": ["workings"], "weight": 2,
-				"wall_props": { "props": ["workings/decor:husk_kneel_1", "workings/decor:husk_kneel_2", "workings/decor:husk_kneel_3"], "count": [4, 7] },
+				"wall_props": { "props": ["workings/decor:husk_kneel_1", "workings/decor:husk_kneel_2", "workings/decor:husk_kneel_3"], "count": [4, 7], "mirror_suffix": "_r" },
 				"scatter": ["workings/decor:corpse_1", "workings/decor:corpse_3", "workings/decor:corpse_4"],
 				"scatter_count": [2, 4],
 				"decals": ["workings:blood", "workings:oil"], "decal_percent": 30,
@@ -270,7 +277,8 @@
 				"tiers": ["antechamber"], "weight": 2, "one_per_level": true,
 				"guard_one_in": 6, "max_guards": 8,
 				"centerpiece": "caves/props:pyre", "flank": "caves/props:candles", "light": "#ff8a3a",
-				"ring": { "prop": "caves/props:tablet_fallen", "radius": 3, "count": 6 },
+				"ring": { "props": ["caves/props:tablet_carved", "caves/props:tablet_spiral"], "radius": 3, "count": 6 },
+				"cold": { "one_in": 3, "centerpiece": "caves/props:pyre_burnt", "flank": "", "light": null },
 				"scatter": ["caves/props:bones", "caves/props:corpse"], "scatter_count": [2, 4],
 				"decals": ["caves:wax_ring", "caves:crack", "caves:bones"], "decal_percent": 30
 			},

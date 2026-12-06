@@ -1,0 +1,70 @@
+{
+ "w": 64,
+ "h": 32,
+ "anchor": [
+  32,
+  16
+ ],
+ "tier": "labs",
+ "_note": "Labs second floor (art director 2026-12-05, review 7.5): open steel grating over a dark service void, one panel per tile with a solid rim on the tile edges. Plain weight 10, worn 4. files[] kept for the old loader.",
+ "tiles": [
+  {
+   "file": "floor_grating_00.png",
+   "weight": 10,
+   "kind": "plain",
+   "look": "straight"
+  },
+  {
+   "file": "floor_grating_01.png",
+   "weight": 10,
+   "kind": "plain",
+   "look": "cross"
+  },
+  {
+   "file": "floor_grating_02.png",
+   "weight": 10,
+   "kind": "plain",
+   "look": "drain"
+  },
+  {
+   "file": "floor_grating_03.png",
+   "weight": 10,
+   "kind": "plain",
+   "look": "access"
+  },
+  {
+   "file": "floor_grating_04.png",
+   "weight": 10,
+   "kind": "plain",
+   "look": "cables"
+  },
+  {
+   "file": "floor_grating_05.png",
+   "weight": 10,
+   "kind": "plain",
+   "look": "bent"
+  },
+  {
+   "file": "floor_grating_wear_00.png",
+   "weight": 4,
+   "kind": "worn",
+   "look": "worn_chem"
+  },
+  {
+   "file": "floor_grating_wear_01.png",
+   "weight": 4,
+   "kind": "worn",
+   "look": "worn_missing"
+  }
+ ],
+ "files": [
+  "floor_grating_00.png",
+  "floor_grating_01.png",
+  "floor_grating_02.png",
+  "floor_grating_03.png",
+  "floor_grating_04.png",
+  "floor_grating_05.png",
+  "floor_grating_wear_00.png",
+  "floor_grating_wear_01.png"
+ ]
+}

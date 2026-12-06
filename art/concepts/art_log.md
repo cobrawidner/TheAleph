@@ -433,3 +433,37 @@
   (ramp_palette_v2.ACTOR_ACCENTS #c8883a brass, #a8582a hot rust, #e04848 hot red, #5e9a48 sea green, #6a8a4e moss,
   #7a4ad0 violet), frozen in tools/c1_palette_actors.json (its own file so a change requantizes only actors).
   Sheets: out/c1_actors_preview.png, out/c1_actors_closeup.png (base only), out/c1_actors_final.png.
+
+## 2026-12-05 Phase 3 (art director)
+- Floor regrade: new tools/floor_regrade.py (one uniform RGB gain per out-of-tolerance tile, landing just inside the
+  limit; originals backed up to out/regrade_backup/world/workings/). world/workings/floor_rock_set: rock_02 and _06 (plain,
+  +3.0/+3.9% -> +1.6/+2.3%), wear_00/_01/_02/_06/_07 (-8.7..-18.4% -> -5%). floor_check now passes. Other sets still
+  fail and are untouched: caves floor_cave_set (wear_01 +21%), labs floor_tile_set (duplicates 00=03 and 01=02, busy tiles
+  -23/-28%), flesh floor_flesh_set (worn tiles +9..+16%). Same tool when wanted.
+- C1 Halcyon fifth accent: chem olive #303112 (decal_chemical's own colour #30311a with chroma x1.3), not the suggested
+  #b8c84a. A bright ramp is never chosen by that decal's low-chroma pixels (tested: decal chroma unchanged at 0.0192);
+  #303112 restores it (0.0259 vs 0.0257 in the source). Also picked by specimen_tank (15% of pixels), terminal (8%),
+  specimen_tank_broken (4%); nothing else in labs over 2%. ACCENTS["halcyon"] has 5 entries; c1_palette.json's halcyon row
+  grows 256 -> 272 by text insertion. Every other row is byte-identical (checked). Backup: out/c1_palette_before_chem.json.
+- Labs second floor: tools/labs_grating.py -> world/labs/floor_grating/ (floor_grating_00..05 plain: straight, cross,
+  drain, access plate, cable run, bent bar; floor_grating_wear_00..01: chem seep, missing bars; floor_grating.json).
+  Open steel grating at a 4-px bar pitch over a dark service void, solid rim on the tile edges. Mean (49,55,57), spread
+  2.5%, passes; colour distance 43.7 from floor_tile (L 85 vs 54). Preview: out/floor_grating_preview.png.
+- Phase 3 prompts P3-A1..A4 (overgrown armoury, Antechamber and Flesh, as edits of the colony sheets), P3-B1/B2 (Labs
+  emergency strip lamp), P3-C1/C2 (Flesh lantern growth), P3-D1/D2 (silt and bone-plate textures), P3-E1 (restraint
+  frame and instrument tray) appended to chatgpt/proof_prompts.md with sheet names. tools/theme_props_2.py cuts them
+  (skips missing sheets); smoke-tested on stand-in copies of the existing sheets in a scratch folder.
+
+## 2026-12-05 Phase 3 cut review (read-only)
+- Contact sheets: out/phase3_cuts_1x.png, out/phase3_cuts_3x.png (cut + glow + anchor dot).
+- Labs strip lamp faces the wrong way in lamp_shot_5 (tube "/" on a "\" wall): base art belongs on the NE wall, _r on the NW wall. Swap the mapping; check flesh lantern + workings brackets.
+- floor_boneplate reads as a pink checker / bathroom tile (theme_shot_weapon_locker): per-variant rot90/flip moves the dome highlight, sutures invisible at 1x. Fix: fixed orientation, snap offsets only, darker sutures. Contrast vs flesh is fine (L 45.9 vs 22.4, dE 34.3).
+- floor_silt OK (L 46.1 vs cave 33.7, dE 20.9); flat, optional grain re-roll.
+- Optional re-rolls: cave armoury (moss reads as tint only), instrument_tray (5-wheel base reads as an office chair).
+- Sizes and anchors otherwise fine; vivisection bay and suit rack shots read correctly.
+
+## 2026-12-05 Bone plate fix (floor_boneplate v2)
+- theme_props_2.py: floor_from_texture gains fixed= (one orientation, the 4 plate cells cycled, no rot90/flip) and suture= (dark red-black rim, 2 px soft, so the seams read at 1x). Plains 4-5 reuse plates 0-1 with a hairline crack + low-frequency mottle (+-16%) to stay distinct.
+- Recut world/flesh/floor_boneplate; floor_regrade lifted the two worn tiles. floor_check PASS: plain L 42.9-44.6 (median 43.8), worn -4.4%, spread 6.3%, no duplicates. vs floor_flesh: colour distance 33.3, L 43.8 vs 22.4. Preview: out/floor_boneplate_v2_check.png.
+- Side effect: the --only D recut also rewrote floor_silt (unchanged code, but its regrade was lost); re-regraded, PASS (median 46.1, spread 4.5%).
+- Note: floor_flesh_05 is +3.8% (over the 3% tolerance); this was already the case, base set left untouched.

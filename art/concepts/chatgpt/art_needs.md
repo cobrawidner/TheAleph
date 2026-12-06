@@ -230,3 +230,9 @@ New asks from the in-game review. They take priority over the rest of the 2026-1
 Tool work, no new ChatGPT art: C1 v2 in `tools/ramp_palette.py` (hand-seeded accent ramps, 4 per tier, chroma-weighted
 matching; contrast-scaled dither; Bayer against error-diffusion A/B; quantize from untouched sources only; Workings
 first). A floor-variant mean-match check (within ±3%) for every floor set.
+
+### Phase 3 status (2026-12-05)
+- Labs second floor (item 13): done procedurally, world/labs/floor_grating/. Antechamber silt and Flesh bone plate:
+  prompts P3-D1/D2, cut by tools/theme_props_2.py.
+- Overgrown armoury (R4): prompts P3-A1..A4. Labs and Flesh level lamps: P3-B, P3-C. Vivisection props: P3-E1.
+- Still open: sill strips (R3), Antechamber brazier (low), arches and grilles (A3), signature set-piece props (A4).

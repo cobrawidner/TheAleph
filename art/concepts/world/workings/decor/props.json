@@ -297,5 +297,38 @@
    16,
    41
   ]
+ },
+ "husk_kneel_1_r": {
+  "file": "husk_kneel_1_r.png",
+  "size": [
+   16,
+   30
+  ],
+  "anchor": [
+   7,
+   25
+  ]
+ },
+ "husk_kneel_2_r": {
+  "file": "husk_kneel_2_r.png",
+  "size": [
+   34,
+   30
+  ],
+  "anchor": [
+   17,
+   20
+  ]
+ },
+ "husk_kneel_3_r": {
+  "file": "husk_kneel_3_r.png",
+  "size": [
+   16,
+   30
+  ],
+  "anchor": [
+   7,
+   25
+  ]
  }
 }

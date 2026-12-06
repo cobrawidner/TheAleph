@@ -402,11 +402,60 @@ func test_floor_variants_dont_cluster() -> void:
 		runner.check_eq(bad, 0, "dlvl %d: no worn variant repeats within 2 tiles" % dlvl)
 		if r.art.has("room_floor"):
 			var plates := {}
-			for f: String in Art.json(dir + "/" + str(r.art["room_floor"]))["files"]:
-				plates[Art.tex(dir + "/" + f)] = true
+			var room_path := str(r.art["room_floor"])
+			var room_dir: String = dir + "/" + room_path.get_base_dir() if room_path.contains("/") else dir
+			for f: String in Art.json(dir + "/" + room_path)["files"]:
+				plates[Art.tex(room_dir + "/" + f)] = true
 			for tile: Vector2i in r._floor_tex:
 				if plates.has(r._floor_tex[tile]):
 					plated += 1
 					runner.check(r.layout.rooms.any(func(rect: Rect2i) -> bool: return rect.has_point(tile)), "plating only inside rooms")
 		r.free()
 	runner.check(plated > 0, "some Workings rooms are plated (%d tiles)" % plated)
+
+
+func test_cold_pyres_and_kneelers_face_their_wall() -> void:
+	# Art director 2026-12-05: about one pyre in three is the burnt-out one (no light, no
+	# flank); the ring is upright tablets; a kneeling husk against the north-east wall
+	# takes the mirrored art, so every kneeler faces the wall it kneels at.
+	var pyres := 0
+	var cold := 0
+	var kneelers := 0
+	for seed_value in range(40):
+		for dlvl in [1, 10]:
+			var tier := GameData.tier(dlvl)
+			var lrng := GameRng.new(500 + seed_value)
+			var layout: LevelLayout = CaveGen.generate(tier, lrng.derive("layout")) if dlvl == 10 \
+				else LevelGen.generate(tier, lrng.derive("layout"))
+			var themes := Population.plan_themes(layout, GameData.tier_id(dlvl), dlvl, layout.rooms,
+				GameRng.new(seed_value), {})
+			for t: Dictionary in themes:
+				var props: Array = t.get("props", [])
+				if t["kind"] == "pyre":
+					pyres += 1
+					var burnt := props.any(func(p: Dictionary) -> bool: return p["prop"] == "caves/props:pyre_burnt")
+					var lit := props.any(func(p: Dictionary) -> bool: return p["prop"] == "caves/props:pyre")
+					if burnt:
+						cold += 1
+						runner.check(t["lights"].is_empty(), "a cold pyre gives no light")
+					runner.check(not (burnt and lit), "one pyre or the other")
+					runner.check(not props.any(func(p: Dictionary) -> bool: return p["prop"] == "caves/props:tablet_fallen"),
+						"the ring stands upright")
+				elif t["kind"] == "husk_shrine":
+					for p: Dictionary in props:
+						if not str(p["prop"]).contains("husk_kneel"):
+							continue
+						kneelers += 1
+						var nw := layout.get_tile(p["tile"] + Vector2i(-1, 0)) == LevelLayout.Tile.WALL
+						runner.check(str(p["prop"]).ends_with("_r") != nw, "kneeler at %s faces its wall" % p["tile"])
+	print("  pyres %d (cold %d), kneelers %d" % [pyres, cold, kneelers])
+	runner.check(pyres >= 6, "pyres turn up (%d)" % pyres)
+	runner.check(cold >= 1 and cold < pyres, "some pyres are cold, not all (%d of %d)" % [cold, pyres])
+	runner.check(kneelers >= 8, "kneelers turn up (%d)" % kneelers)
+
+
+func test_archive_desks_have_art() -> void:
+	# 2026-12-05: the desk entries lived only in the game copy of labs props.json, and a
+	# copy_art run from art/concepts dropped them, so the consoles drew as bare boxes.
+	for id in ["archive_desk", "archive_desk_off"]:
+		runner.check(not Art.prop("world/labs/props", id).is_empty(), "%s has its art" % id)

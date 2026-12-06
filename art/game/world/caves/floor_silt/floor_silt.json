@@ -1,0 +1,62 @@
+{
+ "w": 64,
+ "h": 32,
+ "anchor": [
+  32,
+  16
+ ],
+ "tier": "antechamber",
+ "_note": "Second floor for antechamber (art director, phase 3): from ChatGPT sheet aleph_tex_silt.png via tile_project, mean-matched. Plain weight 10, worn 4.",
+ "tiles": [
+  {
+   "file": "floor_silt_00.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_silt_01.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_silt_02.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_silt_03.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_silt_04.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_silt_05.png",
+   "weight": 10,
+   "kind": "plain"
+  },
+  {
+   "file": "floor_silt_wear_00.png",
+   "weight": 4,
+   "kind": "worn"
+  },
+  {
+   "file": "floor_silt_wear_01.png",
+   "weight": 4,
+   "kind": "worn"
+  }
+ ],
+ "files": [
+  "floor_silt_00.png",
+  "floor_silt_01.png",
+  "floor_silt_02.png",
+  "floor_silt_03.png",
+  "floor_silt_04.png",
+  "floor_silt_05.png",
+  "floor_silt_wear_00.png",
+  "floor_silt_wear_01.png"
+ ]
+}

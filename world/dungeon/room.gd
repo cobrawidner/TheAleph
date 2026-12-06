@@ -367,7 +367,10 @@ func _place_level_lamps(rng: GameRng, reserved: Dictionary) -> void:
 			decor.prop_ref = tier.get("dead_prop", tier["prop"])
 			decor.dead_shade = float(cfg["dead_shade"]) if not tier.has("dead_prop") else 1.0
 		# A wall-hung lamp's art faces the north-west wall; its mirror hangs on the north-east one.
-		if tier.has("mirror_suffix") and lamp["back"] == Vector2i(0, -1):
+		# The art faces the north-west wall unless the tier says art_wall "ne"; the
+		# other wall takes the mirror.
+		var mirror_back := Vector2i(-1, 0) if str(tier.get("art_wall", "nw")) == "ne" else Vector2i(0, -1)
+		if tier.has("mirror_suffix") and lamp["back"] == mirror_back:
 			decor.prop_ref += str(tier["mirror_suffix"])
 		add_fixture(decor, lamp["tile"])
 
@@ -1748,7 +1751,9 @@ func _prepare_art(tier: Dictionary) -> void:
 		var tiles: Array = room_doc.get("tiles", [])
 		if tiles.is_empty():
 			tiles = room_doc["files"].map(func(f: String) -> Dictionary: return { "file": f, "weight": 1, "kind": "worn" })
-		var room_set := _floor_choices(dir, tiles)
+		# A set in a subfolder (labs floor_grating/) names its files from there.
+		var room_path := str(art.get("room_floor", ""))
+		var room_set := _floor_choices(dir + "/" + room_path.get_base_dir() if room_path.contains("/") else dir, tiles)
 		for r: Rect2i in layout.rooms:
 			if _art_hash(r.position, 11) % 100 >= int(art.get("room_floor_percent", 0)):
 				continue

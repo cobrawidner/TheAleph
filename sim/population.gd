@@ -206,6 +206,10 @@ static func plan_themes(layout: LevelLayout, tier_id: String, dlvl: int, rooms: 
 		used[kind] = true
 		var t: Dictionary = cfg["kinds"][kind].duplicate()
 		t.merge(t.get("by_tier", {}).get(tier_id, {}), true)
+		# cold: one in cold.one_in of these rooms takes cold's fields (the burnt-out pyre, no
+		# light). Its own rng stream, so the level's other rolls stay where they were.
+		if t.has("cold") and rng.derive("cold:%s" % room).range_int(0, int(t["cold"]["one_in"]) - 1) == 0:
+			t.merge(t["cold"], true)
 		var center := Lairs._middle(layout, room, floors)
 		var theme := { "kind": kind, "room": room, "center": center, "prefer": t.get("prefer", ""),
 			"chest": {}, "monolith": Vector2i(-1, -1), "treasure": [], "pit_item": {}, "guards": [] }

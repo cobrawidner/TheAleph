@@ -47,8 +47,15 @@ func _draw() -> void:
 		_draw_archive()
 		return
 	var id := kind
+	# The rack and locker overgrown on the deep tiers (art director 2026-12-05).
+	var grown: String = { "antechamber": "_cave", "dreaming_flesh": "_flesh" }.get(
+		GameData.tier_id(room.dlvl) if room != null else "", "") if kind in ["suit_rack", "weapon_locker"] else ""
+	var open_suffix := ""
 	if opened:
-		id += "_broken" if kind in ["cargo_crate", "fuel_drum"] else "_open"
+		open_suffix = "_broken" if kind in ["cargo_crate", "fuel_drum"] else "_open"
+	id += open_suffix
+	if grown != "" and Art.draw_prop(self, Art.prop("world/workings/containers", kind + grown + open_suffix)):
+		return
 	if Art.draw_prop(self, Art.prop("world/workings/containers", id)):
 		return
 	# Without their own art the rack and locker borrow the locker and cabinet.
