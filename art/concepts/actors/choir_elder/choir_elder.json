@@ -29,15 +29,15 @@
   },
   "attack": {
    "file": "choir_elder_attack.png",
-   "frames": 10
+   "frames": 12
   },
   "hit": {
    "file": "choir_elder_hit.png",
-   "frames": 4
+   "frames": 6
   },
   "death": {
    "file": "choir_elder_death.png",
-   "frames": 12
+   "frames": 16
   },
   "stone": {
    "file": "choir_elder_stone.png",

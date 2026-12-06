@@ -29,7 +29,7 @@
   },
   "attack": {
    "file": "pale_researcher_attack.png",
-   "frames": 10
+   "frames": 12
   },
   "cast": {
    "file": "pale_researcher_cast.png",
@@ -37,11 +37,11 @@
   },
   "hit": {
    "file": "pale_researcher_hit.png",
-   "frames": 4
+   "frames": 6
   },
   "death": {
    "file": "pale_researcher_death.png",
-   "frames": 12
+   "frames": 16
   }
  }
 }

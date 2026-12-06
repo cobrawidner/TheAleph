@@ -29,7 +29,7 @@
   },
   "attack": {
    "file": "sister_open_eye_attack.png",
-   "frames": 10
+   "frames": 12
   },
   "throw": {
    "file": "sister_open_eye_throw.png",
@@ -37,11 +37,11 @@
   },
   "hit": {
    "file": "sister_open_eye_hit.png",
-   "frames": 4
+   "frames": 6
   },
   "death": {
    "file": "sister_open_eye_death.png",
-   "frames": 12
+   "frames": 16
   }
  },
  "recolour_of": "spawn_of_the_sleeper"

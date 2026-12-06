@@ -3,5 +3,5 @@
            "NW": "../chatgpt/sheets/choirmaster_NW.png", "N": "../chatgpt/sheets/choirmaster_N.png"},
  "out": "../actors/choirmaster", "frame": [96, 120], "anchor": [48, 110], "height": 69, "style": "heavy",
  "item": 1, "anatomical": true, "lead_A": ["S", "SW", "W", "NW", "N"], "item_grip": 0.3,
- "anims": {"idle": 8, "walk": 8, "attack": 12, "cast": 12, "hit": 4, "death": 16}, "brightness": 1.2,
+ "anims": {"idle": 8, "walk": 8, "attack": 12, "cast": 12, "hit": 6, "death": 16}, "brightness": 1.2,
  "visible": {"torso": 0.6}, "widen": {"arm": 1.1, "leg": 1.05}}

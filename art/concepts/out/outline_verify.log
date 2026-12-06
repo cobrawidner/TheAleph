@@ -1,0 +1,12 @@
+copied 329 files into art/game
+225/225 tests passed
+== workings: 57 monsters, 9 families -> out\silhouette_workings.png
+  dark: humcrawler keeps only 49% of its pixels visible at shade 3
+  closest pairs: specimens/bosses 0.67; pale_researchers/specimens 0.64; pale_researchers/bosses 0.60
+== halcyon: 55 monsters, 12 families -> out\silhouette_halcyon.png
+  closest pairs: pale_researchers/specimens 0.64; specimens/bosses 0.64; husks/pale_researchers 0.61
+== antechamber: 30 monsters, 11 families -> out\silhouette_antechamber.png
+  closest pairs: choir_acolytes/pale_researchers 0.56; pale_researchers/specimens 0.56; pale_researchers/sleeper_spawn 0.55
+== dreaming_flesh: 27 monsters, 4 families -> out\silhouette_dreaming_flesh.png
+  CLOSE  sleeper_spawn / bosses: IoU 0.73 (fleshdancer vs sister_shut_eye)
+  closest pairs: sleeper_spawn/bosses 0.73; dream_knights/outer_hierophants 0.46; dream_knights/bosses 0.46

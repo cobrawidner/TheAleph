@@ -33,11 +33,11 @@
   },
   "hit": {
    "file": "the_vizier_of_salt_hit.png",
-   "frames": 4
+   "frames": 6
   },
   "death": {
    "file": "the_vizier_of_salt_death.png",
-   "frames": 14
+   "frames": 16
   }
  },
  "recolour_of": "outer_hierophant"

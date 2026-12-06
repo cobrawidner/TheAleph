@@ -467,3 +467,52 @@
 - Recut world/flesh/floor_boneplate; floor_regrade lifted the two worn tiles. floor_check PASS: plain L 42.9-44.6 (median 43.8), worn -4.4%, spread 6.3%, no duplicates. vs floor_flesh: colour distance 33.3, L 43.8 vs 22.4. Preview: out/floor_boneplate_v2_check.png.
 - Side effect: the --only D recut also rewrote floor_silt (unchanged code, but its regrade was lost); re-regraded, PASS (median 46.1, spread 4.5%).
 - Note: floor_flesh_05 is +3.8% (over the 3% tolerance); this was already the case, base set left untouched.
+
+## 2026-12-05 Phase 4: S2 silhouette gate + C2 saturation budget (analysis only)
+
+### S2 (tools/silhouette_check.py -> out/silhouette_<tier>.png, _families.png = first member per family at 3x)
+Model: C1-quantized game copies, modulate = lamp_tint * shade/15 * 1.12, sprite_scale applied; S/W/N idle + SW attack strike frame; "visible" at shade 3 = lit luma >= 6/255. Recolours inside a family share an outline by design (as in D1) and are not part of the gate.
+Gate result: FAIL for the upright-humanoid block. At shade 3 these families are the same thin, arms-down, ~46 px figure (shape overlap 0.70-0.72 where they share a tier):
+- Workings / Halcyon: husks, drill_thralls, cryo_revenants, pale_researchers, specimens (+ choir_acolytes, deep_ones in Halcyon).
+- Antechamber: choir_acolytes, cryo_revenants, pale_researchers, specimens, sleeper_spawn.
+- Dreaming Flesh: passes (knight / robe cone / thin spawn / Avatar all read).
+Outline fixes (not made):
+- choir_acolytes (Winged-Demon role): wings. Folded membrane wings rising above the head, opening in the attack. The biggest miss: a gargoyle with no wings.
+- drill_thralls (Skeleton role): a big shoulder-slung drill or pick held out from the body, past the outline, plus a helmet-lamp bulge. The current pick is lost at shade 3.
+- husks (Zombie): a deep hunch with arms forward in every view (it reads only in W now), uneven shoulders, a dragging leg.
+- cryo_revenants (Hidden): move it off the husk pose. A low stalking crouch with long clawed arms, plus a broken cryo-collar or back-tank lump.
+- pale_researchers (counselor-like): a long lab coat flaring to a cone at the hem, and one arm raised (clipboard or syringe). Now a stick.
+- specimens (goat melee): bulk plus limb count. A third, oversized blade arm or a back hump, wider stance.
+- deep_ones: the hunch and head crest nearly read. Push the crest and splay the arms (minor).
+- sleeper_spawn (Succubus): thin works in Flesh; in Antechamber it needs wings or a tail to part it from pale_director (minor).
+Too dark at shade 3 (under 50% of pixels visible; value, not outline, but they vanish): black_husk 35%, shadow_eater 43%, watch_drone 37%, null_wraith 23%, the_last_corner 16%, hierophant_mute 16%, hierophant_advocate 28%, soul_eater_spawn 19%, sister_shut_eye 31%. Fix: raise the recolour's darkest ramp step or add a 1 px rim, so the outline survives.
+Re-run after S1: attack frame indices change with the new strip lengths.
+
+### C2 (tools/saturation_check.py -> out/saturation_report.md, out/saturation_offenders.png)
+Threshold: Oklab chroma > 0.10 and L > 0.30, on shipped copies, glow-mask pixels excluded. Budget: floor/wall 4%, prop/decal 12%. HSV S > 0.45 / V > 0.25 was tried first and rejected: it flagged 41 assets (34 of them Workings rust props) whose "saturated" pixels are rust highlights at chroma 0.05-0.07.
+Result: 0 of 301 assets over budget, in either the shipped copies or the sources. The highest non-exempt asset is the caves pyre at 0.8%; everything else is at or under 1.1%.
+The real finding is the inverse. The exempt colour carriers carry almost no colour either: blood decals have chroma p95 0.03 (they read brown-grey), pool_psi 0.009 shipped (0.066 source: C1 greys it), brine banks 0. Only pool_biogel (9.4% source / 0.7% shipped) and the lamps hold colour. Saturation now lives only in glow layers and lamp tints. Suggest C1 actor/world accents get a blood red and a psi violet ramp so blood and psionics can carry colour (C1 v3 item, not done).
+
+- 2026-12-05 S1 done (tools/s1_rerender.py): 30 monster rigs re-rendered with attack 12, hit 6, death 16
+  (big 20, quest bosses 24), each capped by the family's shortest ticks in monsters.json (snapper death 14,
+  thrall_overseer 15, charge_thrall hit 5, dream_knight hit 4); never shorter than before (Avatar death stays 20).
+  112 recolour variants carried over by a colour map fitted old-parent -> old-variant (exact on the old sheets).
+  Only attack/hit/death changed; rig configs carry the new lengths. Re-run silhouette_check.py (attack frame moved).
+
+- 2026-12-06 S2 outline fixes. puppet.py gained config keys: "pose" (joint offsets on every anim; fade out over
+  the first 40% of a death; the striking arm keeps its attack curve), "attach" (a 5-view ChatGPT piece pinned to
+  the torso, per-view pivot, drawn in front for NW/N), "hem" (a coat flare cut from the torso's own hem),
+  "extra_arm" (a third arm copying the off arm, splayed out in front views), "limb_scale", "stance",
+  "head_scale_all". Applied: husk deep hunch + arms forward; drill_thrall pick 1.45x carried out front + bigger
+  helmet; cryo_revenant crouch, long arms, back tank (sheets/aleph_cryo_tank.png); pale_researcher flared coat +
+  raised arm; specimen third blade arm + wide stance; choir_acolyte bone-and-sackcloth wings
+  (sheets/aleph_acolyte_wings.png); deep_one head 1.2x. tools/outline_rerender.py re-rendered them and carried
+  38 variants (colour maps fitted old->old) and rebuilt 7 stone sets. tools/dark_lift.py lifted the 9 flagged
+  dark variants + humcrawler. silhouette_check: workings/halcyon/antechamber closest pairs now 0.67/0.64/0.56
+  (were 0.70-0.72); no dark flags. Still CLOSE: sister_shut_eye vs fleshdancer 0.73 (both spawn recolours; the
+  lift made the sister visible) - the spawn outline fix (tail or wings) was left as minor.
+
+- 2026-12-06 Acolyte wings reverted (user ruling): these are not demons; wings do not fit the choir. The family keeps
+  its original idle / walk / stone (restored from git) with only the S1 attack / hit / death lengths. The
+  acolyte / pale_researcher outline overlap is accepted. aleph_acolyte_wings.png is kept unused, for a possible
+  rare random winged variant only.

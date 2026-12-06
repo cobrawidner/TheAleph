@@ -28,14 +28,7 @@
   "N"
  ],
  "item_grip": 0.5, "item_to_forearm": 0.45,
- "anims": {
-  "idle": 6,
-  "walk": 8,
-  "attack": 10,
-  "throw": 10,
-  "hit": 4,
-  "death": 12
- },
+ "anims": {"idle": 6, "walk": 8, "attack": 12, "throw": 10, "hit": 5, "death": 16},
  "brightness": 1.15,
  "widen": {
   "arm": 1.35,

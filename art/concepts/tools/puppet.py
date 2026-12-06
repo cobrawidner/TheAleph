@@ -139,6 +139,38 @@ def cut_row_item(path, row, col, per_row):
     return Image.fromarray(np.dstack([(a[y0:y1, x0:x1] * 255).astype(np.uint8), (mask[y0:y1, x0:x1] * 255).astype(np.uint8)]), "RGBA")
 
 
+def cut_columns(path, n):
+    """n objects side by side that may each be in pieces (a pair of wings): split at the n-1 widest empty
+    column gaps; each slot cropped to its content, background keyed out."""
+    a = np.asarray(Image.open(path).convert("RGB")).astype(np.float32) / 255
+    fg = ndi.binary_opening(a.max(-1) > 0.06, iterations=1)
+    occ = fg.any(0)
+    gaps, x = [], 0
+    while x < len(occ):
+        if not occ[x]:
+            x0 = x
+            while x < len(occ) and not occ[x]:
+                x += 1
+            if x0 > 0 and x < len(occ):
+                gaps.append((x - x0, (x0 + x) // 2))
+        x += 1
+    cuts = sorted(c for _, c in sorted(gaps, reverse=True)[: n - 1])
+    edges = [0] + cuts + [a.shape[1]]
+    out = []
+    for x0, x1 in zip(edges, edges[1:]):
+        m = fg[:, x0:x1]
+        lab, k = ndi.label(m)
+        if k:
+            sz = ndi.sum(m, lab, range(1, k + 1))
+            m = np.isin(lab, [i + 1 for i in range(k) if sz[i] > sz.max() * 0.02])
+        m = ndi.binary_fill_holes(ndi.binary_closing(m, iterations=2))
+        ys, xs = np.nonzero(m)
+        sl = (slice(ys.min(), ys.max() + 1), slice(xs.min(), xs.max() + 1))
+        rgb = (a[:, x0:x1][sl] * 255).astype(np.uint8)
+        out.append(Image.fromarray(np.dstack([rgb, (m[sl] * 255).astype(np.uint8)]), "RGBA"))
+    return out
+
+
 # ------------------------------------------------------------- skeleton ----
 # Hand-posed walk (tests/walk_editor.tscn): 4 keyframes for the first half of the stride, in pose_curve's terms
 # (A = the shield / off arm, B = the weapon arm; legs A and B). The second half is the first with A and B swapped.
@@ -255,6 +287,22 @@ def pose_curve(anim, f, n, style):
     return P
 
 
+def apply_pose(P, anim, f, n, offs):
+    """Config "pose": per-actor joint offsets on top of the style (a deeper hunch, arms carried forward, a crouch).
+    They fade out over the first 40% of a death (the body still ends flat); the striking arm (B) keeps its own
+    curve in an attack or throw, and both arms in a cast."""
+    if not offs:
+        return P
+    t = f / max(1, n - 1)
+    w = max(0.0, 1.0 - t / 0.4) if anim == "death" else 1.0
+    skip = {"uaB", "faB", "wrist"} if anim in ("attack", "throw") else ({"uaA", "faA", "uaB", "faB"} if anim == "cast" else set())
+    P = dict(P)
+    for k, v in offs.items():
+        if k not in skip and k in P:
+            P[k] = P[k] + v * w
+    return P
+
+
 def rot(v, deg):
     r = math.radians(deg)
     return (v[0] * math.cos(r) - v[1] * math.sin(r), v[0] * math.sin(r) + v[1] * math.cos(r))
@@ -276,6 +324,11 @@ class Rig:
         self.weapon_info = None
         self.item_behind = None
         self.widen = widen or {}                   # thicken limbs so they survive 1x ({"arm": 1.4, "leg": 1.15})
+        self.limb_scale = {}                       # lengthen limbs ({"uarm": 1.15, "farm": 1.35}): set_limb_scale
+        self.head_scale = 1.0
+        self.attach = []                           # rigid pieces pinned to the torso (wings, a tank): see main()
+        self.hem = None                            # a coat flaring below the hips, cut from the torso's own hem
+        self.extra_arm = None                      # a third arm (off side, lower on the torso), copies the off arm
         H = lambda k: parts[k].size[1]
         legs = lambda a, b: (H(a) + H(b)) / 2
         thigh, shin = legs("thighA", "thighB"), legs("shinA", "shinB")
@@ -300,6 +353,13 @@ class Rig:
         self.neck = self.hip_y - self.L["torso"]
         tw = parts["torso"].size[0] * self.s
         self.sx = tw * self.SX[view]; self.hx = tw * self.HX[view]
+
+    def set_limb_scale(self, d):
+        self.limb_scale = dict(d or {})
+        for k, f in self.limb_scale.items():
+            self.L[k] *= f
+        self.hip_y = -(self.L["thigh"] + self.L["shin"])
+        self.neck = self.hip_y - self.L["torso"]
 
     def src_part(self, name):
         """A part image at this view's scale, 4x the frame's pixels (what shield and weapon quads warp)."""
@@ -341,7 +401,8 @@ class Rig:
         w, h = im.size
         s = self.s * SS
         kind = "arm" if "arm" in name else ("leg" if ("thigh" in name or "shin" in name) else name)
-        ww, hh = max(1, int(w * s * self.widen.get(kind, 1.0))), max(1, int(h * s * max(0.3, abs(scale_y))))
+        ls = self.limb_scale.get(name.rstrip("AB"), 1.0)
+        ww, hh = max(1, int(w * s * self.widen.get(kind, 1.0))), max(1, int(h * s * ls * max(0.3, abs(scale_y))))
         im = im.resize((ww, hh), Image.LANCZOS)
         top = (1 - self.k.get(name.rstrip("AB"), 0.9)) * 0.5 * hh   # the joint cap overlaps the parent
         if scale_y < 0:
@@ -464,8 +525,62 @@ class Rig:
         ops["torso"] = (tim, (tpiv[0], tpiv[1] * 0.4), lean, neck)
         im = self.p["head"]; w, h = im.size
         s = self.s * SS
-        him = im.resize((max(1, int(w * s)), max(1, int(h * s))), Image.LANCZOS)
+        him = im.resize((max(1, int(w * s * self.head_scale)), max(1, int(h * s * self.head_scale))), Image.LANCZOS)
         ops["head"] = (him, (him.size[0] / 2, him.size[1] * 0.93), lean * 0.6 + P["head"] * KROT[v], (neck[0], neck[1] + 0.06 * self.L["torso"]))
+        extra_back, extra_front, hem_op = [], [], None
+        for i, at in enumerate(self.attach):
+            im = at["ims"][v]; k = at["k"] * SS
+            aim = im.resize((max(1, int(im.size[0] * k)), max(1, int(im.size[1] * k))), Image.LANCZOS)
+            dx = at.get("dx", {}).get(v, 0.0) * u
+            root = rot((dx * flip, at["y"] * self.L["torso"] * tsy), -lean)
+            pv = at["pivot"][v] if isinstance(at["pivot"], dict) else at["pivot"]
+            ops["attach%d" % i] = (aim, (aim.size[0] * pv[0], aim.size[1] * pv[1]), lean,
+                                   (neck[0] + root[0], neck[1] + root[1]))
+            (extra_front if v in at.get("front", ()) else extra_back).append("attach%d" % i)
+        if self.hem:
+            tor = self.p["torso"]; tw_, th_ = tor.size
+            fr, flare, stretch = self.hem["from"], self.hem.get("flare", 1.5), self.hem.get("stretch", 1.0)
+            sl = np.asarray(tor)[int(fr * th_):]
+            hs = max(1, int(sl.shape[0] * stretch))
+            hem = np.zeros((hs, int(tw_ * flare) + 2, 4), np.uint8)
+            for r in range(hs):
+                row = sl[min(sl.shape[0] - 1, int(r / stretch))]
+                wf = 1 + (flare - 1) * (r / max(1, hs - 1)) ** 0.8
+                nw = max(1, int(tw_ * wf))
+                rr = np.asarray(Image.fromarray(row[None]).resize((nw, 1), Image.LANCZOS))[0]
+                x0 = (hem.shape[1] - nw) // 2
+                hem[r, x0:x0 + nw] = rr
+            him_ = Image.fromarray(hem, "RGBA")
+            k = self.s * SS
+            him_ = him_.resize((max(1, int(him_.size[0] * k)), max(1, int(him_.size[1] * k * tsy))), Image.LANCZOS)
+            hh_ = th_ * k * tsy
+            top_ = (1 - self.k["torso"]) * 0.5 * hh_
+            dist = (fr * hh_ - top_ * 0.4) / SS
+            o = rot((0, dist), -lean)
+            ops["hem"] = (him_, (him_.size[0] / 2, 0), lean, (neck[0] + o[0], neck[1] + o[1]))
+        if self.extra_arm:
+            xa = self.extra_arm
+            L_ = "B" if self.lead == "A" else "A"; jx = -1 if L_ == "A" else 1
+            sh = (neck[0] + flip * jx * sx * xa.get("x", 0.8), neck[1] + xa.get("y", 0.35) * self.L["torso"] * tsy)
+            ua = xa.get("ua", 40) + (xa.get("strike", 50) * math.sin(math.pi * P.get("t", 0)) if P.get("anim") == "attack" else 0)
+            fa = xa.get("fa", 40)
+            sp = xa.get("splay", 35) * KFS[v] * (-jx) * flip
+
+            def turned(start, end):
+                d = rot((end[0] - start[0], end[1] - start[1]), sp)
+                return (start[0] + d[0], start[1] + d[1])
+            elbow, a1, s1 = self.bone(sh, ua, self.L["uarm"], 1); elbow = turned(sh, elbow); a1 -= sp
+            wrist, a2, s2 = self.bone(elbow, ua + fa, self.L["farm"], 1); wrist = turned(elbow, wrist); a2 -= sp
+            ops["xuarm"] = self.placed("uarm" + L_, sh, a1, self.L["uarm"], s1) + (sh,)
+            ops["xfarm"] = self.placed("farm" + L_, elbow, a2, self.L["farm"], s2) + (elbow,)
+            if xa.get("item") and "item" in self.p:
+                ln = self.L["farm"] * self.item_len * 2.2
+                end, a3, s3 = self.bone(wrist, ua + fa + 15, ln, 1); a3 -= sp
+                im3, piv3, ang3 = self.placed("item", wrist, a3, ln, s3)
+                if self.item_grip is not None:
+                    gy = self.item_grip * im3.size[1]
+                    piv3 = (piv3[0], im3.size[1] - gy if s3 < 0 else gy)
+                ops["xitem"] = (im3, piv3, ang3, wrist)
         if side:
             order = ["uarmA", "farmA", "thighA", "shinA", "torso", "thighB", "shinB", "head", "uarmB", "farmB", "item"]
             if v == "NW":
@@ -491,6 +606,13 @@ class Rig:
         if "item" in ops and self.weapon_pose:
             order = [k for k in order if k != "item"]
             order = ["item"] + order if self.item_behind else order + ["item"]
+        if "hem" in ops:
+            last = max(order.index(k) for k in ("thighA", "thighB", "shinA", "shinB", "torso") if k in order)
+            order.insert(last + 1, "hem")
+        if extra_front:
+            hi = order.index("head") if "head" in order else len(order)
+            order[hi:hi] = extra_front
+        order = extra_back + ["xitem", "xuarm", "xfarm"] + order
         return [ops[k] for k in order if k in ops], P
 
 
@@ -806,6 +928,16 @@ def main():
         rig.grip = cfg.get("grip", rig.grip)
         if v in cfg.get("lead_A", []):
             rig.lead = "A"
+        rig.set_limb_scale(cfg.get("limb_scale"))
+        rig.hx *= cfg.get("stance", 1.0)
+        rig.head_scale = cfg.get("head_scale_all", 1.0)
+        rig.hem = cfg.get("hem")
+        rig.extra_arm = cfg.get("extra_arm")
+    for at in cfg.get("attach", []):              # one sheet: the piece in the 5 views S SW W NW N, one scale for all
+        ims = dict(zip(VIEWS, cut_columns(rel(at["sheet"]), 5)))
+        ref = ims[at.get("ref_view", "N")]
+        for v in VIEWS:
+            rigs[v].attach.append(dict(at, ims=ims, k=at["height"] * rigs[v].u / ref.size[1]))
     pose_path = rel(cfg["shield_pose"]) if cfg.get("shield_pose") else None
     weapon_path = rel(cfg["weapon_pose"]) if cfg.get("weapon_pose") else None
     walk_path = rel(cfg["walk_keys"]) if cfg.get("walk_keys") else None
@@ -834,7 +966,7 @@ def main():
         for r, d in enumerate(DIRS):
             v = MIRROR.get(d, d)
             for f in range(n):
-                P = pose_curve(anim, f, n, cfg.get("style", "normal"))
+                P = apply_pose(pose_curve(anim, f, n, cfg.get("style", "normal")), anim, f, n, cfg.get("pose"))
                 mp = hand_poses.get(d)
                 swap_hands(rigs[v], d in MIRROR)
                 if d in MIRROR and mp:

@@ -29,15 +29,15 @@
   },
   "attack": {
    "file": "dark_snapper_attack.png",
-   "frames": 8
+   "frames": 12
   },
   "hit": {
    "file": "dark_snapper_hit.png",
-   "frames": 4
+   "frames": 6
   },
   "death": {
    "file": "dark_snapper_death.png",
-   "frames": 10
+   "frames": 14
   }
  },
  "recolour_of": "snapper"

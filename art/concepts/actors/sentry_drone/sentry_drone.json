@@ -29,15 +29,15 @@
   },
   "attack": {
    "file": "sentry_drone_attack.png",
-   "frames": 8
+   "frames": 12
   },
   "hit": {
    "file": "sentry_drone_hit.png",
-   "frames": 4
+   "frames": 6
   },
   "death": {
    "file": "sentry_drone_death.png",
-   "frames": 10
+   "frames": 16
   }
  },
  "recolour_of": "security_drone"

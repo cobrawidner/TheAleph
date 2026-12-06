@@ -29,15 +29,15 @@
   },
   "attack": {
    "file": "the_thawed_man_attack.png",
-   "frames": 10
+   "frames": 12
   },
   "hit": {
    "file": "the_thawed_man_hit.png",
-   "frames": 4
+   "frames": 6
   },
   "death": {
    "file": "the_thawed_man_death.png",
-   "frames": 12
+   "frames": 16
   }
  },
  "recolour_of": "unseen"

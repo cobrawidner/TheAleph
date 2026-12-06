@@ -29,7 +29,7 @@
   },
   "attack": {
    "file": "choir_chanter_attack.png",
-   "frames": 10
+   "frames": 12
   },
   "cast": {
    "file": "choir_chanter_cast.png",
@@ -37,11 +37,11 @@
   },
   "hit": {
    "file": "choir_chanter_hit.png",
-   "frames": 4
+   "frames": 6
   },
   "death": {
    "file": "choir_chanter_death.png",
-   "frames": 12
+   "frames": 16
   }
  }
 }

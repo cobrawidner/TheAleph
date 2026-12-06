@@ -37,7 +37,7 @@
   },
   "hit": {
    "file": "foreman_hit.png",
-   "frames": 4
+   "frames": 6
   },
   "death": {
    "file": "foreman_death.png",

@@ -29,7 +29,7 @@
   },
   "attack": {
    "file": "corpse_charger_attack.png",
-   "frames": 10
+   "frames": 12
   },
   "throw": {
    "file": "corpse_charger_throw.png",
@@ -37,11 +37,11 @@
   },
   "hit": {
    "file": "corpse_charger_hit.png",
-   "frames": 4
+   "frames": 5
   },
   "death": {
    "file": "corpse_charger_death.png",
-   "frames": 12
+   "frames": 16
   }
  },
  "recolour_of": "charge_thrall"

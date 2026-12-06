@@ -29,7 +29,7 @@
   },
   "attack": {
    "file": "night_spitter_attack.png",
-   "frames": 10
+   "frames": 12
   },
   "cast": {
    "file": "night_spitter_cast.png",
@@ -37,11 +37,11 @@
   },
   "hit": {
    "file": "night_spitter_hit.png",
-   "frames": 4
+   "frames": 6
   },
   "death": {
    "file": "night_spitter_death.png",
-   "frames": 12
+   "frames": 16
   }
  },
  "recolour_of": "spine_specimen"

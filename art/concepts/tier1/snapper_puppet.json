@@ -24,13 +24,7 @@
   "y": 0.1
  },
  "anatomical": true,
- "anims": {
-  "idle": 6,
-  "walk": 8,
-  "attack": 8,
-  "hit": 4,
-  "death": 10
- },
+ "anims": {"idle": 6, "walk": 8, "attack": 12, "hit": 6, "death": 14},
  "brightness": 1.25,
  "widen": {
   "arm": 1.2,

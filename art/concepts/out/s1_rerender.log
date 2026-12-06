@@ -1,0 +1,173 @@
+rig husk                   {'attack': 10, 'hit': 4, 'death': 12} -> {'attack': 12, 'hit': 6, 'death': 16}  (actors\husk)
+rig quartermaster          {'attack': 10, 'hit': 4, 'death': 12} -> {'attack': 12, 'hit': 6, 'death': 16}  (actors\quartermaster)
+rig charge_thrall          {'attack': 10, 'hit': 4, 'death': 12} -> {'attack': 12, 'hit': 5, 'death': 16}  (actors\charge_thrall)
+rig drill_thrall           {'attack': 10, 'hit': 4, 'death': 12} -> {'attack': 12, 'hit': 6, 'death': 16}  (actors\drill_thrall)
+rig foreman                {'attack': 12, 'hit': 4, 'death': 16} -> {'attack': 12, 'hit': 6, 'death': 16}  (actors\foreman)
+rig scuttler_chief         {'attack': 8, 'hit': 4, 'death': 10} -> {'attack': 12, 'hit': 6, 'death': 16}  (actors\scuttler_chief)
+rig scuttler               {'attack': 8, 'hit': 4, 'death': 10} -> {'attack': 12, 'hit': 6, 'death': 16}  (actors\scuttler)
+rig snapper                {'attack': 8, 'hit': 4, 'death': 10} -> {'attack': 12, 'hit': 6, 'death': 14}  (actors\snapper)
+rig thrall_overseer        {'attack': 10, 'hit': 4, 'death': 12} -> {'attack': 12, 'hit': 6, 'death': 15}  (actors\thrall_overseer)
+rig weak_one               {'attack': 10, 'hit': 4, 'death': 12} -> {'attack': 12, 'hit': 6, 'death': 16}  (actors\weak_one)
+rig cryo_revenant          {'attack': 10, 'hit': 4, 'death': 12} -> {'attack': 12, 'hit': 6, 'death': 16}  (actors\cryo_revenant)
+rig last_marine            {'attack': 12, 'hit': 4, 'death': 14} -> {'attack': 12, 'hit': 6, 'death': 20}  (actors\last_marine)
+rig mad_archivist          {'attack': 10, 'hit': 4, 'death': 12} -> {'attack': 12, 'hit': 6, 'death': 24}  (actors\mad_archivist)
+rig pale_researcher        {'attack': 10, 'hit': 4, 'death': 12} -> {'attack': 12, 'hit': 6, 'death': 16}  (actors\pale_researcher)
+rig sigma                  {'attack': 12, 'hit': 4, 'death': 16} -> {'attack': 12, 'hit': 6, 'death': 20}  (actors\sigma)
+rig specimen               {'attack': 10, 'hit': 4, 'death': 12} -> {'attack': 12, 'hit': 6, 'death': 16}  (actors\specimen)
+rig spine_specimen         {'attack': 10, 'hit': 4, 'death': 12} -> {'attack': 12, 'hit': 6, 'death': 16}  (actors\spine_specimen)
+rig choirmaster            {'attack': 12, 'hit': 4, 'death': 16} -> {'attack': 12, 'hit': 6, 'death': 16}  (actors\choirmaster)
+rig choir_acolyte          {'attack': 10, 'hit': 4, 'death': 12} -> {'attack': 12, 'hit': 6, 'death': 16}  (actors\choir_acolyte)
+rig choir_chanter          {'attack': 10, 'hit': 4, 'death': 12} -> {'attack': 12, 'hit': 6, 'death': 16}  (actors\choir_chanter)
+rig deep_one               {'attack': 10, 'hit': 4, 'death': 12} -> {'attack': 12, 'hit': 6, 'death': 16}  (actors\deep_one)
+rig dream_knight           {'attack': 12, 'hit': 4, 'death': 14} -> {'attack': 12, 'hit': 4, 'death': 20}  (actors\dream_knight)
+rig spawn_of_the_sleeper   {'attack': 10, 'hit': 4, 'death': 12} -> {'attack': 12, 'hit': 6, 'death': 16}  (tier4\_build\spawn_tall)
+rig spawn_of_the_sleeper   {'attack': 10, 'hit': 4, 'death': 12} -> {'attack': 12, 'hit': 6, 'death': 16}  (actors\spawn_of_the_sleeper)
+rig varga                  {'attack': 10, 'hit': 4, 'death': 16} -> {'attack': 12, 'hit': 6, 'death': 24}  (actors\varga)
+rig lamp_eater             {'attack': 10, 'hit': 4, 'death': 10} -> {'attack': 12, 'hit': 6, 'death': 16}  (actors\lamp_eater)
+rig security_drone         {'attack': 8, 'hit': 4, 'death': 10} -> {'attack': 12, 'hit': 6, 'death': 16}  (actors\security_drone)
+rig geometry_wraith        {'attack': 10, 'hit': 4, 'death': 12} -> {'attack': 12, 'hit': 6, 'death': 16}  (actors\geometry_wraith)
+rig avatar                 {'attack': 12, 'hit': 4, 'death': 20} -> {'attack': 12, 'hit': 6, 'death': 20}  (actors\avatar)
+rig outer_hierophant       {'attack': 12, 'hit': 4, 'death': 14} -> {'attack': 12, 'hit': 6, 'death': 16}  (actors\outer_hierophant)
+  map angle_wraith           <- geometry_wraith        20390 colours, idle error 0.0000
+  map ash_chanter            <- choir_chanter          15463 colours, idle error 0.0000
+  map big_clatter            <- red_scuttler           3421 colours, idle error 0.0000
+  map black_husk             <- husk                   9413 colours, idle error 0.0000
+  map blastcap               <- corpse_charger         4640 colours, idle error 0.0000
+  map bloatmouth             <- swollen_husk           4053 colours, idle error 0.0000
+  map blood_dreamer          <- dream_knight           12576 colours, idle error 0.0000
+  map blood_penitent         <- choir_acolyte          11934 colours, idle error 0.0000
+  map bone_grinder           <- lamp_eater             12131 colours, idle error 0.0000
+  map brine_mother           <- deep_one               23915 colours, idle error 0.0000
+  map brood_scuttler         <- scuttler               8230 colours, idle error 0.0000
+  map brood_snapper          <- snapper                8239 colours, idle error 0.0000
+  map burnt_specimen         <- specimen               18342 colours, idle error 0.0000
+  map burnt_spitter          <- spine_specimen         18062 colours, idle error 0.0000
+  map cantor_brass           <- ash_chanter            6272 colours, idle error 0.0000
+  map choir_elder            <- choir_acolyte          11934 colours, idle error 0.0000
+  map choir_penitent         <- choir_acolyte          11934 colours, idle error 0.0000
+  map cinder_mallory         <- scorched_charger       4387 colours, idle error 0.0000
+  map corpse_charger         <- charge_thrall          9851 colours, idle error 0.0000
+  map corpse_overseer        <- thrall_overseer        13920 colours, idle error 0.0000
+  map corpse_thrall          <- drill_thrall           9953 colours, idle error 0.0000
+  map dark_scuttler          <- scuttler               8230 colours, idle error 0.0000
+  map dark_snapper           <- snapper                8239 colours, idle error 0.0000
+  map deep_matriarch         <- deep_one               23915 colours, idle error 0.0000
+  map deep_spawn             <- spawn_of_the_sleeper   18440 colours, idle error 0.0000
+  map deep_spitter           <- deep_one               23915 colours, idle error 0.0000
+  map dread_charger          <- charge_thrall          9851 colours, idle error 0.0000
+  map dread_knight           <- dream_knight           12576 colours, idle error 0.0000
+  map dread_overseer         <- thrall_overseer        13920 colours, idle error 0.0000
+  map dread_thrall           <- drill_thrall           9953 colours, idle error 0.0000
+  map drillbit               <- drill_thrall           9953 colours, idle error 0.0000
+  map elder_ossian           <- choir_elder            8038 colours, idle error 0.0000
+  map ember_chanter          <- choir_chanter          15463 colours, idle error 0.0000
+  map fleshdancer            <- spawn_of_the_sleeper   18440 colours, idle error 0.0000
+  map fractal_wraith         <- geometry_wraith        20390 colours, idle error 0.0000
+  map frost_stalker          <- cryo_revenant          23680 colours, idle error 0.0000
+  map frostblink             <- cryo_revenant          23680 colours, idle error 0.0000
+  map fuse                   <- charge_thrall          9851 colours, idle error 0.0000
+  map gaunt_husk             <- husk                   9413 colours, idle error 0.0000
+  map gilded_penitent        <- blood_penitent         4311 colours, idle error 0.0000
+  map grafted_specimen       <- specimen               18342 colours, idle error 0.0000
+  map grafted_spitter        <- spine_specimen         18062 colours, idle error 0.0000
+  map graveshift             <- gaunt_husk             4560 colours, idle error 0.0000
+  map graywake               <- dream_knight           12576 colours, idle error 0.0000
+  map hierophant_advocate    <- outer_hierophant       22928 colours, idle error 0.0000
+  map hierophant_cabalist    <- outer_hierophant       22928 colours, idle error 0.0000
+  map hierophant_magistrate  <- outer_hierophant       22928 colours, idle error 0.0000
+  map hierophant_mute        <- outer_hierophant       22928 colours, idle error 0.0000
+  map high_chanter           <- choir_chanter          15463 colours, idle error 0.0000
+  map humcrawler             <- shadow_eater           4110 colours, idle error 0.0000
+  map night_specimen         <- specimen               18342 colours, idle error 0.0000
+  map night_spitter          <- spine_specimen         18062 colours, idle error 0.0000
+  map null_wraith            <- geometry_wraith        20390 colours, idle error 0.0000
+  map overseer_null          <- dread_overseer         6075 colours, idle error 0.0000
+  map pale_analyst           <- pale_researcher        18882 colours, idle error 0.0000
+  map pale_director          <- pale_researcher        18882 colours, idle error 0.0000
+  map pale_doctor            <- pale_researcher        18882 colours, idle error 0.0000
+  map pale_spawn             <- spawn_of_the_sleeper   18440 colours, idle error 0.0000
+  map patchwork_pell         <- husk                   9413 colours, idle error 0.0000
+  map pickhead_varro         <- corpse_thrall          4607 colours, idle error 0.0000
+  map quickgut               <- brood_snapper          3794 colours, idle error 0.0000
+  map quietclaw              <- dark_snapper           2502 colours, idle error 0.0000
+  map red_scuttler           <- scuttler               8230 colours, idle error 0.0000
+  map red_snapper            <- snapper                8239 colours, idle error 0.0000
+  map rime_weaver            <- cryo_revenant          23680 colours, idle error 0.0000
+  map riot_drone             <- security_drone         8034 colours, idle error 0.0000
+  map rustlung               <- scuttler               8230 colours, idle error 0.0000
+  map rustweaver_kade        <- dream_knight           12576 colours, idle error 0.0000
+  map scorched_charger       <- charge_thrall          9851 colours, idle error 0.0000
+  map scorched_overseer      <- thrall_overseer        13920 colours, idle error 0.0000
+  map scorched_thrall        <- drill_thrall           9953 colours, idle error 0.0000
+  map scorchface             <- scorched_thrall        4317 colours, idle error 0.0000
+  map sentry_drone           <- security_drone         8034 colours, idle error 0.0000
+  map shadow_eater           <- lamp_eater             12131 colours, idle error 0.0000
+  map shift_boss_krell       <- corpse_overseer        6221 colours, idle error 0.0000
+  map sir_ossuary            <- dream_knight           12576 colours, idle error 0.0000
+  map sister_open_eye        <- spawn_of_the_sleeper   21205 colours, idle error 0.0000
+  map sister_shut_eye        <- spawn_of_the_sleeper   21205 colours, idle error 0.0000
+  map snipjaw                <- snapper                8239 colours, idle error 0.0000
+  map soul_eater_spawn       <- spawn_of_the_sleeper   18440 colours, idle error 0.0000
+  map specimen_ignis         <- burnt_spitter          5363 colours, idle error 0.0000
+  map spinegrinder           <- bone_grinder           7688 colours, idle error 0.0000
+  map starve_eye             <- spawn_of_the_sleeper   18440 colours, idle error 0.0000
+  map steel_dreamer          <- dream_knight           12576 colours, idle error 0.0000
+  map steelgraft             <- night_specimen         3356 colours, idle error 0.0000
+  map subject_fourteen       <- spine_specimen         18062 colours, idle error 0.0000
+  map subject_thirty_one     <- burnt_specimen         5583 colours, idle error 0.0000
+  map swollen_husk           <- husk                   9413 colours, idle error 0.0000
+  map the_bent_knight        <- dream_knight           12576 colours, idle error 0.0000
+  map the_burning_hymn       <- choir_chanter          15463 colours, idle error 0.0000
+  map the_cold_choir         <- choir_penitent         5145 colours, idle error 0.0000
+  map the_cold_vertex        <- fractal_wraith         12760 colours, idle error 0.0000
+  map the_drowned_voice      <- deep_spitter           12661 colours, idle error 0.0000
+  map the_fleshmason         <- grafted_specimen       7241 colours, idle error 0.0000
+  map the_hunting_shell      <- dream_knight           12576 colours, idle error 0.0000
+  map the_last_corner        <- null_wraith            3143 colours, idle error 0.0000
+  map the_last_judge         <- outer_hierophant       22928 colours, idle error 0.0000
+  map the_nerve_widow        <- spawn_of_the_sleeper   18440 colours, idle error 0.0000
+  map the_obtuse_angle       <- angle_wraith           8527 colours, idle error 0.0000
+  map the_pale_mother        <- spawn_of_the_sleeper   18440 colours, idle error 0.0000
+  map the_shaft_drinker      <- wick_gnawer            6082 colours, idle error 0.0000
+  map the_thawed_man         <- unseen                 13954 colours, idle error 0.0000
+  map the_tide_that_waits    <- deep_spitter           12661 colours, idle error 0.0000
+  map the_unkind_dream       <- spawn_of_the_sleeper   18440 colours, idle error 0.0000
+  map the_vizier_of_salt     <- outer_hierophant       22928 colours, idle error 0.0000
+  map thornspitter           <- night_spitter          3340 colours, idle error 0.0000
+  map unseen                 <- cryo_revenant          23680 colours, idle error 0.0000
+  map want                   <- spawn_of_the_sleeper   18440 colours, idle error 0.0000
+  map watch_drone            <- security_drone         8034 colours, idle error 0.0000
+  map weepsore               <- husk                   9413 colours, idle error 0.0000
+  map wick_gnawer            <- lamp_eater             12131 colours, idle error 0.0000
+  map wickbiter              <- lamp_eater             12131 colours, idle error 0.0000
+rendered husk {'attack': 12, 'hit': 6, 'death': 16}
+rendered quartermaster {'attack': 12, 'hit': 6, 'death': 16}
+rendered charge_thrall {'attack': 12, 'hit': 5, 'death': 16}
+rendered drill_thrall {'attack': 12, 'hit': 6, 'death': 16}
+rendered foreman {'attack': 12, 'hit': 6, 'death': 16}
+rendered scuttler_chief {'attack': 12, 'hit': 6, 'death': 16}
+rendered scuttler {'attack': 12, 'hit': 6, 'death': 16}
+rendered snapper {'attack': 12, 'hit': 6, 'death': 14}
+rendered thrall_overseer {'attack': 12, 'hit': 6, 'death': 15}
+rendered weak_one {'attack': 12, 'hit': 6, 'death': 16}
+rendered cryo_revenant {'attack': 12, 'hit': 6, 'death': 16}
+rendered last_marine {'attack': 12, 'hit': 6, 'death': 20}
+rendered mad_archivist {'attack': 12, 'hit': 6, 'death': 24}
+rendered pale_researcher {'attack': 12, 'hit': 6, 'death': 16}
+rendered sigma {'attack': 12, 'hit': 6, 'death': 20}
+rendered specimen {'attack': 12, 'hit': 6, 'death': 16}
+rendered spine_specimen {'attack': 12, 'hit': 6, 'death': 16}
+rendered choirmaster {'attack': 12, 'hit': 6, 'death': 16}
+rendered choir_acolyte {'attack': 12, 'hit': 6, 'death': 16}
+rendered choir_chanter {'attack': 12, 'hit': 6, 'death': 16}
+rendered deep_one {'attack': 12, 'hit': 6, 'death': 16}
+rendered dream_knight {'attack': 12, 'hit': 4, 'death': 20}
+rendered spawn_of_the_sleeper {'attack': 12, 'hit': 6, 'death': 16}
+rendered spawn_of_the_sleeper {'attack': 12, 'hit': 6, 'death': 16}
+rendered varga {'attack': 12, 'hit': 6, 'death': 24}
+rendered lamp_eater {'attack': 12, 'hit': 6, 'death': 16}
+rendered security_drone {'attack': 12, 'hit': 6, 'death': 16}
+rendered geometry_wraith {'attack': 12, 'hit': 6, 'death': 16}
+rendered avatar {'attack': 12, 'hit': 6, 'death': 20}
+rendered outer_hierophant {'attack': 12, 'hit': 6, 'death': 16}
+variants updated: 112

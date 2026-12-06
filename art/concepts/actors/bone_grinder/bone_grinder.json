@@ -29,15 +29,15 @@
   },
   "attack": {
    "file": "bone_grinder_attack.png",
-   "frames": 10
+   "frames": 12
   },
   "hit": {
    "file": "bone_grinder_hit.png",
-   "frames": 4
+   "frames": 6
   },
   "death": {
    "file": "bone_grinder_death.png",
-   "frames": 10
+   "frames": 16
   }
  },
  "recolour_of": "lamp_eater"

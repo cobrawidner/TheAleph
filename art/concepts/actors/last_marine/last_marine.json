@@ -37,11 +37,11 @@
   },
   "hit": {
    "file": "last_marine_hit.png",
-   "frames": 4
+   "frames": 6
   },
   "death": {
    "file": "last_marine_death.png",
-   "frames": 14
+   "frames": 20
   }
  }
 }

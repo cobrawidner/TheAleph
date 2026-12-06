@@ -3,5 +3,7 @@
            "NW": "../chatgpt/sheets/specimen_NW.png", "N": "../chatgpt/sheets/specimen_N.png"},
  "out": "../actors/specimen", "frame": [64, 84], "anchor": [32, 76], "height": 48, "style": "heavy",
  "item": 1, "anatomical": true, "lead_A": ["S", "SW", "W", "NW", "N"], "item_grip": 0.12,
- "anims": {"idle": 8, "walk": 8, "attack": 10, "hit": 4, "death": 12}, "brightness": 1.15,
- "visible": {"torso": 0.7}, "widen": {"arm": 1.15, "leg": 1.08}}
+ "anims": {"idle": 8, "walk": 8, "attack": 12, "hit": 6, "death": 16}, "brightness": 1.15,
+ "visible": {"torso": 0.7}, "widen": {"arm": 1.15, "leg": 1.08},
+ "stance": 1.5,
+ "extra_arm": {"y": 0.3, "x": 0.9, "ua": 35, "fa": 45, "splay": 40, "strike": 60, "item": true}}

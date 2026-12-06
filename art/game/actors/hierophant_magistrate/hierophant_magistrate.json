@@ -33,11 +33,11 @@
   },
   "hit": {
    "file": "hierophant_magistrate_hit.png",
-   "frames": 4
+   "frames": 6
   },
   "death": {
    "file": "hierophant_magistrate_death.png",
-   "frames": 14
+   "frames": 16
   }
  },
  "recolour_of": "outer_hierophant"

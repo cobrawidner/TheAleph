@@ -29,7 +29,7 @@
   },
   "attack": {
    "file": "varga_attack.png",
-   "frames": 10
+   "frames": 12
   },
   "cast": {
    "file": "varga_cast.png",
@@ -41,11 +41,11 @@
   },
   "hit": {
    "file": "varga_hit.png",
-   "frames": 4
+   "frames": 6
   },
   "death": {
    "file": "varga_death.png",
-   "frames": 16
+   "frames": 24
   }
  }
 }

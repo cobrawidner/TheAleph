@@ -3,5 +3,5 @@
            "NW": "../chatgpt/sheets/archivist_NW.png", "N": "../chatgpt/sheets/archivist_N.png"},
  "out": "../actors/mad_archivist", "frame": [64, 80], "anchor": [32, 72], "height": 44, "style": "shamble",
  "item": 1, "anatomical": true, "lead_A": ["S", "SW", "W", "NW", "N"], "item_grip": 0.5, "item_to_forearm": 0.4,
- "anims": {"idle": 8, "walk": 8, "attack": 10, "cast": 12, "talk": 6, "hit": 4, "death": 12}, "brightness": 1.2,
+ "anims": {"idle": 8, "walk": 8, "attack": 12, "cast": 12, "talk": 6, "hit": 6, "death": 24}, "brightness": 1.2,
  "visible": {"torso": 0.64}, "widen": {"arm": 1.2, "leg": 1.1}}

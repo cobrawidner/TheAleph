@@ -3,5 +3,5 @@
            "NW": "../chatgpt/sheets/spine_NW.png", "N": "../chatgpt/sheets/spine_N.png"},
  "out": "../actors/spine_specimen", "frame": [64, 80], "anchor": [32, 72], "height": 45, "style": "shamble",
  "anatomical": true, "lead_A": ["S", "SW", "W", "NW", "N"],
- "anims": {"idle": 8, "walk": 8, "attack": 10, "cast": 10, "hit": 4, "death": 12}, "brightness": 1.15,
+ "anims": {"idle": 8, "walk": 8, "attack": 12, "cast": 10, "hit": 6, "death": 16}, "brightness": 1.15,
  "widen": {"arm": 1.2, "leg": 1.1}}

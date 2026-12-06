@@ -29,7 +29,7 @@
   },
   "attack": {
    "file": "subject_fourteen_attack.png",
-   "frames": 10
+   "frames": 12
   },
   "cast": {
    "file": "subject_fourteen_cast.png",
@@ -37,11 +37,11 @@
   },
   "hit": {
    "file": "subject_fourteen_hit.png",
-   "frames": 4
+   "frames": 6
   },
   "death": {
    "file": "subject_fourteen_death.png",
-   "frames": 12
+   "frames": 16
   }
  },
  "recolour_of": "spine_specimen"

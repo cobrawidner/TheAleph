@@ -37,7 +37,7 @@
   },
   "hit": {
    "file": "avatar_hit.png",
-   "frames": 4
+   "frames": 6
   },
   "death": {
    "file": "avatar_death.png",

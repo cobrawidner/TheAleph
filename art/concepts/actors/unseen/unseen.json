@@ -29,15 +29,15 @@
   },
   "attack": {
    "file": "unseen_attack.png",
-   "frames": 10
+   "frames": 12
   },
   "hit": {
    "file": "unseen_hit.png",
-   "frames": 4
+   "frames": 6
   },
   "death": {
    "file": "unseen_death.png",
-   "frames": 12
+   "frames": 16
   }
  },
  "recolour_of": "cryo_revenant"

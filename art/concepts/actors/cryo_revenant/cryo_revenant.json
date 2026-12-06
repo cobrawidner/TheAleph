@@ -29,15 +29,15 @@
   },
   "attack": {
    "file": "cryo_revenant_attack.png",
-   "frames": 10
+   "frames": 12
   },
   "hit": {
    "file": "cryo_revenant_hit.png",
-   "frames": 4
+   "frames": 6
   },
   "death": {
    "file": "cryo_revenant_death.png",
-   "frames": 12
+   "frames": 16
   }
  }
 }

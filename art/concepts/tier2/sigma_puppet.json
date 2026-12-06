@@ -2,5 +2,5 @@
  "views": {"S": "../chatgpt/sheets/sigma_S.png", "SW": "../chatgpt/sheets/sigma_SW.png", "W": "../chatgpt/sheets/sigma_W.png",
            "NW": "../chatgpt/sheets/sigma_NW.png", "N": "../chatgpt/sheets/sigma_N.png"},
  "out": "../actors/sigma", "frame": [96, 112], "anchor": [48, 102], "height": 67, "style": "heavy",
- "anatomical": true, "anims": {"idle": 8, "walk": 8, "attack": 12, "cast": 12, "hit": 4, "death": 16}, "brightness": 1.3,
+ "anatomical": true, "anims": {"idle": 8, "walk": 8, "attack": 12, "cast": 12, "hit": 6, "death": 20}, "brightness": 1.3,
  "widen": {"arm": 1.05, "leg": 1.0}}

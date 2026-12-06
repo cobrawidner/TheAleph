@@ -37,7 +37,7 @@
   },
   "hit": {
    "file": "choirmaster_hit.png",
-   "frames": 4
+   "frames": 6
   },
   "death": {
    "file": "choirmaster_death.png",

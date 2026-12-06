@@ -1,0 +1,97 @@
+stone -> choir_acolyte_stone.png
+stone -> blood_penitent_stone.png
+stone -> gilded_penitent_stone.png
+stone -> choir_elder_stone.png
+stone -> elder_ossian_stone.png
+stone -> choir_penitent_stone.png
+stone -> the_cold_choir_stone.png
+map black_husk <- husk 11079 colours
+map gaunt_husk <- husk 11079 colours
+map graveshift <- gaunt_husk 4226 colours
+map patchwork_pell <- husk 11079 colours
+map swollen_husk <- husk 11079 colours
+map bloatmouth <- swollen_husk 3763 colours
+map weepsore <- husk 11079 colours
+map corpse_thrall <- drill_thrall 11809 colours
+map pickhead_varro <- corpse_thrall 4111 colours
+map dread_thrall <- drill_thrall 11809 colours
+map drillbit <- drill_thrall 11809 colours
+map scorched_thrall <- drill_thrall 11809 colours
+map scorchface <- scorched_thrall 3891 colours
+map frost_stalker <- cryo_revenant 29175 colours
+map frostblink <- cryo_revenant 29175 colours
+map rime_weaver <- cryo_revenant 29175 colours
+map unseen <- cryo_revenant 29175 colours
+map the_thawed_man <- unseen 12525 colours
+map pale_analyst <- pale_researcher 24349 colours
+map pale_director <- pale_researcher 24349 colours
+map pale_doctor <- pale_researcher 24349 colours
+map burnt_specimen <- specimen 21414 colours
+map subject_thirty_one <- burnt_specimen 5182 colours
+map grafted_specimen <- specimen 21414 colours
+map the_fleshmason <- grafted_specimen 6664 colours
+map night_specimen <- specimen 21414 colours
+map steelgraft <- night_specimen 3124 colours
+map blood_penitent <- choir_acolyte 14032 colours
+map gilded_penitent <- blood_penitent 4000 colours
+map choir_elder <- choir_acolyte 14032 colours
+map elder_ossian <- choir_elder 7349 colours
+map choir_penitent <- choir_acolyte 14032 colours
+map the_cold_choir <- choir_penitent 4758 colours
+map brine_mother <- deep_one 30647 colours
+map deep_matriarch <- deep_one 30647 colours
+map deep_spitter <- deep_one 30647 colours
+map the_drowned_voice <- deep_spitter 12195 colours
+map the_tide_that_waits <- deep_spitter 12195 colours
+rendered husk
+rendered drill_thrall
+rendered cryo_revenant
+rendered pale_researcher
+rendered specimen
+rendered choir_acolyte
+rendered deep_one
+variant black_husk
+variant gaunt_husk
+variant graveshift
+variant patchwork_pell
+variant swollen_husk
+variant bloatmouth
+variant weepsore
+variant corpse_thrall
+variant pickhead_varro
+variant dread_thrall
+variant drillbit
+variant scorched_thrall
+variant scorchface
+variant frost_stalker
+variant frostblink
+variant rime_weaver
+variant unseen
+variant the_thawed_man
+variant pale_analyst
+variant pale_director
+variant pale_doctor
+variant burnt_specimen
+variant subject_thirty_one
+variant grafted_specimen
+variant the_fleshmason
+variant night_specimen
+variant steelgraft
+variant blood_penitent
+variant gilded_penitent
+variant choir_elder
+variant elder_ossian
+variant choir_penitent
+variant the_cold_choir
+variant brine_mother
+variant deep_matriarch
+variant deep_spitter
+variant the_drowned_voice
+variant the_tide_that_waits
+stone choir_acolyte 8
+stone blood_penitent 8
+stone gilded_penitent 8
+stone choir_elder 8
+stone elder_ossian 8
+stone choir_penitent 8
+stone the_cold_choir 8

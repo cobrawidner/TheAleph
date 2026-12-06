@@ -3,5 +3,5 @@
            "NW": "../chatgpt/sheets/dknight_NW.png", "N": "../chatgpt/sheets/dknight_N.png"},
  "out": "../actors/dream_knight", "frame": [72, 112], "anchor": [36, 102], "height": 55, "style": "heavy",
  "item": 1, "anatomical": true, "lead_A": ["S", "SW", "W", "NW", "N"], "item_grip": 0.1,
- "anims": {"idle": 8, "walk": 8, "attack": 12, "hit": 4, "death": 14}, "brightness": 1.35,
+ "anims": {"idle": 8, "walk": 8, "attack": 12, "hit": 4, "death": 20}, "brightness": 1.35,
  "visible": {"torso": 0.62}, "widen": {"arm": 1.25, "leg": 1.15, "torso": 1.12}}

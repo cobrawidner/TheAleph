@@ -19,14 +19,7 @@
  "height": 51,
  "style": "normal",
  "anatomical": true,
- "anims": {
-  "idle": 8,
-  "walk": 8,
-  "attack": 10,
-  "throw": 10,
-  "hit": 4,
-  "death": 12
- },
+ "anims": {"idle": 8, "walk": 8, "attack": 12, "throw": 10, "hit": 6, "death": 16},
  "brightness": 1.2,
  "visible": {
   "torso": 0.6

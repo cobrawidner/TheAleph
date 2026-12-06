@@ -29,15 +29,15 @@
   },
   "attack": {
    "file": "pickhead_varro_attack.png",
-   "frames": 10
+   "frames": 12
   },
   "hit": {
    "file": "pickhead_varro_hit.png",
-   "frames": 4
+   "frames": 6
   },
   "death": {
    "file": "pickhead_varro_death.png",
-   "frames": 12
+   "frames": 16
   }
  },
  "recolour_of": "corpse_thrall"

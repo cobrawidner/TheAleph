@@ -29,7 +29,7 @@
   },
   "attack": {
    "file": "fuse_attack.png",
-   "frames": 10
+   "frames": 12
   },
   "throw": {
    "file": "fuse_throw.png",
@@ -37,11 +37,11 @@
   },
   "hit": {
    "file": "fuse_hit.png",
-   "frames": 4
+   "frames": 5
   },
   "death": {
    "file": "fuse_death.png",
-   "frames": 12
+   "frames": 16
   }
  },
  "recolour_of": "charge_thrall"

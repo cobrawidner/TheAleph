@@ -1,0 +1,27 @@
+stone -> choir_acolyte_stone.png
+stone -> blood_penitent_stone.png
+stone -> gilded_penitent_stone.png
+stone -> choir_elder_stone.png
+stone -> elder_ossian_stone.png
+stone -> choir_penitent_stone.png
+stone -> the_cold_choir_stone.png
+map blood_penitent <- choir_acolyte 14160 colours
+map gilded_penitent <- blood_penitent 3659 colours
+map choir_elder <- choir_acolyte 14160 colours
+map elder_ossian <- choir_elder 6653 colours
+map choir_penitent <- choir_acolyte 14160 colours
+map the_cold_choir <- choir_penitent 4358 colours
+rendered choir_acolyte
+variant blood_penitent
+variant gilded_penitent
+variant choir_elder
+variant elder_ossian
+variant choir_penitent
+variant the_cold_choir
+stone choir_acolyte 8
+stone blood_penitent 8
+stone gilded_penitent 8
+stone choir_elder 8
+stone elder_ossian 8
+stone choir_penitent 8
+stone the_cold_choir 8

@@ -3,5 +3,5 @@
            "NW": "../chatgpt/sheets/foreman_NW.png", "N": "../chatgpt/sheets/foreman_N.png"},
  "out": "../actors/foreman", "frame": [96, 112], "anchor": [48, 102], "height": 62, "style": "heavy",
  "anatomical": true, "lead_A": ["S", "SW", "W", "NW", "N"],
- "anims": {"idle": 8, "walk": 8, "attack": 12, "raise": 12, "hit": 4, "death": 16}, "brightness": 1.15,
+ "anims": {"idle": 8, "walk": 8, "attack": 12, "raise": 12, "hit": 6, "death": 16}, "brightness": 1.15,
  "visible": {"torso": 0.68}, "widen": {"arm": 1.1, "leg": 1.05}}
