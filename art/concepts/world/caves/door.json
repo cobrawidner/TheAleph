@@ -1,0 +1,37 @@
+{
+ "files": {
+  "slab_closed_L": "door_slab_closed_L.png",
+  "slab_closed_R": "door_slab_closed_R.png",
+  "slab_open_L": "door_slab_open_L.png",
+  "slab_open_R": "door_slab_open_R.png",
+  "pivot_closed_L": "door_pivot_closed_L.png",
+  "pivot_closed_R": "door_pivot_closed_R.png",
+  "pivot_open_L": "door_pivot_open_L.png",
+  "pivot_open_R": "door_pivot_open_R.png",
+  "seal_closed_L": "door_seal_closed_L.png",
+  "seal_closed_R": "door_seal_closed_R.png",
+  "seal_open_L": "door_seal_open_L.png",
+  "seal_open_R": "door_seal_open_R.png",
+  "arch_slot_L": "arch_slot_L.png",
+  "arch_slot_R": "arch_slot_R.png",
+  "arch_corbel_L": "arch_corbel_L.png",
+  "arch_corbel_R": "arch_corbel_R.png"
+ },
+ "w": 64,
+ "h": 88,
+ "anchor": [
+  32,
+  72
+ ],
+ "note": "L = door in a wall running W->S (left face), R = S->E (right face)",
+ "doors": [
+  "slab",
+  "pivot"
+ ],
+ "locked": "seal",
+ "arches": [
+  "slot",
+  "corbel"
+ ],
+ "_note_styles": "slab: one stone slab risen out of the floor to close a narrow, too-tall slot (sunk when open). pivot: a monolith turning on its centre line (edge-on when open). seal (locked): the slab with the tablet spiral cut large in its face. arch slot: the slot carried up through the wall's top, lined with cut stone. arch corbel: the opening steps inward overhead in three giant courses. Built in code: tools/door_build.py caves."
+}

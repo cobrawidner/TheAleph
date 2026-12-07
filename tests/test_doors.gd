@@ -35,3 +35,25 @@ func test_closed_doors_block() -> void:
 	var still := _doors(again).filter(func(d: Door) -> bool: return again.is_passable(d.tile))
 	runner.check(still.is_empty(), "after a reload too")
 	again.free()
+
+
+func test_arches_are_open_passages() -> void:
+	var tier: Dictionary = GameData.tier(2).duplicate(true)
+	tier["arch_chance"] = 100
+	var layout := LevelGen.generate(tier, GameRng.new(12))
+	var plain := LevelGen.generate(GameData.tier(2), GameRng.new(12))
+	var arches := 0
+	for y in layout.size.y:
+		for x in layout.size.x:
+			if layout.get_tile(Vector2i(x, y)) == LevelLayout.Tile.ARCH:
+				arches += 1
+	runner.check(arches > 0, "doorless corridor mouths take arches")
+	runner.check(layout.stairs_up == plain.stairs_up and layout.rooms == plain.rooms,
+		"arches don't reshuffle the rest of the level")
+	var r := Room.new()
+	r.build(layout, tier, 2, GameRng.new(12))
+	var found := r.fixtures().filter(func(f: Fixture) -> bool: return f is Arch)
+	runner.check(found.size() == arches, "each arch tile gets an arch (%d of %d)" % [found.size(), arches])
+	var shut := found.filter(func(a: Arch) -> bool: return not r.is_passable(a.tile))
+	runner.check(shut.is_empty(), "every arch is walkable")
+	r.free()

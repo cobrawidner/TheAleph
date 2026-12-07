@@ -48,12 +48,25 @@ func interact(player: Player) -> void:
 		room.spring_trap(self)
 
 
+## Which door style this door wears: door.json's "locked" for a sealed door,
+## otherwise one of its "doors" picked by the tile (same door, same look, every
+## time). Without those lists, the tier's art "door" / "door_locked".
+func style(doc: Variant, a: Dictionary) -> String:
+	if doc is Dictionary:
+		if locked and doc.has("locked"):
+			return str(doc["locked"])
+		if not locked and doc.get("doors", []).size() > 0:
+			var styles: Array = doc["doors"]
+			return str(styles[posmod(tile.x * 92821 ^ tile.y * 68917, styles.size())])
+	return str(a["door_locked"] if locked else a["door"])
+
+
 func _draw() -> void:
 	# The tier's door image: L stands in a wall running along x, R along y.
 	if room != null and room.art.has("door"):
 		var a: Dictionary = room.art
 		var doc: Variant = Art.json(str(a["door_dir"]) + "/door.json")
-		var key := "%s_%s_%s" % [a["door_locked"] if locked else a["door"], "open" if open else "closed",
+		var key := "%s_%s_%s" % [style(doc, a), "open" if open else "closed",
 			"L" if wall_axis == Vector2i(1, 0) else "R"]
 		if doc is Dictionary and doc["files"].has(key):
 			var t := Art.tex(str(a["door_dir"]) + "/" + str(doc["files"][key]))

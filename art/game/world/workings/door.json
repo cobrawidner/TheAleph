@@ -7,7 +7,15 @@
   "minegate_closed_L": "door_minegate_closed_L.png",
   "minegate_closed_R": "door_minegate_closed_R.png",
   "minegate_open_L": "door_minegate_open_L.png",
-  "minegate_open_R": "door_minegate_open_R.png"
+  "minegate_open_R": "door_minegate_open_R.png",
+  "shutter_closed_L": "door_shutter_closed_L.png",
+  "shutter_closed_R": "door_shutter_closed_R.png",
+  "shutter_open_L": "door_shutter_open_L.png",
+  "shutter_open_R": "door_shutter_open_R.png",
+  "arch_frame_L": "arch_frame_L.png",
+  "arch_frame_R": "arch_frame_R.png",
+  "arch_bore_L": "arch_bore_L.png",
+  "arch_bore_R": "arch_bore_R.png"
  },
  "w": 64,
  "h": 88,
@@ -15,5 +23,15 @@
   32,
   72
  ],
- "note": "L = door in a wall running W->S (left face), R = S->E (right face)"
+ "note": "L = door in a wall running W->S (left face), R = S->E (right face)",
+ "doors": [
+  "bulkhead",
+  "shutter"
+ ],
+ "locked": "minegate",
+ "arches": [
+  "frame",
+  "bore"
+ ],
+ "_note_styles": "shutter: a roll-up steel shutter (floor_plate, ribbed) in the panel wall, rolled up when open. arch frame: squared opening, two plate posts and a head beam. arch bore: a round-topped tunnel mouth through wall_rock. Built in code: tools/door_build.py workings."
 }

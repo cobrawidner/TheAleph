@@ -4,7 +4,9 @@ extends RefCounted
 ## rooms and stairs are. Rooms and population build on top of it.
 
 ## FLUID: the Antechamber's glowing rivers. Can't be walked; doesn't block sight or shots.
-enum Tile { VOID, FLOOR, WALL, DOOR, FLUID }
+## ARCH: a permanent open passage through a wall (D1 Cathedral arches), where a
+## corridor meets a room without a door. Walkable, never shut.
+enum Tile { VOID, FLOOR, WALL, DOOR, FLUID, ARCH }
 
 var size: Vector2i
 var tiles: PackedByteArray
@@ -45,7 +47,7 @@ func set_tile(t: Vector2i, value: int) -> void:
 
 func is_walkable(t: Vector2i) -> bool:
 	var v := get_tile(t)
-	return v == Tile.FLOOR or v == Tile.DOOR
+	return v == Tile.FLOOR or v == Tile.DOOR or v == Tile.ARCH
 
 
 func floor_tiles() -> Array[Vector2i]:

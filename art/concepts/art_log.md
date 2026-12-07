@@ -699,3 +699,38 @@ The real finding is the inverse. The exempt colour carriers carry almost no colo
   - Tension noted: bible rule 3 says no baked coloured lights. This is the tier accent the coordinator asked for, kept to the stairwell's own interior. If the game ever renders stair glow masks, it should move to one.
 - Considered and not used: "steps that don't agree", which risks reading as the off-grid error the user flagged before; and a slot taller than the wall, which breaks the 56 px rule.
 - Review: out/stairs/tiers/caves_stairs_{up,down}_review.png and _grid.png (regenerated). Ran tools/copy_art.py.
+
+## 2026-12-06 Door varieties and arches, all four tiers (art director)
+- New tool: tools/door_build.py `<tier>`. It uses the stairs renderer and light (TIERS.md rule 4: architecture in code from the tier's own sheets).
+  - Frame = a wall block's box, 64x88, anchor (32,72).
+  - L is a door in a wall along x (the block's left face, plane v=1). R is the same scene with u and v swapped.
+- Doors match the existing tile_project door kind: a 50 px panel in the face plane, its surround the tier's wall sheet mapped like the walls, and an opaque black opening when open.
+- Arches are a whole wall block (56 px, the walls' cap) with a passage cut through along the corridor.
+  - Past a 0.16-deep reveal, the passage's own walls and floor are transparent, so the floor and whatever stands beyond show through, as an open door does.
+  - Without that, a one-tile-deep passage at this camera shows only its side wall.
+- Brightness: calib (plain block vs the game's wall tiles) is within about 10%. Workings rock takes 1.25 to match wall_rock_low. Caves stone uses the tablets' colour, as on the stairs.
+- door.json per tier now lists "doors" (normal styles), "locked" and "arches" for the game. The existing keys and PNGs are unchanged (md5-checked); the Workings and Labs door.json gained entries only. caves/ and flesh/ door.json are new.
+- **Workings:** doors bulkhead, shutter (new); locked minegate; arches frame, bore.
+  - shutter: a roll-up steel shutter, floor_plate ribbed across, rolled up under the head when open.
+  - arch frame: a squared opening in the panel wall with two plate posts and a head beam.
+  - arch bore: a round-topped tunnel mouth through wall_rock, no frame.
+- **Labs:** doors lab, flush (new); locked security; arch frame.
+  - flush: built to hide. The leaf is wall_lab itself, flush, stripe continuing, only a hairline seam showing; slid away when open.
+  - arch frame: a squared opening, the panel and its stripe returning into the passage.
+- **Antechamber:** doors slab, pivot; locked seal; arches slot, corbel. The openings are narrow and too tall, framed by planar cut-stone jambs in c_wall.
+  - slab: one stone slab risen from the floor (a dark gap under the lintel shows it came up); sunk to a sill when open.
+  - pivot: a monolith proud of the wall with slits at its sides; edge-on in the middle of the slot when open.
+  - seal: the slab with the tablet spiral cut large in its face.
+  - arch slot: the slot carried up through the wall's top (taller than the wall can hold), lined with cut stone.
+  - arch corbel: the opening steps inward overhead in three giant courses, the stairs' steps upside down.
+- **Flesh:** doors membrane, ribgate; locked fused; arch rib. Every frame has a rounded tissue lip swelling round the opening (one smooth body, smin).
+  - membrane: tissue drawn taut across the opening, bellied slightly; drawn back into a thick lip when open.
+  - ribgate: four bone ribs grown across as bars, bowed toward you; bowed apart into the jambs when open.
+  - fused: the opening grown shut and swelling out round a bone plate; torn back to a ragged lip when opened.
+  - arch rib: the passage carried on three bone ribs (front, middle, back) fused into the tissue wall; the ribs inside stay visible through the see-through passage.
+- Review: out/doors/<tier>_doors_review.png (out/doors/door_review.py).
+  - Every style closed and open, plus the arches, set into real wall runs of the tier (L along x, R along y), C1-quantized, with the marine and two touchstones, at 1x and 3x.
+  - Grid check: out/doors/<tier>_doors_grid.png, each sprite at 4x in its tile diamond and 56 px block wireframe. All aligned.
+- Traps check at 1x: none hit.
+  - Watch: the Antechamber doors are narrow and dark at 1x (they read as tall slits); the flesh membrane closed is subtle; the fused bone plate could read as a plaque if made any more proud.
+- Ran tools/copy_art.py.

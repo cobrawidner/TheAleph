@@ -1,0 +1,19 @@
+{
+ "files": {
+  "lab_closed_L": "door_lab_closed_L.png",
+  "lab_closed_R": "door_lab_closed_R.png",
+  "lab_open_L": "door_lab_open_L.png",
+  "lab_open_R": "door_lab_open_R.png",
+  "security_closed_L": "door_security_closed_L.png",
+  "security_closed_R": "door_security_closed_R.png",
+  "security_open_L": "door_security_open_L.png",
+  "security_open_R": "door_security_open_R.png"
+ },
+ "w": 64,
+ "h": 88,
+ "anchor": [
+  32,
+  72
+ ],
+ "note": "L = door in a wall running W->S (left face), R = S->E (right face)"
+}

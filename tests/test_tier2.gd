@@ -327,6 +327,21 @@ func test_unique_numbers_follow_d1() -> void:
 func test_leashed_pack_is_tough_close_and_wakes_together() -> void:
 	var room := _workings(2)
 	room.monster_types = ["husk"]
+	# In the open, so the test doesn't hang on where a random spot lands.
+	var best := Vector2i(-1, -1)
+	var best_open := -1
+	for t: Vector2i in room.layout.floor_tiles():
+		if Population._near_stairs(t, room.layout, 6) or room.occupant(t) != null:
+			continue
+		var open := 0
+		for y in range(-3, 4):
+			for x in range(-3, 4):
+				if room.layout.get_tile(t + Vector2i(x, y)) == LevelLayout.Tile.FLOOR and room.occupant(t + Vector2i(x, y)) == null:
+					open += 1
+		if open > best_open:
+			best_open = open
+			best = t
+	room._lair_spots["patchwork_pell"] = best
 	room._place_uniques(GameRng.new(4), {})
 	var pell: Monster = null
 	for m in room.monsters():

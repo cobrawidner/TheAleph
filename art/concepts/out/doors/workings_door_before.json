@@ -1,0 +1,19 @@
+{
+ "files": {
+  "bulkhead_closed_L": "door_bulkhead_closed_L.png",
+  "bulkhead_closed_R": "door_bulkhead_closed_R.png",
+  "bulkhead_open_L": "door_bulkhead_open_L.png",
+  "bulkhead_open_R": "door_bulkhead_open_R.png",
+  "minegate_closed_L": "door_minegate_closed_L.png",
+  "minegate_closed_R": "door_minegate_closed_R.png",
+  "minegate_open_L": "door_minegate_open_L.png",
+  "minegate_open_R": "door_minegate_open_R.png"
+ },
+ "w": 64,
+ "h": 88,
+ "anchor": [
+  32,
+  72
+ ],
+ "note": "L = door in a wall running W->S (left face), R = S->E (right face)"
+}

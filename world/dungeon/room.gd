@@ -224,6 +224,12 @@ func _build_grid(new_layout: LevelLayout, tier: Dictionary, new_dlvl: int, rng: 
 					var walls_x := layout.get_tile(tile + Vector2i(1, 0)) == LevelLayout.Tile.WALL
 					door.wall_axis = Vector2i(1, 0) if walls_x else Vector2i(0, 1)
 					add_fixture(door, tile)
+				LevelLayout.Tile.ARCH:
+					var arch := Arch.new()
+					arch.color = _wall_colors[0].darkened(0.1)
+					var arch_x := layout.get_tile(tile + Vector2i(1, 0)) == LevelLayout.Tile.WALL
+					arch.wall_axis = Vector2i(1, 0) if arch_x else Vector2i(0, 1)
+					add_fixture(arch, tile)
 			# A door's tile is walkable in the layout but blocks while closed;
 			# add_fixture already set it from the door, so don't overwrite that.
 			if not _fixtures.has(tile):
@@ -876,7 +882,7 @@ func fixture_at_point(point: Vector2) -> Fixture:
 		var fixture: Fixture = _fixtures.get(t)
 		if fixture is TownProp and fixture.part_of != null and fixture.visible:
 			return fixture.part_of
-		if fixture is Decor or fixture is WallTrap:
+		if fixture is Decor or fixture is WallTrap or fixture is Arch:
 			continue
 		if fixture != null and fixture.visible and not (fixture is Door and t != tile and fixture.open):
 			if fixture is LootContainer and fixture.opened:

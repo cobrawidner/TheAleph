@@ -159,12 +159,17 @@ static func _hall(a: Rect2i, b: Rect2i, floor_cells: Dictionary, room_cells: Dic
 
 static func _door_at(cell: Vector2i, axis: Vector2i, room_cells: Dictionary, doors: Array[Dictionary],
 		tier: Dictionary, rng: GameRng) -> void:
-	if room_cells.has(cell) or rng.range_int(0, 99) >= int(tier["door_chance"]):
+	if room_cells.has(cell):
 		return
+	var arch := false
+	if rng.range_int(0, 99) >= int(tier["door_chance"]):
+		if not LevelGen.arch_here(cell, tier):
+			return
+		arch = true
 	for d in doors:
 		if d["cell"] == cell:
 			return
-	doors.append({ "cell": cell, "axis": axis })
+	doors.append({ "cell": cell, "axis": axis, "arch": arch })
 
 
 ## Cryo rows: lines of pods (solid tiles) down the long side of a room, with

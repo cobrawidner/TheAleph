@@ -7,7 +7,13 @@
   "security_closed_L": "door_security_closed_L.png",
   "security_closed_R": "door_security_closed_R.png",
   "security_open_L": "door_security_open_L.png",
-  "security_open_R": "door_security_open_R.png"
+  "security_open_R": "door_security_open_R.png",
+  "flush_closed_L": "door_flush_closed_L.png",
+  "flush_closed_R": "door_flush_closed_R.png",
+  "flush_open_L": "door_flush_open_L.png",
+  "flush_open_R": "door_flush_open_R.png",
+  "arch_frame_L": "arch_frame_L.png",
+  "arch_frame_R": "arch_frame_R.png"
  },
  "w": 64,
  "h": 88,
@@ -15,5 +21,14 @@
   32,
   72
  ],
- "note": "L = door in a wall running W->S (left face), R = S->E (right face)"
+ "note": "L = door in a wall running W->S (left face), R = S->E (right face)",
+ "doors": [
+  "lab",
+  "flush"
+ ],
+ "locked": "security",
+ "arches": [
+  "frame"
+ ],
+ "_note_styles": "flush: the leaf is wall_lab itself, flush, only its seam showing (built to hide); slid away when open. arch frame: a squared opening, the panel and its stripe returning into the passage. Built in code: tools/door_build.py labs."
 }

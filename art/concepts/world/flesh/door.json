@@ -1,0 +1,34 @@
+{
+ "files": {
+  "membrane_closed_L": "door_membrane_closed_L.png",
+  "membrane_closed_R": "door_membrane_closed_R.png",
+  "membrane_open_L": "door_membrane_open_L.png",
+  "membrane_open_R": "door_membrane_open_R.png",
+  "ribgate_closed_L": "door_ribgate_closed_L.png",
+  "ribgate_closed_R": "door_ribgate_closed_R.png",
+  "ribgate_open_L": "door_ribgate_open_L.png",
+  "ribgate_open_R": "door_ribgate_open_R.png",
+  "fused_closed_L": "door_fused_closed_L.png",
+  "fused_closed_R": "door_fused_closed_R.png",
+  "fused_open_L": "door_fused_open_L.png",
+  "fused_open_R": "door_fused_open_R.png",
+  "arch_rib_L": "arch_rib_L.png",
+  "arch_rib_R": "arch_rib_R.png"
+ },
+ "w": 64,
+ "h": 88,
+ "anchor": [
+  32,
+  72
+ ],
+ "note": "L = door in a wall running W->S (left face), R = S->E (right face)",
+ "doors": [
+  "membrane",
+  "ribgate"
+ ],
+ "locked": "fused",
+ "arches": [
+  "rib"
+ ],
+ "_note_styles": "membrane: tissue drawn taut across the opening, drawn back into a thick lip when open. ribgate: bone ribs grown across the opening, bowed apart when open. fused (locked): the opening grown shut round a bone plate, torn back when opened. arch rib: the passage carried on three bone ribs fused into the tissue wall. Built in code: tools/door_build.py flesh."
+}

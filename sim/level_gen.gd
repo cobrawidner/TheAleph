@@ -94,6 +94,8 @@ static func _try_branch(room: Rect2i, side: Vector2i, tier: Dictionary, cells: i
 		floor_cells[cell] = true
 	if rng.range_int(0, 99) < int(tier["door_chance"]):
 		doors.append({ "cell": corridor[0], "axis": side })
+	elif arch_here(corridor[0], tier):
+		doors.append({ "cell": corridor[0], "axis": side, "arch": true })
 	rooms.append(new_room)
 	return new_room
 
@@ -104,15 +106,23 @@ static func _carve(floor_cells: Dictionary, rect: Rect2i) -> void:
 			floor_cells[Vector2i(x, y)] = true
 
 
-## A door narrows the corridor's first cell to one tile: door on one half,
-## wall on the other.
+## A corridor mouth with no door takes an arch `arch_chance` percent of the
+## time (levels.json, 0 if absent). Decided by a hash of the cell, not the RNG,
+## so turning arches on doesn't reshuffle the rest of the level.
+static func arch_here(cell: Vector2i, tier: Dictionary) -> bool:
+	var chance := int(tier.get("arch_chance", 0))
+	return chance > 0 and posmod(cell.x * 73856093 ^ cell.y * 19349663, 100) < chance
+
+
+## A door (or arch) narrows the corridor's first cell to one tile: door on one
+## half, wall on the other.
 static func _add_door(layout: LevelLayout, door: Dictionary, scale: int) -> void:
 	var base: Vector2i = door["cell"] * scale
 	var axis: Vector2i = door["axis"]
 	var column := base + (Vector2i(scale - 1, 0) if axis.x < 0 else Vector2i.ZERO) if axis.x != 0 \
 		else base + (Vector2i(0, scale - 1) if axis.y < 0 else Vector2i.ZERO)
 	var across := Vector2i(0, 1) if axis.x != 0 else Vector2i(1, 0)
-	layout.set_tile(column, LevelLayout.Tile.DOOR)
+	layout.set_tile(column, LevelLayout.Tile.ARCH if door.get("arch", false) else LevelLayout.Tile.DOOR)
 	for i in range(1, scale):
 		layout.set_tile(column + across * i, LevelLayout.Tile.WALL)
 

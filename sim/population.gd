@@ -371,6 +371,7 @@ static func _lamp_fits(layout: LevelLayout, tile: Vector2i, back: Vector2i, take
 
 static func _next_to_door(layout: LevelLayout, tile: Vector2i) -> bool:
 	for d in Iso.DIRECTIONS:
-		if layout.get_tile(tile + d) == LevelLayout.Tile.DOOR:
+		var v := layout.get_tile(tile + d)
+		if v == LevelLayout.Tile.DOOR or v == LevelLayout.Tile.ARCH:
 			return true
 	return false
