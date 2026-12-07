@@ -86,6 +86,9 @@ func build(new_layout: LevelLayout, tier: Dictionary, new_dlvl: int, rng: GameRn
 	stairs_up.kind = Stairs.Kind.UP
 	stairs_up.label = "Lift to the colony" if dlvl == 1 else "Stairs up to level %d" % (dlvl - 1)
 	add_fixture(stairs_up, layout.stairs_up)
+	if layout.stairs_up_wall != Vector2i.ZERO:
+		# 2 x 2 against the back wall; up-left walls take the art mirrored.
+		_big_stairs(stairs_up, Vector2i(2, 2), "stairs_up", layout.stairs_up_wall == Vector2i(-1, 0))
 	# The last level has no way down (D1's level 16).
 	if layout.stairs_down != FleshGen.NO_TILE:
 		stairs_down = Stairs.new()
@@ -94,6 +97,8 @@ func build(new_layout: LevelLayout, tier: Dictionary, new_dlvl: int, rng: GameRn
 		stairs_down.kind = Stairs.Kind.SEALED if sealed else Stairs.Kind.DOWN
 		stairs_down.label = str(tier.get("sealed_label", "Sealed")) if sealed else "Stairs down to level %d" % (dlvl + 1)
 		add_fixture(stairs_down, layout.stairs_down)
+		if layout.stairs_down_size != Vector2i.ONE and not sealed:
+			_big_stairs(stairs_down, layout.stairs_down_size, "stairs_down", layout.stairs_down_flip)
 	for spec in layout.decor:
 		if not _fixtures.has(spec["tile"]):
 			match spec["kind"]:
@@ -782,6 +787,29 @@ func remove_actor(actor: Actor) -> void:
 	entities.remove_child(actor)
 
 
+## Stairs bigger than a tile: solid fillers on the rest of the footprint (behind
+## the stairs' own tile, its front corner) draw their strips of the tier's
+## stairs art (<tier dir>/stairs/props.json), as the town's lifts do. Without
+## the art the footprint stays one tile and the stairs draw as before.
+func _big_stairs(stairs: Stairs, footprint: Vector2i, art_id: String, flip: bool) -> void:
+	var folder := str(art.get("dir", "")) + "/stairs"
+	if art.is_empty() or Art.prop(folder, art_id).is_empty():
+		return
+	stairs.art_folder = folder
+	stairs.art_id = art_id
+	stairs.footprint = footprint
+	stairs.flip = flip
+	for y in footprint.y:
+		for x in footprint.x:
+			var t := stairs.tile - Vector2i(x, y)
+			if t == stairs.tile:
+				continue
+			var filler := TownProp.new()
+			filler.part_of = stairs
+			add_fixture(filler, t)
+	TownProp.slice(self, stairs.tile, footprint, folder, art_id, stairs.art_at(), flip)
+
+
 ## A free floor tile next to a fixture (stairs, portal), where someone using it arrives.
 func arrival_tile(stairs: Fixture) -> Vector2i:
 	for d in Iso.DIRECTIONS:
@@ -846,6 +874,8 @@ func fixture_at_point(point: Vector2) -> Fixture:
 	var tile := Iso.to_tile(point)
 	for t in [tile, tile + Vector2i(1, 1), tile + Vector2i(1, 0), tile + Vector2i(0, 1)]:
 		var fixture: Fixture = _fixtures.get(t)
+		if fixture is TownProp and fixture.part_of != null and fixture.visible:
+			return fixture.part_of
 		if fixture is Decor or fixture is WallTrap:
 			continue
 		if fixture != null and fixture.visible and not (fixture is Door and t != tile and fixture.open):

@@ -516,3 +516,186 @@ The real finding is the inverse. The exempt colour carriers carry almost no colo
   its original idle / walk / stone (restored from git) with only the S1 attack / hit / death lengths. The
   acolyte / pale_researcher outline overlap is accepted. aleph_acolyte_wings.png is kept unused, for a possible
   rare random winged variant only.
+
+## 2026-12-06 Workings stairs (user playtest)
+- Stairs up stand against a room's back wall (up-right or up-left, the walls the camera sees), two tiles wide:
+  LevelGen.place_up_stairs picks the wall run nearest the room centre with floor in front; up-left walls draw the art
+  mirrored. Stairs down are a 2x2 stairwell with open floor all round (LevelGen.place_down_stairs). Room._big_stairs
+  puts solid TownProp fillers on the rest of the footprint (pointing at one points at the stairs) and slices the art
+  like the town lifts. Tiers without <dir>/stairs/props.json keep the old one-tile stairs.
+- Art: chatgpt/sheets/aleph_stairs_down_w.png (railed steel stairwell, 128x88) and aleph_stairs_up_w.png (four wide
+  grated steps into a riveted doorway, 82x77) -> world/workings/stairs/ via props.py, anchors at the footprint centre.
+  The first stairs-up roll (long one-wide flight, 3x wall height) is in sheets_rejected. Review: out/stairs_workings.png.
+- Other tiers (labs, caves, flesh) still to do once the look is approved.
+- Revised the same day (user): the stairwell had rails on only the two back sides and its steps hit the far wall.
+  Now 2x4: open 2-tile end facing down-left (no rail), rails on both long sides and the far end, a long flight
+  running 4 tiles up-right into darkness; LevelGen.place_down_stairs lays it along -y, or mirrored along -x (4x2).
+  192x121, anchor (92, 72). Earlier rolls in sheets_rejected (_tworails, _2x2). Review: out/stairs_workings_down_2x4.png.
+- Revised again (user: the steps never got low enough to clear the floor at the far end): a full-storey shaft, the
+  far inner walls dropping into darkness, steep steps from the open end passing under the far rim. ChatGPT drew a few
+  steps poking out below the near rim; chatgpt/sheets/aleph_stairs_down_w.png is the raw roll (_raw) masked below the
+  rim's outer edge (the 2:1 lines through (230,660)-(610,850)-(1548,378)). Shallow and cut-away rolls in sheets_rejected.
+- Fresh ChatGPT chat (the revision chat had lost the plot): a real-building stairwell, a straight steep flight from the
+  open lower-left end that runs on under a floor slab at the far end, rails on both long sides and the far end.
+  ChatGPT's projection is a little off 2:1 (opening about 1.4 x 4.6 tiles), so it is anchored at the opening's centre
+  (96, 63) unwarped (an affine fit would tilt verticals 6 degrees). Review: out/stairs_workings_down_2x4.png and
+  out/stairs_down_2x4_sprite_4x.png.
+
+## 2026-12-06 Stairs down / up, art director: Blender detour stopped, ChatGPT prompts ready
+- Built Blender models (tools/blender/stairs_down.py rewritten, tools/blender/stairs_up.py new; renders and review in
+  out/stairs/, cutter tools/stairs_cut.py). The user then asked directly for ChatGPT, not Blender ("will not match our
+  visual design"). The Blender cut of stairs_down was reverted: world/workings/stairs/stairs_down.png and props.json are
+  back to the previous ChatGPT version (backups out/stairs/stairs_down_old_chatgpt.png, props_before.json). Nothing
+  from Blender is wired.
+- Kept as the useful finding: at the game camera a flight descending AWAY from the viewer collapses (sightline about 39
+  degrees in that plane vs a 37-40 degree stair); steps read only with risers facing the viewer. So stairs down drop
+  TOWARD the viewer (doorway -> catwalk -> back landing -> flight down along the left half, vanishing under the near
+  wall); stairs up climb AWAY into a portal housing taller than the wall (headroom over the top step).
+- Prompts ST-D and ST-U written to chatgpt/proof_prompts.md (2026-12-06 section). Not run: starting a ChatGPT chat from
+  Chrome was refused by the session's permission check, so it needs the user's go-ahead in this session.
+
+## 2026-12-06 Stairs down / up: ChatGPT sheets cut and wired (art director)
+- ST-D and ST-U run in fresh chats in the "Substrata art" ChatGPT project, after the user's go-ahead.
+  Prompt: style bible A + format block E + request, sent as one paragraph.
+- Stairs down: chatgpt/sheets/aleph_stairs_down_w.png (the previous sheet is now sheets_rejected/aleph_stairs_down_w_box.png).
+  - Squat enclosure with walls on all four sides, corner posts, hazard bands and an open top.
+  - Doorway low in the down-left wall.
+  - A catwalk runs along the right wall to a back landing with a rail.
+  - Yellow-nosed steps drop toward the viewer into darkness under the near wall.
+  - Cut with the new tools/stairs_sheet_cut.py: it measures the L/F/R base corners and scales x and y separately to a
+    2x2 diamond. Result: world/workings/stairs/stairs_down.png, 128x100, anchor (64,68), tiles 2x2.
+    The sheet is drawn at y/x 0.81 of 2:1.
+- Stairs up: chatgpt/sheets/aleph_stairs_up_w.png (revision 2; it replaces the old sheet, now sheets_rejected/aleph_stairs_up_w_old.png).
+  - Rejected rolls: roll1_narrow, roll2_headon.
+  - The sheet has a fan base, a 6-7 step flight, a parapet on one side, and a portal housing with hazard lintel set
+    into the wall line.
+  - ChatGPT drew the wall direction too flat for an affine x/y scale to fix, so I wrote tools/stairs_sheet_fit.py.
+    It applies a vertical-shear affine (verticals stay vertical; tile x and tile y edges go to slopes +0.5/-0.5).
+  - Fit parameters: --m1 0.25 --m2 -0.71 --span 715 2 --ref 505,569 0,0 --tiles 2x2.
+  - Result: world/workings/stairs/stairs_up.png, 100x100, anchor (29,82). Footprint 2 tiles along the wall x 2 deep.
+    The housing paints over the 2 wall tiles behind it (tile y-1).
+- Review images (C1-quantized, on floor_plate, beside the marine idle frame, at 1x and 3x, normal and mirrored):
+  out/stairs/stairs_down_review.png and out/stairs/stairs_up_review.png. The stairs-up review includes the
+  wall_panel row behind it.
+- Open:
+  - The wall-plate stubs either side of the stairs-up housing overlap the neighbouring wall faces a little.
+  - The housing is about 65 px tall, under the "twice human height" asked for, but it still clears the wall top in
+    the review.
+- Parked and not wired: the Blender path (tools/blender/stairs_*.py, tools/stairs_cut.py). The user rejected it.
+
+## 2026-12-06 Stairs on the exact 2:1 grid (art director), after in-game feedback "the isometricness doesn't line up"
+- Cause: neither ChatGPT sheet was a consistent projection.
+  - Stairs down: posts of different heights (front 241 sheet px, right 293, left 310), and a near-left wall lower than the near-right one.
+  - Old stairs up: the shear fit used a wall slope of 0.25, but the sheet's steps measure 0.30. That left the nosings near 0.3 in game against a 0.47 lintel.
+- New tool: tools/stairs_sheet_warp.py, a thin-plate-spline warp from control points, sampled at 4x, with coverage alpha, props.grade and unsharp at 1x.
+  It accepts:
+  - points and edges with true 3D positions (u, v in tiles, h in px), sent through X = 32(u-v), Y = 16(u+v) - h;
+  - "interior" or "base"+"grid", which map regions by a plain affine;
+  - "lines", which snap an edge to an exact slope;
+  - "arcs", which snap points to 2:1 ellipses (plan circles);
+  - "clip", which cuts exact silhouettes.
+  Control files are in tools/stairs_ctrl/.
+- Review overlay: out/stairs/grid_overlay.py NAME draws the sprite at 4x on the 2:1 tile grid with the footprint and the intended wireframe, normal and mirrored.
+  Output: out/stairs/NAME_grid.png.
+- Stairs down: world/workings/stairs/stairs_down.png, 128x99, anchor (64,67), tiles 2x2.
+  - Posts and rims are pinned in 3D. Heights: side and back caps 35, front cap 30, back rims 33, near-left wall 20, near-right wall 27 (the sheet's own proportions, made level).
+  - Alpha is clipped to the box outline.
+  - The pit interior (rails, steps, catwalk) follows the plain axis scale, where ChatGPT's interior already read 2:1.
+  - A first pass without interior pins bent the guard rail. The user saw mismatched handrails; fixed.
+  - v1 kept as out/stairs/stairs_down_v1_scaled.png.
+- Stairs up: replaced by the design the user supplied, chatgpt/sheets/aleph_stairs_up_user.png.
+  - Source: a ChatGPT image supplied by the user. The user confirmed it is ChatGPT's, so it may be committed.
+  - Design: portal frame, two parapets with pipe rails, six steps, two fan steps.
+  - It is a clean parallel projection. Wall-direction edges measure +0.295..0.315; depth edges (both parapets and the floor line) measure -0.80..-0.82. Verticals are vertical.
+  - The single affine y' = 0.224x + 0.905y sends those to ±0.5. Scale: 615 px = 2 tiles. Output: world/workings/stairs/stairs_up.png, 117x101, anchor (44,74), 2x2.
+  - The fan comes out a true 2:1 ellipse with no pins.
+  - The old ChatGPT stairs_up sheet moved to chatgpt/sheets_rejected/aleph_stairs_up_w_superseded_by_user.png.
+  - Its warp control file is kept as tools/stairs_ctrl/stairs_up_chatgpt_sheet.json.
+  - Earlier sprites: out/stairs/stairs_up_v1_shear.png and stairs_up_v2_chatgpt_warp.png.
+- Open: in the user's design the portal frame is about 40 px tall, about 2/3 of the wall height. It reads as a doorway set in the wall, not one rising above it.
+
+## 2026-12-06 Stairs built in code from the Workings tileset (art director)
+- The user rejected the ChatGPT stairs as generic, with no basis in our art and design language. They clarified: match the Workings as built.
+  The ST-D / ST-U prompts had themselves asked for the generic detail: rust, rivets, hazard bands, yellow nosings, pipe rails, a catwalk, a lamp.
+- I tried and dropped a biomech pass (spine / throat forms) before shipping it. It was over-reading the brief.
+- New tool: tools/stairs_build.py. It is a signed-distance ray-marcher on the exact engine projection:
+  - X = 32(u - v), Y = 16(u + v) - 39.19z; 56 px wall = 1.43 tiles; 30 degree camera.
+  - SS 4, box filter, tile_project.grade, binary alpha.
+  - The light is fitted to the wall gains: floor 1.0, down-left face 0.92, down-right face 0.55.
+  - Soft AO and a mild key-light shadow.
+- Materials are only the existing Workings sheets, mapped like tile_project does:
+  - wall_panel on vertical faces, texture bottom on the face's base like the walls and low cutaways, with the walls' dark top cap;
+  - floor_plate on treads and decks at floor scale;
+  - wall_rock on the cut shaft;
+  - depth fades to black.
+- No new ChatGPT textures or paintings, and no Blender.
+- Readability: treads overhang the risers by 0.035 tile, so the shadow under each nosing marks every step. Lit tread vs lit riser alone (1.0 vs 0.92) did not read.
+- **stairs_up:** world/workings/stairs/stairs_up.png, 103x108, anchor (40,87), tiles 2x2. The user's portal layout:
+  - two curved fan steps and six straight steps, all plate;
+  - two low panel parapets whose tops follow the flight;
+  - two steel posts flush with the wall top, flanking an open black cut through the wall.
+  - The lintel was removed at the user's request.
+  - Anything inside the wall shows only through the cut. Mirrored for up-left walls.
+- **stairs_down:** world/workings/stairs/stairs_down.png, 128x83, anchor (64,51), tiles 2x2. The approved ST-D layout:
+  - low panel walls on all four sides (back 20 px, near 13 px), with a gap in the down-left wall of the front tile;
+  - a plate ledge from the gap to a back landing;
+  - steps dropping toward the viewer through cut rock into the black under the near wall.
+  - The floor around it is transparent.
+- Reviews:
+  - out/stairs/stairs_up_review.png and stairs_down_review.png: C1, 1x and 3x, among wall_panel and floor_plate tiles with the marine, normal and mirrored.
+  - Grid overlays: out/stairs/stairs_*_grid.png.
+- Backups:
+  - out/stairs/stairs_up_v3_user_affine.png, stairs_down_v2_warp.png, props_before_build.json.
+  - Earlier control files renamed to tools/stairs_ctrl/*_chatgpt_sheet.json / *_user_sheet.json.
+
+## 2026-12-06 Stairs for Labs, Antechamber and Flesh, built in code (art director)
+- tools/stairs_build.py is generalised by tier: `python tools/stairs_build.py [workings|labs|caves|flesh] up|down`
+  (output world/<tier>/stairs). The Workings path is untouched: both PNGs re-render byte-identical and props.json is equal in content.
+- It keeps the approved method: the same SDF ray-marcher, exact engine projection, light fitted to the wall faces (0.92 / 0.55), SS 4, box filter, grade, binary alpha,
+  treads overhanging their risers, stairs down dropping TOWARD the viewer, stairs up climbing AWAY into a cut through the back wall, and nothing above 56 px.
+- Surfaces are the sheets that built each tileset, with no new textures and no ChatGPT prompts:
+  - labs: l_wall and l_floor;
+  - caves: c_wall and c_floor;
+  - flesh: f_wall, f_floor and aleph_tex_boneplate;
+  - wall caps are the floor sheet x 0.32, as tile_project --top makes them.
+- Each sheet carries a gain to the level of the game tiles it built. Measured: caves walls 1.34, flesh walls 1.14, labs floor 0.875, bone plate 0.8 (the game's floor_boneplate is 0.56; raised so the bone carries the idea).
+- **Labs** (the stair is built of the wall):
+  - up: off-white panel returns frame the cut; a straight flight of floor-tile treads, grout on every nosing; panel balustrades carry the wall's grey stripe down the flight. No fan, no posts, nothing curved.
+  - down: the Workings plan, with the low walls being wall_lab cut down like its cutaway walls; the shaft is lined with panel all the way down.
+- **Antechamber** (wrong scale):
+  - up: three black-stone steps across the whole footprint, risers 0.27 (about three human risers, over the marine's knee) and treads 0.62 deep, rising to a narrow slot that runs the wall's full height. No parapet or rail.
+  - down: a plain opening that fills the footprint, with no kerb; giant steps (0.3 / 0.45). Fog is eased (0.4) so two steps show before the dark.
+- **Flesh** (a stair grown as a spine):
+  - up: bone-plate treads fused into one smooth tissue body (smin) that carries the flight, rises as its sides and stands as the jambs. A strip of tissue shows between plates.
+  - down: a low rounded tissue lip swells out of the floor (gap on the front tile's down-left side); the opening's edge rounds down into tissue; bone treads.
+- Sizes and anchors (tiles 2x2, anchor = footprint centre):
+  - labs: up 124x118 (61,87), down 128x83 (64,51);
+  - caves: up 123x111 (60,80), down 109x55 (58,26);
+  - flesh: up 123x116 (60,86), down 128x74 (64,42).
+- Review: out/stairs/tiers/<tier>_stairs_{up,down}_review.png (new out/stairs/tier_review.py).
+  - Each shows the sprite C1-quantized (tier palette, Bayer) among the tier's game tiles (with the back wall row for up) and the marine, normal and mirrored, at 1x and 3x.
+  - Touchstones beside it: labs specimen_tank and cryo_pod_row; caves tablet_spiral and pillar; flesh rib_spine and growth_vat.
+  - Grid check: out/stairs/tiers/<tier>_stairs_*_grid.png (grid_overlay.py now takes an optional TIER). All six sit on the 2:1 grid, inside the footprint.
+- Traps at 1x:
+  - Labs: grimy off-white, not hospital-bright, no holograms.
+  - Antechamber: plain, no runes or crystals. Watch: a stepped stone block can lean Mayan; kept unornamented.
+  - Flesh: no tentacles, eyes, slime or gore. The flesh up side-swellings still read a little like parapets.
+- Option, not built: GDD level 8 "stairs down of carved stone no human made". The caves stairs_down sprite could serve as Labs L8's stairs down as-is, but that needs a per-level art override in the game code.
+- Ran tools/copy_art.py.
+
+## 2026-12-06 Antechamber stairs revised (art director), after user feedback in game: "Antechamber is pretty... Plain?"
+- Labs and Flesh left alone. The diagnosis was right idea, blank execution: bare blue-black blocks with none of the touchstones' carved character, and too dark to read in game.
+- Material, both stairs: carved stone in the tablets' colour.
+  - c_floor's own detail (luminance), recoloured to the warm stone of tablet_spiral / pillar / altar, pre-grade (0.20, 0.165, 0.14).
+  - This is a little brighter than the cave floor, so the form reads, and it sits with the carved props rather than the natural rock.
+  - Config key: TIERS["caves"]["stone"].
+- **stairs_up** (the tablets' carving at a giant's scale): the same three giant steps, with the tablet spiral cut into every tread as real geometry.
+  - Groove: pitch 0.16, width 0.046, depth 0.06, so it holds its shadow at 1x.
+  - The same spiral three times over is the tier's quiet repetition.
+  - It still climbs to the narrow full-height slot. 123x111, anchor (60,80).
+- **stairs_down** (light from the deep): the same opening and giant steps, now lit by a green glow from below (#6ae04e, the fluid's colour), added after the depth fog.
+  - It rises with depth from the rim (1.3 x depth/0.6), is aimed down the flight so it catches the risers facing the viewer, and has 30% ambient on the shaft.
+  - The room light still dies with depth (fog 1.6), so the bottom is green, not grey. 109x55, anchor (58,26).
+  - Tension noted: bible rule 3 says no baked coloured lights. This is the tier accent the coordinator asked for, kept to the stairwell's own interior. If the game ever renders stair glow masks, it should move to one.
+- Considered and not used: "steps that don't agree", which risks reading as the off-grid error the user flagged before; and a slot taller than the wall, which breaks the 56 px rule.
+- Review: out/stairs/tiers/caves_stairs_{up,down}_review.png and _grid.png (regenerated). Ran tools/copy_art.py.

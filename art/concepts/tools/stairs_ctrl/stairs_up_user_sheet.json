@@ -1,0 +1,21 @@
+{
+ "_note": "stairs_up from the user's reference chatgpt/sheets/aleph_stairs_up_user.png (ChatGPT, supplied by the user 2026-12-06). It is a clean parallel projection: measured on it, wall-direction edges run at +0.295..0.315 (steps, lintel, stub tops) and depth edges at -0.80..-0.82 (both parapets, floor line); verticals vertical. One affine y' = 0.224x + 0.905y sends them to +-0.5; scale 615 px (left post edge 505 -> right post front edge 1120) = 2 tiles; the right parapet's front-right foot (754,1017) = tile (2, 1.49).",
+ "tiles": [
+  2,
+  2
+ ],
+ "params": {},
+ "points": [],
+ "base": [
+  0.1041,
+  0,
+  -62.1714,
+  0.0233184,
+  0.0942105,
+  -57.554152099999996
+ ],
+ "grid": {
+  "step": 24,
+  "exclude": []
+ }
+}

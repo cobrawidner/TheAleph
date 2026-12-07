@@ -138,10 +138,11 @@ static func _add_walls(layout: LevelLayout) -> void:
 		layout.set_tile(t, LevelLayout.Tile.WALL)
 
 
-## Up stairs in a random room; down stairs in the room farthest from it.
+## Up stairs in a random room, against its back wall; down stairs in the room
+## farthest from them, a 2 x 2 stairwell.
 static func _place_stairs(layout: LevelLayout, rng: GameRng) -> void:
 	var up_room := layout.rooms[rng.range_int(0, layout.rooms.size() - 1)]
-	layout.stairs_up = _stairs_spot(layout, up_room)
+	place_up_stairs(layout, up_room)
 	var dist := layout.reachable_from(layout.stairs_up)
 	var best := up_room
 	var best_dist := -1
@@ -150,7 +151,84 @@ static func _place_stairs(layout: LevelLayout, rng: GameRng) -> void:
 		if dist.get(spot, -1) > best_dist:
 			best_dist = dist[spot]
 			best = room
-	layout.stairs_down = _stairs_spot(layout, best)
+	place_down_stairs(layout, best)
+
+
+## The up stairs climb into a back wall (the up-right or up-left one, which the
+## camera sees): a 2 x 2 footprint against it, stairs_up its front corner (the
+## tile you step on). Tries `room` first, then the other rooms; with no free
+## wall run anywhere they stand in the open near the room's centre.
+## `candidates` limits the other rooms tried (the Flesh keeps its middle chamber clear).
+static func place_up_stairs(layout: LevelLayout, room: Rect2i, candidates: Array = []) -> void:
+	var order: Array[Rect2i] = [room]
+	for r: Rect2i in (candidates if not candidates.is_empty() else layout.rooms):
+		if r != room:
+			order.append(r)
+	for r in order:
+		var best := {}
+		var best_d := INF
+		var centre := Vector2(r.get_center())
+		for y in range(r.position.y, r.end.y + 1):
+			for x in range(r.position.x, r.end.x + 1):
+				var c := Vector2i(x, y)
+				for wall: Vector2i in [Vector2i(0, -1), Vector2i(-1, 0)]:
+					if _wall_run_ok(layout, c, wall):
+						var d := Vector2(c).distance_to(centre)
+						if d < best_d:
+							best_d = d
+							best = { "tile": c, "wall": wall }
+		if not best.is_empty():
+			layout.stairs_up = best["tile"]
+			layout.stairs_up_wall = best["wall"]
+			return
+	layout.stairs_up = _stairs_spot(layout, room)
+	layout.stairs_up_wall = Vector2i.ZERO
+
+
+## A 2 x 2 footprint with front corner `c`: all floor, wall right behind its back
+## row along `wall`, and floor in front of its front row (the way onto it).
+static func _wall_run_ok(layout: LevelLayout, c: Vector2i, wall: Vector2i) -> bool:
+	var along := Vector2i(1, 0) if wall == Vector2i(0, -1) else Vector2i(0, 1)
+	for i in 2:
+		var front := c - along * i
+		var back := front + wall
+		if layout.get_tile(front) != LevelLayout.Tile.FLOOR or layout.get_tile(back) != LevelLayout.Tile.FLOOR 				or layout.get_tile(back + wall) != LevelLayout.Tile.WALL or layout.get_tile(front - wall) != LevelLayout.Tile.FLOOR:
+			return false
+	return true
+
+
+## The down stairs: a 2 x 2 walled stairwell head near the room's centre with
+## open floor all round it, so it never plugs a passage; its doorway faces
+## down-left, or down-right (art mirrored) on alternate tiles. Else one tile.
+static func place_down_stairs(layout: LevelLayout, room: Rect2i) -> void:
+	var centre := Vector2(room.get_center())
+	var size := Vector2i(2, 2)
+	var best := Vector2i(-1, -1)
+	var best_d := INF
+	for y in range(room.position.y, room.end.y + 1):
+		for x in range(room.position.x, room.end.x + 1):
+			var c := Vector2i(x, y)
+			if _clear_box(layout, c - size, size + Vector2i(2, 2)):
+				var d := Vector2(c).distance_to(centre)
+				if d < best_d:
+					best_d = d
+					best = c
+	if best != Vector2i(-1, -1):
+		layout.stairs_down = best
+		layout.stairs_down_size = size
+		layout.stairs_down_flip = (best.x + best.y) % 2 == 1
+	else:
+		layout.stairs_down = _stairs_spot(layout, room)
+		layout.stairs_down_size = Vector2i.ONE
+		layout.stairs_down_flip = false
+
+
+static func _clear_box(layout: LevelLayout, from: Vector2i, size: Vector2i) -> bool:
+	for y in range(from.y, from.y + size.y):
+		for x in range(from.x, from.x + size.x):
+			if layout.get_tile(Vector2i(x, y)) != LevelLayout.Tile.FLOOR:
+				return false
+	return true
 
 
 ## A floor tile near the room's center that isn't a pillar.

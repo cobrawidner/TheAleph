@@ -172,10 +172,14 @@ func _draw() -> void:
 		var item: Item = inv.equipped.get(slot)
 		if item != null:
 			_draw_item(item, rect)
-	# A two-handed weapon shows faded in the empty right hand, as in D1.
+	# A two-handed weapon shows as a dark ghost in the other hand, as in D1, so
+	# the empty slot explains itself.
 	var left: Item = inv.equipped.get("left_hand")
 	if left != null and left.is_two_handed():
-		draw_rect(SLOT_RECTS["right_hand"], Color(0.3, 0.3, 0.3, 0.3))
+		var other: Rect2 = SLOT_RECTS["right_hand"]
+		draw_rect(other.grow(-1), Color(0.0, 0.0, 0.0, 0.35))
+		ItemIcons.draw(self, left, other, Color(0.45, 0.42, 0.38, 0.5))
+		draw_string(UiFont.at(10), Vector2(other.position.x + 3, other.end.y - 4), "2H", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(0.75, 0.68, 0.5, 0.85))
 	if not art:
 		for y in inv.rows:
 			for x in inv.columns:

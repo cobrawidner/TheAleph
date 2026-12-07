@@ -62,7 +62,7 @@ static func texture(item: Item) -> Texture2D:
 	return _cache[file]
 
 
-static func draw(canvas: CanvasItem, item: Item, rect: Rect2) -> void:
+static func draw(canvas: CanvasItem, item: Item, rect: Rect2, tint := Color.WHITE) -> void:
 	var tex := texture(item)
 	if tex != null:
 		# Native size, centred, scaled only by whole numbers so the 640x480 pixels stay crisp;
@@ -72,7 +72,7 @@ static func draw(canvas: CanvasItem, item: Item, rect: Rect2) -> void:
 		if scale >= 1.0:
 			scale = floorf(scale)
 		var drawn := (size * scale).floor()
-		canvas.draw_texture_rect(tex, Rect2((rect.position + (rect.size - drawn) / 2.0).floor(), drawn), false)
+		canvas.draw_texture_rect(tex, Rect2((rect.position + (rect.size - drawn) / 2.0).floor(), drawn), false, tint)
 		return
 	var r := rect.grow(-3.0)
 	var c := r.get_center()

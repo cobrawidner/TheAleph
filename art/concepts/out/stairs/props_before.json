@@ -1,0 +1,26 @@
+{
+ "stairs_down": {
+  "file": "stairs_down.png",
+  "size": [
+   128,
+   91
+  ],
+  "anchor": [
+   64,
+   58
+  ],
+  "_note": "2x2 walled stairwell head (Room._big_stairs): chest-high riveted walls, doorway in the down-left wall, steps going down inside; mirrored for a down-right doorway. Anchor = the footprint centre (32 px above the front corner)."
+ },
+ "stairs_up": {
+  "file": "stairs_up.png",
+  "size": [
+   82,
+   77
+  ],
+  "anchor": [
+   48,
+   53
+  ],
+  "_note": "Climbs into an up-right back wall over a 2x1 footprint (Room._big_stairs mirrors it for up-left walls). Anchor = the footprint centre: 16 px left and 24 px up from the front corner."
+ }
+}

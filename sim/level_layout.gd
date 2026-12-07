@@ -12,6 +12,15 @@ var tiles: PackedByteArray
 var rooms: Array[Rect2i] = []
 var stairs_up: Vector2i
 var stairs_down: Vector2i
+## Which back wall the up stairs climb into: (0, -1) the up-right wall, (-1, 0)
+## the up-left one (the art is mirrored), ZERO when no room had a free wall run
+## (they stand in the open, one tile). Their footprint is 2 x 2 with stairs_up
+## its front corner, its back row against that wall.
+var stairs_up_wall := Vector2i.ZERO
+## The down stairs' footprint, stairs_down its front corner: 2 x 2 (the art
+## mirrored when stairs_down_flip), or ONE.
+var stairs_down_size := Vector2i.ONE
+var stairs_down_flip := false
 ## Set dressing the generator wants placed: [{ kind, tile }] (the galleries' tablets).
 var decor: Array[Dictionary] = []
 

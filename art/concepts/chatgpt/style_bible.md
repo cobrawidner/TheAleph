@@ -1,5 +1,7 @@
 # SUBSTRATA style bible (art direction for ChatGPT-generated art)
 
+**Per-tier look:** `art/concepts/TIERS.md`. Read the tier sheet before any art task, and add its prompt block after preamble A.
+
 ## The direction in one paragraph
 SUBSTRATA should look like a lost 1997 PC game: pre-rendered, dark and quiet, seen through a fixed isometric camera at 640x480.
 A failing mining colony on a dead moon sits over something ancient and vast that dreams. The surface is **grim colony sci-fi**, in the

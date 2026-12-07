@@ -14,6 +14,8 @@ var footprint := Vector2i.ONE
 ## A filler's strip of the big prop: { folder, id, origin (the prop's front
 ## corner, from here), at (its draw point from there), x0, x1, flip }.
 var band := {}
+## The fixture this filler is part of (big stairs): pointing at it points at that.
+var part_of: Fixture
 
 ## How far a strip runs when it's the last one on its side.
 const FAR := 100000.0

@@ -1,0 +1,34 @@
+{
+ "stairs_down": {
+  "file": "stairs_down.png",
+  "size": [
+   128,
+   83
+  ],
+  "anchor": [
+   64,
+   51
+  ],
+  "tiles": [
+   2,
+   2
+  ],
+  "_note": "Stairs down, built in code (tools/stairs_build.py down) from the Workings sheets: low panel walls on all four sides, a gap in the down-left wall of the front tile, a plate ledge to the back, then a flight dropping towards the viewer through cut rock into the black under the near wall. Footprint 2x2; anchor = footprint centre."
+ },
+ "stairs_up": {
+  "file": "stairs_up.png",
+  "size": [
+   103,
+   108
+  ],
+  "anchor": [
+   40,
+   87
+  ],
+  "tiles": [
+   2,
+   2
+  ],
+  "_note": "Stairs up, built in code (tools/stairs_build.py up) from the Workings sheets (wall_panel, floor_plate, wall_rock) with the walls' shading: two steel posts on the wall line flanking an open cut through the wall (no lintel), a straight flight between two low panel parapets, two curved fan steps, a black passage beyond. Footprint 2 along the up-right wall x 2 deep; the posts stand on the wall line. Mirrored for up-left walls. Anchor = footprint centre."
+ }
+}

@@ -113,6 +113,9 @@ static func prop(folder: String, id: String) -> Dictionary:
 		return _json[key]
 	var result := {}
 	var doc: Variant = json(folder + "/props.json")
+	if not doc is Dictionary:
+		# Some folders name their sheet index after the folder (ground_items/ground_items.json).
+		doc = json(folder + "/" + folder.get_file() + ".json")
 	if doc is Dictionary and doc.has(id):
 		var t := tex(folder + "/" + str(doc[id]["file"]))
 		if t != null:

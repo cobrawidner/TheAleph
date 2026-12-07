@@ -1,0 +1,34 @@
+{
+ "stairs_up": {
+  "file": "stairs_up.png",
+  "size": [
+   123,
+   116
+  ],
+  "anchor": [
+   60,
+   86
+  ],
+  "tiles": [
+   2,
+   2
+  ],
+  "_note": "Stairs up, built in code (tools/stairs_build.py flesh up) from the Flesh sheets (f_wall, f_floor, aleph_tex_boneplate): a stair grown as a spine. Bone-plate treads fused into one swelling of tissue that carries the flight, rises as its sides and stands as the jambs of the cut through the wall. Footprint 2 along the up-right wall x 2 deep. Mirrored for up-left walls. Anchor = footprint centre."
+ },
+ "stairs_down": {
+  "file": "stairs_down.png",
+  "size": [
+   128,
+   74
+  ],
+  "anchor": [
+   64,
+   42
+  ],
+  "tiles": [
+   2,
+   2
+  ],
+  "_note": "Stairs down, built in code (tools/stairs_build.py flesh down) from the Flesh sheets: a low rounded lip of tissue swelling out of the floor on four sides (gap on the front tile's down-left side), the opening rounded down into a tissue throat, bone-plate treads fused into it dropping towards the viewer. Footprint 2x2; anchor = footprint centre."
+ }
+}

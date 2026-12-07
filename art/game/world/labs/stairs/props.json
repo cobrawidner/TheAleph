@@ -1,0 +1,34 @@
+{
+ "stairs_up": {
+  "file": "stairs_up.png",
+  "size": [
+   124,
+   118
+  ],
+  "anchor": [
+   61,
+   87
+  ],
+  "tiles": [
+   2,
+   2
+  ],
+  "_note": "Stairs up, built in code (tools/stairs_build.py labs up) from the Labs sheets (l_wall, l_floor) with the walls' shading: the stair is built of the wall. The off-white panel returns to frame an open cut through the wall; a straight flight of floor-tile treads between two panel balustrades carrying the wall's grey stripe down the flight; black passage beyond. Footprint 2 along the up-right wall x 2 deep. Mirrored for up-left walls. Anchor = footprint centre."
+ },
+ "stairs_down": {
+  "file": "stairs_down.png",
+  "size": [
+   128,
+   83
+  ],
+  "anchor": [
+   64,
+   51
+  ],
+  "tiles": [
+   2,
+   2
+  ],
+  "_note": "Stairs down, built in code (tools/stairs_build.py labs down) from the Labs sheets: low wall_lab walls on four sides cut down like the cutaway walls, a gap in the down-left wall of the front tile, a tiled ledge to the back, then a flight dropping towards the viewer down a shaft lined with the same panel. Footprint 2x2; anchor = footprint centre."
+ }
+}

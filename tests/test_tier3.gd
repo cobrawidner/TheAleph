@@ -121,7 +121,12 @@ func test_wraith_charge_slams_and_knocks_back() -> void:
 	var life := player.stats.life
 	# From 5+ tiles with a clear run, D1's rhino charges 43% of the time it decides.
 	var charged := false
+	var spot := wraith.tile
 	for i in 200:
+		# It may walk in instead of charging; put it back at range for the next decision.
+		if wraith.tile != spot:
+			room.vacate(wraith, wraith.tile)
+			wraith.place(room, spot)
 		wraith._goal = "normal"
 		wraith._rhino_ai(player)
 		if wraith._charging:

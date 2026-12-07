@@ -80,24 +80,32 @@ static func _mirror_rects(r: Rect2i, cells: int) -> Array[Rect2i]:
 static func _place_stairs(layout: LevelLayout, last: bool, rng: GameRng) -> void:
 	var sides := layout.rooms.slice(1)
 	var up_room: Rect2i = sides[rng.range_int(0, sides.size() - 1)]
-	layout.stairs_up = LevelGen._stairs_spot(layout, up_room)
+	LevelGen.place_up_stairs(layout, up_room, sides)
 	layout.stairs_down = NO_TILE
 	if last:
 		return
 	var dist := layout.reachable_from(layout.stairs_up)
 	var best_dist := -1
+	var best_room := Rect2i()
 	for room: Rect2i in sides:
 		var spot := LevelGen._stairs_spot(layout, room)
 		if dist.get(spot, -1) > best_dist:
 			best_dist = dist[spot]
-			layout.stairs_down = spot
+			best_room = room
+	if best_dist >= 0:
+		LevelGen.place_down_stairs(layout, best_room)
 
 
 ## Faces in the walls and half-swallowed Halcyon wrecks (GDD levels 13-14),
 ## and on the last level the three nerve clusters, as far apart as the side
 ## rooms allow.
 static func _dress(layout: LevelLayout, tier: Dictionary, dlvl: int, rng: GameRng) -> void:
-	var taken := { layout.stairs_up: true, layout.stairs_down: true }
+	var taken := {}
+	# Both stairs' whole footprints (2 x 2 when they fit), with a tile around them.
+	for stairs: Vector2i in [layout.stairs_up, layout.stairs_down]:
+		for y in range(-2, 2):
+			for x in range(-2, 2):
+				taken[stairs + Vector2i(x, y)] = true
 	if tier["face_dlvls"].any(func(d: Variant) -> bool: return int(d) == dlvl):
 		var by_wall := _floor_by_wall(layout)
 		for i in rng.range_int(int(tier["faces"]["min"]), int(tier["faces"]["max"])):

@@ -10,6 +10,19 @@ var label := ""
 var target_dlvl := -1
 ## What a sealed exit says when tried ("" = its tier's sealed message).
 var sealed_message := ""
+## Big stairs (Room._big_stairs): the tier's stairs art, the footprint (this
+## tile is its front corner) and whether the art is mirrored.
+var art_folder := ""
+var art_id := ""
+var footprint := Vector2i.ONE
+var flip := false
+
+
+## Where the art's anchor goes, from this tile: the footprint's centre (in the
+## mirrored frame when flipped).
+func art_at() -> Vector2:
+	var c := (Iso.to_world(Vector2i.ZERO) - Iso.to_world(footprint - Vector2i.ONE)) / 2.0
+	return Vector2(-c.x, c.y) if flip else c
 
 
 func display_name() -> String:
@@ -32,6 +45,12 @@ func _draw() -> void:
 			return
 		# The headframe is 3 x 3 and this is its front corner tile: drawn at its centre.
 		if target_dlvl < 0 and Art.draw_prop_band(self, Art.prop("world/town/props", "shaft_head"), Vector2.ZERO, Iso.to_world(Vector2i(-1, -1)), 0, -half, half):
+			return
+	if art_folder != "":
+		var half := Iso.TILE_W / 2.0
+		var lo := -TownProp.FAR if footprint.x <= 1 else -half
+		var hi := TownProp.FAR if footprint.y <= 1 else half
+		if Art.draw_prop_band(self, Art.prop(art_folder, art_id), Vector2.ZERO, art_at(), 0, lo, hi, flip):
 			return
 	if kind == Kind.DOWN and room != null:
 		var t := Art.tex("world/workings/stairs_down_g00.png")

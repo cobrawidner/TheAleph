@@ -1,0 +1,34 @@
+{
+ "stairs_down": {
+  "file": "stairs_down.png",
+  "size": [
+   128,
+   100
+  ],
+  "anchor": [
+   64,
+   68
+  ],
+  "tiles": [
+   2,
+   2
+  ],
+  "_note": "2x2 walled stairwell head (ChatGPT, art director 2026-12-06): riveted steel walls on all four sides, corner posts, open top; doorway with hazard threshold in the down-left wall near the front corner (the Stairs tile, max x / max y) onto a catwalk along the right wall to a back landing; the flight drops toward the viewer along the left half, under the near wall, into darkness. Mirrored for a down-right doorway. Anchor = footprint centre."
+ },
+ "stairs_up": {
+  "file": "stairs_up.png",
+  "size": [
+   100,
+   100
+  ],
+  "anchor": [
+   29,
+   82
+  ],
+  "tiles": [
+   2,
+   2
+  ],
+  "_note": "Stairs up built into an up-right wall (ChatGPT, art director 2026-12-06): a two-wide steel flight with yellow nosings, two curved fan steps at the foot, buttress left, parapet + pipe rail right, climbing into a riveted portal housing (2 tiles wide, stands in the wall row, paints over those two wall faces; short wall-plate stubs either side). Footprint 2 along the wall x 2 deep in front of it; mirrored for up-left walls. Anchor = footprint centre."
+ }
+}

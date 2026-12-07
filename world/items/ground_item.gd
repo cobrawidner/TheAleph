@@ -52,10 +52,22 @@ func _draw_outline() -> void:
 
 
 func _draw() -> void:
-	# The item lying flat (art/game/world/ground_items, made from its inventory icon).
-	if Art.draw_prop(self, _prop()):
+	# The item lying flat (art/game/world/ground_items, made from its inventory icon),
+	# on a soft contact shadow so it sits on the floor instead of hovering over it
+	# (gold piles are bright and small, and read as floating without one).
+	var p := _prop()
+	if not p.is_empty():
+		var w: float = p["size"].x * 0.38
+		var h: float = p["size"].y
+		_draw_shadow(Vector2(0, h * 0.18 + 1), w)
+		Art.draw_prop(self, p)
 		return
-	draw_set_transform(Vector2(0, 2), 0.0, Vector2(1.0, 0.45))
-	draw_circle(Vector2.ZERO, 10.0, Color(0, 0, 0, 0.45))
-	draw_set_transform(Vector2.ZERO)
+	_draw_shadow(Vector2(0, 2), 10.0)
 	ItemIcons.draw(self, item, Rect2(-11, -20, 22, 22))
+
+
+func _draw_shadow(at: Vector2, radius: float) -> void:
+	draw_set_transform(at, 0.0, Vector2(1.0, 0.45))
+	draw_circle(Vector2.ZERO, radius, Color(0, 0, 0, 0.3))
+	draw_circle(Vector2.ZERO, radius * 0.7, Color(0, 0, 0, 0.3))
+	draw_set_transform(Vector2.ZERO)

@@ -16,12 +16,30 @@ var stash: Stash
 ## Showing the shared tab instead of this character's own.
 var shared := false
 var _locker_tile := Vector2i(-1, -1)
+var _frame_box: StyleBoxTexture
+
+
+## The character panel's frame art, nine-sliced so it stretches to this
+## (taller) panel without distorting the border or the title band.
+func _frame() -> StyleBoxTexture:
+	if _frame_box == null:
+		var t := Art.tex("ui/character_panel.png")
+		if t == null:
+			return null
+		_frame_box = StyleBoxTexture.new()
+		_frame_box.texture = t
+		_frame_box.texture_margin_left = 12
+		_frame_box.texture_margin_right = 12
+		_frame_box.texture_margin_top = 34
+		_frame_box.texture_margin_bottom = 24
+	return _frame_box
 
 
 func _ready() -> void:
-	position = Vector2(10, 16)
-	size = Vector2(300, 304)
-	UiFrame.place(self, "character_panel")
+	# Same size as the inventory panel beside it, so the grid uses the same
+	# cell size and items line up with the cursor the same way.
+	position = Vector2(2, 6)
+	size = Vector2(316, 356)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 
 
@@ -49,25 +67,21 @@ func _process(_delta: float) -> void:
 
 
 func cell_size() -> int:
-	var page := UiFrame.page("character_panel")
-	return int(floorf(minf(page.size.x / tab().columns, (page.size.y - 44.0) / tab().rows)))
+	return InventoryPanel.CELL
 
 
 func grid_origin() -> Vector2:
-	var page := UiFrame.page("character_panel")
-	return Vector2(page.position.x + floorf((page.size.x - cell_size() * tab().columns) / 2.0), page.position.y + 20)
+	return Vector2(floorf((size.x - cell_size() * tab().columns) / 2.0), 34)
 
 
 func tab_rect(index: int) -> Rect2:
-	var page := UiFrame.page("character_panel")
-	var w := 84.0
-	var left := page.position.x + page.size.x / 2.0 - w - 2
-	return Rect2(left + index * (w + 4), page.position.y, w, 16)
+	var w := 58.0
+	var left := grid_origin().x + cell_size() * tab().columns - 2 * w - 4
+	return Rect2(left + index * (w + 4), 10, w, 16)
 
 
 func gold_button_rect() -> Rect2:
-	var page := UiFrame.page("character_panel")
-	var top := grid_origin().y + cell_size() * tab().rows + 6
+	var top := grid_origin().y + cell_size() * tab().rows + 4
 	return Rect2(grid_origin().x + cell_size() * tab().columns - 86, top, 86, 18)
 
 
@@ -137,10 +151,13 @@ func _notification(what: int) -> void:
 
 
 func _draw() -> void:
-	if not Art.draw_panel(self, "character_panel", size):
+	var frame := _frame()
+	if frame != null:
+		draw_style_box(frame, Rect2(Vector2.ZERO, size))
+	else:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.09, 0.085, 0.08, 0.94))
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.4, 0.38, 0.34), false, 1.0)
-	UiFrame.draw_title(self, "character_panel", "Bunk Locker", 13, GOLD)
+	draw_string(UiFont.at(13), Vector2(grid_origin().x + 4, 23), "Bunk Locker", HORIZONTAL_ALIGNMENT_LEFT, 140, 13, GOLD)
 	var font := UiFont.at(11)
 	for i in 2:
 		var r := tab_rect(i)

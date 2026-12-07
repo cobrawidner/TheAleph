@@ -311,3 +311,45 @@ from the upper left, nothing standing up out of it).
 > tray with a raised lip holding a bone saw, clamps, a rib spreader and scalpels laid out in a row, a drip of dried dark
 > blood off one corner, a stained cloth half over the tools. Sterile white and steel, cold and clinical; dried blood
 > dark red-brown only. No body, no gore, no text or numbers. Bold, readable silhouettes at 52 and 30 pixels tall.
+
+# 2026-12-06 Workings stairs, art director (user: "talk to ChatGPT, not Blender")
+
+Run in the **"Substrata art"** project, **one fresh chat per object**. Paste Style bible A, then E with N = 1, then the
+request. Optional: attach the user's structure reference (out/_ref_do_not_commit/user_stairs_*_reference.png) with
+"structure only: do NOT copy its stone style, its arches or its shapes; repaint the idea as our colony steel".
+Save as `chatgpt/sheets/aleph_stairs_down_w.png` / `aleph_stairs_up_w.png` (move the current ones to sheets_rejected).
+Cut with props.py-style crop to world/workings/stairs/, anchor = footprint centre.
+
+Geometry lesson (worked out in the projection maths; keep it in the prompt): at this camera, steps that descend AWAY
+from the viewer collapse into a flat ramp or disappear behind the near wall. Steps read only when their risers face the
+viewer: stairs down must drop TOWARD the viewer; stairs up must climb AWAY from the viewer.
+
+**ST-D** -> `aleph_stairs_down_w.png`
+> A stairwell head standing on the floor of a mining-colony room, seen from the isometric game camera (about 30 degrees
+> down, the square footprint drawn as a diamond: corners pointing up, down, left, right). Footprint 2 x 2 floor tiles
+> (about two human body lengths on each side). Four solid walls of rusted, riveted steel plate on ALL FOUR sides, about
+> waist high on a human, a heavy square steel post at each corner standing a little taller, a flat worn steel cap along
+> the wall tops, a faded yellow-and-black hazard band under the cap. Open at the top, no roof, no railings on top.
+> A narrow doorway in the LOWER-LEFT wall, close to its bottom corner, open down to floor level, with a hazard-striped
+> threshold. Inside: from the doorway a grated steel catwalk at floor level runs along the inside of the right-hand wall
+> to a landing across the back wall. From that back landing a steep flight of heavy steel steps with yellow-painted nosings
+> drops DOWN TOWARD THE VIEWER along the left half of the interior, below the floor: the top three or four steps clearly
+> visible with their risers facing us and lit, each one deeper, the rest sinking into black darkness and passing out of
+> sight under the near (lower-left) wall. A pipe guard rail along the catwalk's open edge over the drop; a pipe handrail
+> on the left inner wall following the steps down. A small caged sodium lamp on the inside of the back wall. Nothing
+> drawn outside the walls, no floor around it. Bold value shapes: lit left faces, darker right faces, black depth.
+
+**ST-U** -> `aleph_stairs_up_w.png`
+> A stairway built INTO the back wall of a mining-colony room, seen from the isometric game camera (about 30 degrees
+> down). The room's wall runs from lower left to upper right behind it. A substantial flight of heavy steel steps with
+> yellow-painted nosings climbs AWAY from the viewer, toward the upper right, into a tall dark doorway cut into a massive
+> riveted steel portal housing that stands in the wall line and rises higher than the room wall (about twice a human's
+> height), with a heavy riveted girder lintel and a faded hazard band over the opening. Inside the doorway the steps keep
+> climbing out of sight, faint warm light falling down them from the level above. On the left of the flight a solid
+> full-height steel buttress wall; on the right a low steel parapet riding the steps with a pipe handrail, so the whole
+> flight is visible. At the foot of the flight two wide curved steps fan out onto the floor in a half-round, an inviting
+> entrance. Footprint: the flight and fan cover 2 x 2 floor tiles in front of the wall; the housing is 2 tiles wide.
+> Risers face us and catch the key light. Rusted, riveted, oily steel; no text.
+
+Re-roll if: the steps run the wrong way (down-stairs going away from us, up-stairs coming toward us), any railing stands
+on top of the down-stairs walls, the walls are missing on any side, the lighting is from the right, or anything has text.

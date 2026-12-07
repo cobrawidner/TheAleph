@@ -1,0 +1,34 @@
+{
+ "stairs_up": {
+  "file": "stairs_up.png",
+  "size": [
+   123,
+   111
+  ],
+  "anchor": [
+   60,
+   80
+  ],
+  "tiles": [
+   2,
+   2
+  ],
+  "_note": "Stairs up, built in code (tools/stairs_build.py caves up) from the Antechamber sheets (c_floor detail in the tablets' stone colour, c_wall): the tablets' carving at a giant's scale. Three steps, each riser about three human risers, the full width of the footprint, the tablet spiral cut deep into every tread, climbing to a narrow full-height slot in the wall. No parapet or rail. Footprint 2 along the up-right wall x 2 deep. Mirrored for up-left walls. Anchor = footprint centre."
+ },
+ "stairs_down": {
+  "file": "stairs_down.png",
+  "size": [
+   109,
+   55
+  ],
+  "anchor": [
+   58,
+   26
+  ],
+  "tiles": [
+   2,
+   2
+  ],
+  "_note": "Stairs down, built in code (tools/stairs_build.py caves down) from the Antechamber sheets: a plain rectangular opening filling the footprint, no wall or kerb; giant carved-stone steps drop towards the viewer, lit faintly green (the fluid's #6ae04e) from the deep, the light catching the risers. Footprint 2x2; anchor = footprint centre."
+ }
+}

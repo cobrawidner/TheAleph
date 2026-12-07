@@ -1,0 +1,34 @@
+{
+ "stairs_down": {
+  "file": "stairs_down.png",
+  "size": [
+   128,
+   99
+  ],
+  "anchor": [
+   64,
+   67
+  ],
+  "tiles": [
+   2,
+   2
+  ],
+  "_note": "Stairs down (ChatGPT sheet chatgpt/sheets/aleph_stairs_down_w.png, art director 2026-12-06): squat walled pit, corner posts, doorway in the down-left wall of the front (Stairs) tile, catwalk + guard rail along the right wall, steps dropping toward the viewer into the dark under the near wall. Warped onto the exact 2:1 grid with tools/stairs_sheet_warp.py + tools/stairs_ctrl/stairs_down.json (walls/posts pinned in 3D, pit interior on a plain axis scale). Footprint 2x2; anchor = footprint centre."
+ },
+ "stairs_up": {
+  "file": "stairs_up.png",
+  "size": [
+   117,
+   101
+  ],
+  "anchor": [
+   44,
+   74
+  ],
+  "tiles": [
+   2,
+   2
+  ],
+  "_note": "Stairs up (ChatGPT image supplied by the user, chatgpt/sheets/aleph_stairs_up_user.png, 2026-12-06): riveted portal frame (lintel, two capped posts, wall plates either side), six straight steps between two low parapets with pipe rails, two curved fan steps at the foot. One affine to exact 2:1 (tools/stairs_sheet_warp.py + tools/stairs_ctrl/stairs_up.json). Footprint 2 along the up-right wall x 2 deep; the frame stands on the wall line and paints over those two wall faces; the plates reach about 0.4 tile past each end. Mirrored for up-left walls. Anchor = footprint centre."
+ }
+}
