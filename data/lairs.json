@@ -1,5 +1,7 @@
 {
 	"_note": "Lairs: the room a named monster (random unique) is placed in, dressed for its family so it reads as its den, not any room. A lair takes a room of at least room_tiles_min floor tiles without stairs or a set piece; the unique stands at its middle (D1 places them on any open tile; this is THE ALEPH's own). Props are \"folder:id\" under art/game/world (props.json there); decals \"folder:name\" from that folder's decal.json. centerpiece stands one tile behind the unique with a flank on each side; ring stands `count` solid props on a circle of `radius`; scatter lays `scatter_count` [min, max] props about the room (solid ones need open ground around them). light is a fixed light at the middle in that colour; flank_light lights each flank too. by_tier replaces fields on that tier; uniques replaces fields for one monster.",
+	"_flat": "Dressing props (lairs and themed rooms) all block movement except these: flat floor clutter you'd step over (playtest 2026-12-07). Per-kind solid lists and solid flags are no longer read.",
+	"flat": ["workings/decor:corpse_1", "workings/decor:corpse_2", "workings/decor:corpse_3", "workings/decor:corpse_4", "workings/decor:rubble_small", "workings/decor:cable_coil", "caves/props:bones", "caves/props:corpse"],
 	"room_tiles_min": 30,
 	"light_radius": 5,
 	"light_strength": 1.0,

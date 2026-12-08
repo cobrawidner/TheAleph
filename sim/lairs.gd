@@ -10,6 +10,12 @@ static func _config() -> Dictionary:
 	return GameData.table("lairs")
 
 
+## Every dressing prop stands in the way (playtest 2026-12-07: "I can walk right
+## through any prop") except flat floor clutter you'd step over (lairs.json "flat").
+static func is_flat(prop: String) -> bool:
+	return _config().get("flat", []).has(prop)
+
+
 ## A unique's theme: its family's, with that tier's and its own changes on top.
 static func theme(unique_id: String, tier_id: String) -> Dictionary:
 	var cfg := _config()
@@ -56,7 +62,7 @@ static func plan(layout: LevelLayout, tier_id: String, generator: String, unique
 
 
 ## Dresses one room around `center` from a theme (a lair's or a themed
-## room's): centerpiece one tile behind with a flank each side, a ring of solid
+## room's): centerpiece one tile behind with a flank each side, a ring of
 ## props, scatter about the room, wall props against the back walls, floor
 ## decals. Returns { props: [{ tile, prop, solid }], decals: { tile: "folder:name" },
 ## lights: [[tile, radius, strength, color]] } (flank lights only; the caller
@@ -74,9 +80,9 @@ static func dress(layout: LevelLayout, room: Rect2i, floors: Array[Vector2i], ce
 	var lit: bool = t.get("flank_light", false)
 	if t.get("centerpiece", "") != "":
 		var cp := center + Vector2i(-1, -1)
-		if add.call(cp, t["centerpiece"], t.get("centerpiece_solid", true)) and t.get("flank", "") != "":
+		if add.call(cp, t["centerpiece"], not is_flat(t["centerpiece"])) and t.get("flank", "") != "":
 			for side: Vector2i in [Vector2i(1, -1), Vector2i(-1, 1)]:
-				if add.call(cp + side, t["flank"], true) and lit and t.get("light") != null:
+				if add.call(cp + side, t["flank"], not is_flat(t["flank"])) and lit and t.get("light") != null:
 					out["lights"].append([cp + side, int(flank_light[0]), float(flank_light[1]), Color(t["light"])])
 	if t.has("ring"):
 		var ring: Dictionary = t["ring"]
@@ -91,9 +97,8 @@ static func dress(layout: LevelLayout, room: Rect2i, floors: Array[Vector2i], ce
 				a += rng.range_float(-0.3, 0.3)
 			# props: alternate round the ring (else the one prop).
 			var ring_prop: String = ring["props"][k % ring["props"].size()] if ring.has("props") else ring["prop"]
-			add.call(center + Vector2i(roundi(cos(a) * r), roundi(sin(a) * r)), ring_prop, ring.get("solid", true))
+			add.call(center + Vector2i(roundi(cos(a) * r), roundi(sin(a) * r)), ring_prop, not is_flat(ring_prop))
 	var scatter: Array = t.get("scatter", [])
-	var solid_set: Array = t.get("solid", [])
 	if not scatter.is_empty():
 		var span: Array = t.get("scatter_count", [3, 5])
 		var want := rng.range_int(int(span[0]), int(span[1]))
@@ -105,7 +110,7 @@ static func dress(layout: LevelLayout, room: Rect2i, floors: Array[Vector2i], ce
 			if maxi(absi(tile.x - center.x), absi(tile.y - center.y)) <= 1:
 				continue
 			var prop: String = scatter[rng.range_int(0, scatter.size() - 1)]
-			var solid := solid_set.has(prop)
+			var solid := not is_flat(prop)
 			if solid and not _clear_around(layout, tile, taken):
 				continue
 			if add.call(tile, prop, solid):
@@ -138,7 +143,7 @@ static func dress(layout: LevelLayout, room: Rect2i, floors: Array[Vector2i], ce
 			var prop: String = props[rng.range_int(0, props.size() - 1)]
 			if layout.get_tile(tile + Vector2i(-1, 0)) != LevelLayout.Tile.WALL:
 				prop += mirror
-			if add.call(tile, prop, wp.get("solid", false)):
+			if add.call(tile, prop, not is_flat(prop)):
 				want -= 1
 	out["taken"] = taken
 	return out

@@ -57,3 +57,46 @@ func test_arches_are_open_passages() -> void:
 	var shut := found.filter(func(a: Arch) -> bool: return not r.is_passable(a.tile))
 	runner.check(shut.is_empty(), "every arch is walkable")
 	r.free()
+
+
+## Playtest 2026-12-07: "I can walk right through any prop and chest". Every
+## dressing prop (lairs, themed rooms) and every unopened container blocks,
+## except the flat floor clutter listed in lairs.json "flat".
+func test_props_and_chests_block() -> void:
+	var flat: Array = GameData.table("lairs")["flat"]
+	var walk_through: Array[String] = []
+	var cut_off: Array[String] = []
+	var props := 0
+	for dlvl in [1, 2, 3, 4, 5, 8, 9, 12, 13, 16]:
+		for s in [7, 8]:
+			var tier := GameData.tier(dlvl)
+			var layout: LevelLayout
+			match tier["generator"]:
+				"labs": layout = LabGen.generate(tier, GameRng.new(s))
+				"caves": layout = CaveGen.generate(tier, GameRng.new(s))
+				"flesh": layout = FleshGen.generate(tier, dlvl, GameRng.new(s))
+				_: layout = LevelGen.generate(tier, GameRng.new(s))
+			var r := Room.new()
+			r.build(layout, tier, dlvl, GameRng.new(s))
+			r.populate(GameRng.new(s).derive("population"))
+			for f: Fixture in r.fixtures():
+				var stands: bool = (f is Decor and f.kind == "prop" and not flat.has(f.prop_ref)) \
+					or (f is LootContainer and not f.opened)
+				if stands:
+					props += 1
+					if r.is_passable(f.tile):
+						walk_through.append("%s on level %d" % [f.prop_ref if f is Decor else f.kind, dlvl])
+			# Doors opened and crates and drums smashed (D1: they're meant to be
+			# broken through); nothing else may stand in the way.
+			for d: Fixture in r.fixtures():
+				if d is Door:
+					d.open = true
+				elif d is LootContainer and d.kind in ["cargo_crate", "fuel_drum"]:
+					d.opened = true
+				r.refresh_tile(d.tile)
+			if r.stairs_down != null and r._astar.get_id_path(r.arrival_tile(r.stairs_up), r.stairs_down.tile, false).is_empty():
+				cut_off.append("level %d seed %d" % [dlvl, s])
+			r.free()
+	runner.check(props > 50, "levels have props and containers to test (%d)" % props)
+	runner.check(walk_through.is_empty(), "none can be walked through: %s" % str(walk_through.slice(0, 6)))
+	runner.check(cut_off.is_empty(), "solid props never cut off the stairs down: %s" % str(cut_off))
