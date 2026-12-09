@@ -1,50 +1,53 @@
 {
- "name": "psion",
- "views": {
-  "S": "../chatgpt/sheets/psion_S.png",
-  "SW": "../chatgpt/sheets/psion_SW.png",
-  "W": "../chatgpt/sheets/psion_W.png",
-  "NW": "../chatgpt/sheets/psion_NW.png",
-  "N": "../chatgpt/sheets/psion_N.png"
- },
- "out": "../actors/psion",
- "frame": [
-  64,
-  80
- ],
- "anchor": [
-  32,
-  72
- ],
- "height": 46,
- "style": "normal",
- "item": 1,
- "anatomical": true,
- "lead_A": [
-  "S",
-  "SW",
-  "W",
-  "NW",
-  "N"
- ],
- "item_grip": 0.28,
- "anims": {
-  "idle": 8,
-  "walk": 8,
-  "attack": 12,
-  "cast": 12,
-  "hit": 4,
-  "death": 12
- },
- "brightness": 1.2,
- "visible": {
-  "torso": 0.66
- },
- "widen": {
-  "arm": 1.2,
-  "leg": 1.08
- },
- "grip": 50,
- "weapon_pose": "marine_weapon.json",
- "walk_keys": "marine_walk.json"
+	"name": "psion",
+	"views": {
+		"S": "../chatgpt/sheets/psion_S.png",
+		"SW": "../chatgpt/sheets/psion_SW.png",
+		"W": "../chatgpt/sheets/psion_W.png",
+		"NW": "../chatgpt/sheets/psion_NW.png",
+		"N": "../chatgpt/sheets/psion_N.png"
+	},
+	"out": "../actors/psion",
+	"frame": [
+		64,
+		80
+	],
+	"anchor": [
+		32,
+		72
+	],
+	"height": 46,
+	"style": "normal",
+	"item": 1,
+	"anatomical": true,
+	"lead_A": [
+		"S",
+		"SW",
+		"W",
+		"NW",
+		"N"
+	],
+	"item_grip": 0.28,
+	"anims": {
+		"idle": 8,
+		"walk": 8,
+		"attack": 12,
+		"block": 4,
+		"hit": 4,
+		"death": 12,
+		"cast": 12,
+		"shoot": 12
+	},
+	"brightness": 1.2,
+	"visible": {
+		"torso": 0.66
+	},
+	"widen": {
+		"arm": 1.2,
+		"leg": 1.08
+	},
+	"grip": 50,
+	"weapon_pose": "marine_weapon.json",
+	"walk_keys": "marine_walk.json",
+	"gear": "gear.json"
 }

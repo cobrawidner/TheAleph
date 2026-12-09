@@ -60,12 +60,22 @@ static func sprite(id: String) -> Dictionary:
 			var t := tex("actors/%s/%s" % [id, doc["anims"][anim]["file"]])
 			if t != null:
 				anims[anim] = { "tex": t, "frames": int(doc["anims"][anim]["frames"]) }
+		# The hero's held gear (puppet.py render_gear): { family: { anim: tex } }, each drawn over the body.
+		var gear := {}
+		for family: String in doc.get("gear", {}):
+			for anim: String in doc["gear"][family]:
+				var gt := tex("actors/%s/%s" % [id, doc["gear"][family][anim]])
+				if gt != null:
+					if not gear.has(family):
+						gear[family] = {}
+					gear[family][anim] = gt
 		if not anims.is_empty():
 			result = {
 				"frame": Vector2(doc["frame"][0], doc["frame"][1]),
 				"anchor": Vector2(doc["anchor"][0], doc["anchor"][1]),
 				"recolour_of": str(doc.get("recolour_of", "")),
 				"anims": anims,
+				"gear": gear,
 			}
 	_sprites[id] = result
 	return result
@@ -86,8 +96,9 @@ static func dir16(v: Vector2) -> int:
 
 ## Draws one frame of an actor animation with its anchor at `at`. Returns false
 ## if the set has no such animation.
+## `gear`: held-gear families drawn over the body on the same frame (Art.sprite "gear").
 static func draw_frame(ci: CanvasItem, set: Dictionary, anim: String, row: int, frame: int,
-		at := Vector2.ZERO, scale := 1.0, color := Color.WHITE) -> bool:
+		at := Vector2.ZERO, scale := 1.0, color := Color.WHITE, gear: Array = []) -> bool:
 	if set.is_empty() or not set["anims"].has(anim):
 		return false
 	var a: Dictionary = set["anims"][anim]
@@ -95,8 +106,13 @@ static func draw_frame(ci: CanvasItem, set: Dictionary, anim: String, row: int, 
 	var t: Texture2D = a["tex"]
 	row = mini(row, int(t.get_height() / size.y) - 1)
 	frame = clampi(frame, 0, int(a["frames"]) - 1)
-	ci.draw_texture_rect_region(t, Rect2(at - set["anchor"] * scale, size * scale),
-		Rect2(Vector2(frame * size.x, row * size.y), size), color)
+	var dest := Rect2(at - set["anchor"] * scale, size * scale)
+	var src := Rect2(Vector2(frame * size.x, row * size.y), size)
+	ci.draw_texture_rect_region(t, dest, src, color)
+	for family in gear:
+		var layer: Texture2D = set.get("gear", {}).get(family, {}).get(anim)
+		if layer != null:
+			ci.draw_texture_rect_region(layer, dest, src, color)
 	return true
 
 

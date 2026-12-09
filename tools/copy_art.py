@@ -94,8 +94,10 @@ def main():
             continue
         doc = json.load(open(meta, encoding="utf8"))
         n += copy(meta, os.path.join(DST, "actors", actor, actor + ".json"))
-        for anim in doc["anims"].values():
-            n += copy_c1(os.path.join(actors, actor, anim["file"]), os.path.join(DST, "actors", actor, anim["file"]),
+        files = [anim["file"] for anim in doc["anims"].values()]
+        files += [f for layer in doc.get("gear", {}).values() for f in layer.values()]   # the hero's held gear layers
+        for f in files:
+            n += copy_c1(os.path.join(actors, actor, f), os.path.join(DST, "actors", actor, f),
                          _c1_load()["pals"]["actors"], "c1_palette_actors.json")
     n += copy_tree(os.path.join(SRC, "world"), os.path.join(DST, "world"))
     n += copy_tree(os.path.join(SRC, "ui"), os.path.join(DST, "ui"))

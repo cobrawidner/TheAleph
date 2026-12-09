@@ -1,0 +1,9 @@
+{
+	"_note": "Held gear layers (puppet.py, cfg \"gear\"): one look per item family, drawn over the empty-handed body with the hand placements from the gear editor. image: one per view, its height in figure px in gear/sizes.json (tools/gear_prep.py); grip: where the hand holds it, fraction from its top; pose: the placement file; skip: body animations it never shows in (no layer is made for them).",
+	"blade":     { "image": "gear/blade_{view}.png", "grip": 0.12, "pose": "marine_weapon.json", "kind": "weapon", "skip": ["shoot"] },
+	"cutter":    { "image": "gear/cutter_{view}.png", "grip": 0.08, "pose": "marine_weapon.json", "kind": "weapon", "skip": ["shoot"] },
+	"breaker":   { "image": "gear/breaker_{view}.png", "grip": 0.08, "pose": "marine_weapon.json", "kind": "weapon", "skip": ["shoot"] },
+	"psi_staff": { "image": "gear/psi_staff_{view}.png", "grip": 0.28, "pose": "marine_weapon.json", "kind": "weapon", "skip": ["shoot"] },
+	"firearm":   { "image": "gear/firearm_{view}.png", "grip": 0.20, "pose": "scout_weapon.json",  "kind": "weapon", "skip": ["attack"] },
+	"shield":    { "image": "gear/shield_{view}.png", "pose": "marine_shield.json", "kind": "shield" }
+}

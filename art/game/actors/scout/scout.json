@@ -31,6 +31,10 @@
    "file": "scout_attack.png",
    "frames": 12
   },
+  "block": {
+   "file": "scout_block.png",
+   "frames": 4
+  },
   "hit": {
    "file": "scout_hit.png",
    "frames": 4
@@ -38,6 +42,61 @@
   "death": {
    "file": "scout_death.png",
    "frames": 12
+  },
+  "shoot": {
+   "file": "scout_shoot.png",
+   "frames": 12
+  }
+ },
+ "gear": {
+  "blade": {
+   "idle": "gear_blade_idle.png",
+   "walk": "gear_blade_walk.png",
+   "attack": "gear_blade_attack.png",
+   "block": "gear_blade_block.png",
+   "hit": "gear_blade_hit.png",
+   "death": "gear_blade_death.png"
+  },
+  "cutter": {
+   "idle": "gear_cutter_idle.png",
+   "walk": "gear_cutter_walk.png",
+   "attack": "gear_cutter_attack.png",
+   "block": "gear_cutter_block.png",
+   "hit": "gear_cutter_hit.png",
+   "death": "gear_cutter_death.png"
+  },
+  "breaker": {
+   "idle": "gear_breaker_idle.png",
+   "walk": "gear_breaker_walk.png",
+   "attack": "gear_breaker_attack.png",
+   "block": "gear_breaker_block.png",
+   "hit": "gear_breaker_hit.png",
+   "death": "gear_breaker_death.png"
+  },
+  "psi_staff": {
+   "idle": "gear_psi_staff_idle.png",
+   "walk": "gear_psi_staff_walk.png",
+   "attack": "gear_psi_staff_attack.png",
+   "block": "gear_psi_staff_block.png",
+   "hit": "gear_psi_staff_hit.png",
+   "death": "gear_psi_staff_death.png"
+  },
+  "firearm": {
+   "idle": "gear_firearm_idle.png",
+   "walk": "gear_firearm_walk.png",
+   "block": "gear_firearm_block.png",
+   "hit": "gear_firearm_hit.png",
+   "death": "gear_firearm_death.png",
+   "shoot": "gear_firearm_shoot.png"
+  },
+  "shield": {
+   "idle": "gear_shield_idle.png",
+   "walk": "gear_shield_walk.png",
+   "attack": "gear_shield_attack.png",
+   "block": "gear_shield_block.png",
+   "hit": "gear_shield_hit.png",
+   "death": "gear_shield_death.png",
+   "shoot": "gear_shield_shoot.png"
   }
  }
 }

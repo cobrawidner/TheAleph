@@ -898,6 +898,101 @@ def export_walk_editor(rigs, cfg, frame_wh, anchor, out, walk_path, pose_path, w
     print("wrote", out)
 
 
+def gear_pose(anim, f, n, cfg):
+    """A body pose for the gear sheets: "shoot" is the rifle's shoulder-and-fire; "attack" is always a swing."""
+    style = cfg.get("style", "normal")
+    if anim == "shoot":
+        return apply_pose(pose_curve("attack", f, n, "rifle"), "attack", f, n, cfg.get("pose"))
+    if style == "rifle":
+        style = "normal"
+    return apply_pose(pose_curve(anim, f, n, style), anim, f, n, cfg.get("pose"))
+
+
+def render_gear(cfg, rigs, rel, out, frame_wh, anchor, anims):
+    """The hero as layers: <name>_<anim>.png is the body with empty hands, and gear_<family>_<anim>.png holds
+    only the pixels that one family's held item changes (behind the body it's hidden, so only what shows). Drawn
+    body first and the layers over it, the frame is the same as rendering the item into the body.
+    Families and their hand placements: cfg "gear" (classes/gear.json)."""
+    fw, fh = frame_wh
+    gpath = rel(cfg["gear"])
+    gbase = os.path.dirname(gpath)
+    gear = {k: v for k, v in json.load(open(gpath)).items() if not k.startswith("_")}
+    sizes = json.load(open(os.path.join(gbase, "gear", "sizes.json")))
+    for fam, g in gear.items():
+        g["img"] = {v: Image.open(os.path.join(gbase, g["image"].format(view=v))).convert("RGBA") for v in VIEWS}
+        g["fig_h"] = sizes[fam]
+        g["poses"] = json.load(open(os.path.join(gbase, g["pose"])))
+    shield = next(k for k, g in gear.items() if g["kind"] == "shield")
+
+    def sized(g, rig):
+        """This view's gear image at this class sheet's scale, its figure height kept (the class it was cut from
+        gets it back unchanged)."""
+        im = g["img"][rig.v]
+        k = g["fig_h"][rig.v] / rig.s / im.size[1]
+        size = (max(1, round(im.size[0] * k)), max(1, round(im.size[1] * k)))
+        return im if size == im.size else im.resize(size, Image.LANCZOS)
+
+    for v, rig in rigs.items():
+        # Every body holds its arms as if armed: a weapon in the lead hand, a shield on the other forearm.
+        rig.p["shield"] = sized(gear[shield], rig)
+        rig.shield_pose = gear[shield]["poses"].get(v)
+        rig.__dict__.pop("_src", None)
+    for fam, g in gear.items():
+        if g["kind"] == "weapon":
+            g["sized"] = {v: sized(g, rig) for v, rig in rigs.items()}
+    first_weapon = next(k for k, g in gear.items() if g["kind"] == "weapon")
+
+    def frame(d, P, mode):
+        v = MIRROR.get(d, d)
+        rig = rigs[v]
+        kind, fam = mode
+        g = gear[fam if kind == "weapon" else first_weapon]
+        rig.p["item"] = g["sized"][v]
+        rig.item_grip = g["grip"]
+        rig.weapon_pose = g["poses"].get(v)
+        rig.__dict__.pop("_src", None)
+        swap_hands(rig, d in MIRROR)
+        try:
+            if d in MIRROR:
+                mp = {"shield": gear[shield]["poses"].get(d, "hide") if kind == "shield" else "hide",
+                      "weapon": g["poses"].get(d, "hide") if kind == "weapon" else "hide"}
+                return render(rig, P, frame_wh, anchor, cfg.get("brightness", 1.0), mirrored=mp)
+            rig.hide_item = kind != "weapon"
+            rig.hide_shield = kind != "shield"
+            return render(rig, P, frame_wh, anchor, cfg.get("brightness", 1.0))
+        finally:
+            rig.hide_item = rig.hide_shield = False
+            swap_hands(rig, False)
+
+    meta = {"name": cfg["name"], "frame": [fw, fh], "anchor": anchor, "dirs": DIRS, "anims": {}, "gear": {}}
+    for anim, n in anims.items():
+        body = Image.new("RGBA", (fw * n, fh * 8), (0, 0, 0, 0))
+        layers = {fam: Image.new("RGBA", (fw * n, fh * 8), (0, 0, 0, 0)) for fam, g in gear.items()
+                  if anim not in g.get("skip", [])}
+        for r, d in enumerate(DIRS):
+            for f in range(n):
+                P = gear_pose(anim, f, n, cfg)
+                b = frame(d, P, ("body", None))
+                body.alpha_composite(b, (f * fw, r * fh))
+                bb = np.asarray(b)
+                for fam, sheet in layers.items():
+                    a = np.asarray(frame(d, P, (gear[fam]["kind"], fam)))
+                    diff = (a != bb).any(-1)
+                    lay = np.zeros_like(a)
+                    lay[diff] = a[diff]
+                    sheet.alpha_composite(Image.fromarray(lay, "RGBA"), (f * fw, r * fh))
+        p = os.path.join(out, f"{cfg['name']}_{anim}.png")
+        body.save(p)
+        meta["anims"][anim] = {"file": os.path.basename(p), "frames": n}
+        for fam, sheet in layers.items():
+            gp = os.path.join(out, f"gear_{fam}_{anim}.png")
+            sheet.save(gp)
+            meta["gear"].setdefault(fam, {})[anim] = os.path.basename(gp)
+        print(cfg["name"], anim, "done")
+    json.dump(meta, open(os.path.join(out, cfg["name"] + ".json"), "w"), indent=1)
+    print("wrote", out)
+
+
 def main():
     cfg = json.load(open(sys.argv[1]))
     base = os.path.dirname(os.path.abspath(sys.argv[1]))
@@ -960,6 +1055,9 @@ def main():
             for d in MIRROR:
                 if d in poses:
                     hand_poses.setdefault(d, {})[part] = poses[d]
+    if cfg.get("gear"):
+        render_gear(cfg, rigs, rel, out, (fw, fh), anchor, anims)
+        return
     meta = {"name": cfg["name"], "frame": [fw, fh], "anchor": anchor, "dirs": DIRS, "anims": {}}
     for anim, n in anims.items():
         sheet = Image.new("RGBA", (fw * n, fh * 8), (0, 0, 0, 0))

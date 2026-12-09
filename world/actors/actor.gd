@@ -221,7 +221,12 @@ func _draw_sprite() -> void:
 	var color := sprite_tint
 	if state == State.HIT_RECOVERY and state_tick <= 2:
 		color = Color(1.6, 1.4, 1.4)
-	Art.draw_frame(self, sprite, anim, Art.dir_row(facing), frame, Vector2.ZERO, sprite_scale, color)
+	Art.draw_frame(self, sprite, anim, Art.dir_row(facing), frame, Vector2.ZERO, sprite_scale, color, _gear_layers())
+
+
+## Held-gear families drawn over the body (the hero's equipped weapon and shield).
+func _gear_layers() -> Array:
+	return []
 
 
 func _draw_placeholder() -> void:

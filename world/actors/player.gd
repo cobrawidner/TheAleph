@@ -99,6 +99,21 @@ func weapon() -> Item:
 	return null
 
 
+## What the hero visibly holds: the shield's layer, then the weapon's on top (one look per item
+## family, Art.sprite "gear"). Empty hands draw the bare body.
+func _gear_layers() -> Array:
+	var layers := []
+	for hand in ["left_hand", "right_hand"]:
+		var item: Item = inventory.equipped.get(hand)
+		if item != null and item.is_shield():
+			layers.append("shield")
+			break
+	var w := weapon()
+	if w != null:
+		layers.append(w.family())
+	return layers
+
+
 func has_firearm() -> bool:
 	var w := weapon()
 	return w != null and w.family() == "firearm" and w in stats.active_items
@@ -851,6 +866,8 @@ var _block_ticks := 0
 func _anim() -> Array:
 	if state == State.ATTACK and _action == "cast" and sprite["anims"].has("cast"):
 		return ["cast", _frame_of("cast", attack_ticks)]
+	if state == State.ATTACK and _action == "ranged" and sprite["anims"].has("shoot"):
+		return ["shoot", _frame_of("shoot", attack_ticks)]
 	if state == State.IDLE and _block_ticks > 0 and sprite["anims"].has("block"):
 		var frames: int = sprite["anims"]["block"]["frames"]
 		return ["block", mini((BLOCK_TICKS - _block_ticks) * frames / BLOCK_TICKS, frames - 1)]
