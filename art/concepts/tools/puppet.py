@@ -324,6 +324,7 @@ class Rig:
         self.weapon_info = None
         self.item_behind = None
         self.widen = widen or {}                   # thicken limbs so they survive 1x ({"arm": 1.4, "leg": 1.15})
+        self.squash = 1.0
         self.limb_scale = {}                       # lengthen limbs ({"uarm": 1.15, "farm": 1.35}): set_limb_scale
         self.head_scale = 1.0
         self.attach = []                           # rigid pieces pinned to the torso (wings, a tank): see main()
@@ -402,6 +403,8 @@ class Rig:
         s = self.s * SS
         kind = "arm" if "arm" in name else ("leg" if ("thigh" in name or "shin" in name) else name)
         ls = self.limb_scale.get(name.rstrip("AB"), 1.0)
+        if ls < 1.0:                               # a shortened bone: the piece overlaps its neighbour instead of
+            ls = 1.0 - (1.0 - ls) * self.squash    # squashing (squash 0 keeps it whole, 1 squashes it fully)
         ww, hh = max(1, int(w * s * self.widen.get(kind, 1.0))), max(1, int(h * s * ls * max(0.3, abs(scale_y))))
         im = im.resize((ww, hh), Image.LANCZOS)
         top = (1 - self.k.get(name.rstrip("AB"), 0.9)) * 0.5 * hh   # the joint cap overlaps the parent
@@ -898,6 +901,65 @@ def export_walk_editor(rigs, cfg, frame_wh, anchor, out, walk_path, pose_path, w
     print("wrote", out)
 
 
+def split_mast(parts, m):
+    """A torso piece drawn with something rising off the shoulders (a spine mast, a frame yoke): cut it at the
+    shoulder line (the first row from the top at least m["at"] of the piece's widest row) and return the top part;
+    the torso keeps the rest."""
+    tor = parts["torso"]
+    a = np.asarray(tor)[..., 3] > 16
+    widths = a.sum(1)
+    row = int(np.argmax(widths >= widths.max() * m.get("at", 0.6)))
+    row = max(1, row - int(m.get("overlap", 0.02) * tor.size[1]))
+    parts["torso"] = tor.crop((0, row, tor.size[0], tor.size[1]))
+    top = tor.crop((0, 0, tor.size[0], row + int(0.04 * tor.size[1])))
+    return top.crop(top.getbbox()) if top.getbbox() else None
+
+
+def build_rigs(cfg, rel, want_item):
+    """One rig per source view from a config's parts sheets (and its head sheet, item sheet and attachments)."""
+    rigs = {}
+    for v in VIEWS:
+        parts = cut_parts(rel(cfg["views"][v]), want_item)
+        if cfg.get("head_sheet"):                 # a separate sheet of 5 heads per row (S, SW, W, NW, N)
+            nh = cut_row_item(rel(cfg["head_sheet"]), cfg.get("head_row", 0), VIEWS.index(v), 5)
+            k = parts["head"].size[1] * cfg.get("head_scale", 1.0) / nh.size[1]   # match the body sheet's scale
+            parts["head"] = nh.resize((max(1, int(nh.size[0] * k)), max(1, int(nh.size[1] * k))), Image.LANCZOS)
+        if cfg.get("item_sheet"):                 # one item drawn alone, used in every view
+            it = cut_row_item(rel(cfg["item_sheet"]), 0, 0, 1)
+            k = parts["farmB"].size[1] * cfg.get("item_to_forearm", 0.6) / it.size[1]
+            parts["item"] = it.resize((max(1, int(it.size[0] * k)), max(1, int(it.size[1] * k))), Image.LANCZOS)
+        for name in cfg.get("mirror_parts", []):    # the sheet drew both arms as the same side: flip one
+            parts[name] = parts[name].transpose(Image.FLIP_LEFT_RIGHT)
+        if v in cfg.get("swap_arms", []):      # the sheet drew the arms on the wrong sides for this view
+            parts["uarmA"], parts["uarmB"] = parts["uarmB"], parts["uarmA"]
+            parts["farmA"], parts["farmB"] = parts["farmB"], parts["farmA"]
+        mast = split_mast(parts, cfg["mast"]) if cfg.get("mast") else None
+        rig = rigs[v] = Rig(parts, v, cfg.get("height", 46), cfg.get("item_len", 0.9), cfg.get("widen"), cfg.get("visible"))
+        if mast is not None:                    # the piece rising above the shoulders, pinned behind the neck
+            m = cfg["mast"]
+            rig.attach.append({"ims": {v: mast}, "k": rig.s * (cfg.get("widen") or {}).get("torso", 1.0) * m.get("scale", 1.0),
+                               "pivot": [0.5, 1.0], "y": m.get("y", 0.08), "front": m.get("front", ["N", "NW"])})
+        sh = cfg.get("shoulder", {})
+        rig.shoulder_y = sh.get("y", rig.shoulder_y); rig.sx *= sh.get("x", 1.0)
+        rig.hunch = cfg.get("hunch", 1.0)
+        rig.anatomical = cfg.get("anatomical", False); rig.item_grip = cfg.get("item_grip", rig.item_grip)
+        rig.grip = cfg.get("grip", rig.grip)
+        if v in cfg.get("lead_A", []):
+            rig.lead = "A"
+        rig.set_limb_scale(cfg.get("limb_scale"))
+        rig.squash = cfg.get("limb_squash", 1.0)
+        rig.hx *= cfg.get("stance", 1.0)
+        rig.head_scale = cfg.get("head_scale_all", 1.0)
+        rig.hem = cfg.get("hem")
+        rig.extra_arm = cfg.get("extra_arm")
+    for at in cfg.get("attach", []):              # one sheet: the piece in the 5 views S SW W NW N, one scale for all
+        ims = dict(zip(VIEWS, cut_columns(rel(at["sheet"]), 5)))
+        ref = ims[at.get("ref_view", "N")]
+        for v in VIEWS:
+            rigs[v].attach.append(dict(at, ims=ims, k=at["height"] * rigs[v].u / ref.size[1]))
+    return rigs
+
+
 def gear_pose(anim, f, n, cfg):
     """A body pose for the gear sheets: "shoot" is the rifle's shoulder-and-fire; "attack" is always a swing."""
     style = cfg.get("style", "normal")
@@ -912,7 +974,12 @@ def render_gear(cfg, rigs, rel, out, frame_wh, anchor, anims):
     """The hero as layers: <name>_<anim>.png is the body with empty hands, and gear_<family>_<anim>.png holds
     only the pixels that one family's held item changes (behind the body it's hidden, so only what shows). Drawn
     body first and the layers over it, the frame is the same as rendering the item into the body.
-    Families and their hand placements: cfg "gear" (classes/gear.json)."""
+    Families and their hand placements: cfg "gear" (classes/gear.json).
+
+    Armour (D1's light / medium / heavy looks): cfg "looks" {look: {"views": {S..N: parts sheet}, ...}} renders
+    each body look the same way, as <name>_<look>_<anim>.png with its own gear layers (gear_<look>_<family>_...).
+    Helmets: cfg "helmets" {helm: {"head_sheet": 5 heads S..N, "head_scale", "head_row"}} add a layer per look
+    holding what the helmeted head changes, as gear family "helm_<helm>"."""
     fw, fh = frame_wh
     gpath = rel(cfg["gear"])
     gbase = os.path.dirname(gpath)
@@ -923,6 +990,9 @@ def render_gear(cfg, rigs, rel, out, frame_wh, anchor, anims):
         g["fig_h"] = sizes[fam]
         g["poses"] = json.load(open(os.path.join(gbase, g["pose"])))
     shield = next(k for k, g in gear.items() if g["kind"] == "shield")
+    first_weapon = next(k for k, g in gear.items() if g["kind"] == "weapon")
+    helm_src = {h: {v: cut_row_item(rel(hc["head_sheet"]), hc.get("head_row", 0), VIEWS.index(v), 5) for v in VIEWS}
+                for h, hc in cfg.get("helmets", {}).items()}
 
     def sized(g, rig):
         """This view's gear image at this class sheet's scale, its figure height kept (the class it was cut from
@@ -932,24 +1002,31 @@ def render_gear(cfg, rigs, rel, out, frame_wh, anchor, anims):
         size = (max(1, round(im.size[0] * k)), max(1, round(im.size[1] * k)))
         return im if size == im.size else im.resize(size, Image.LANCZOS)
 
-    for v, rig in rigs.items():
-        # Every body holds its arms as if armed: a weapon in the lead hand, a shield on the other forearm.
-        rig.p["shield"] = sized(gear[shield], rig)
-        rig.shield_pose = gear[shield]["poses"].get(v)
-        rig.__dict__.pop("_src", None)
-    for fam, g in gear.items():
-        if g["kind"] == "weapon":
-            g["sized"] = {v: sized(g, rig) for v, rig in rigs.items()}
-    first_weapon = next(k for k, g in gear.items() if g["kind"] == "weapon")
+    def prepare(rigs):
+        """Every body holds its arms as if armed: a weapon in the lead hand, a shield on the other forearm."""
+        held = {}
+        for v, rig in rigs.items():
+            rig.p["shield"] = sized(gear[shield], rig)
+            rig.shield_pose = gear[shield]["poses"].get(v)
+            rig.__dict__.pop("_src", None)
+            held[v] = {fam: sized(g, rig) for fam, g in gear.items() if g["kind"] == "weapon"}
+            for h, src in helm_src.items():          # the helmeted head at this look's head scale
+                nh = src[v]
+                k = rig.p["head"].size[1] * cfg["helmets"][h].get("head_scale", 1.0) / nh.size[1]
+                held[v]["helm_" + h] = nh.resize((max(1, int(nh.size[0] * k)), max(1, int(nh.size[1] * k))), Image.LANCZOS)
+        return held
 
-    def frame(d, P, mode):
+    def frame(rigs, held, d, P, mode):
         v = MIRROR.get(d, d)
         rig = rigs[v]
         kind, fam = mode
         g = gear[fam if kind == "weapon" else first_weapon]
-        rig.p["item"] = g["sized"][v]
+        rig.p["item"] = held[v][fam if kind == "weapon" else first_weapon]
         rig.item_grip = g["grip"]
         rig.weapon_pose = g["poses"].get(v)
+        head = rig.p["head"]
+        if kind == "helm":
+            rig.p["head"] = held[v][fam]
         rig.__dict__.pop("_src", None)
         swap_hands(rig, d in MIRROR)
         try:
@@ -962,34 +1039,63 @@ def render_gear(cfg, rigs, rel, out, frame_wh, anchor, anims):
             return render(rig, P, frame_wh, anchor, cfg.get("brightness", 1.0))
         finally:
             rig.hide_item = rig.hide_shield = False
+            rig.p["head"] = head
             swap_hands(rig, False)
 
+    def render_look(rigs, prefix, meta):
+        held = prepare(rigs)
+        modes = {fam: (g["kind"], fam) for fam, g in gear.items()}
+        modes.update({"helm_" + h: ("helm", "helm_" + h) for h in helm_src})
+        for anim, n in anims.items():
+            body = Image.new("RGBA", (fw * n, fh * 8), (0, 0, 0, 0))
+            layers = {fam: Image.new("RGBA", (fw * n, fh * 8), (0, 0, 0, 0)) for fam in modes
+                      if anim not in gear.get(fam, {}).get("skip", [])}
+            for r, d in enumerate(DIRS):
+                for f in range(n):
+                    P = gear_pose(anim, f, n, cfg)
+                    b = frame(rigs, held, d, P, ("body", None))
+                    body.alpha_composite(b, (f * fw, r * fh))
+                    bb = np.asarray(b)
+                    for fam, sheet in layers.items():
+                        a = np.asarray(frame(rigs, held, d, P, modes[fam]))
+                        diff = (a != bb).any(-1)
+                        lay = np.zeros_like(a)
+                        lay[diff] = a[diff]
+                        sheet.alpha_composite(Image.fromarray(lay, "RGBA"), (f * fw, r * fh))
+            p = os.path.join(out, f"{cfg['name']}{prefix}_{anim}.png")
+            body.save(p)
+            meta["anims"][anim] = {"file": os.path.basename(p), "frames": n}
+            for fam, sheet in layers.items():
+                gp = os.path.join(out, f"gear{prefix}_{fam}_{anim}.png")
+                sheet.save(gp)
+                meta["gear"].setdefault(fam, {})[anim] = os.path.basename(gp)
+            print(cfg["name"], prefix or "base", anim, "done")
+
     meta = {"name": cfg["name"], "frame": [fw, fh], "anchor": anchor, "dirs": DIRS, "anims": {}, "gear": {}}
-    for anim, n in anims.items():
-        body = Image.new("RGBA", (fw * n, fh * 8), (0, 0, 0, 0))
-        layers = {fam: Image.new("RGBA", (fw * n, fh * 8), (0, 0, 0, 0)) for fam, g in gear.items()
-                  if anim not in g.get("skip", [])}
-        for r, d in enumerate(DIRS):
-            for f in range(n):
-                P = gear_pose(anim, f, n, cfg)
-                b = frame(d, P, ("body", None))
-                body.alpha_composite(b, (f * fw, r * fh))
-                bb = np.asarray(b)
-                for fam, sheet in layers.items():
-                    a = np.asarray(frame(d, P, (gear[fam]["kind"], fam)))
-                    diff = (a != bb).any(-1)
-                    lay = np.zeros_like(a)
-                    lay[diff] = a[diff]
-                    sheet.alpha_composite(Image.fromarray(lay, "RGBA"), (f * fw, r * fh))
-        p = os.path.join(out, f"{cfg['name']}_{anim}.png")
-        body.save(p)
-        meta["anims"][anim] = {"file": os.path.basename(p), "frames": n}
-        for fam, sheet in layers.items():
-            gp = os.path.join(out, f"gear_{fam}_{anim}.png")
-            sheet.save(gp)
-            meta["gear"].setdefault(fam, {})[anim] = os.path.basename(gp)
-        print(cfg["name"], anim, "done")
-    json.dump(meta, open(os.path.join(out, cfg["name"] + ".json"), "w"), indent=1)
+    render_look(rigs, "", meta)
+    only = [a.split("=", 1)[1] for a in sys.argv if a.startswith("--look=")]
+    old = {}
+    meta_path = os.path.join(out, cfg["name"] + ".json")
+    if os.path.exists(meta_path):
+        old = json.load(open(meta_path)).get("looks", {})
+    for look, lc in cfg.get("looks", {}).items():
+        if only and look not in only:
+            if look in old:
+                meta.setdefault("looks", {})[look] = old[look]
+            continue
+        sub = dict(cfg)
+        sub.update(lc)
+        try:
+            lrigs = build_rigs(sub, rel, lc.get("item", False))
+        except FileNotFoundError as e:             # its sheets are being redrawn: keep what was rendered before
+            print("skip", look, e)
+            if look in old:
+                meta.setdefault("looks", {})[look] = old[look]
+            continue
+        lmeta = {"anims": {}, "gear": {}}
+        render_look(lrigs, "_" + look, lmeta)
+        meta.setdefault("looks", {})[look] = lmeta
+    json.dump(meta, open(meta_path, "w"), indent=1)
     print("wrote", out)
 
 
@@ -1001,38 +1107,7 @@ def main():
     fw, fh = cfg.get("frame", [64, 80]); anchor = cfg.get("anchor", [32, 72])
     anims = cfg.get("anims", {"idle": 6, "walk": 8, "attack": 10, "hit": 4, "death": 12})
     want_item = cfg.get("item", False)
-    rigs = {}
-    for v in VIEWS:
-        parts = cut_parts(rel(cfg["views"][v]), want_item)
-        if cfg.get("head_sheet"):                 # a separate sheet of 5 heads per row (S, SW, W, NW, N)
-            nh = cut_row_item(rel(cfg["head_sheet"]), cfg.get("head_row", 0), VIEWS.index(v), 5)
-            k = parts["head"].size[1] * cfg.get("head_scale", 1.0) / nh.size[1]   # match the body sheet's scale
-            parts["head"] = nh.resize((max(1, int(nh.size[0] * k)), max(1, int(nh.size[1] * k))), Image.LANCZOS)
-        if cfg.get("item_sheet"):                 # one item drawn alone, used in every view
-            it = cut_row_item(rel(cfg["item_sheet"]), 0, 0, 1)
-            k = parts["farmB"].size[1] * cfg.get("item_to_forearm", 0.6) / it.size[1]
-            parts["item"] = it.resize((max(1, int(it.size[0] * k)), max(1, int(it.size[1] * k))), Image.LANCZOS)
-        if v in cfg.get("swap_arms", []):      # the sheet drew the arms on the wrong sides for this view
-            parts["uarmA"], parts["uarmB"] = parts["uarmB"], parts["uarmA"]
-            parts["farmA"], parts["farmB"] = parts["farmB"], parts["farmA"]
-        rig = rigs[v] = Rig(parts, v, cfg.get("height", 46), cfg.get("item_len", 0.9), cfg.get("widen"), cfg.get("visible"))
-        sh = cfg.get("shoulder", {})
-        rig.shoulder_y = sh.get("y", rig.shoulder_y); rig.sx *= sh.get("x", 1.0)
-        rig.hunch = cfg.get("hunch", 1.0)
-        rig.anatomical = cfg.get("anatomical", False); rig.item_grip = cfg.get("item_grip", rig.item_grip)
-        rig.grip = cfg.get("grip", rig.grip)
-        if v in cfg.get("lead_A", []):
-            rig.lead = "A"
-        rig.set_limb_scale(cfg.get("limb_scale"))
-        rig.hx *= cfg.get("stance", 1.0)
-        rig.head_scale = cfg.get("head_scale_all", 1.0)
-        rig.hem = cfg.get("hem")
-        rig.extra_arm = cfg.get("extra_arm")
-    for at in cfg.get("attach", []):              # one sheet: the piece in the 5 views S SW W NW N, one scale for all
-        ims = dict(zip(VIEWS, cut_columns(rel(at["sheet"]), 5)))
-        ref = ims[at.get("ref_view", "N")]
-        for v in VIEWS:
-            rigs[v].attach.append(dict(at, ims=ims, k=at["height"] * rigs[v].u / ref.size[1]))
+    rigs = build_rigs(cfg, rel, want_item)
     pose_path = rel(cfg["shield_pose"]) if cfg.get("shield_pose") else None
     weapon_path = rel(cfg["weapon_pose"]) if cfg.get("weapon_pose") else None
     walk_path = rel(cfg["walk_keys"]) if cfg.get("walk_keys") else None

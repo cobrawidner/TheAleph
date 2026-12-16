@@ -97,6 +97,401 @@
    "hit": "gear_shield_hit.png",
    "death": "gear_shield_death.png",
    "shoot": "gear_shield_shoot.png"
+  },
+  "helm_hat": {
+   "idle": "gear_helm_hat_idle.png",
+   "walk": "gear_helm_hat_walk.png",
+   "attack": "gear_helm_hat_attack.png",
+   "block": "gear_helm_hat_block.png",
+   "hit": "gear_helm_hat_hit.png",
+   "death": "gear_helm_hat_death.png",
+   "shoot": "gear_helm_hat_shoot.png"
+  },
+  "helm_visor": {
+   "idle": "gear_helm_visor_idle.png",
+   "walk": "gear_helm_visor_walk.png",
+   "attack": "gear_helm_visor_attack.png",
+   "block": "gear_helm_visor_block.png",
+   "hit": "gear_helm_visor_hit.png",
+   "death": "gear_helm_visor_death.png",
+   "shoot": "gear_helm_visor_shoot.png"
+  },
+  "helm_sealed": {
+   "idle": "gear_helm_sealed_idle.png",
+   "walk": "gear_helm_sealed_walk.png",
+   "attack": "gear_helm_sealed_attack.png",
+   "block": "gear_helm_sealed_block.png",
+   "hit": "gear_helm_sealed_hit.png",
+   "death": "gear_helm_sealed_death.png",
+   "shoot": "gear_helm_sealed_shoot.png"
+  },
+  "helm_command": {
+   "idle": "gear_helm_command_idle.png",
+   "walk": "gear_helm_command_walk.png",
+   "attack": "gear_helm_command_attack.png",
+   "block": "gear_helm_command_block.png",
+   "hit": "gear_helm_command_hit.png",
+   "death": "gear_helm_command_death.png",
+   "shoot": "gear_helm_command_shoot.png"
+  }
+ },
+ "looks": {
+  "field": {
+   "anims": {
+    "idle": {
+     "file": "scout_field_idle.png",
+     "frames": 8
+    },
+    "walk": {
+     "file": "scout_field_walk.png",
+     "frames": 8
+    },
+    "attack": {
+     "file": "scout_field_attack.png",
+     "frames": 12
+    },
+    "block": {
+     "file": "scout_field_block.png",
+     "frames": 4
+    },
+    "hit": {
+     "file": "scout_field_hit.png",
+     "frames": 4
+    },
+    "death": {
+     "file": "scout_field_death.png",
+     "frames": 12
+    },
+    "shoot": {
+     "file": "scout_field_shoot.png",
+     "frames": 12
+    }
+   },
+   "gear": {
+    "blade": {
+     "idle": "gear_field_blade_idle.png",
+     "walk": "gear_field_blade_walk.png",
+     "attack": "gear_field_blade_attack.png",
+     "block": "gear_field_blade_block.png",
+     "hit": "gear_field_blade_hit.png",
+     "death": "gear_field_blade_death.png"
+    },
+    "cutter": {
+     "idle": "gear_field_cutter_idle.png",
+     "walk": "gear_field_cutter_walk.png",
+     "attack": "gear_field_cutter_attack.png",
+     "block": "gear_field_cutter_block.png",
+     "hit": "gear_field_cutter_hit.png",
+     "death": "gear_field_cutter_death.png"
+    },
+    "breaker": {
+     "idle": "gear_field_breaker_idle.png",
+     "walk": "gear_field_breaker_walk.png",
+     "attack": "gear_field_breaker_attack.png",
+     "block": "gear_field_breaker_block.png",
+     "hit": "gear_field_breaker_hit.png",
+     "death": "gear_field_breaker_death.png"
+    },
+    "psi_staff": {
+     "idle": "gear_field_psi_staff_idle.png",
+     "walk": "gear_field_psi_staff_walk.png",
+     "attack": "gear_field_psi_staff_attack.png",
+     "block": "gear_field_psi_staff_block.png",
+     "hit": "gear_field_psi_staff_hit.png",
+     "death": "gear_field_psi_staff_death.png"
+    },
+    "firearm": {
+     "idle": "gear_field_firearm_idle.png",
+     "walk": "gear_field_firearm_walk.png",
+     "block": "gear_field_firearm_block.png",
+     "hit": "gear_field_firearm_hit.png",
+     "death": "gear_field_firearm_death.png",
+     "shoot": "gear_field_firearm_shoot.png"
+    },
+    "shield": {
+     "idle": "gear_field_shield_idle.png",
+     "walk": "gear_field_shield_walk.png",
+     "attack": "gear_field_shield_attack.png",
+     "block": "gear_field_shield_block.png",
+     "hit": "gear_field_shield_hit.png",
+     "death": "gear_field_shield_death.png",
+     "shoot": "gear_field_shield_shoot.png"
+    },
+    "helm_hat": {
+     "idle": "gear_field_helm_hat_idle.png",
+     "walk": "gear_field_helm_hat_walk.png",
+     "attack": "gear_field_helm_hat_attack.png",
+     "block": "gear_field_helm_hat_block.png",
+     "hit": "gear_field_helm_hat_hit.png",
+     "death": "gear_field_helm_hat_death.png",
+     "shoot": "gear_field_helm_hat_shoot.png"
+    },
+    "helm_visor": {
+     "idle": "gear_field_helm_visor_idle.png",
+     "walk": "gear_field_helm_visor_walk.png",
+     "attack": "gear_field_helm_visor_attack.png",
+     "block": "gear_field_helm_visor_block.png",
+     "hit": "gear_field_helm_visor_hit.png",
+     "death": "gear_field_helm_visor_death.png",
+     "shoot": "gear_field_helm_visor_shoot.png"
+    },
+    "helm_sealed": {
+     "idle": "gear_field_helm_sealed_idle.png",
+     "walk": "gear_field_helm_sealed_walk.png",
+     "attack": "gear_field_helm_sealed_attack.png",
+     "block": "gear_field_helm_sealed_block.png",
+     "hit": "gear_field_helm_sealed_hit.png",
+     "death": "gear_field_helm_sealed_death.png",
+     "shoot": "gear_field_helm_sealed_shoot.png"
+    },
+    "helm_command": {
+     "idle": "gear_field_helm_command_idle.png",
+     "walk": "gear_field_helm_command_walk.png",
+     "attack": "gear_field_helm_command_attack.png",
+     "block": "gear_field_helm_command_block.png",
+     "hit": "gear_field_helm_command_hit.png",
+     "death": "gear_field_helm_command_death.png",
+     "shoot": "gear_field_helm_command_shoot.png"
+    }
+   }
+  },
+  "heavy": {
+   "anims": {
+    "idle": {
+     "file": "scout_heavy_idle.png",
+     "frames": 8
+    },
+    "walk": {
+     "file": "scout_heavy_walk.png",
+     "frames": 8
+    },
+    "attack": {
+     "file": "scout_heavy_attack.png",
+     "frames": 12
+    },
+    "block": {
+     "file": "scout_heavy_block.png",
+     "frames": 4
+    },
+    "hit": {
+     "file": "scout_heavy_hit.png",
+     "frames": 4
+    },
+    "death": {
+     "file": "scout_heavy_death.png",
+     "frames": 12
+    },
+    "shoot": {
+     "file": "scout_heavy_shoot.png",
+     "frames": 12
+    }
+   },
+   "gear": {
+    "blade": {
+     "idle": "gear_heavy_blade_idle.png",
+     "walk": "gear_heavy_blade_walk.png",
+     "attack": "gear_heavy_blade_attack.png",
+     "block": "gear_heavy_blade_block.png",
+     "hit": "gear_heavy_blade_hit.png",
+     "death": "gear_heavy_blade_death.png"
+    },
+    "cutter": {
+     "idle": "gear_heavy_cutter_idle.png",
+     "walk": "gear_heavy_cutter_walk.png",
+     "attack": "gear_heavy_cutter_attack.png",
+     "block": "gear_heavy_cutter_block.png",
+     "hit": "gear_heavy_cutter_hit.png",
+     "death": "gear_heavy_cutter_death.png"
+    },
+    "breaker": {
+     "idle": "gear_heavy_breaker_idle.png",
+     "walk": "gear_heavy_breaker_walk.png",
+     "attack": "gear_heavy_breaker_attack.png",
+     "block": "gear_heavy_breaker_block.png",
+     "hit": "gear_heavy_breaker_hit.png",
+     "death": "gear_heavy_breaker_death.png"
+    },
+    "psi_staff": {
+     "idle": "gear_heavy_psi_staff_idle.png",
+     "walk": "gear_heavy_psi_staff_walk.png",
+     "attack": "gear_heavy_psi_staff_attack.png",
+     "block": "gear_heavy_psi_staff_block.png",
+     "hit": "gear_heavy_psi_staff_hit.png",
+     "death": "gear_heavy_psi_staff_death.png"
+    },
+    "firearm": {
+     "idle": "gear_heavy_firearm_idle.png",
+     "walk": "gear_heavy_firearm_walk.png",
+     "block": "gear_heavy_firearm_block.png",
+     "hit": "gear_heavy_firearm_hit.png",
+     "death": "gear_heavy_firearm_death.png",
+     "shoot": "gear_heavy_firearm_shoot.png"
+    },
+    "shield": {
+     "idle": "gear_heavy_shield_idle.png",
+     "walk": "gear_heavy_shield_walk.png",
+     "attack": "gear_heavy_shield_attack.png",
+     "block": "gear_heavy_shield_block.png",
+     "hit": "gear_heavy_shield_hit.png",
+     "death": "gear_heavy_shield_death.png",
+     "shoot": "gear_heavy_shield_shoot.png"
+    },
+    "helm_hat": {
+     "idle": "gear_heavy_helm_hat_idle.png",
+     "walk": "gear_heavy_helm_hat_walk.png",
+     "attack": "gear_heavy_helm_hat_attack.png",
+     "block": "gear_heavy_helm_hat_block.png",
+     "hit": "gear_heavy_helm_hat_hit.png",
+     "death": "gear_heavy_helm_hat_death.png",
+     "shoot": "gear_heavy_helm_hat_shoot.png"
+    },
+    "helm_visor": {
+     "idle": "gear_heavy_helm_visor_idle.png",
+     "walk": "gear_heavy_helm_visor_walk.png",
+     "attack": "gear_heavy_helm_visor_attack.png",
+     "block": "gear_heavy_helm_visor_block.png",
+     "hit": "gear_heavy_helm_visor_hit.png",
+     "death": "gear_heavy_helm_visor_death.png",
+     "shoot": "gear_heavy_helm_visor_shoot.png"
+    },
+    "helm_sealed": {
+     "idle": "gear_heavy_helm_sealed_idle.png",
+     "walk": "gear_heavy_helm_sealed_walk.png",
+     "attack": "gear_heavy_helm_sealed_attack.png",
+     "block": "gear_heavy_helm_sealed_block.png",
+     "hit": "gear_heavy_helm_sealed_hit.png",
+     "death": "gear_heavy_helm_sealed_death.png",
+     "shoot": "gear_heavy_helm_sealed_shoot.png"
+    },
+    "helm_command": {
+     "idle": "gear_heavy_helm_command_idle.png",
+     "walk": "gear_heavy_helm_command_walk.png",
+     "attack": "gear_heavy_helm_command_attack.png",
+     "block": "gear_heavy_helm_command_block.png",
+     "hit": "gear_heavy_helm_command_hit.png",
+     "death": "gear_heavy_helm_command_death.png",
+     "shoot": "gear_heavy_helm_command_shoot.png"
+    }
+   }
+  },
+  "exo": {
+   "anims": {
+    "idle": {
+     "file": "scout_exo_idle.png",
+     "frames": 8
+    },
+    "walk": {
+     "file": "scout_exo_walk.png",
+     "frames": 8
+    },
+    "attack": {
+     "file": "scout_exo_attack.png",
+     "frames": 12
+    },
+    "block": {
+     "file": "scout_exo_block.png",
+     "frames": 4
+    },
+    "hit": {
+     "file": "scout_exo_hit.png",
+     "frames": 4
+    },
+    "death": {
+     "file": "scout_exo_death.png",
+     "frames": 12
+    },
+    "shoot": {
+     "file": "scout_exo_shoot.png",
+     "frames": 12
+    }
+   },
+   "gear": {
+    "blade": {
+     "idle": "gear_exo_blade_idle.png",
+     "walk": "gear_exo_blade_walk.png",
+     "attack": "gear_exo_blade_attack.png",
+     "block": "gear_exo_blade_block.png",
+     "hit": "gear_exo_blade_hit.png",
+     "death": "gear_exo_blade_death.png"
+    },
+    "cutter": {
+     "idle": "gear_exo_cutter_idle.png",
+     "walk": "gear_exo_cutter_walk.png",
+     "attack": "gear_exo_cutter_attack.png",
+     "block": "gear_exo_cutter_block.png",
+     "hit": "gear_exo_cutter_hit.png",
+     "death": "gear_exo_cutter_death.png"
+    },
+    "breaker": {
+     "idle": "gear_exo_breaker_idle.png",
+     "walk": "gear_exo_breaker_walk.png",
+     "attack": "gear_exo_breaker_attack.png",
+     "block": "gear_exo_breaker_block.png",
+     "hit": "gear_exo_breaker_hit.png",
+     "death": "gear_exo_breaker_death.png"
+    },
+    "psi_staff": {
+     "idle": "gear_exo_psi_staff_idle.png",
+     "walk": "gear_exo_psi_staff_walk.png",
+     "attack": "gear_exo_psi_staff_attack.png",
+     "block": "gear_exo_psi_staff_block.png",
+     "hit": "gear_exo_psi_staff_hit.png",
+     "death": "gear_exo_psi_staff_death.png"
+    },
+    "firearm": {
+     "idle": "gear_exo_firearm_idle.png",
+     "walk": "gear_exo_firearm_walk.png",
+     "block": "gear_exo_firearm_block.png",
+     "hit": "gear_exo_firearm_hit.png",
+     "death": "gear_exo_firearm_death.png",
+     "shoot": "gear_exo_firearm_shoot.png"
+    },
+    "shield": {
+     "idle": "gear_exo_shield_idle.png",
+     "walk": "gear_exo_shield_walk.png",
+     "attack": "gear_exo_shield_attack.png",
+     "block": "gear_exo_shield_block.png",
+     "hit": "gear_exo_shield_hit.png",
+     "death": "gear_exo_shield_death.png",
+     "shoot": "gear_exo_shield_shoot.png"
+    },
+    "helm_hat": {
+     "idle": "gear_exo_helm_hat_idle.png",
+     "walk": "gear_exo_helm_hat_walk.png",
+     "attack": "gear_exo_helm_hat_attack.png",
+     "block": "gear_exo_helm_hat_block.png",
+     "hit": "gear_exo_helm_hat_hit.png",
+     "death": "gear_exo_helm_hat_death.png",
+     "shoot": "gear_exo_helm_hat_shoot.png"
+    },
+    "helm_visor": {
+     "idle": "gear_exo_helm_visor_idle.png",
+     "walk": "gear_exo_helm_visor_walk.png",
+     "attack": "gear_exo_helm_visor_attack.png",
+     "block": "gear_exo_helm_visor_block.png",
+     "hit": "gear_exo_helm_visor_hit.png",
+     "death": "gear_exo_helm_visor_death.png",
+     "shoot": "gear_exo_helm_visor_shoot.png"
+    },
+    "helm_sealed": {
+     "idle": "gear_exo_helm_sealed_idle.png",
+     "walk": "gear_exo_helm_sealed_walk.png",
+     "attack": "gear_exo_helm_sealed_attack.png",
+     "block": "gear_exo_helm_sealed_block.png",
+     "hit": "gear_exo_helm_sealed_hit.png",
+     "death": "gear_exo_helm_sealed_death.png",
+     "shoot": "gear_exo_helm_sealed_shoot.png"
+    },
+    "helm_command": {
+     "idle": "gear_exo_helm_command_idle.png",
+     "walk": "gear_exo_helm_command_walk.png",
+     "attack": "gear_exo_helm_command_attack.png",
+     "block": "gear_exo_helm_command_block.png",
+     "hit": "gear_exo_helm_command_hit.png",
+     "death": "gear_exo_helm_command_death.png",
+     "shoot": "gear_exo_helm_command_shoot.png"
+    }
+   }
   }
  }
 }

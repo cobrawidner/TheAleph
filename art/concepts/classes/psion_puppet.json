@@ -49,5 +49,82 @@
 	"grip": 50,
 	"weapon_pose": "marine_weapon.json",
 	"walk_keys": "marine_walk.json",
-	"gear": "gear.json"
+	"gear": "gear.json",
+	"looks": {
+		"field": {
+			"views": {
+				"S": "../chatgpt/sheets/psion_field_S.png",
+				"SW": "../chatgpt/sheets/psion_field_SW.png",
+				"W": "../chatgpt/sheets/psion_field_W.png",
+				"NW": "../chatgpt/sheets/psion_field_NW.png",
+				"N": "../chatgpt/sheets/psion_field_N.png"
+			},
+			"item": false,
+			"head_sheet": null,
+			"attach": [],
+			"limb_scale": {
+				"uarm": 0.655,
+				"farm": 0.75
+			}
+		},
+		"heavy": {
+			"views": {
+				"S": "../chatgpt/sheets/psion_heavy_S.png",
+				"SW": "../chatgpt/sheets/psion_heavy_SW.png",
+				"W": "../chatgpt/sheets/psion_heavy_W.png",
+				"NW": "../chatgpt/sheets/psion_heavy_NW.png",
+				"N": "../chatgpt/sheets/psion_heavy_N.png"
+			},
+			"item": false,
+			"head_sheet": null,
+			"attach": [],
+			"limb_scale": {
+				"uarm": 0.659,
+				"farm": 0.807
+			}
+		},
+		"exo": {
+			"views": {
+				"S": "../chatgpt/sheets/psion_exo_S.png",
+				"SW": "../chatgpt/sheets/psion_exo_SW.png",
+				"W": "../chatgpt/sheets/psion_exo_W.png",
+				"NW": "../chatgpt/sheets/psion_exo_NW.png",
+				"N": "../chatgpt/sheets/psion_exo_N.png"
+			},
+			"item": false,
+			"head_sheet": null,
+			"attach": [],
+			"mast": {
+				"at": 0.6,
+				"scale": 1.6
+			},
+			"limb_scale": {
+				"uarm": 0.603,
+				"farm": 0.714
+			}
+		}
+	},
+	"limb_scale": {
+		"uarm": 0.661,
+		"farm": 0.731
+	},
+	"limb_squash": 0.35,
+	"helmets": {
+		"hat": {
+			"head_sheet": "../chatgpt/sheets/psion_helm_hat.png",
+			"head_scale": 1.1
+		},
+		"visor": {
+			"head_sheet": "../chatgpt/sheets/psion_helm_visor.png",
+			"head_scale": 1.1
+		},
+		"sealed": {
+			"head_sheet": "../chatgpt/sheets/psion_helm_sealed.png",
+			"head_scale": 1.1
+		},
+		"command": {
+			"head_sheet": "../chatgpt/sheets/psion_helm_command.png",
+			"head_scale": 1.1
+		}
+	}
 }

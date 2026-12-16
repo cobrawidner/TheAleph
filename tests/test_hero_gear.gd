@@ -39,3 +39,27 @@ func test_layers_follow_equipment() -> void:
 	p.inventory.equip(Item.create("carbine"), "left_hand")
 	runner.check(p._gear_layers() == ["firearm"], "a carbine (%s)" % str(p._gear_layers()))
 	p.free()
+
+
+## Armour looks, D1-style tiers (data/armor_looks.json; user ruling 2026-12-15).
+func test_armour_picks_a_look() -> void:
+	var looks := GameData.table("armor_looks")
+	var plain_body := ["work_coveralls", "padded_jumpsuit"]
+	for id: String in GameData.table("items"):
+		var base: Variant = GameData.table("items")[id]
+		if base is Dictionary and base.get("slot") == "body":
+			runner.check(looks["body"].has(id) or id in plain_body, "%s has a body look (or keeps the outfit)" % id)
+		if base is Dictionary and base.get("slot") == "head":
+			runner.check(looks["head"].has(id), "%s has a helmet look" % id)
+	var p := _player("marine")
+	p.inventory.equipped.clear()
+	runner.check(p.armor_look("body") == "" and p.armor_look("head") == "", "nothing worn: no look")
+	p.inventory.equip(Item.create("riot_armor"), "body")
+	p.inventory.equip(Item.create("combat_helmet"), "head")
+	p.inventory.equip(Item.create("machete"), "left_hand")
+	runner.check(p.armor_look("body") == "heavy" and p.armor_look("head") == "visor", "riot armour is heavy, a combat helmet a visor")
+	runner.check(p._gear_layers() == ["helm_visor", "blade"], "the helmet layer comes first (%s)" % str(p._gear_layers()))
+	p.refresh_equipment()
+	runner.check(not p.sprite.is_empty() and p.sprite["anims"].has("idle"), "a look with or without art still draws")
+	runner.check(Art.sprite_look("marine", "no_such_look") == Art.sprite("marine"), "an unknown look is the plain set")
+	p.free()

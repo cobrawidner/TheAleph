@@ -46,5 +46,83 @@
 		"arm": 1.15,
 		"leg": 1.05
 	},
-	"gear": "gear.json"
+	"gear": "gear.json",
+	"looks": {
+		"heavy": {
+			"views": {
+				"S": "../chatgpt/sheets/marine_heavy_S.png",
+				"SW": "../chatgpt/sheets/marine_heavy_SW.png",
+				"W": "../chatgpt/sheets/marine_heavy_W.png",
+				"NW": "../chatgpt/sheets/marine_heavy_NW.png",
+				"N": "../chatgpt/sheets/marine_heavy_N.png"
+			},
+			"item": false,
+			"limb_scale": {
+				"uarm": 0.79,
+				"farm": 0.86
+			}
+		},
+		"field": {
+			"views": {
+				"S": "../chatgpt/sheets/marine_field_S.png",
+				"SW": "../chatgpt/sheets/marine_field_SW.png",
+				"W": "../chatgpt/sheets/marine_field_W.png",
+				"NW": "../chatgpt/sheets/marine_field_NW.png",
+				"N": "../chatgpt/sheets/marine_field_N.png"
+			},
+			"item": false,
+			"head_scale_all": 0.85,
+			"limb_scale": {
+				"uarm": 0.658,
+				"farm": 0.922
+			}
+		},
+		"exo": {
+			"views": {
+				"S": "../chatgpt/sheets/marine_exo_S.png",
+				"SW": "../chatgpt/sheets/marine_exo_SW.png",
+				"W": "../chatgpt/sheets/marine_exo_W.png",
+				"NW": "../chatgpt/sheets/marine_exo_NW.png",
+				"N": "../chatgpt/sheets/marine_exo_N.png"
+			},
+			"item": false,
+			"limb_scale": {
+				"shin": 1.2,
+				"uarm": 0.727,
+				"farm": 1.093
+			},
+			"height": 50,
+			"widen": {
+				"torso": 1.25,
+				"arm": 1.35,
+				"leg": 1.15
+			},
+			"shoulder": {
+				"x": 1.2
+			}
+		}
+	},
+	"helmets": {
+		"visor": {
+			"head_sheet": "../chatgpt/sheets/marine_helm_visor.png",
+			"head_scale": 1.1
+		},
+		"hat": {
+			"head_sheet": "../chatgpt/sheets/marine_helm_hat.png",
+			"head_scale": 1.1
+		},
+		"sealed": {
+			"head_sheet": "../chatgpt/sheets/marine_helm_sealed.png",
+			"head_scale": 1.1
+		},
+		"command": {
+			"head_sheet": "../chatgpt/sheets/marine_helm_command.png",
+			"head_scale": 1.1
+		}
+	},
+	"limb_scale": {
+		"uarm": 0.922,
+		"farm": 0.773
+	},
+	"limb_squash": 0.35
 }

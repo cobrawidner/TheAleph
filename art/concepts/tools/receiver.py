@@ -9,7 +9,7 @@ Run:  python receiver.py   (listens on 127.0.0.1:8765 only)
 import base64
 import os
 import re
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHEETS = os.path.normpath(os.path.join(HERE, "..", "chatgpt", "sheets"))
@@ -64,4 +64,4 @@ class H(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     os.makedirs(SHEETS, exist_ok=True)
     print("receiver on 127.0.0.1:8765 ->", SHEETS, flush=True)
-    HTTPServer(("127.0.0.1", 8765), H).serve_forever()
+    ThreadingHTTPServer(("127.0.0.1", 8765), H).serve_forever()

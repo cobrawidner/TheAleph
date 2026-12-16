@@ -99,10 +99,21 @@ func weapon() -> Item:
 	return null
 
 
-## What the hero visibly holds: the shield's layer, then the weapon's on top (one look per item
+## The look worn armour gives the hero (data/armor_looks.json): "body" or "head", "" for none.
+func armor_look(slot: String) -> String:
+	var item: Item = inventory.equipped.get(slot)
+	if item == null:
+		return ""
+	return str(GameData.table("armor_looks")[slot].get(item.base_id, ""))
+
+
+## What the hero visibly holds (a helmet first, so held gear in front of the head stays on top): the shield's layer, then the weapon's on top (one look per item
 ## family, Art.sprite "gear"). Empty hands draw the bare body.
 func _gear_layers() -> Array:
 	var layers := []
+	var helm := armor_look("head")
+	if helm != "":
+		layers.append("helm_" + helm)
 	for hand in ["left_hand", "right_hand"]:
 		var item: Item = inventory.equipped.get(hand)
 		if item != null and item.is_shield():
@@ -134,6 +145,7 @@ func refresh_equipment() -> void:
 	attack_ticks = _weapon_ticks
 	attack_action_tick = _weapon_action_tick
 	hit_recovery_ticks = maxi(int(GameData.character_class(stats.class_id)["hit_recovery_ticks"]) - stats.b("hit_recovery"), 1)
+	sprite = Art.sprite_look(stats.class_id, armor_look("body"))
 	if room != null:
 		room.set_light_radius(stats.light_radius())
 	equipment_changed.emit()

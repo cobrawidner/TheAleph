@@ -60,24 +60,54 @@ static func sprite(id: String) -> Dictionary:
 			var t := tex("actors/%s/%s" % [id, doc["anims"][anim]["file"]])
 			if t != null:
 				anims[anim] = { "tex": t, "frames": int(doc["anims"][anim]["frames"]) }
-		# The hero's held gear (puppet.py render_gear): { family: { anim: tex } }, each drawn over the body.
-		var gear := {}
-		for family: String in doc.get("gear", {}):
-			for anim: String in doc["gear"][family]:
-				var gt := tex("actors/%s/%s" % [id, doc["gear"][family][anim]])
-				if gt != null:
-					if not gear.has(family):
-						gear[family] = {}
-					gear[family][anim] = gt
 		if not anims.is_empty():
 			result = {
 				"frame": Vector2(doc["frame"][0], doc["frame"][1]),
 				"anchor": Vector2(doc["anchor"][0], doc["anchor"][1]),
 				"recolour_of": str(doc.get("recolour_of", "")),
 				"anims": anims,
-				"gear": gear,
+				"gear": _gear_textures(id, doc.get("gear", {})),
+				"looks": doc.get("looks", {}),
 			}
 	_sprites[id] = result
+	return result
+
+
+## The hero's held gear and helmets (puppet.py render_gear): { family: { anim: tex } }, each drawn
+## over the body on the same frame.
+static func _gear_textures(id: String, files: Dictionary) -> Dictionary:
+	var gear := {}
+	for family: String in files:
+		for anim: String in files[family]:
+			var t := tex("actors/%s/%s" % [id, files[family][anim]])
+			if t != null:
+				if not gear.has(family):
+					gear[family] = {}
+				gear[family][anim] = t
+	return gear
+
+
+## An actor's sprite set in one of its armour looks (data/armor_looks.json): the same set with
+## that look's body sheets and gear layers. A look it has no art for gives the plain set.
+static func sprite_look(id: String, look: String) -> Dictionary:
+	var plain := sprite(id)
+	if look == "" or plain.is_empty() or not plain["looks"].has(look):
+		return plain
+	var key := id + ":" + look
+	if _sprites.has(key):
+		return _sprites[key]
+	var doc: Dictionary = plain["looks"][look]
+	var anims := {}
+	for anim: String in doc["anims"]:
+		var t := tex("actors/%s/%s" % [id, doc["anims"][anim]["file"]])
+		if t != null:
+			anims[anim] = { "tex": t, "frames": int(doc["anims"][anim]["frames"]) }
+	var result := plain
+	if not anims.is_empty():
+		result = plain.duplicate()
+		result["anims"] = anims
+		result["gear"] = _gear_textures(id, doc.get("gear", {}))
+	_sprites[key] = result
 	return result
 
 
