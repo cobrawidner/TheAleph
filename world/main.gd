@@ -342,6 +342,10 @@ func _build_ui() -> void:
 	pattern_menu.visible = false
 	layer.add_child(pattern_menu)
 	readied.pressed.connect(pattern_menu.toggle)
+	var buttons := HudButtons.new()
+	buttons.ui = ui
+	layer.add_child(buttons)
+	buttons.pressed.connect(_on_hud_button)
 	automap = Automap.new()
 	automap.visible = false
 	layer.add_child(automap)
@@ -669,6 +673,23 @@ func _open_zahir(zahir: Item) -> void:
 		toggle_inventory()
 
 
+## D1's panel buttons do what their keys do.
+func _on_hud_button(id: String) -> void:
+	match id:
+		"char": toggle_character()
+		"quests": toggle_quest_log()
+		"map": _toggle_map()
+		"menu": open_game_menu()
+		"inv": toggle_inventory()
+		"patterns": toggle_pattern_book()
+		"codex": toggle_codex()
+
+
+func _toggle_map() -> void:
+	if not automap.toggle() and room.is_town:
+		hud.show_message("No map up here. You know the Reach by heart.")
+
+
 func toggle_inventory() -> void:
 	codex_panel.visible = false
 	inventory_panel.visible = not inventory_panel.visible
@@ -761,8 +782,7 @@ func _input(event: InputEvent) -> void:
 	if key != null and key.pressed and not key.echo and player != null:
 		match key.keycode:
 			KEY_TAB:
-				if not automap.toggle() and room.is_town:
-					hud.show_message("No map up here. You know the Reach by heart.")
+				_toggle_map()
 				get_viewport().set_input_as_handled()
 			KEY_EQUAL, KEY_PLUS, KEY_KP_ADD:
 				if automap.visible:

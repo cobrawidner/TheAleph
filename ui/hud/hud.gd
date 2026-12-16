@@ -8,6 +8,7 @@ const TRAPPED_COLOR := Color(0.85, 0.2, 0.15)
 const LIFE_COLOR := Color(0.62, 0.06, 0.05)
 const MANA_COLOR := Color(0.12, 0.22, 0.68)
 const TEXT_COLOR := Color(0.82, 0.78, 0.68)
+const XP_COLOR := Color(0.72, 0.6, 0.3)
 
 var player: Player
 var hovered: Monster
@@ -24,6 +25,23 @@ var _message_time := 0.0
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if Art.tex("ui/hud_bar.png") != null:
+		# As D1's control panel, the band takes clicks: pointing at the
+		# description window doesn't walk the hero down into it.
+		var band := Control.new()
+		band.name = "Band"
+		var top := _band_y()
+		band.position = Vector2(0, top)
+		band.size = Vector2(640, 480 - top)
+		band.mouse_filter = Control.MOUSE_FILTER_STOP
+		add_child(band)
+
+
+func _band_y() -> float:
+	var doc: Variant = Art.json("ui/ui.json")
+	if doc is Dictionary and doc.has("hud_bar") and doc["hud_bar"].has("band_screen_y"):
+		return float(doc["hud_bar"]["band_screen_y"])
+	return 360.0
 
 
 func show_message(text: String) -> void:
@@ -78,7 +96,20 @@ func _draw() -> void:
 		_draw_vial(Vector2(view.x - 40, view.y - 112), stats.mana / maxf(stats.max_mana(), 1.0), MANA_COLOR, "%d" % floori(stats.mana))
 	var info := "%s   Level %d   XP %d / %d" % [
 		GameData.character_class(stats.class_id)["name"], stats.clvl, stats.xp, stats.xp_for_next_level()]
-	draw_string(UiFont.at(12), Vector2(0, view.y - 10), info, HORIZONTAL_ALIGNMENT_CENTER, view.x, 12, TEXT_COLOR)
+	if hud_bar != null:
+		# Experience is a thin bar along the band's top moulding; pointing at it
+		# shows the numbers, as the vials do.
+		var bar := xp_bar_rect()
+		draw_rect(bar.grow(1), Color(0.02, 0.018, 0.015))
+		var table := GameData.xp_thresholds()
+		var floor_xp := int(table[mini(stats.clvl - 2, table.size() - 1)]) if stats.clvl > 1 else 0
+		var fill := clampf(float(stats.xp - floor_xp) / maxf(stats.xp_for_next_level() - floor_xp, 1.0), 0.0, 1.0)
+		draw_rect(Rect2(bar.position, Vector2(bar.size.x * fill, bar.size.y)), XP_COLOR)
+		draw_rect(Rect2(bar.position, Vector2(bar.size.x * fill, 1)), Color(XP_COLOR.lightened(0.35)))
+		if bar.grow(3).has_point(get_local_mouse_position()):
+			draw_string(UiFont.at(12), Vector2(0, MESSAGE_Y - 16), info, HORIZONTAL_ALIGNMENT_CENTER, view.x, 12, TEXT_COLOR)
+	else:
+		draw_string(UiFont.at(12), Vector2(0, view.y - 10), info, HORIZONTAL_ALIGNMENT_CENTER, view.x, 12, TEXT_COLOR)
 	if hovered != null and hovered.is_alive():
 		# D1 shows a unique monster's name in gold.
 		var name_color := Item.NAME_GOLD if hovered.is_unique() else TEXT_COLOR
@@ -111,8 +142,15 @@ func _draw() -> void:
 
 ## The glass vial art (ui.json "vial"): empty glass, the fluid up to the level
 ## inside the 24 x 92 window at (5, 10), then the frame and the highlight.
-## Messages sit just above the HUD bar's top moulding.
-const MESSAGE_Y := 402
+## Messages sit just above the HUD bar's top moulding (band at y 360).
+const MESSAGE_Y := 350
+
+
+## The experience bar: along the middle of the HUD band's top moulding,
+## between the vial housings.
+func xp_bar_rect() -> Rect2:
+	var top := _band_y()
+	return Rect2(76, top + 3, 488, 2)
 
 
 ## A vial housing's screen rect (ui.json hud_bar "housings_screen").

@@ -9,7 +9,7 @@ var ui: UiState
 
 
 func _ready() -> void:
-	var plate := UiFrame.hud_rect("hud_bar", "readied_button_screen", Rect2(440, 426, 150, 29))
+	var plate := UiFrame.hud_rect("hud_bar", "readied_button_screen", Rect2(442, 374, 36, 36))
 	position = plate.position
 	size = plate.size
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -38,5 +38,44 @@ func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.09, 0.085, 0.08, 0.9))
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.4, 0.38, 0.34), false, 1.0)
 	var color := Color(0.82, 0.78, 0.68) if usable else Color(0.5, 0.42, 0.4)
-	draw_string(UiFont.at(10), Vector2(6, 12), "Right-click (S)", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(0.55, 0.53, 0.48))
-	draw_string(UiFont.at(10), Vector2(6, 24), PatternMenu.label(ui.player, selected), HORIZONTAL_ALIGNMENT_LEFT, size.x - 10, 10, color)
+	# The square right of the belt (D1's spell icon), to hold the pattern's
+	# symbol; until those exist, its name in up to three short lines. What
+	# feeds it and the key hint show on hover.
+	var name := _parts(selected)[1]
+	var font := UiFont.at(9)
+	var rows: Array[String] = [""]
+	for word in name.split(" "):
+		var trial := (rows[-1] + " " + word).strip_edges()
+		if rows[-1] != "" and font.get_string_size(trial, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x > size.x - 4:
+			rows.append(word)
+		else:
+			rows[-1] = trial
+	rows = rows.slice(0, 3)
+	const STEP := 9.0
+	var top := (size.y - rows.size() * STEP) / 2.0 + 7
+	for i in rows.size():
+		draw_string(font, Vector2(0, top + i * STEP), rows[i], HORIZONTAL_ALIGNMENT_CENTER, size.x, 9, color)
+	if Rect2(Vector2.ZERO, size).has_point(get_local_mouse_position()):
+		var hint := "%s  -  right-click to use, S to choose" % PatternMenu.label(ui.player, selected)
+		draw_string(UiFont.at(12), Vector2(-position.x, Hud.MESSAGE_Y - 16 - position.y), hint, HORIZONTAL_ALIGNMENT_CENTER, 640, 12, Color(0.82, 0.78, 0.68))
+
+
+## [caption, name]: what feeds the readied pattern, and its name.
+func _parts(source: Dictionary) -> Array[String]:
+	if source.is_empty():
+		return ["Readied", "Nothing"]
+	var id: String = source["id"]
+	var name := Patterns.display_name(id)
+	match source["type"]:
+		"skill":
+			return ["Skill", name]
+		"pattern":
+			var level := ui.player.stats.pattern_level(id)
+			return ["Lv %d  %d psi" % [level, Patterns.mana_cost(id, level, ui.player.stats)], name]
+		"scroll":
+			var label := PatternMenu.label(ui.player, source)
+			return ["Scroll" + label.substr(label.rfind(" x")), name]
+		"staff":
+			var staff := ui.player.weapon()
+			return ["Staff (%d)" % (staff.charges if staff != null and staff.pattern == id else 0), name]
+	return ["", name]

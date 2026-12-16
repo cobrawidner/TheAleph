@@ -7,10 +7,14 @@ enum Quality { NORMAL, MAGIC, RELIC, SET }
 const WEAPON_FAMILIES := ["blade", "cutter", "breaker", "firearm", "psi_staff"]
 ## Powers whose effect is a fixed damage range rather than one rolled number.
 const RANGE_POWERS := ["thermal_damage", "arc_damage", "thermal_shots", "arc_shots", "thorns", "void_thorns"]
-const NAME_WHITE := Color(0.86, 0.84, 0.8)
-const NAME_BLUE := Color(0.45, 0.55, 1.0)
-const NAME_GOLD := Color(0.78, 0.66, 0.36)
-const NAME_GREEN := Color(0.35, 0.75, 0.3)
+# D2's item-name colours: white normal, grey socketed, blue magic, yellow rare,
+# gold/tan unique (and runewords), green set.
+const NAME_WHITE := Color8(255, 255, 255)
+const NAME_GREY := Color8(105, 105, 105)
+const NAME_BLUE := Color8(105, 105, 255)
+const NAME_YELLOW := Color8(255, 255, 100)
+const NAME_GOLD := Color8(199, 179, 119)
+const NAME_GREEN := Color8(0, 252, 0)
 
 var base_id: String
 var quality := Quality.NORMAL
@@ -355,6 +359,8 @@ func name_color() -> Color:
 		Quality.MAGIC: return NAME_BLUE
 		Quality.RELIC: return NAME_GOLD
 		Quality.SET: return NAME_GREEN
+	if sockets > 0:
+		return NAME_GREY  # D2 shows a socketed normal item in grey
 	return NAME_WHITE
 
 

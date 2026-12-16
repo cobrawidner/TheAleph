@@ -127,3 +127,12 @@ func test_zhae_ignores_armor_and_hronir_save() -> void:
 	stats.hronir_known.append("lantern")
 	var s := SaveGame.stats_from_dict(JSON.parse_string(JSON.stringify(SaveGame.stats_to_dict(stats))))
 	runner.check_eq(s.hronir_known, ["lantern"] as Array[String], "and so is what the character has learned")
+
+
+func test_name_colours_follow_d2() -> void:
+	var plain := ItemGen.make_plain("hard_hat", GameRng.new(1))
+	runner.check_eq(plain.name_color(), Item.NAME_WHITE, "a plain item is white")
+	plain.sockets = 2
+	runner.check_eq(plain.name_color(), Item.NAME_GREY, "with sockets it turns grey")
+	plain.quality = Item.Quality.MAGIC
+	runner.check_eq(plain.name_color(), Item.NAME_BLUE, "a magic item stays blue even socketed")

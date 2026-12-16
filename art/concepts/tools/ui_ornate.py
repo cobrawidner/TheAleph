@@ -181,6 +181,19 @@ def well(a, kit, x, y, w, h, rng, rivets=True):
             a[py, px:px + 2] = bone * 1.25; a[py + 2, px + 1:px + 3] = bone * 0.4
 
 
+def plate(a, kit, x, y, w, h, rng):
+    """A raised steel button plate (D1's CHAR / QUESTS buttons): brighter than the
+    band, lit top-left and shadowed bottom-right, with a thin bronze rim."""
+    g = kit.tile(kit.steel, w, h, rng.integers(0, 300), rng.integers(0, 300))
+    a[y:y + h, x:x + w] = 0.10 + g * 0.55
+    bronze = np.array([0.30, 0.25, 0.17])
+    a[y - 1, x - 1:x + w + 1] = a[y - 1, x - 1:x + w + 1] * 0.3 + bronze * 0.9
+    a[y - 1:y + h + 1, x - 1] = a[y - 1:y + h + 1, x - 1] * 0.3 + bronze * 0.9
+    a[y + h, x - 1:x + w + 1] *= 0.2; a[y - 1:y + h + 1, x + w] *= 0.2
+    a[y, x:x + w] = a[y, x:x + w] * 0.6 + 0.22; a[y:y + h, x] = a[y:y + h, x] * 0.6 + 0.18
+    a[y + h - 1, x:x + w] *= 0.45; a[y:y + h, x + w - 1] *= 0.45
+
+
 # ------------------------------------------------------------------ frames (one family: same moulding, bosses, bevel)
 M = 8            # moulding width on every edge of every panel
 BEV = 2          # inner bevel just inside the moulding
@@ -334,8 +347,22 @@ def inventory(kit, rng):
 
 # ---- HUD: 640x130 at screen y=350
 HUD_Y0 = 310
-BELT = (204, 426)
-READIED = (440, 426, 132, 29)
+# D1's control panel: the belt along the top of the band, the item description
+# window under it, between the vials.
+# D1's control panel. Three buttons a side (CHAR QUESTS MAP | INV PATTERNS
+# CODEX); between them the belt, flanked by two squares (MENU on the left,
+# the readied pattern on the right, both to become symbols), and the item
+# description window under them.
+BAND_Y = 360
+BELT = (204, 374)
+SQ = 36
+DESC = (158, 420, 324, 52)
+BTN_W, BTN_H, BTN_STEP = 72, 30, 34
+BTN_LX, BTN_RX, BTN_Y = 78, 490, 374
+BUTTONS = {k: (BTN_LX, BTN_Y + i * BTN_STEP, BTN_W, BTN_H) for i, k in enumerate(["char", "quests", "map"])}
+BUTTONS.update({k: (BTN_RX, BTN_Y + i * BTN_STEP, BTN_W, BTN_H) for i, k in enumerate(["inv", "patterns", "codex"])})
+BUTTONS["menu"] = (BELT[0] - 6 - SQ, BTN_Y, SQ, SQ)
+READIED = (BELT[0] + 8 * CELL + 6, BTN_Y, SQ, SQ)
 
 
 def hud(kit, rng):
@@ -343,7 +370,7 @@ def hud(kit, rng):
     W, H, Y0 = 640, 170, HUD_Y0
     a = np.zeros((H, W, 3), np.float32); alpha = np.zeros((H, W), bool)
     cv = Canvas(a)
-    band_top = 412 - Y0
+    band_top = BAND_Y - Y0
     hs, hm = kit.housing, np.asarray(kit.housing_m)
     hx0, hx1 = np.where(hm.any(0))[0][[0, -1]]; hy0, hy1 = np.where(hm.any(1))[0][[0, -1]]
     crop = hs.crop((hx0, hy0, hx1 + 1, hy1 + 1)); cm = hm[hy0:hy1 + 1, hx0:hx1 + 1]
@@ -371,12 +398,12 @@ def hud(kit, rng):
     by = BELT[1] - Y0
     for i in range(8):
         cell(a, kit, BELT[0] + i * CELL, by, CELL, CELL, rng)
-    global READIED
     rx, ry, rw, rh = READIED
-    rw = min(rw, vials["psi"]["housing"][0] - 4 - rx)           # stop short of the right housing
-    READIED = (rx, ry, rw, rh)
     well(a, kit, rx, ry - Y0, rw, rh, rng, rivets=True)
-    meander(a, xl + 12, 462 - Y0, 120, k=0.14); meander(a, xr - 132, 462 - Y0, 120, k=0.14)
+    for (bx_, by_, bw_, bh_) in BUTTONS.values():
+        plate(a, kit, bx_, by_ - Y0, bw_, bh_, rng)
+    dx, dy, dw, dh = DESC
+    well(a, kit, dx, dy - Y0, dw, dh, rng, rivets=True)
     for side in ("life", "psi"):
         x = vials[side]["housing"][0]
         cv.put(rgb, m, x, ytop); alpha[ytop:, x:x + hw] |= m
@@ -424,8 +451,11 @@ def main():
             outline(im, [tuple(rr["title_text"]), tuple(rr["page"])], s_).save(os.path.join(chk, f"{n}_rects_{s_}x.png"))
         meta[n] = {"size": [TP_W, TP_H], "screen_pos": [10, 16], **rr}
     cv, alpha, vials = hud(kit, rng); save(cv.a, os.path.join(out, "hud_bar.png"), alpha)
-    hr = [(BELT[0] + i * CELL, BELT[1] - HUD_Y0, CELL, CELL) for i in range(8)] + [(READIED[0], READIED[1] - HUD_Y0, READIED[2], READIED[3])]
-    allbad += len(check(cv, [(BELT[0], BELT[1] - HUD_Y0, 8 * CELL, CELL), hr[-1]], "hud_bar"))
+    hr = [(BELT[0] + i * CELL, BELT[1] - HUD_Y0, CELL, CELL) for i in range(8)] + [(DESC[0], DESC[1] - HUD_Y0, DESC[2], DESC[3])] \
+        + [(READIED[0], READIED[1] - HUD_Y0, READIED[2], READIED[3])]
+    br = [(x, y - HUD_Y0, w, h) for (x, y, w, h) in BUTTONS.values()]
+    allbad += len(check(cv, [(BELT[0], BELT[1] - HUD_Y0, 8 * CELL, CELL), hr[-2], hr[-1]] + br, "hud_bar"))
+    hr += br
     vr = [(v["glass_screen"][0], v["glass_screen"][1] - HUD_Y0, 24, 92) for v in vials.values()]
     for side, v in vials.items():
         gx, gy, _, _ = v["glass_screen"]; wx, wy, ww, wh = v["window_screen"]
@@ -440,7 +470,9 @@ def main():
                "screen_life": [vials["life"]["glass_screen"][0] - g0[0], vials["life"]["glass_screen"][1] - g0[1]],
                "screen_psi": [vials["psi"]["glass_screen"][0] - g0[0], vials["psi"]["glass_screen"][1] - g0[1]]})
     meta["vial"] = vm
-    meta["hud_bar"] = {"size": [640, 170], "screen_pos": [0, HUD_Y0], "band_screen_y": 412, "belt_screen": list(BELT),
+    meta["hud_bar"] = {"size": [640, 170], "screen_pos": [0, HUD_Y0], "band_screen_y": BAND_Y, "belt_screen": list(BELT),
+                       "description_screen": list(DESC),
+                       "buttons_screen": {k: list(v) for k, v in BUTTONS.items()},
                        "readied_button_screen": list(READIED),
                        "housings_screen": {k: v["housing"] for k, v in vials.items()},
                        "note": "transparent above the band except the two vial housings"}
