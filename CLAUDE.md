@@ -70,3 +70,12 @@ Godot console binary: `D:/Godot/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stabl
 - JSON numbers load as floats: wrap them in `int()` where an int is needed.
 - The test runner counts script errors as failures, so a crashing test can't pass. Pass a file-name fragment after `--` to run one test file.
 - main.gd tracks the mouse from input events (`_mouse_world()`), not the OS cursor, so scripted clicks work headless.
+
+## The Aleph | Shared art workflow
+
+Read ART_QUEUE.md and the latest HANDOFF.md entries at session start and before art or integration work. Use The Aleph in player-facing text. Preserve legacy Substrata paths and identifiers.
+
+- Own gameplay, backend, Godot integration and tests. Request new art from Codex in ART_QUEUE.md using the next ID and the specifications listed there. Append detailed briefs and changes to HANDOFF.md.
+- Check the current owner and git status before editing. Preserve parallel edits. Let Codex handle assigned concepts, proofs and visual QA unless Travis directs otherwise.
+- Integrate only the exact Ready revision approved by Travis for queued work. Follow the existing copy and import pipeline for that asset class. Check the resulting diff for unrelated changes, verify in game and record paths, checks and results in HANDOFF.md. Update the queue, including any blockers.
+- Re-read shared files before saving and merge only your changes. This workflow applies to new handoffs. Keep ongoing work with its current owner.

@@ -30,6 +30,8 @@ var clock := 0.0
 var grab := ""                 # which joint end is being dragged
 var status := ""
 var _kb := 0.0
+var show_shield := true        # the stance editor hides what a load-out doesn't hold
+var show_item := true
 
 
 func _ready() -> void:
@@ -167,11 +169,11 @@ func frame(v: String, P: Dictionary, lead: String, dir: String, pieces_inside: b
 		joints["uarm" + limb] = [sh, b1[0]]
 		joints["farm" + limb] = [b1[0], b2[0]]
 		if pieces_inside:
-			if limb == lead and tex[v].has("item"):
+			if limb == lead and show_item and tex[v].has("item"):
 				var wq := _place("weapon", dir)
 				if not wq.is_empty():
-					ops["item"] = { "piece": "item", "q": _blend(wq["rest"], wq["rest"], 0.0), "elbow": b1[0], "wrist": b2[0] }
-			if limb != lead and has_shield:
+					ops["item"] = { "piece": "item", "q": weapon_q(wq), "elbow": b1[0], "wrist": b2[0] }
+			if limb != lead and has_shield and show_shield:
 				var sq := _place("shield", dir)
 				if not sq.is_empty():
 					ops["shield"] = { "piece": "shield", "q": _blend(sq["rest"], sq["block"], _kb), "elbow": b1[0], "wrist": b2[0] }
@@ -234,6 +236,11 @@ func _place(part: String, dir: String) -> Dictionary:
 	return out
 
 
+## Where the weapon sits on its forearm this frame (the walk carries it at rest; the stance editor raises it).
+func weapon_q(wq: Dictionary) -> Dictionary:
+	return _blend(wq["rest"], wq["rest"], 0.0)
+
+
 func _blend(a: Dictionary, b: Dictionary, k: float) -> Dictionary:
 	var q := {}
 	for f in ["along", "across", "sx", "sy", "yaw", "pitch"]:
@@ -265,12 +272,12 @@ func draw_dir(dir: String, P: Dictionary, origin: Vector2, z: float) -> Dictiona
 		var j: Dictionary = fr["joints"]
 		var off := "B" if lead == "A" else "A"
 		var sq := _place("shield", dir)
-		if not sq.is_empty() and tex[v].has("shield"):
+		if not sq.is_empty() and tex[v].has("shield") and show_shield:
 			pieces.append({ "piece": "shield", "q": _blend(sq["rest"], sq["block"], fr["kb"]),
 				"elbow": _mx(j["farm" + off][0]), "wrist": _mx(j["farm" + off][1]) })
 		var wq := _place("weapon", dir)
-		if not wq.is_empty() and tex[v].has("item"):
-			pieces.append({ "piece": "item", "q": _blend(wq["rest"], wq["rest"], 0.0),
+		if not wq.is_empty() and tex[v].has("item") and show_item:
+			pieces.append({ "piece": "item", "q": weapon_q(wq),
 				"elbow": _mx(j["farm" + lead][0]), "wrist": _mx(j["farm" + lead][1]) })
 		for pc in pieces:
 			if pc["q"]["behind"]:

@@ -193,11 +193,72 @@ def walk_from_keys(keys, f, n):
     return {fld: a[fld] * (1 - w) + b[fld] * w for fld in WALK_FIELDS}
 
 
+# D1's dungeon stance (its town and dungeon sets of stand and walk frames): out of town the hero stands and walks
+# ready to fight, in a stance for what they hold. ready_<stance> stands, advance_<stance> walks. A = the shield /
+# off arm, B = the weapon arm; arms absolute, lean added, legs bent by "crouch" degrees at the knee.
+#   cock: how far the weapon's hand placement goes from rest toward the top of the wind-up (gear editor "windup").
+#   aim: the rifle's rest -> shouldered placement (firearm only).
+STANCE_FAMILIES = {"shield": ["blade", "breaker", "shield"], "onehand": ["blade", "breaker"],
+                   "twohand": ["cutter", "breaker"], "firearm": ["firearm"], "staff": ["psi_staff"]}
+STANCE_DEFAULTS = {"sway_ready": 1.5, "sway_advance": 4.0, "lead_foot": 10, "breath": 1.5}
+
+
+def load_stances(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "classes", "stances.json")):
+    """The stance poses (classes/stances.json, editable by hand) with the families each one shows."""
+    doc = json.load(open(path))
+    return {s: dict(STANCE_DEFAULTS, families=fams, **doc[s]) for s, fams in STANCE_FAMILIES.items()}
+
+
+STANCES = load_stances()
+STANCE_FRAMES = {"ready": 16, "advance": 8}   # standing: one slow breath
+
+
+def stance_of(anim):
+    """("ready" | "advance", stance) for a stance animation, else None."""
+    kind, _, s = anim.partition("_")
+    return (kind, s) if kind in STANCE_FRAMES and s in STANCES else None
+
+
+def stance_pose(P, kind, s, f, n):
+    st = STANCES[s]
+    p = 2 * math.pi * f / n
+    if kind == "advance":
+        if WALK_KEYS:
+            P.update(walk_from_keys(WALK_KEYS, f, n))
+        else:
+            P["thA"] = 24 * math.sin(p); P["thB"] = -24 * math.sin(p)
+            P["shA"] = -22 * max(0.0, -math.cos(p)) - 6; P["shB"] = -22 * max(0.0, math.cos(p)) - 6
+            P["dy"] = -1.2 * abs(math.cos(p))
+        sway = st["sway_advance"] * math.sin(p)    # the guard rides the stride a little
+    else:
+        sway = st["sway_ready"] * math.sin(p)
+        P["thA"] += st["lead_foot"]; P["thB"] -= st["lead_foot"] * 0.8   # lead foot forward
+    # A slow, heavy breath while standing (0 at frame 0, full at mid-cycle): the knees ease up so the body
+    # rises with the feet planted, the chest tips back, the guard and the head lift.
+    b = st["breath"] * (1 - math.cos(p)) / 2 if kind == "ready" else 0.0
+    c = st["crouch"] - 4.0 * b                     # knees bent: thighs forward, shins back, body lower
+    P["thA"] += c * 0.5; P["thB"] += c * 0.5; P["shA"] -= c; P["shB"] -= c
+    P["dy"] += c / 22.0 * 1.4
+    P["uaA"] = st["uaA"] - sway + 3.0 * b; P["faA"] = st["faA"]
+    P["uaB"] = st["uaB"] + sway + 3.0 * b; P["faB"] = st["faB"]
+    P["lean"] += st["lean"] - 2.0 * b
+    P["head"] -= st["lean"] * 0.5 + 3.0 * b        # eyes stay on the enemy
+    if "aim" in st:
+        P["aim"] = st["aim"]
+    else:
+        P["cock"] = st["cock"]
+    return P
+
+
 def pose_curve(anim, f, n, style):
     """Joint angles in degrees (positive = forward swing) and body offsets for frame f of n."""
     p = 2 * math.pi * f / n
     t = f / max(1, n - 1)
     P = dict(thrown=0, aim=0, thA=0, shA=0, thB=0, shB=0, uaA=0, faA=8, uaB=0, faB=8, lean=0, dx=0, dy=0, head=0, fall=0, squash=1.0, item=0, wrist=0)
+    if stance_of(anim):
+        P = stance_pose(P, *stance_of(anim), f, n)
+        P["anim"] = anim; P["t"] = t
+        return P
     shamble = style == "shamble"
     skitter = style == "skitter"
     quad = style == "quad"                         # on all fours: body pitched forward, forelimbs walk with the legs
@@ -606,6 +667,10 @@ class Rig:
                 order.insert(order.index(fa), "shield")
             else:
                 order.insert(order.index(fa) + 1, "shield")
+        if "shield" in order and str(P.get("anim", "")).endswith("_shield") and v != "NW":
+            # On guard the shield is held out across the front: it covers the tucked sword arm.
+            order.remove("shield")
+            order.insert(max(order.index("farmA"), order.index("farmB")) + 1, "shield")
         if "item" in ops and self.weapon_pose:
             order = [k for k in order if k != "item"]
             order = ["item"] + order if self.item_behind else order + ["item"]
@@ -737,6 +802,9 @@ def weapon_blend(pose, P):
     """The weapon's placement this frame: rest, or through the swing rest -> windup -> strike -> rest
     (the attack curve's own phases)."""
     t = P.get("t", 0.0)
+    if "cock" in P:     # a stance: held part way to the top of the wind-up
+        q, src = blend_place(pose["rest"], pose["windup"], P["cock"])
+        return q, src
     if "aim" in P:      # rifle: rest -> shouldered ("windup") as it comes up, -> recoil ("strike") with the kick
         q, src = blend_place(pose["rest"], pose["windup"], P["aim"])
         base = dict(src); base.update(q)
@@ -986,7 +1054,8 @@ def render_gear(cfg, rigs, rel, out, frame_wh, anchor, anims):
     gear = {k: v for k, v in json.load(open(gpath)).items() if not k.startswith("_")}
     sizes = json.load(open(os.path.join(gbase, "gear", "sizes.json")))
     for fam, g in gear.items():
-        g["img"] = {v: Image.open(os.path.join(gbase, g["image"].format(view=v))).convert("RGBA") for v in VIEWS}
+        g["img"] = {v: Image.open(os.path.join(gbase, g["image"].format(view=g.get("views", {}).get(v, v)))).convert("RGBA")
+                    for v in VIEWS}
         g["fig_h"] = sizes[fam]
         g["poses"] = json.load(open(os.path.join(gbase, g["pose"])))
     shield = next(k for k, g in gear.items() if g["kind"] == "shield")
@@ -1009,7 +1078,7 @@ def render_gear(cfg, rigs, rel, out, frame_wh, anchor, anims):
             rig.p["shield"] = sized(gear[shield], rig)
             rig.shield_pose = gear[shield]["poses"].get(v)
             rig.__dict__.pop("_src", None)
-            held[v] = {fam: sized(g, rig) for fam, g in gear.items() if g["kind"] == "weapon"}
+            held[v] = {fam: sized(g, rig) for fam, g in gear.items() if g["kind"] in ("weapon", "shield")}
             for h, src in helm_src.items():          # the helmeted head at this look's head scale
                 nh = src[v]
                 k = rig.p["head"].size[1] * cfg["helmets"][h].get("head_scale", 1.0) / nh.size[1]
@@ -1024,14 +1093,17 @@ def render_gear(cfg, rigs, rel, out, frame_wh, anchor, anims):
         rig.p["item"] = held[v][fam if kind == "weapon" else first_weapon]
         rig.item_grip = g["grip"]
         rig.weapon_pose = g["poses"].get(v)
-        head = rig.p["head"]
+        head, worn = rig.p["head"], rig.p["shield"]
         if kind == "helm":
             rig.p["head"] = held[v][fam]
+        if kind == "shield":                       # this shield look on the arm
+            rig.p["shield"] = held[v][fam]
+            rig.shield_pose = gear[fam]["poses"].get(v)
         rig.__dict__.pop("_src", None)
         swap_hands(rig, d in MIRROR)
         try:
             if d in MIRROR:
-                mp = {"shield": gear[shield]["poses"].get(d, "hide") if kind == "shield" else "hide",
+                mp = {"shield": gear[fam]["poses"].get(d, "hide") if kind == "shield" else "hide",
                       "weapon": g["poses"].get(d, "hide") if kind == "weapon" else "hide"}
                 return render(rig, P, frame_wh, anchor, cfg.get("brightness", 1.0), mirrored=mp)
             rig.hide_item = kind != "weapon"
@@ -1039,8 +1111,121 @@ def render_gear(cfg, rigs, rel, out, frame_wh, anchor, anims):
             return render(rig, P, frame_wh, anchor, cfg.get("brightness", 1.0))
         finally:
             rig.hide_item = rig.hide_shield = False
-            rig.p["head"] = head
+            rig.p["head"], rig.p["shield"] = head, worn
+            rig.shield_pose = gear[shield]["poses"].get(v)
             swap_hands(rig, False)
+
+    def shows(fam, anim):
+        """Whether family fam gets a layer in anim: a stance only shows what it's for (helmets always)."""
+        st = stance_of(anim)
+        if st and fam in gear:
+            return ("shield" if gear[fam]["kind"] == "shield" else fam) in STANCES[st[1]]["families"]
+        return anim not in gear.get(fam, {}).get("skip", [])
+
+    if "--stance-editor" in sys.argv:
+        # What tests/stance_editor.tscn draws live: the walk editor's data plus every held family's image,
+        # grip and hand placements, the shield, the walk keys and where stances.json is.
+        dst = rel(sys.argv[sys.argv.index("--stance-editor") + 1])
+        os.makedirs(dst, exist_ok=True)
+        held = prepare(rigs)
+        wp = rel(cfg["walk_keys"]) if cfg.get("walk_keys") else None
+        keys = json.load(open(wp)) if wp and os.path.exists(wp) else None
+        if not keys:
+            saved = globals()["WALK_KEYS"]; globals()["WALK_KEYS"] = None
+            keys = [{fld: pose_curve("walk", f, 8, "normal")[fld] for fld in WALK_FIELDS} for f in range(4)]
+            globals()["WALK_KEYS"] = saved
+        weapons = [k for k, g in gear.items() if g["kind"] == "weapon"]
+        meta = {"name": cfg["name"], "frame": [fw, fh], "anchor": anchor, "keys": keys, "KROT": KROT, "KFS": KFS, "SS": SS,
+                "shield_rest_fa": SHIELD_REST_FA, "splay": SPLAY, "mirror": MIRROR, "views": {},
+                "shield_pose": gear[shield]["poses"], "weapon_pose": gear[first_weapon]["poses"],
+                "families": {k: {"grip": gear[k]["grip"], "pose": gear[k]["poses"]} for k in weapons},
+                "stance_families": STANCE_FAMILIES, "stance_defaults": STANCE_DEFAULTS,
+                "stances_path": os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "classes", "stances.json"))}
+        for v in VIEWS:
+            rig = rigs[v]
+            parts = {}
+            for name in ("head", "torso", "uarmA", "farmA", "uarmB", "farmB", "thighA", "shinA", "thighB", "shinB", "shield"):
+                fn = f"{v}_{name}.png"
+                rig.p[name].save(os.path.join(dst, fn)); parts[name] = fn
+            for k in weapons:
+                fn = f"{v}_item_{k}.png"
+                held[v][k].save(os.path.join(dst, fn)); parts["item_" + k] = fn
+            meta["views"][v] = {"parts": parts, "s": rig.s, "u": rig.u, "L": rig.L, "hip_y": rig.hip_y, "neck": rig.neck,
+                "sx": rig.sx, "hx": rig.hx, "shoulder_y": rig.shoulder_y, "hunch": rig.hunch, "k": rig.k, "widen": rig.widen,
+                "lead": getattr(rig, "_lead", rig.lead), "anatomical": rig.anatomical, "item_grip": gear[first_weapon]["grip"],
+                "grip": rig.grip, "item_len": rig.item_len}
+        json.dump(meta, open(os.path.join(dst, "stance.json"), "w"), indent=1)
+        print("wrote", dst)
+        return
+
+    def as_game(rigs, held, d, P, fams):
+        """The frame as the game draws it: the body, then each family's layer (only the pixels it changes)."""
+        body = frame(rigs, held, d, P, ("body", None))
+        bb = np.asarray(body)
+        out = body.copy()
+        for fam in fams:
+            a = np.asarray(frame(rigs, held, d, P, (gear[fam]["kind"], fam)))
+            lay = np.zeros_like(a)
+            diff = (a != bb).any(-1)
+            lay[diff] = a[diff]
+            out.alpha_composite(Image.fromarray(lay, "RGBA"))
+        return out
+
+    if "--stance-anim" in sys.argv:
+        # Every frame of each stance for an animated review: per direction a block of rows (one per stance),
+        # columns = the ready loop then the advance loop, at frame size (no scaling).
+        show = {"shield": ["shield", "blade"], "onehand": ["blade"], "twohand": ["cutter"], "firearm": ["firearm"],
+                "staff": ["psi_staff"]}
+        show["shield"][0] = next((x.split("=", 1)[1] for x in sys.argv if x.startswith("--shield=")), "shield")
+        dirs = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--dirs=")), "SW,W").split(",")
+        frames = [("ready_%s", f, STANCE_FRAMES["ready"]) for f in range(STANCE_FRAMES["ready"])] + \
+                 [("advance_%s", f, STANCE_FRAMES["advance"]) for f in range(STANCE_FRAMES["advance"])]
+        look = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--look=")), "")
+        prig = rigs
+        if look:
+            sub = dict(cfg); sub.update(cfg["looks"][look]); prig = build_rigs(sub, rel, cfg["looks"][look].get("item", False))
+        held = prepare(prig)
+        sheet = Image.new("RGBA", (fw * len(frames), fh * len(STANCES) * len(dirs)), (0, 0, 0, 0))
+        for di, d in enumerate(dirs):
+            for si, s in enumerate(STANCES):
+                for fi, (a, f, n) in enumerate(frames):
+                    P = gear_pose(a % s, f, n, cfg)
+                    fr = as_game(prig, held, d, P, show[s])
+                    sheet.alpha_composite(fr, (fi * fw, (di * len(STANCES) + si) * fh))
+        p = sys.argv[sys.argv.index("--stance-anim") + 1]
+        sheet.save(p)
+        print("wrote", p)
+        return
+
+    if "--stance-preview" in sys.argv:
+        # One review sheet: every stance standing and mid-stride in six directions, with its typical gear.
+        show = {"shield": ["shield", "blade"], "onehand": ["blade"], "twohand": ["cutter"], "firearm": ["firearm"],
+                "staff": ["psi_staff"]}
+        show["shield"][0] = next((x.split("=", 1)[1] for x in sys.argv if x.startswith("--shield=")), "shield")
+        dirs = ["S", "SW", "W", "NW", "N", "E"]
+        frames = [("idle", 0, 8)] + [("ready_%s", 0, 8), ("advance_%s", 1, 8), ("advance_%s", 3, 8),
+                                     ("advance_%s", 5, 8), ("advance_%s", 7, 8)]
+        look = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--look=")), "")
+        prig = rigs
+        if look:
+            sub = dict(cfg); sub.update(cfg["looks"][look]); prig = build_rigs(sub, rel, cfg["looks"][look].get("item", False))
+        held = prepare(prig)
+        sc = 2
+        sheet = Image.new("RGBA", (fw * sc * len(frames) * len(dirs) // 2, fh * sc * len(STANCES) * 2), (24, 22, 26, 255))
+        for si, s in enumerate(STANCES):
+            for di, d in enumerate(dirs):
+                for fi, (a, f, n) in enumerate(frames):
+                    anim = a % s if "%" in a else a
+                    P = gear_pose(anim, f, n, cfg)
+                    fr = as_game(prig, held, d, P, show[s])
+                    fr = fr.resize((fw * sc, fh * sc), Image.NEAREST)
+                    col = (di % 3) * len(frames) + fi
+                    row = si * 2 + di // 3
+                    sheet.alpha_composite(fr, (col * fw * sc, row * fh * sc))
+        p = sys.argv[sys.argv.index("--stance-preview") + 1]
+        sheet.save(p)
+        print("wrote", p)
+        return
 
     def render_look(rigs, prefix, meta):
         held = prepare(rigs)
@@ -1048,8 +1233,7 @@ def render_gear(cfg, rigs, rel, out, frame_wh, anchor, anims):
         modes.update({"helm_" + h: ("helm", "helm_" + h) for h in helm_src})
         for anim, n in anims.items():
             body = Image.new("RGBA", (fw * n, fh * 8), (0, 0, 0, 0))
-            layers = {fam: Image.new("RGBA", (fw * n, fh * 8), (0, 0, 0, 0)) for fam in modes
-                      if anim not in gear.get(fam, {}).get("skip", [])}
+            layers = {fam: Image.new("RGBA", (fw * n, fh * 8), (0, 0, 0, 0)) for fam in modes if shows(fam, anim)}
             for r, d in enumerate(DIRS):
                 for f in range(n):
                     P = gear_pose(anim, f, n, cfg)

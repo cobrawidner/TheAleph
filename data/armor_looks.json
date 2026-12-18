@@ -1,9 +1,14 @@
 {
-	"_note": "How worn armour shows on the hero, D1-style (user ruling 2026-12-15: tiered looks, not one per item). body: the body look a base switches the class sheets to (art/concepts/ARMOR_LOOKS.md; puppet.py cfg looks); a base not listed keeps the class's own outfit. head: the helmet layer drawn over the head (cfg helmets). A look with no art yet falls back to the plain body or no helmet.",
+	"_note": "How worn armour shows on the hero, D1-style (user ruling 2026-12-15: tiered looks, not one per item). body: the body look a base switches the class sheets to (art/concepts/ARMOR_LOOKS.md; puppet.py cfg looks); a base not listed keeps the class's own outfit. head: the helmet layer drawn over the head (cfg helmets). shield: the held shield look (gear family shield_<look>, ART-002); a base not listed holds the ballistic shield (family shield). A look with no art yet falls back to the plain body or no helmet.",
 	"body": {
 		"flak_vest": "field", "survey_suit": "field",
 		"hardsuit": "heavy", "riot_armor": "heavy",
 		"assault_exoframe": "exo", "void_plate": "exo"
+	},
+	"shield": {
+		"riot_shield": "buckler", "blast_plate": "buckler",
+		"tower_ward": "tower",
+		"kinetic_barrier": "aegis", "aegis_frame": "aegis"
 	},
 	"head": {
 		"hard_hat": "hat", "mining_helmet": "hat",

@@ -1,0 +1,8 @@
+{
+	"_note": "Combat stances (puppet.py, D1's dungeon stand and walk): ready_<stance> is standing, advance_<stance> walking, used outside town for what the hero holds. Edit the numbers here; preview with tools/stance_review.py. Angles are degrees, positive = swung forward. A = the shield / off arm, B = the weapon arm. uaA/uaB: upper arm forward from hanging down. faA/faB: elbow bend (forearm forward from the upper arm). lean: body tilt forward. crouch: knee bend (also lowers the body). cock: 0-1, how far the weapon's hand placement goes from rest toward the top of the wind-up (melee and staff). aim: 0-1, rest to shouldered (firearm only). sway_ready / sway_advance: how much the arms rock while breathing / walking. lead_foot: how far the front foot steps forward when standing. Which weapon families each stance shows is fixed in puppet.py.",
+	"shield":  { "uaA": 32, "faA": 35, "uaB": 5, "faB": 85, "cock": 0.15, "lean": 14, "crouch": 40, "lead_foot": 17, "sway_advance": 3 },
+	"onehand": { "uaA": 6, "faA": 50, "uaB": 12, "faB": 80, "cock": 0.15, "lean": 14, "crouch": 36, "lead_foot": 16, "sway_advance": 4 },
+	"twohand": { "uaA": 14, "faA": 72, "uaB": 8, "faB": 78, "cock": 0.08, "lean": 16, "crouch": 39, "lead_foot": 17, "sway_advance": 2 },
+	"firearm": { "uaA": 54, "faA": 12, "uaB": 18, "faB": 44, "aim": 0.78, "lean": 12, "crouch": 32, "lead_foot": 14, "sway_advance": 1.5 },
+	"staff":   { "uaA": 14, "faA": 66, "uaB": 16, "faB": 62, "cock": 0.12, "lean": 9, "crouch": 28, "lead_foot": 13, "sway_advance": 1 }
+}

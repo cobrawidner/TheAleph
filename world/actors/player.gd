@@ -117,7 +117,8 @@ func _gear_layers() -> Array:
 	for hand in ["left_hand", "right_hand"]:
 		var item: Item = inventory.equipped.get(hand)
 		if item != null and item.is_shield():
-			layers.append("shield")
+			var look := str(GameData.table("armor_looks")["shield"].get(item.base_id, ""))
+			layers.append("shield_" + look if look != "" else "shield")
 			break
 	var w := weapon()
 	if w != null:

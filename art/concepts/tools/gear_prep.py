@@ -60,6 +60,11 @@ def upright(path):
     return big
 
 
+# Shield looks drawn as their own art (gear/shield_<look>_<view>.png): their height as a fraction of the
+# ballistic shield's (its art is about 300 px tall: buckler 180, tower 390, aegis 330).
+DRAWN_SHIELDS = {"shield_buckler": 0.6, "shield_tower": 1.3, "shield_aegis": 1.1}
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     # icon families: one image, its height in figure px (the sword is about 15, the staff 24)
@@ -77,6 +82,10 @@ def main():
         for v, (im, h) in views.items():
             im.save(os.path.join(OUT, "%s_%s.png" % (fam, v)))
             sizes.setdefault(fam, {})[v] = round(h, 4)
+        print(fam, sizes[fam])
+    # Drawn shield looks (ART-002, generated art already in gear/): sized against the ballistic shield.
+    for fam, k in DRAWN_SHIELDS.items():
+        sizes[fam] = {v: round(sizes["shield"][v] * k, 4) for v in puppet.VIEWS}
         print(fam, sizes[fam])
     json.dump(sizes, open(os.path.join(OUT, "sizes.json"), "w"), indent="	")
 

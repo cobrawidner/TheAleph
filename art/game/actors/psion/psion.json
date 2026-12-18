@@ -108,6 +108,36 @@
    "cast": "gear_shield_cast.png",
    "shoot": "gear_shield_shoot.png"
   },
+  "shield_buckler": {
+   "idle": "gear_shield_buckler_idle.png",
+   "walk": "gear_shield_buckler_walk.png",
+   "attack": "gear_shield_buckler_attack.png",
+   "block": "gear_shield_buckler_block.png",
+   "hit": "gear_shield_buckler_hit.png",
+   "death": "gear_shield_buckler_death.png",
+   "cast": "gear_shield_buckler_cast.png",
+   "shoot": "gear_shield_buckler_shoot.png"
+  },
+  "shield_tower": {
+   "idle": "gear_shield_tower_idle.png",
+   "walk": "gear_shield_tower_walk.png",
+   "attack": "gear_shield_tower_attack.png",
+   "block": "gear_shield_tower_block.png",
+   "hit": "gear_shield_tower_hit.png",
+   "death": "gear_shield_tower_death.png",
+   "cast": "gear_shield_tower_cast.png",
+   "shoot": "gear_shield_tower_shoot.png"
+  },
+  "shield_aegis": {
+   "idle": "gear_shield_aegis_idle.png",
+   "walk": "gear_shield_aegis_walk.png",
+   "attack": "gear_shield_aegis_attack.png",
+   "block": "gear_shield_aegis_block.png",
+   "hit": "gear_shield_aegis_hit.png",
+   "death": "gear_shield_aegis_death.png",
+   "cast": "gear_shield_aegis_cast.png",
+   "shoot": "gear_shield_aegis_shoot.png"
+  },
   "helm_hat": {
    "idle": "gear_helm_hat_idle.png",
    "walk": "gear_helm_hat_walk.png",
@@ -240,6 +270,36 @@
      "death": "gear_field_shield_death.png",
      "cast": "gear_field_shield_cast.png",
      "shoot": "gear_field_shield_shoot.png"
+    },
+    "shield_buckler": {
+     "idle": "gear_field_shield_buckler_idle.png",
+     "walk": "gear_field_shield_buckler_walk.png",
+     "attack": "gear_field_shield_buckler_attack.png",
+     "block": "gear_field_shield_buckler_block.png",
+     "hit": "gear_field_shield_buckler_hit.png",
+     "death": "gear_field_shield_buckler_death.png",
+     "cast": "gear_field_shield_buckler_cast.png",
+     "shoot": "gear_field_shield_buckler_shoot.png"
+    },
+    "shield_tower": {
+     "idle": "gear_field_shield_tower_idle.png",
+     "walk": "gear_field_shield_tower_walk.png",
+     "attack": "gear_field_shield_tower_attack.png",
+     "block": "gear_field_shield_tower_block.png",
+     "hit": "gear_field_shield_tower_hit.png",
+     "death": "gear_field_shield_tower_death.png",
+     "cast": "gear_field_shield_tower_cast.png",
+     "shoot": "gear_field_shield_tower_shoot.png"
+    },
+    "shield_aegis": {
+     "idle": "gear_field_shield_aegis_idle.png",
+     "walk": "gear_field_shield_aegis_walk.png",
+     "attack": "gear_field_shield_aegis_attack.png",
+     "block": "gear_field_shield_aegis_block.png",
+     "hit": "gear_field_shield_aegis_hit.png",
+     "death": "gear_field_shield_aegis_death.png",
+     "cast": "gear_field_shield_aegis_cast.png",
+     "shoot": "gear_field_shield_aegis_shoot.png"
     },
     "helm_hat": {
      "idle": "gear_field_helm_hat_idle.png",
@@ -374,6 +434,36 @@
      "cast": "gear_heavy_shield_cast.png",
      "shoot": "gear_heavy_shield_shoot.png"
     },
+    "shield_buckler": {
+     "idle": "gear_heavy_shield_buckler_idle.png",
+     "walk": "gear_heavy_shield_buckler_walk.png",
+     "attack": "gear_heavy_shield_buckler_attack.png",
+     "block": "gear_heavy_shield_buckler_block.png",
+     "hit": "gear_heavy_shield_buckler_hit.png",
+     "death": "gear_heavy_shield_buckler_death.png",
+     "cast": "gear_heavy_shield_buckler_cast.png",
+     "shoot": "gear_heavy_shield_buckler_shoot.png"
+    },
+    "shield_tower": {
+     "idle": "gear_heavy_shield_tower_idle.png",
+     "walk": "gear_heavy_shield_tower_walk.png",
+     "attack": "gear_heavy_shield_tower_attack.png",
+     "block": "gear_heavy_shield_tower_block.png",
+     "hit": "gear_heavy_shield_tower_hit.png",
+     "death": "gear_heavy_shield_tower_death.png",
+     "cast": "gear_heavy_shield_tower_cast.png",
+     "shoot": "gear_heavy_shield_tower_shoot.png"
+    },
+    "shield_aegis": {
+     "idle": "gear_heavy_shield_aegis_idle.png",
+     "walk": "gear_heavy_shield_aegis_walk.png",
+     "attack": "gear_heavy_shield_aegis_attack.png",
+     "block": "gear_heavy_shield_aegis_block.png",
+     "hit": "gear_heavy_shield_aegis_hit.png",
+     "death": "gear_heavy_shield_aegis_death.png",
+     "cast": "gear_heavy_shield_aegis_cast.png",
+     "shoot": "gear_heavy_shield_aegis_shoot.png"
+    },
     "helm_hat": {
      "idle": "gear_heavy_helm_hat_idle.png",
      "walk": "gear_heavy_helm_hat_walk.png",
@@ -506,6 +596,36 @@
      "death": "gear_exo_shield_death.png",
      "cast": "gear_exo_shield_cast.png",
      "shoot": "gear_exo_shield_shoot.png"
+    },
+    "shield_buckler": {
+     "idle": "gear_exo_shield_buckler_idle.png",
+     "walk": "gear_exo_shield_buckler_walk.png",
+     "attack": "gear_exo_shield_buckler_attack.png",
+     "block": "gear_exo_shield_buckler_block.png",
+     "hit": "gear_exo_shield_buckler_hit.png",
+     "death": "gear_exo_shield_buckler_death.png",
+     "cast": "gear_exo_shield_buckler_cast.png",
+     "shoot": "gear_exo_shield_buckler_shoot.png"
+    },
+    "shield_tower": {
+     "idle": "gear_exo_shield_tower_idle.png",
+     "walk": "gear_exo_shield_tower_walk.png",
+     "attack": "gear_exo_shield_tower_attack.png",
+     "block": "gear_exo_shield_tower_block.png",
+     "hit": "gear_exo_shield_tower_hit.png",
+     "death": "gear_exo_shield_tower_death.png",
+     "cast": "gear_exo_shield_tower_cast.png",
+     "shoot": "gear_exo_shield_tower_shoot.png"
+    },
+    "shield_aegis": {
+     "idle": "gear_exo_shield_aegis_idle.png",
+     "walk": "gear_exo_shield_aegis_walk.png",
+     "attack": "gear_exo_shield_aegis_attack.png",
+     "block": "gear_exo_shield_aegis_block.png",
+     "hit": "gear_exo_shield_aegis_hit.png",
+     "death": "gear_exo_shield_aegis_death.png",
+     "cast": "gear_exo_shield_aegis_cast.png",
+     "shoot": "gear_exo_shield_aegis_shoot.png"
     },
     "helm_hat": {
      "idle": "gear_exo_helm_hat_idle.png",

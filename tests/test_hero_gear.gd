@@ -12,7 +12,7 @@ func _player(class_id: String) -> Player:
 
 
 func test_every_class_has_every_family() -> void:
-	var families := ["blade", "cutter", "breaker", "firearm", "psi_staff", "shield"]
+	var families := ["blade", "cutter", "breaker", "firearm", "psi_staff", "shield", "shield_buckler", "shield_tower", "shield_aegis"]
 	for class_id in ["marine", "psion", "scout"]:
 		var set := Art.sprite(class_id)
 		runner.check(set.has("gear"), "%s has gear layers" % class_id)
@@ -31,7 +31,10 @@ func test_layers_follow_equipment() -> void:
 	runner.check(p._gear_layers().is_empty(), "empty hands: the bare body")
 	p.inventory.equip(Item.create("machete"), "left_hand")
 	p.inventory.equip(Item.create("riot_shield"), "right_hand")
-	runner.check(p._gear_layers() == ["shield", "blade"], "blade and shield, shield first (%s)" % str(p._gear_layers()))
+	runner.check(p._gear_layers() == ["shield_buckler", "blade"], "blade and shield, shield first (%s)" % str(p._gear_layers()))
+	p.inventory.equipped.clear()
+	p.inventory.equip(Item.create("ballistic_shield"), "left_hand")
+	runner.check(p._gear_layers() == ["shield"], "the ballistic shield is the plain shield layer (%s)" % str(p._gear_layers()))
 	p.inventory.equipped.clear()
 	p.inventory.equip(Item.create("fire_axe"), "left_hand")
 	runner.check(p._gear_layers() == ["cutter"], "a two-handed axe alone (%s)" % str(p._gear_layers()))
@@ -51,6 +54,9 @@ func test_armour_picks_a_look() -> void:
 			runner.check(looks["body"].has(id) or id in plain_body, "%s has a body look (or keeps the outfit)" % id)
 		if base is Dictionary and base.get("slot") == "head":
 			runner.check(looks["head"].has(id), "%s has a helmet look" % id)
+		if base is Dictionary and base.get("family") == "shield" and looks["shield"].has(id):
+			var fam := "shield_" + str(looks["shield"][id])
+			runner.check(Art.sprite("marine")["gear"].has(fam), "%s's shield look %s has art" % [id, fam])
 	var p := _player("marine")
 	p.inventory.equipped.clear()
 	runner.check(p.armor_look("body") == "" and p.armor_look("head") == "", "nothing worn: no look")
