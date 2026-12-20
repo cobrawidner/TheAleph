@@ -173,3 +173,24 @@ Travis approved r1 ("Approve, integrate"). In game now:
 - Known: the rest placement tilts every shield about 30 degrees on the diagonals. That suits the ballistic shield, but the tower reads a little like a carried crate there. The buckler's bright rim reads orange in town light. Possible r2 work if Travis wants it.
 
 Next: Travis checks in game, then Done
+
+## 2026-12-19 | ART-001 | r4 | Claude: integrated
+
+Travis approved r4 ("looks good"). In game now:
+
+- Each class's `*_puppet.json` renders `ready_<stance>` (16 frames) and `advance_<stance>` (8 frames) for all five stances, for every armor look, with gear layers. The existing sheets came out byte-identical.
+- `STANCE_FAMILIES` now shows the blade, breaker and cutter in every melee stance, so any one-handed or two-handed weapon has a layer. The shield stance also covers all four shield looks.
+- `Player._anim`: outside town, idle uses `ready_<stance>` at 4 ticks per frame (one breath in about 3.2 s), and walking uses `advance_<stance>` on the walk stride. `Player.stance()`: a firearm is firearm, a psi staff is staff, any two-handed weapon is twohand, a shield is shield, and anything else (or empty hands) is onehand. Town is unchanged.
+- Tests: 233/233 pass. New tests cover the stance choice, the layers and the town/dungeon switch.
+- Still rough, for a future pass: the axe sticks out sideways on SW, the staff slopes on the diagonals, and the feet aren't pinned to the floor (Codex's rig notes).
+
+Next: Travis plays it, then Done
+
+### ART-002 | r1 fix | Claude | 2026-12-20
+Travis: the tower shield read too big. Resized from 1.3x to 1.0x of the ballistic shield (DRAWN_SHIELDS in tools/gear_prep.py, gear/sizes.json); tower layers re-rendered with the new `puppet.py --gear=shield_tower`. Proof: art/concepts/proof/tower_resize.png.
+
+### ART-002 | r1 fix 2 | Claude | 2026-12-20
+Travis: on the far arm (E) the shield showed its painted front. puppet.py now draws a back face (shield_back: mirrored silhouette, plain plate, rim, two straps, grip) whenever the shield pose is behind the body (N, NE, E, SE), for every shield look. Proof: art/concepts/proof/shield_backs.png. A drawn back per look would read better; open to Codex if wanted.
+
+### ART-002 | r1 fix 3 | Claude | 2026-12-20
+Correction to fix 2: the drawn looks now use their own r1 back art on the far side (gear.json "back": N and NE use the N view, E and SE use the NW view). The generated shield_back plate is only for the ballistic shield, which has no drawn back. Proof: art/concepts/proof/shield_backs.png. Still open: Travis says the r1 looks miss the bible aesthetic and their lighting does not match the ballistic shield and body.

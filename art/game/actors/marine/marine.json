@@ -46,6 +46,46 @@
   "shoot": {
    "file": "marine_shoot.png",
    "frames": 12
+  },
+  "ready_shield": {
+   "file": "marine_ready_shield.png",
+   "frames": 16
+  },
+  "advance_shield": {
+   "file": "marine_advance_shield.png",
+   "frames": 8
+  },
+  "ready_onehand": {
+   "file": "marine_ready_onehand.png",
+   "frames": 16
+  },
+  "advance_onehand": {
+   "file": "marine_advance_onehand.png",
+   "frames": 8
+  },
+  "ready_twohand": {
+   "file": "marine_ready_twohand.png",
+   "frames": 16
+  },
+  "advance_twohand": {
+   "file": "marine_advance_twohand.png",
+   "frames": 8
+  },
+  "ready_firearm": {
+   "file": "marine_ready_firearm.png",
+   "frames": 16
+  },
+  "advance_firearm": {
+   "file": "marine_advance_firearm.png",
+   "frames": 8
+  },
+  "ready_staff": {
+   "file": "marine_ready_staff.png",
+   "frames": 16
+  },
+  "advance_staff": {
+   "file": "marine_advance_staff.png",
+   "frames": 8
   }
  },
  "gear": {
@@ -55,7 +95,13 @@
    "attack": "gear_blade_attack.png",
    "block": "gear_blade_block.png",
    "hit": "gear_blade_hit.png",
-   "death": "gear_blade_death.png"
+   "death": "gear_blade_death.png",
+   "ready_shield": "gear_blade_ready_shield.png",
+   "advance_shield": "gear_blade_advance_shield.png",
+   "ready_onehand": "gear_blade_ready_onehand.png",
+   "advance_onehand": "gear_blade_advance_onehand.png",
+   "ready_twohand": "gear_blade_ready_twohand.png",
+   "advance_twohand": "gear_blade_advance_twohand.png"
   },
   "cutter": {
    "idle": "gear_cutter_idle.png",
@@ -63,7 +109,13 @@
    "attack": "gear_cutter_attack.png",
    "block": "gear_cutter_block.png",
    "hit": "gear_cutter_hit.png",
-   "death": "gear_cutter_death.png"
+   "death": "gear_cutter_death.png",
+   "ready_shield": "gear_cutter_ready_shield.png",
+   "advance_shield": "gear_cutter_advance_shield.png",
+   "ready_onehand": "gear_cutter_ready_onehand.png",
+   "advance_onehand": "gear_cutter_advance_onehand.png",
+   "ready_twohand": "gear_cutter_ready_twohand.png",
+   "advance_twohand": "gear_cutter_advance_twohand.png"
   },
   "breaker": {
    "idle": "gear_breaker_idle.png",
@@ -71,7 +123,13 @@
    "attack": "gear_breaker_attack.png",
    "block": "gear_breaker_block.png",
    "hit": "gear_breaker_hit.png",
-   "death": "gear_breaker_death.png"
+   "death": "gear_breaker_death.png",
+   "ready_shield": "gear_breaker_ready_shield.png",
+   "advance_shield": "gear_breaker_advance_shield.png",
+   "ready_onehand": "gear_breaker_ready_onehand.png",
+   "advance_onehand": "gear_breaker_advance_onehand.png",
+   "ready_twohand": "gear_breaker_ready_twohand.png",
+   "advance_twohand": "gear_breaker_advance_twohand.png"
   },
   "psi_staff": {
    "idle": "gear_psi_staff_idle.png",
@@ -79,7 +137,9 @@
    "attack": "gear_psi_staff_attack.png",
    "block": "gear_psi_staff_block.png",
    "hit": "gear_psi_staff_hit.png",
-   "death": "gear_psi_staff_death.png"
+   "death": "gear_psi_staff_death.png",
+   "ready_staff": "gear_psi_staff_ready_staff.png",
+   "advance_staff": "gear_psi_staff_advance_staff.png"
   },
   "firearm": {
    "idle": "gear_firearm_idle.png",
@@ -87,7 +147,9 @@
    "block": "gear_firearm_block.png",
    "hit": "gear_firearm_hit.png",
    "death": "gear_firearm_death.png",
-   "shoot": "gear_firearm_shoot.png"
+   "shoot": "gear_firearm_shoot.png",
+   "ready_firearm": "gear_firearm_ready_firearm.png",
+   "advance_firearm": "gear_firearm_advance_firearm.png"
   },
   "shield": {
    "idle": "gear_shield_idle.png",
@@ -96,7 +158,9 @@
    "block": "gear_shield_block.png",
    "hit": "gear_shield_hit.png",
    "death": "gear_shield_death.png",
-   "shoot": "gear_shield_shoot.png"
+   "shoot": "gear_shield_shoot.png",
+   "ready_shield": "gear_shield_ready_shield.png",
+   "advance_shield": "gear_shield_advance_shield.png"
   },
   "shield_buckler": {
    "idle": "gear_shield_buckler_idle.png",
@@ -105,7 +169,9 @@
    "block": "gear_shield_buckler_block.png",
    "hit": "gear_shield_buckler_hit.png",
    "death": "gear_shield_buckler_death.png",
-   "shoot": "gear_shield_buckler_shoot.png"
+   "shoot": "gear_shield_buckler_shoot.png",
+   "ready_shield": "gear_shield_buckler_ready_shield.png",
+   "advance_shield": "gear_shield_buckler_advance_shield.png"
   },
   "shield_tower": {
    "idle": "gear_shield_tower_idle.png",
@@ -114,7 +180,9 @@
    "block": "gear_shield_tower_block.png",
    "hit": "gear_shield_tower_hit.png",
    "death": "gear_shield_tower_death.png",
-   "shoot": "gear_shield_tower_shoot.png"
+   "shoot": "gear_shield_tower_shoot.png",
+   "ready_shield": "gear_shield_tower_ready_shield.png",
+   "advance_shield": "gear_shield_tower_advance_shield.png"
   },
   "shield_aegis": {
    "idle": "gear_shield_aegis_idle.png",
@@ -123,7 +191,9 @@
    "block": "gear_shield_aegis_block.png",
    "hit": "gear_shield_aegis_hit.png",
    "death": "gear_shield_aegis_death.png",
-   "shoot": "gear_shield_aegis_shoot.png"
+   "shoot": "gear_shield_aegis_shoot.png",
+   "ready_shield": "gear_shield_aegis_ready_shield.png",
+   "advance_shield": "gear_shield_aegis_advance_shield.png"
   },
   "helm_visor": {
    "idle": "gear_helm_visor_idle.png",
@@ -132,7 +202,17 @@
    "block": "gear_helm_visor_block.png",
    "hit": "gear_helm_visor_hit.png",
    "death": "gear_helm_visor_death.png",
-   "shoot": "gear_helm_visor_shoot.png"
+   "shoot": "gear_helm_visor_shoot.png",
+   "ready_shield": "gear_helm_visor_ready_shield.png",
+   "advance_shield": "gear_helm_visor_advance_shield.png",
+   "ready_onehand": "gear_helm_visor_ready_onehand.png",
+   "advance_onehand": "gear_helm_visor_advance_onehand.png",
+   "ready_twohand": "gear_helm_visor_ready_twohand.png",
+   "advance_twohand": "gear_helm_visor_advance_twohand.png",
+   "ready_firearm": "gear_helm_visor_ready_firearm.png",
+   "advance_firearm": "gear_helm_visor_advance_firearm.png",
+   "ready_staff": "gear_helm_visor_ready_staff.png",
+   "advance_staff": "gear_helm_visor_advance_staff.png"
   },
   "helm_hat": {
    "idle": "gear_helm_hat_idle.png",
@@ -141,7 +221,17 @@
    "block": "gear_helm_hat_block.png",
    "hit": "gear_helm_hat_hit.png",
    "death": "gear_helm_hat_death.png",
-   "shoot": "gear_helm_hat_shoot.png"
+   "shoot": "gear_helm_hat_shoot.png",
+   "ready_shield": "gear_helm_hat_ready_shield.png",
+   "advance_shield": "gear_helm_hat_advance_shield.png",
+   "ready_onehand": "gear_helm_hat_ready_onehand.png",
+   "advance_onehand": "gear_helm_hat_advance_onehand.png",
+   "ready_twohand": "gear_helm_hat_ready_twohand.png",
+   "advance_twohand": "gear_helm_hat_advance_twohand.png",
+   "ready_firearm": "gear_helm_hat_ready_firearm.png",
+   "advance_firearm": "gear_helm_hat_advance_firearm.png",
+   "ready_staff": "gear_helm_hat_ready_staff.png",
+   "advance_staff": "gear_helm_hat_advance_staff.png"
   },
   "helm_sealed": {
    "idle": "gear_helm_sealed_idle.png",
@@ -150,7 +240,17 @@
    "block": "gear_helm_sealed_block.png",
    "hit": "gear_helm_sealed_hit.png",
    "death": "gear_helm_sealed_death.png",
-   "shoot": "gear_helm_sealed_shoot.png"
+   "shoot": "gear_helm_sealed_shoot.png",
+   "ready_shield": "gear_helm_sealed_ready_shield.png",
+   "advance_shield": "gear_helm_sealed_advance_shield.png",
+   "ready_onehand": "gear_helm_sealed_ready_onehand.png",
+   "advance_onehand": "gear_helm_sealed_advance_onehand.png",
+   "ready_twohand": "gear_helm_sealed_ready_twohand.png",
+   "advance_twohand": "gear_helm_sealed_advance_twohand.png",
+   "ready_firearm": "gear_helm_sealed_ready_firearm.png",
+   "advance_firearm": "gear_helm_sealed_advance_firearm.png",
+   "ready_staff": "gear_helm_sealed_ready_staff.png",
+   "advance_staff": "gear_helm_sealed_advance_staff.png"
   },
   "helm_command": {
    "idle": "gear_helm_command_idle.png",
@@ -159,7 +259,17 @@
    "block": "gear_helm_command_block.png",
    "hit": "gear_helm_command_hit.png",
    "death": "gear_helm_command_death.png",
-   "shoot": "gear_helm_command_shoot.png"
+   "shoot": "gear_helm_command_shoot.png",
+   "ready_shield": "gear_helm_command_ready_shield.png",
+   "advance_shield": "gear_helm_command_advance_shield.png",
+   "ready_onehand": "gear_helm_command_ready_onehand.png",
+   "advance_onehand": "gear_helm_command_advance_onehand.png",
+   "ready_twohand": "gear_helm_command_ready_twohand.png",
+   "advance_twohand": "gear_helm_command_advance_twohand.png",
+   "ready_firearm": "gear_helm_command_ready_firearm.png",
+   "advance_firearm": "gear_helm_command_advance_firearm.png",
+   "ready_staff": "gear_helm_command_ready_staff.png",
+   "advance_staff": "gear_helm_command_advance_staff.png"
   }
  },
  "looks": {
@@ -192,6 +302,46 @@
     "shoot": {
      "file": "marine_heavy_shoot.png",
      "frames": 12
+    },
+    "ready_shield": {
+     "file": "marine_heavy_ready_shield.png",
+     "frames": 16
+    },
+    "advance_shield": {
+     "file": "marine_heavy_advance_shield.png",
+     "frames": 8
+    },
+    "ready_onehand": {
+     "file": "marine_heavy_ready_onehand.png",
+     "frames": 16
+    },
+    "advance_onehand": {
+     "file": "marine_heavy_advance_onehand.png",
+     "frames": 8
+    },
+    "ready_twohand": {
+     "file": "marine_heavy_ready_twohand.png",
+     "frames": 16
+    },
+    "advance_twohand": {
+     "file": "marine_heavy_advance_twohand.png",
+     "frames": 8
+    },
+    "ready_firearm": {
+     "file": "marine_heavy_ready_firearm.png",
+     "frames": 16
+    },
+    "advance_firearm": {
+     "file": "marine_heavy_advance_firearm.png",
+     "frames": 8
+    },
+    "ready_staff": {
+     "file": "marine_heavy_ready_staff.png",
+     "frames": 16
+    },
+    "advance_staff": {
+     "file": "marine_heavy_advance_staff.png",
+     "frames": 8
     }
    },
    "gear": {
@@ -201,7 +351,13 @@
      "attack": "gear_heavy_blade_attack.png",
      "block": "gear_heavy_blade_block.png",
      "hit": "gear_heavy_blade_hit.png",
-     "death": "gear_heavy_blade_death.png"
+     "death": "gear_heavy_blade_death.png",
+     "ready_shield": "gear_heavy_blade_ready_shield.png",
+     "advance_shield": "gear_heavy_blade_advance_shield.png",
+     "ready_onehand": "gear_heavy_blade_ready_onehand.png",
+     "advance_onehand": "gear_heavy_blade_advance_onehand.png",
+     "ready_twohand": "gear_heavy_blade_ready_twohand.png",
+     "advance_twohand": "gear_heavy_blade_advance_twohand.png"
     },
     "cutter": {
      "idle": "gear_heavy_cutter_idle.png",
@@ -209,7 +365,13 @@
      "attack": "gear_heavy_cutter_attack.png",
      "block": "gear_heavy_cutter_block.png",
      "hit": "gear_heavy_cutter_hit.png",
-     "death": "gear_heavy_cutter_death.png"
+     "death": "gear_heavy_cutter_death.png",
+     "ready_shield": "gear_heavy_cutter_ready_shield.png",
+     "advance_shield": "gear_heavy_cutter_advance_shield.png",
+     "ready_onehand": "gear_heavy_cutter_ready_onehand.png",
+     "advance_onehand": "gear_heavy_cutter_advance_onehand.png",
+     "ready_twohand": "gear_heavy_cutter_ready_twohand.png",
+     "advance_twohand": "gear_heavy_cutter_advance_twohand.png"
     },
     "breaker": {
      "idle": "gear_heavy_breaker_idle.png",
@@ -217,7 +379,13 @@
      "attack": "gear_heavy_breaker_attack.png",
      "block": "gear_heavy_breaker_block.png",
      "hit": "gear_heavy_breaker_hit.png",
-     "death": "gear_heavy_breaker_death.png"
+     "death": "gear_heavy_breaker_death.png",
+     "ready_shield": "gear_heavy_breaker_ready_shield.png",
+     "advance_shield": "gear_heavy_breaker_advance_shield.png",
+     "ready_onehand": "gear_heavy_breaker_ready_onehand.png",
+     "advance_onehand": "gear_heavy_breaker_advance_onehand.png",
+     "ready_twohand": "gear_heavy_breaker_ready_twohand.png",
+     "advance_twohand": "gear_heavy_breaker_advance_twohand.png"
     },
     "psi_staff": {
      "idle": "gear_heavy_psi_staff_idle.png",
@@ -225,7 +393,9 @@
      "attack": "gear_heavy_psi_staff_attack.png",
      "block": "gear_heavy_psi_staff_block.png",
      "hit": "gear_heavy_psi_staff_hit.png",
-     "death": "gear_heavy_psi_staff_death.png"
+     "death": "gear_heavy_psi_staff_death.png",
+     "ready_staff": "gear_heavy_psi_staff_ready_staff.png",
+     "advance_staff": "gear_heavy_psi_staff_advance_staff.png"
     },
     "firearm": {
      "idle": "gear_heavy_firearm_idle.png",
@@ -233,7 +403,9 @@
      "block": "gear_heavy_firearm_block.png",
      "hit": "gear_heavy_firearm_hit.png",
      "death": "gear_heavy_firearm_death.png",
-     "shoot": "gear_heavy_firearm_shoot.png"
+     "shoot": "gear_heavy_firearm_shoot.png",
+     "ready_firearm": "gear_heavy_firearm_ready_firearm.png",
+     "advance_firearm": "gear_heavy_firearm_advance_firearm.png"
     },
     "shield": {
      "idle": "gear_heavy_shield_idle.png",
@@ -242,7 +414,9 @@
      "block": "gear_heavy_shield_block.png",
      "hit": "gear_heavy_shield_hit.png",
      "death": "gear_heavy_shield_death.png",
-     "shoot": "gear_heavy_shield_shoot.png"
+     "shoot": "gear_heavy_shield_shoot.png",
+     "ready_shield": "gear_heavy_shield_ready_shield.png",
+     "advance_shield": "gear_heavy_shield_advance_shield.png"
     },
     "shield_buckler": {
      "idle": "gear_heavy_shield_buckler_idle.png",
@@ -251,7 +425,9 @@
      "block": "gear_heavy_shield_buckler_block.png",
      "hit": "gear_heavy_shield_buckler_hit.png",
      "death": "gear_heavy_shield_buckler_death.png",
-     "shoot": "gear_heavy_shield_buckler_shoot.png"
+     "shoot": "gear_heavy_shield_buckler_shoot.png",
+     "ready_shield": "gear_heavy_shield_buckler_ready_shield.png",
+     "advance_shield": "gear_heavy_shield_buckler_advance_shield.png"
     },
     "shield_tower": {
      "idle": "gear_heavy_shield_tower_idle.png",
@@ -260,7 +436,9 @@
      "block": "gear_heavy_shield_tower_block.png",
      "hit": "gear_heavy_shield_tower_hit.png",
      "death": "gear_heavy_shield_tower_death.png",
-     "shoot": "gear_heavy_shield_tower_shoot.png"
+     "shoot": "gear_heavy_shield_tower_shoot.png",
+     "ready_shield": "gear_heavy_shield_tower_ready_shield.png",
+     "advance_shield": "gear_heavy_shield_tower_advance_shield.png"
     },
     "shield_aegis": {
      "idle": "gear_heavy_shield_aegis_idle.png",
@@ -269,7 +447,9 @@
      "block": "gear_heavy_shield_aegis_block.png",
      "hit": "gear_heavy_shield_aegis_hit.png",
      "death": "gear_heavy_shield_aegis_death.png",
-     "shoot": "gear_heavy_shield_aegis_shoot.png"
+     "shoot": "gear_heavy_shield_aegis_shoot.png",
+     "ready_shield": "gear_heavy_shield_aegis_ready_shield.png",
+     "advance_shield": "gear_heavy_shield_aegis_advance_shield.png"
     },
     "helm_visor": {
      "idle": "gear_heavy_helm_visor_idle.png",
@@ -278,7 +458,17 @@
      "block": "gear_heavy_helm_visor_block.png",
      "hit": "gear_heavy_helm_visor_hit.png",
      "death": "gear_heavy_helm_visor_death.png",
-     "shoot": "gear_heavy_helm_visor_shoot.png"
+     "shoot": "gear_heavy_helm_visor_shoot.png",
+     "ready_shield": "gear_heavy_helm_visor_ready_shield.png",
+     "advance_shield": "gear_heavy_helm_visor_advance_shield.png",
+     "ready_onehand": "gear_heavy_helm_visor_ready_onehand.png",
+     "advance_onehand": "gear_heavy_helm_visor_advance_onehand.png",
+     "ready_twohand": "gear_heavy_helm_visor_ready_twohand.png",
+     "advance_twohand": "gear_heavy_helm_visor_advance_twohand.png",
+     "ready_firearm": "gear_heavy_helm_visor_ready_firearm.png",
+     "advance_firearm": "gear_heavy_helm_visor_advance_firearm.png",
+     "ready_staff": "gear_heavy_helm_visor_ready_staff.png",
+     "advance_staff": "gear_heavy_helm_visor_advance_staff.png"
     },
     "helm_hat": {
      "idle": "gear_heavy_helm_hat_idle.png",
@@ -287,7 +477,17 @@
      "block": "gear_heavy_helm_hat_block.png",
      "hit": "gear_heavy_helm_hat_hit.png",
      "death": "gear_heavy_helm_hat_death.png",
-     "shoot": "gear_heavy_helm_hat_shoot.png"
+     "shoot": "gear_heavy_helm_hat_shoot.png",
+     "ready_shield": "gear_heavy_helm_hat_ready_shield.png",
+     "advance_shield": "gear_heavy_helm_hat_advance_shield.png",
+     "ready_onehand": "gear_heavy_helm_hat_ready_onehand.png",
+     "advance_onehand": "gear_heavy_helm_hat_advance_onehand.png",
+     "ready_twohand": "gear_heavy_helm_hat_ready_twohand.png",
+     "advance_twohand": "gear_heavy_helm_hat_advance_twohand.png",
+     "ready_firearm": "gear_heavy_helm_hat_ready_firearm.png",
+     "advance_firearm": "gear_heavy_helm_hat_advance_firearm.png",
+     "ready_staff": "gear_heavy_helm_hat_ready_staff.png",
+     "advance_staff": "gear_heavy_helm_hat_advance_staff.png"
     },
     "helm_sealed": {
      "idle": "gear_heavy_helm_sealed_idle.png",
@@ -296,7 +496,17 @@
      "block": "gear_heavy_helm_sealed_block.png",
      "hit": "gear_heavy_helm_sealed_hit.png",
      "death": "gear_heavy_helm_sealed_death.png",
-     "shoot": "gear_heavy_helm_sealed_shoot.png"
+     "shoot": "gear_heavy_helm_sealed_shoot.png",
+     "ready_shield": "gear_heavy_helm_sealed_ready_shield.png",
+     "advance_shield": "gear_heavy_helm_sealed_advance_shield.png",
+     "ready_onehand": "gear_heavy_helm_sealed_ready_onehand.png",
+     "advance_onehand": "gear_heavy_helm_sealed_advance_onehand.png",
+     "ready_twohand": "gear_heavy_helm_sealed_ready_twohand.png",
+     "advance_twohand": "gear_heavy_helm_sealed_advance_twohand.png",
+     "ready_firearm": "gear_heavy_helm_sealed_ready_firearm.png",
+     "advance_firearm": "gear_heavy_helm_sealed_advance_firearm.png",
+     "ready_staff": "gear_heavy_helm_sealed_ready_staff.png",
+     "advance_staff": "gear_heavy_helm_sealed_advance_staff.png"
     },
     "helm_command": {
      "idle": "gear_heavy_helm_command_idle.png",
@@ -305,7 +515,17 @@
      "block": "gear_heavy_helm_command_block.png",
      "hit": "gear_heavy_helm_command_hit.png",
      "death": "gear_heavy_helm_command_death.png",
-     "shoot": "gear_heavy_helm_command_shoot.png"
+     "shoot": "gear_heavy_helm_command_shoot.png",
+     "ready_shield": "gear_heavy_helm_command_ready_shield.png",
+     "advance_shield": "gear_heavy_helm_command_advance_shield.png",
+     "ready_onehand": "gear_heavy_helm_command_ready_onehand.png",
+     "advance_onehand": "gear_heavy_helm_command_advance_onehand.png",
+     "ready_twohand": "gear_heavy_helm_command_ready_twohand.png",
+     "advance_twohand": "gear_heavy_helm_command_advance_twohand.png",
+     "ready_firearm": "gear_heavy_helm_command_ready_firearm.png",
+     "advance_firearm": "gear_heavy_helm_command_advance_firearm.png",
+     "ready_staff": "gear_heavy_helm_command_ready_staff.png",
+     "advance_staff": "gear_heavy_helm_command_advance_staff.png"
     }
    }
   },
@@ -338,6 +558,46 @@
     "shoot": {
      "file": "marine_field_shoot.png",
      "frames": 12
+    },
+    "ready_shield": {
+     "file": "marine_field_ready_shield.png",
+     "frames": 16
+    },
+    "advance_shield": {
+     "file": "marine_field_advance_shield.png",
+     "frames": 8
+    },
+    "ready_onehand": {
+     "file": "marine_field_ready_onehand.png",
+     "frames": 16
+    },
+    "advance_onehand": {
+     "file": "marine_field_advance_onehand.png",
+     "frames": 8
+    },
+    "ready_twohand": {
+     "file": "marine_field_ready_twohand.png",
+     "frames": 16
+    },
+    "advance_twohand": {
+     "file": "marine_field_advance_twohand.png",
+     "frames": 8
+    },
+    "ready_firearm": {
+     "file": "marine_field_ready_firearm.png",
+     "frames": 16
+    },
+    "advance_firearm": {
+     "file": "marine_field_advance_firearm.png",
+     "frames": 8
+    },
+    "ready_staff": {
+     "file": "marine_field_ready_staff.png",
+     "frames": 16
+    },
+    "advance_staff": {
+     "file": "marine_field_advance_staff.png",
+     "frames": 8
     }
    },
    "gear": {
@@ -347,7 +607,13 @@
      "attack": "gear_field_blade_attack.png",
      "block": "gear_field_blade_block.png",
      "hit": "gear_field_blade_hit.png",
-     "death": "gear_field_blade_death.png"
+     "death": "gear_field_blade_death.png",
+     "ready_shield": "gear_field_blade_ready_shield.png",
+     "advance_shield": "gear_field_blade_advance_shield.png",
+     "ready_onehand": "gear_field_blade_ready_onehand.png",
+     "advance_onehand": "gear_field_blade_advance_onehand.png",
+     "ready_twohand": "gear_field_blade_ready_twohand.png",
+     "advance_twohand": "gear_field_blade_advance_twohand.png"
     },
     "cutter": {
      "idle": "gear_field_cutter_idle.png",
@@ -355,7 +621,13 @@
      "attack": "gear_field_cutter_attack.png",
      "block": "gear_field_cutter_block.png",
      "hit": "gear_field_cutter_hit.png",
-     "death": "gear_field_cutter_death.png"
+     "death": "gear_field_cutter_death.png",
+     "ready_shield": "gear_field_cutter_ready_shield.png",
+     "advance_shield": "gear_field_cutter_advance_shield.png",
+     "ready_onehand": "gear_field_cutter_ready_onehand.png",
+     "advance_onehand": "gear_field_cutter_advance_onehand.png",
+     "ready_twohand": "gear_field_cutter_ready_twohand.png",
+     "advance_twohand": "gear_field_cutter_advance_twohand.png"
     },
     "breaker": {
      "idle": "gear_field_breaker_idle.png",
@@ -363,7 +635,13 @@
      "attack": "gear_field_breaker_attack.png",
      "block": "gear_field_breaker_block.png",
      "hit": "gear_field_breaker_hit.png",
-     "death": "gear_field_breaker_death.png"
+     "death": "gear_field_breaker_death.png",
+     "ready_shield": "gear_field_breaker_ready_shield.png",
+     "advance_shield": "gear_field_breaker_advance_shield.png",
+     "ready_onehand": "gear_field_breaker_ready_onehand.png",
+     "advance_onehand": "gear_field_breaker_advance_onehand.png",
+     "ready_twohand": "gear_field_breaker_ready_twohand.png",
+     "advance_twohand": "gear_field_breaker_advance_twohand.png"
     },
     "psi_staff": {
      "idle": "gear_field_psi_staff_idle.png",
@@ -371,7 +649,9 @@
      "attack": "gear_field_psi_staff_attack.png",
      "block": "gear_field_psi_staff_block.png",
      "hit": "gear_field_psi_staff_hit.png",
-     "death": "gear_field_psi_staff_death.png"
+     "death": "gear_field_psi_staff_death.png",
+     "ready_staff": "gear_field_psi_staff_ready_staff.png",
+     "advance_staff": "gear_field_psi_staff_advance_staff.png"
     },
     "firearm": {
      "idle": "gear_field_firearm_idle.png",
@@ -379,7 +659,9 @@
      "block": "gear_field_firearm_block.png",
      "hit": "gear_field_firearm_hit.png",
      "death": "gear_field_firearm_death.png",
-     "shoot": "gear_field_firearm_shoot.png"
+     "shoot": "gear_field_firearm_shoot.png",
+     "ready_firearm": "gear_field_firearm_ready_firearm.png",
+     "advance_firearm": "gear_field_firearm_advance_firearm.png"
     },
     "shield": {
      "idle": "gear_field_shield_idle.png",
@@ -388,7 +670,9 @@
      "block": "gear_field_shield_block.png",
      "hit": "gear_field_shield_hit.png",
      "death": "gear_field_shield_death.png",
-     "shoot": "gear_field_shield_shoot.png"
+     "shoot": "gear_field_shield_shoot.png",
+     "ready_shield": "gear_field_shield_ready_shield.png",
+     "advance_shield": "gear_field_shield_advance_shield.png"
     },
     "shield_buckler": {
      "idle": "gear_field_shield_buckler_idle.png",
@@ -397,7 +681,9 @@
      "block": "gear_field_shield_buckler_block.png",
      "hit": "gear_field_shield_buckler_hit.png",
      "death": "gear_field_shield_buckler_death.png",
-     "shoot": "gear_field_shield_buckler_shoot.png"
+     "shoot": "gear_field_shield_buckler_shoot.png",
+     "ready_shield": "gear_field_shield_buckler_ready_shield.png",
+     "advance_shield": "gear_field_shield_buckler_advance_shield.png"
     },
     "shield_tower": {
      "idle": "gear_field_shield_tower_idle.png",
@@ -406,7 +692,9 @@
      "block": "gear_field_shield_tower_block.png",
      "hit": "gear_field_shield_tower_hit.png",
      "death": "gear_field_shield_tower_death.png",
-     "shoot": "gear_field_shield_tower_shoot.png"
+     "shoot": "gear_field_shield_tower_shoot.png",
+     "ready_shield": "gear_field_shield_tower_ready_shield.png",
+     "advance_shield": "gear_field_shield_tower_advance_shield.png"
     },
     "shield_aegis": {
      "idle": "gear_field_shield_aegis_idle.png",
@@ -415,7 +703,9 @@
      "block": "gear_field_shield_aegis_block.png",
      "hit": "gear_field_shield_aegis_hit.png",
      "death": "gear_field_shield_aegis_death.png",
-     "shoot": "gear_field_shield_aegis_shoot.png"
+     "shoot": "gear_field_shield_aegis_shoot.png",
+     "ready_shield": "gear_field_shield_aegis_ready_shield.png",
+     "advance_shield": "gear_field_shield_aegis_advance_shield.png"
     },
     "helm_visor": {
      "idle": "gear_field_helm_visor_idle.png",
@@ -424,7 +714,17 @@
      "block": "gear_field_helm_visor_block.png",
      "hit": "gear_field_helm_visor_hit.png",
      "death": "gear_field_helm_visor_death.png",
-     "shoot": "gear_field_helm_visor_shoot.png"
+     "shoot": "gear_field_helm_visor_shoot.png",
+     "ready_shield": "gear_field_helm_visor_ready_shield.png",
+     "advance_shield": "gear_field_helm_visor_advance_shield.png",
+     "ready_onehand": "gear_field_helm_visor_ready_onehand.png",
+     "advance_onehand": "gear_field_helm_visor_advance_onehand.png",
+     "ready_twohand": "gear_field_helm_visor_ready_twohand.png",
+     "advance_twohand": "gear_field_helm_visor_advance_twohand.png",
+     "ready_firearm": "gear_field_helm_visor_ready_firearm.png",
+     "advance_firearm": "gear_field_helm_visor_advance_firearm.png",
+     "ready_staff": "gear_field_helm_visor_ready_staff.png",
+     "advance_staff": "gear_field_helm_visor_advance_staff.png"
     },
     "helm_hat": {
      "idle": "gear_field_helm_hat_idle.png",
@@ -433,7 +733,17 @@
      "block": "gear_field_helm_hat_block.png",
      "hit": "gear_field_helm_hat_hit.png",
      "death": "gear_field_helm_hat_death.png",
-     "shoot": "gear_field_helm_hat_shoot.png"
+     "shoot": "gear_field_helm_hat_shoot.png",
+     "ready_shield": "gear_field_helm_hat_ready_shield.png",
+     "advance_shield": "gear_field_helm_hat_advance_shield.png",
+     "ready_onehand": "gear_field_helm_hat_ready_onehand.png",
+     "advance_onehand": "gear_field_helm_hat_advance_onehand.png",
+     "ready_twohand": "gear_field_helm_hat_ready_twohand.png",
+     "advance_twohand": "gear_field_helm_hat_advance_twohand.png",
+     "ready_firearm": "gear_field_helm_hat_ready_firearm.png",
+     "advance_firearm": "gear_field_helm_hat_advance_firearm.png",
+     "ready_staff": "gear_field_helm_hat_ready_staff.png",
+     "advance_staff": "gear_field_helm_hat_advance_staff.png"
     },
     "helm_sealed": {
      "idle": "gear_field_helm_sealed_idle.png",
@@ -442,7 +752,17 @@
      "block": "gear_field_helm_sealed_block.png",
      "hit": "gear_field_helm_sealed_hit.png",
      "death": "gear_field_helm_sealed_death.png",
-     "shoot": "gear_field_helm_sealed_shoot.png"
+     "shoot": "gear_field_helm_sealed_shoot.png",
+     "ready_shield": "gear_field_helm_sealed_ready_shield.png",
+     "advance_shield": "gear_field_helm_sealed_advance_shield.png",
+     "ready_onehand": "gear_field_helm_sealed_ready_onehand.png",
+     "advance_onehand": "gear_field_helm_sealed_advance_onehand.png",
+     "ready_twohand": "gear_field_helm_sealed_ready_twohand.png",
+     "advance_twohand": "gear_field_helm_sealed_advance_twohand.png",
+     "ready_firearm": "gear_field_helm_sealed_ready_firearm.png",
+     "advance_firearm": "gear_field_helm_sealed_advance_firearm.png",
+     "ready_staff": "gear_field_helm_sealed_ready_staff.png",
+     "advance_staff": "gear_field_helm_sealed_advance_staff.png"
     },
     "helm_command": {
      "idle": "gear_field_helm_command_idle.png",
@@ -451,7 +771,17 @@
      "block": "gear_field_helm_command_block.png",
      "hit": "gear_field_helm_command_hit.png",
      "death": "gear_field_helm_command_death.png",
-     "shoot": "gear_field_helm_command_shoot.png"
+     "shoot": "gear_field_helm_command_shoot.png",
+     "ready_shield": "gear_field_helm_command_ready_shield.png",
+     "advance_shield": "gear_field_helm_command_advance_shield.png",
+     "ready_onehand": "gear_field_helm_command_ready_onehand.png",
+     "advance_onehand": "gear_field_helm_command_advance_onehand.png",
+     "ready_twohand": "gear_field_helm_command_ready_twohand.png",
+     "advance_twohand": "gear_field_helm_command_advance_twohand.png",
+     "ready_firearm": "gear_field_helm_command_ready_firearm.png",
+     "advance_firearm": "gear_field_helm_command_advance_firearm.png",
+     "ready_staff": "gear_field_helm_command_ready_staff.png",
+     "advance_staff": "gear_field_helm_command_advance_staff.png"
     }
    }
   },
@@ -484,6 +814,46 @@
     "shoot": {
      "file": "marine_exo_shoot.png",
      "frames": 12
+    },
+    "ready_shield": {
+     "file": "marine_exo_ready_shield.png",
+     "frames": 16
+    },
+    "advance_shield": {
+     "file": "marine_exo_advance_shield.png",
+     "frames": 8
+    },
+    "ready_onehand": {
+     "file": "marine_exo_ready_onehand.png",
+     "frames": 16
+    },
+    "advance_onehand": {
+     "file": "marine_exo_advance_onehand.png",
+     "frames": 8
+    },
+    "ready_twohand": {
+     "file": "marine_exo_ready_twohand.png",
+     "frames": 16
+    },
+    "advance_twohand": {
+     "file": "marine_exo_advance_twohand.png",
+     "frames": 8
+    },
+    "ready_firearm": {
+     "file": "marine_exo_ready_firearm.png",
+     "frames": 16
+    },
+    "advance_firearm": {
+     "file": "marine_exo_advance_firearm.png",
+     "frames": 8
+    },
+    "ready_staff": {
+     "file": "marine_exo_ready_staff.png",
+     "frames": 16
+    },
+    "advance_staff": {
+     "file": "marine_exo_advance_staff.png",
+     "frames": 8
     }
    },
    "gear": {
@@ -493,7 +863,13 @@
      "attack": "gear_exo_blade_attack.png",
      "block": "gear_exo_blade_block.png",
      "hit": "gear_exo_blade_hit.png",
-     "death": "gear_exo_blade_death.png"
+     "death": "gear_exo_blade_death.png",
+     "ready_shield": "gear_exo_blade_ready_shield.png",
+     "advance_shield": "gear_exo_blade_advance_shield.png",
+     "ready_onehand": "gear_exo_blade_ready_onehand.png",
+     "advance_onehand": "gear_exo_blade_advance_onehand.png",
+     "ready_twohand": "gear_exo_blade_ready_twohand.png",
+     "advance_twohand": "gear_exo_blade_advance_twohand.png"
     },
     "cutter": {
      "idle": "gear_exo_cutter_idle.png",
@@ -501,7 +877,13 @@
      "attack": "gear_exo_cutter_attack.png",
      "block": "gear_exo_cutter_block.png",
      "hit": "gear_exo_cutter_hit.png",
-     "death": "gear_exo_cutter_death.png"
+     "death": "gear_exo_cutter_death.png",
+     "ready_shield": "gear_exo_cutter_ready_shield.png",
+     "advance_shield": "gear_exo_cutter_advance_shield.png",
+     "ready_onehand": "gear_exo_cutter_ready_onehand.png",
+     "advance_onehand": "gear_exo_cutter_advance_onehand.png",
+     "ready_twohand": "gear_exo_cutter_ready_twohand.png",
+     "advance_twohand": "gear_exo_cutter_advance_twohand.png"
     },
     "breaker": {
      "idle": "gear_exo_breaker_idle.png",
@@ -509,7 +891,13 @@
      "attack": "gear_exo_breaker_attack.png",
      "block": "gear_exo_breaker_block.png",
      "hit": "gear_exo_breaker_hit.png",
-     "death": "gear_exo_breaker_death.png"
+     "death": "gear_exo_breaker_death.png",
+     "ready_shield": "gear_exo_breaker_ready_shield.png",
+     "advance_shield": "gear_exo_breaker_advance_shield.png",
+     "ready_onehand": "gear_exo_breaker_ready_onehand.png",
+     "advance_onehand": "gear_exo_breaker_advance_onehand.png",
+     "ready_twohand": "gear_exo_breaker_ready_twohand.png",
+     "advance_twohand": "gear_exo_breaker_advance_twohand.png"
     },
     "psi_staff": {
      "idle": "gear_exo_psi_staff_idle.png",
@@ -517,7 +905,9 @@
      "attack": "gear_exo_psi_staff_attack.png",
      "block": "gear_exo_psi_staff_block.png",
      "hit": "gear_exo_psi_staff_hit.png",
-     "death": "gear_exo_psi_staff_death.png"
+     "death": "gear_exo_psi_staff_death.png",
+     "ready_staff": "gear_exo_psi_staff_ready_staff.png",
+     "advance_staff": "gear_exo_psi_staff_advance_staff.png"
     },
     "firearm": {
      "idle": "gear_exo_firearm_idle.png",
@@ -525,7 +915,9 @@
      "block": "gear_exo_firearm_block.png",
      "hit": "gear_exo_firearm_hit.png",
      "death": "gear_exo_firearm_death.png",
-     "shoot": "gear_exo_firearm_shoot.png"
+     "shoot": "gear_exo_firearm_shoot.png",
+     "ready_firearm": "gear_exo_firearm_ready_firearm.png",
+     "advance_firearm": "gear_exo_firearm_advance_firearm.png"
     },
     "shield": {
      "idle": "gear_exo_shield_idle.png",
@@ -534,7 +926,9 @@
      "block": "gear_exo_shield_block.png",
      "hit": "gear_exo_shield_hit.png",
      "death": "gear_exo_shield_death.png",
-     "shoot": "gear_exo_shield_shoot.png"
+     "shoot": "gear_exo_shield_shoot.png",
+     "ready_shield": "gear_exo_shield_ready_shield.png",
+     "advance_shield": "gear_exo_shield_advance_shield.png"
     },
     "shield_buckler": {
      "idle": "gear_exo_shield_buckler_idle.png",
@@ -543,7 +937,9 @@
      "block": "gear_exo_shield_buckler_block.png",
      "hit": "gear_exo_shield_buckler_hit.png",
      "death": "gear_exo_shield_buckler_death.png",
-     "shoot": "gear_exo_shield_buckler_shoot.png"
+     "shoot": "gear_exo_shield_buckler_shoot.png",
+     "ready_shield": "gear_exo_shield_buckler_ready_shield.png",
+     "advance_shield": "gear_exo_shield_buckler_advance_shield.png"
     },
     "shield_tower": {
      "idle": "gear_exo_shield_tower_idle.png",
@@ -552,7 +948,9 @@
      "block": "gear_exo_shield_tower_block.png",
      "hit": "gear_exo_shield_tower_hit.png",
      "death": "gear_exo_shield_tower_death.png",
-     "shoot": "gear_exo_shield_tower_shoot.png"
+     "shoot": "gear_exo_shield_tower_shoot.png",
+     "ready_shield": "gear_exo_shield_tower_ready_shield.png",
+     "advance_shield": "gear_exo_shield_tower_advance_shield.png"
     },
     "shield_aegis": {
      "idle": "gear_exo_shield_aegis_idle.png",
@@ -561,7 +959,9 @@
      "block": "gear_exo_shield_aegis_block.png",
      "hit": "gear_exo_shield_aegis_hit.png",
      "death": "gear_exo_shield_aegis_death.png",
-     "shoot": "gear_exo_shield_aegis_shoot.png"
+     "shoot": "gear_exo_shield_aegis_shoot.png",
+     "ready_shield": "gear_exo_shield_aegis_ready_shield.png",
+     "advance_shield": "gear_exo_shield_aegis_advance_shield.png"
     },
     "helm_visor": {
      "idle": "gear_exo_helm_visor_idle.png",
@@ -570,7 +970,17 @@
      "block": "gear_exo_helm_visor_block.png",
      "hit": "gear_exo_helm_visor_hit.png",
      "death": "gear_exo_helm_visor_death.png",
-     "shoot": "gear_exo_helm_visor_shoot.png"
+     "shoot": "gear_exo_helm_visor_shoot.png",
+     "ready_shield": "gear_exo_helm_visor_ready_shield.png",
+     "advance_shield": "gear_exo_helm_visor_advance_shield.png",
+     "ready_onehand": "gear_exo_helm_visor_ready_onehand.png",
+     "advance_onehand": "gear_exo_helm_visor_advance_onehand.png",
+     "ready_twohand": "gear_exo_helm_visor_ready_twohand.png",
+     "advance_twohand": "gear_exo_helm_visor_advance_twohand.png",
+     "ready_firearm": "gear_exo_helm_visor_ready_firearm.png",
+     "advance_firearm": "gear_exo_helm_visor_advance_firearm.png",
+     "ready_staff": "gear_exo_helm_visor_ready_staff.png",
+     "advance_staff": "gear_exo_helm_visor_advance_staff.png"
     },
     "helm_hat": {
      "idle": "gear_exo_helm_hat_idle.png",
@@ -579,7 +989,17 @@
      "block": "gear_exo_helm_hat_block.png",
      "hit": "gear_exo_helm_hat_hit.png",
      "death": "gear_exo_helm_hat_death.png",
-     "shoot": "gear_exo_helm_hat_shoot.png"
+     "shoot": "gear_exo_helm_hat_shoot.png",
+     "ready_shield": "gear_exo_helm_hat_ready_shield.png",
+     "advance_shield": "gear_exo_helm_hat_advance_shield.png",
+     "ready_onehand": "gear_exo_helm_hat_ready_onehand.png",
+     "advance_onehand": "gear_exo_helm_hat_advance_onehand.png",
+     "ready_twohand": "gear_exo_helm_hat_ready_twohand.png",
+     "advance_twohand": "gear_exo_helm_hat_advance_twohand.png",
+     "ready_firearm": "gear_exo_helm_hat_ready_firearm.png",
+     "advance_firearm": "gear_exo_helm_hat_advance_firearm.png",
+     "ready_staff": "gear_exo_helm_hat_ready_staff.png",
+     "advance_staff": "gear_exo_helm_hat_advance_staff.png"
     },
     "helm_sealed": {
      "idle": "gear_exo_helm_sealed_idle.png",
@@ -588,7 +1008,17 @@
      "block": "gear_exo_helm_sealed_block.png",
      "hit": "gear_exo_helm_sealed_hit.png",
      "death": "gear_exo_helm_sealed_death.png",
-     "shoot": "gear_exo_helm_sealed_shoot.png"
+     "shoot": "gear_exo_helm_sealed_shoot.png",
+     "ready_shield": "gear_exo_helm_sealed_ready_shield.png",
+     "advance_shield": "gear_exo_helm_sealed_advance_shield.png",
+     "ready_onehand": "gear_exo_helm_sealed_ready_onehand.png",
+     "advance_onehand": "gear_exo_helm_sealed_advance_onehand.png",
+     "ready_twohand": "gear_exo_helm_sealed_ready_twohand.png",
+     "advance_twohand": "gear_exo_helm_sealed_advance_twohand.png",
+     "ready_firearm": "gear_exo_helm_sealed_ready_firearm.png",
+     "advance_firearm": "gear_exo_helm_sealed_advance_firearm.png",
+     "ready_staff": "gear_exo_helm_sealed_ready_staff.png",
+     "advance_staff": "gear_exo_helm_sealed_advance_staff.png"
     },
     "helm_command": {
      "idle": "gear_exo_helm_command_idle.png",
@@ -597,7 +1027,17 @@
      "block": "gear_exo_helm_command_block.png",
      "hit": "gear_exo_helm_command_hit.png",
      "death": "gear_exo_helm_command_death.png",
-     "shoot": "gear_exo_helm_command_shoot.png"
+     "shoot": "gear_exo_helm_command_shoot.png",
+     "ready_shield": "gear_exo_helm_command_ready_shield.png",
+     "advance_shield": "gear_exo_helm_command_advance_shield.png",
+     "ready_onehand": "gear_exo_helm_command_ready_onehand.png",
+     "advance_onehand": "gear_exo_helm_command_advance_onehand.png",
+     "ready_twohand": "gear_exo_helm_command_ready_twohand.png",
+     "advance_twohand": "gear_exo_helm_command_advance_twohand.png",
+     "ready_firearm": "gear_exo_helm_command_ready_firearm.png",
+     "advance_firearm": "gear_exo_helm_command_advance_firearm.png",
+     "ready_staff": "gear_exo_helm_command_ready_staff.png",
+     "advance_staff": "gear_exo_helm_command_advance_staff.png"
     }
    }
   }

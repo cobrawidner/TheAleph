@@ -884,7 +884,34 @@ func _anim() -> Array:
 	if state == State.IDLE and _block_ticks > 0 and sprite["anims"].has("block"):
 		var frames: int = sprite["anims"]["block"]["frames"]
 		return ["block", mini((BLOCK_TICKS - _block_ticks) * frames / BLOCK_TICKS, frames - 1)]
+	if room != null and not room.is_town and (state == State.IDLE or state == State.WALK):
+		var anim := ("ready_" if state == State.IDLE else "advance_") + stance()
+		if sprite["anims"].has(anim):
+			var frames: int = sprite["anims"][anim]["frames"]
+			if state == State.IDLE:
+				return [anim, posmod(_clock / READY_TICKS_PER_FRAME, frames)]
+			var cycle := maxi(walk_ticks * STRIDE_TILES, 1)
+			return [anim, (_stride % cycle) * frames / cycle]
 	return super()
+
+
+## Outside town the hero stands and walks on guard (D1's dungeon stance), one stance per load-out
+## (art/concepts/classes/stances.json): a firearm, a psi staff, a two-handed weapon, a shield, or one hand.
+const READY_TICKS_PER_FRAME := 4   # one slow breath: 16 frames, about 3 s
+
+func stance() -> String:
+	var w := weapon()
+	if w != null:
+		match w.family():
+			"firearm": return "firearm"
+			"psi_staff": return "staff"
+		if w.is_two_handed():
+			return "twohand"
+	for hand in ["left_hand", "right_hand"]:
+		var item: Item = inventory.equipped.get(hand)
+		if item != null and item.is_shield():
+			return "shield"
+	return "onehand"
 
 
 func on_blocked() -> void:

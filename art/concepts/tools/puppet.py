@@ -198,8 +198,8 @@ def walk_from_keys(keys, f, n):
 # off arm, B = the weapon arm; arms absolute, lean added, legs bent by "crouch" degrees at the knee.
 #   cock: how far the weapon's hand placement goes from rest toward the top of the wind-up (gear editor "windup").
 #   aim: the rifle's rest -> shouldered placement (firearm only).
-STANCE_FAMILIES = {"shield": ["blade", "breaker", "shield"], "onehand": ["blade", "breaker"],
-                   "twohand": ["cutter", "breaker"], "firearm": ["firearm"], "staff": ["psi_staff"]}
+STANCE_FAMILIES = {"shield": ["blade", "breaker", "cutter", "shield"], "onehand": ["blade", "breaker", "cutter"],
+                   "twohand": ["cutter", "breaker", "blade"], "firearm": ["firearm"], "staff": ["psi_staff"]}
 STANCE_DEFAULTS = {"sway_ready": 1.5, "sway_advance": 4.0, "lead_foot": 10, "breath": 1.5}
 
 
@@ -427,7 +427,11 @@ class Rig:
         """A part image at this view's scale, 4x the frame's pixels (what shield and weapon quads warp)."""
         cache = self.__dict__.setdefault("_src", {})
         if name not in cache:
-            im = self.p[name]; k = self.s * SS
+            if name == "shield_back":          # the look's drawn back if it has one, else made from its front
+                im = self.p["shield_back"] if self.p.get("shield_back") is not None else shield_back(self.p["shield"])
+            else:
+                im = self.p[name]
+            k = self.s * SS
             cache[name] = im.resize((max(1, int(im.size[0] * k)), max(1, int(im.size[1] * k))), Image.LANCZOS)
         return cache[name]
 
@@ -566,6 +570,8 @@ class Rig:
                     self.shield_behind = bool(near.get("behind", v == "NW"))
                     px, py = -fdy / flen, fdx / flen
                     mid = (elbow[0] + fdx * q["along"] + px * q["across"], elbow[1] + fdy * q["along"] + py * q["across"])
+                    if self.shield_behind:         # on the far side of the body: we see its back
+                        sim = self.p["shield_back"] if self.p.get("shield_back") is not None else shield_back(sim)
                     src = sim.resize((max(1, int(sim.size[0] * ss)), max(1, int(sim.size[1] * ss))), Image.LANCZOS)
                     quad = shield_quad(src.size[0], src.size[1], q["sx"], q["sy"], q["yaw"], q["pitch"],
                                        bool(near.get("flip", False)), fa_ang + q["rel"])
@@ -736,7 +742,7 @@ def render(rig, P, frame_wh, anchor, brightness, mirrored=None):
         sp, wp = mirrored.get("shield"), mirrored.get("weapon")
         if isinstance(sp, dict) and rig.shield_info:
             q, near = blend_place(sp["rest"], sp["block"], rig.kb)
-            op = piece_op(rig.src_part("shield"), (0.5, 0.5), mir(rig.shield_info["elbow"]), mir(rig.shield_info["wrist"]),
+            op = piece_op(rig.src_part("shield_back" if near.get("behind") else "shield"), (0.5, 0.5), mir(rig.shield_info["elbow"]), mir(rig.shield_info["wrist"]),
                           q, bool(near.get("flip", False)))
             (behind if near.get("behind") else front).append(op)
         if isinstance(wp, dict) and rig.weapon_info:
@@ -764,6 +770,41 @@ def render(rig, P, frame_wh, anchor, brightness, mirrored=None):
     col = grade(np.clip(col * brightness, 0, 1))
     solid = cov >= 0.5
     return Image.fromarray(np.dstack([(col * 255).astype(np.uint8), (solid * 255).astype(np.uint8)]), "RGBA")
+
+
+def shield_back(im):
+    """The shield's back face from its front art: the silhouette mirrored (seen from behind), plain dark plate
+    with a lighter rim, two arm straps and a grip. Shown whenever the shield is on the far side of the body."""
+    a = np.asarray(im.convert("RGBA")).astype(np.float32)
+    al = a[..., 3] > 8
+    if not al.any():
+        return im
+    rgb = a[..., :3]
+    base = rgb[al].mean(0)
+    grey = base.mean()
+    plate = (0.55 * base + 0.45 * grey) * 0.8                      # duller and darker than the painted face
+    lum = rgb.mean(-1, keepdims=True) / max(grey, 1.0)
+    out = np.zeros_like(a)
+    out[..., :3] = plate * (0.8 + 0.2 * np.clip(lum, 0.4, 1.6))      # a little of the metal's grain shows through
+    h, w = al.shape
+    t = max(2, int(round(min(h, w) * 0.05)))
+    inner = ndi.binary_erosion(al, iterations=t)
+    rim = al & ~inner
+    out[rim, :3] = np.clip(plate * 1.45, 0, 255)
+    ys, xs = np.nonzero(inner)
+    if len(ys):
+        y0, y1 = ys.min(), ys.max(); x0, x1 = xs.min(), xs.max()
+        sh = max(2, int((y1 - y0) * 0.07))
+        strap = np.array([62, 44, 30], np.float32)
+        for fy in (0.36, 0.62):                                      # arm straps across the inside
+            yc = int(y0 + (y1 - y0) * fy)
+            band = np.zeros_like(al); band[yc - sh // 2: yc + sh // 2 + 1, x0:x1 + 1] = True
+            out[band & inner, :3] = strap
+        gy = int(y0 + (y1 - y0) * 0.49); gx = (x0 + x1) // 2; gw = max(2, int((x1 - x0) * 0.08))
+        grip = np.zeros_like(al); grip[gy - sh: gy + sh + 1, gx - gw: gx + gw + 1] = True
+        out[grip & inner, :3] = strap * 0.75
+    out[..., 3] = a[..., 3]
+    return Image.fromarray(out.astype(np.uint8), "RGBA").transpose(Image.FLIP_LEFT_RIGHT)
 
 
 def swap_hands(rig, on):
@@ -1038,6 +1079,9 @@ def gear_pose(anim, f, n, cfg):
     return apply_pose(pose_curve(anim, f, n, style), anim, f, n, cfg.get("pose"))
 
 
+GEAR_ONLY = next((a.split("=", 1)[1].split(",") for a in sys.argv if a.startswith("--gear=")), [])
+
+
 def render_gear(cfg, rigs, rel, out, frame_wh, anchor, anims):
     """The hero as layers: <name>_<anim>.png is the body with empty hands, and gear_<family>_<anim>.png holds
     only the pixels that one family's held item changes (behind the body it's hidden, so only what shows). Drawn
@@ -1057,6 +1101,9 @@ def render_gear(cfg, rigs, rel, out, frame_wh, anchor, anims):
         g["img"] = {v: Image.open(os.path.join(gbase, g["image"].format(view=g.get("views", {}).get(v, v)))).convert("RGBA")
                     for v in VIEWS}
         g["fig_h"] = sizes[fam]
+        # "back": {direction: view} - drawn back art shown when the shield is on the far side of the body
+        g["back_img"] = {d: Image.open(os.path.join(gbase, g["image"].format(view=bv))).convert("RGBA")
+                         for d, bv in g.get("back", {}).items()}
         g["poses"] = json.load(open(os.path.join(gbase, g["pose"])))
     shield = next(k for k, g in gear.items() if g["kind"] == "shield")
     first_weapon = next(k for k, g in gear.items() if g["kind"] == "weapon")
@@ -1099,6 +1146,11 @@ def render_gear(cfg, rigs, rel, out, frame_wh, anchor, anims):
         if kind == "shield":                       # this shield look on the arm
             rig.p["shield"] = held[v][fam]
             rig.shield_pose = gear[fam]["poses"].get(v)
+            bk = gear[fam]["back_img"].get(d)
+            if bk is not None:
+                bv = gear[fam]["back"][d]
+                k = gear[fam]["fig_h"][bv] / rig.s / bk.size[1]
+                rig.p["shield_back"] = bk.resize((max(1, round(bk.size[0] * k)), max(1, round(bk.size[1] * k))), Image.LANCZOS)
         rig.__dict__.pop("_src", None)
         swap_hands(rig, d in MIRROR)
         try:
@@ -1112,6 +1164,7 @@ def render_gear(cfg, rigs, rel, out, frame_wh, anchor, anims):
         finally:
             rig.hide_item = rig.hide_shield = False
             rig.p["head"], rig.p["shield"] = head, worn
+            rig.p.pop("shield_back", None)
             rig.shield_pose = gear[shield]["poses"].get(v)
             swap_hands(rig, False)
 
@@ -1233,7 +1286,8 @@ def render_gear(cfg, rigs, rel, out, frame_wh, anchor, anims):
         modes.update({"helm_" + h: ("helm", "helm_" + h) for h in helm_src})
         for anim, n in anims.items():
             body = Image.new("RGBA", (fw * n, fh * 8), (0, 0, 0, 0))
-            layers = {fam: Image.new("RGBA", (fw * n, fh * 8), (0, 0, 0, 0)) for fam in modes if shows(fam, anim)}
+            layers = {fam: Image.new("RGBA", (fw * n, fh * 8), (0, 0, 0, 0)) for fam in modes
+                      if shows(fam, anim) and (not GEAR_ONLY or fam in GEAR_ONLY)}
             for r, d in enumerate(DIRS):
                 for f in range(n):
                     P = gear_pose(anim, f, n, cfg)
@@ -1247,7 +1301,8 @@ def render_gear(cfg, rigs, rel, out, frame_wh, anchor, anims):
                         lay[diff] = a[diff]
                         sheet.alpha_composite(Image.fromarray(lay, "RGBA"), (f * fw, r * fh))
             p = os.path.join(out, f"{cfg['name']}{prefix}_{anim}.png")
-            body.save(p)
+            if not GEAR_ONLY:                      # --gear=: only those families' layers; the body is unchanged
+                body.save(p)
             meta["anims"][anim] = {"file": os.path.basename(p), "frames": n}
             for fam, sheet in layers.items():
                 gp = os.path.join(out, f"gear{prefix}_{fam}_{anim}.png")
@@ -1279,6 +1334,13 @@ def render_gear(cfg, rigs, rel, out, frame_wh, anchor, anims):
         lmeta = {"anims": {}, "gear": {}}
         render_look(lrigs, "_" + look, lmeta)
         meta.setdefault("looks", {})[look] = lmeta
+    if GEAR_ONLY and os.path.exists(meta_path):  # merge the re-rendered layers into the existing metadata
+        full = json.load(open(meta_path))
+        full["gear"].update({f: m for f, m in meta["gear"].items() if f in GEAR_ONLY})
+        for look, lm in meta.get("looks", {}).items():
+            if look in full.get("looks", {}):
+                full["looks"][look]["gear"].update({f: m for f, m in lm["gear"].items() if f in GEAR_ONLY})
+        meta = full
     json.dump(meta, open(meta_path, "w"), indent=1)
     print("wrote", out)
 

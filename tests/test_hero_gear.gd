@@ -69,3 +69,48 @@ func test_armour_picks_a_look() -> void:
 	runner.check(not p.sprite.is_empty() and p.sprite["anims"].has("idle"), "a look with or without art still draws")
 	runner.check(Art.sprite_look("marine", "no_such_look") == Art.sprite("marine"), "an unknown look is the plain set")
 	p.free()
+
+
+## Outside town the hero stands and walks on guard, one stance per load-out (ART-001).
+func test_stance_follows_loadout() -> void:
+	var p := _player("marine")
+	p.inventory.equipped.clear()
+	runner.check(p.stance() == "onehand", "empty hands: one-hand guard (%s)" % p.stance())
+	p.inventory.equip(Item.create("machete"), "left_hand")
+	p.inventory.equip(Item.create("riot_shield"), "right_hand")
+	runner.check(p.stance() == "shield", "blade and shield (%s)" % p.stance())
+	p.inventory.equipped.clear()
+	p.inventory.equip(Item.create("fire_axe"), "left_hand")
+	runner.check(p.stance() == "twohand", "a two-handed axe (%s)" % p.stance())
+	p.inventory.equipped.clear()
+	p.inventory.equip(Item.create("carbine"), "left_hand")
+	runner.check(p.stance() == "firearm", "a carbine (%s)" % p.stance())
+	p.free()
+	for class_id in ["marine", "psion", "scout"]:
+		var set := Art.sprite(class_id)
+		for s in ["shield", "onehand", "twohand", "firearm", "staff"]:
+			runner.check(set["anims"].has("ready_" + s) and set["anims"].has("advance_" + s),
+				"%s stands and walks in the %s stance" % [class_id, s])
+		runner.check(set["gear"]["blade"].has("ready_shield") and set["gear"]["shield_tower"].has("advance_shield"),
+			"%s holds blade and shield on guard" % class_id)
+		runner.check(not set["gear"]["shield"].has("ready_firearm"), "%s has no shield layer in the rifle stance" % class_id)
+
+
+func test_stance_only_outside_town() -> void:
+	var p := _player("marine")
+	p.inventory.equipped.clear()
+	p.inventory.equip(Item.create("carbine"), "left_hand")
+	p.refresh_equipment()
+	var r := Room.new()
+	p.room = r
+	p.state = Actor.State.IDLE
+	r.is_town = false
+	runner.check(p._anim()[0] == "ready_firearm", "in the dungeon: on guard (%s)" % str(p._anim()))
+	p.state = Actor.State.WALK
+	runner.check(p._anim()[0] == "advance_firearm", "walking in the dungeon: advancing (%s)" % str(p._anim()))
+	r.is_town = true
+	p.state = Actor.State.IDLE
+	runner.check(p._anim()[0] == "idle", "in town: at ease (%s)" % str(p._anim()))
+	p.room = null
+	r.free()
+	p.free()

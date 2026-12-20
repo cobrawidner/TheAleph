@@ -61,8 +61,8 @@ def upright(path):
 
 
 # Shield looks drawn as their own art (gear/shield_<look>_<view>.png): their height as a fraction of the
-# ballistic shield's (its art is about 300 px tall: buckler 180, tower 390, aegis 330).
-DRAWN_SHIELDS = {"shield_buckler": 0.6, "shield_tower": 1.3, "shield_aegis": 1.1}
+# ballistic shield's (its art is about 300 px tall: buckler 180, tower 300, aegis 330).
+DRAWN_SHIELDS = {"shield_buckler": 0.6, "shield_tower": 1.0, "shield_aegis": 1.1}
 
 
 def main():

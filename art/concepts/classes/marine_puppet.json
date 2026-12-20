@@ -39,7 +39,17 @@
 		"block": 4,
 		"hit": 4,
 		"death": 12,
-		"shoot": 12
+		"shoot": 12,
+		"ready_shield": 16,
+		"advance_shield": 8,
+		"ready_onehand": 16,
+		"advance_onehand": 8,
+		"ready_twohand": 16,
+		"advance_twohand": 8,
+		"ready_firearm": 16,
+		"advance_firearm": 8,
+		"ready_staff": 16,
+		"advance_staff": 8
 	},
 	"brightness": 1.2,
 	"widen": {
