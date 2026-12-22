@@ -5,7 +5,7 @@
 	"breaker":   { "image": "gear/breaker_{view}.png", "grip": 0.08, "pose": "marine_weapon.json", "kind": "weapon", "skip": ["shoot"] },
 	"psi_staff": { "image": "gear/psi_staff_{view}.png", "grip": 0.28, "pose": "marine_weapon.json", "kind": "weapon", "skip": ["shoot"] },
 	"firearm":   { "image": "gear/firearm_{view}.png", "grip": 0.20, "pose": "scout_weapon.json",  "kind": "weapon", "skip": ["attack"] },
-	"shield":    { "image": "gear/shield_{view}.png", "pose": "marine_shield.json", "kind": "shield" },
+	"shield":    { "image": "gear/shield_{view}.png", "pose": "marine_shield.json", "kind": "shield", "back": { "N": "back_N", "NE": "back_N", "E": "back_NW", "SE": "back_NW" } },
 	"shield_buckler": { "image": "gear/shield_buckler_{view}.png", "pose": "marine_shield.json", "kind": "shield", "views": { "W": "SW" }, "back": { "N": "N", "NE": "N", "E": "NW", "SE": "NW" } },
 	"shield_tower":   { "image": "gear/shield_tower_{view}.png", "pose": "marine_shield.json", "kind": "shield", "views": { "W": "SW" }, "back": { "N": "N", "NE": "N", "E": "NW", "SE": "NW" } },
 	"shield_aegis":   { "image": "gear/shield_aegis_{view}.png", "pose": "marine_shield.json", "kind": "shield", "views": { "W": "SW" }, "back": { "N": "N", "NE": "N", "E": "NW", "SE": "NW" } }

@@ -1149,7 +1149,7 @@ def render_gear(cfg, rigs, rel, out, frame_wh, anchor, anims):
             bk = gear[fam]["back_img"].get(d)
             if bk is not None:
                 bv = gear[fam]["back"][d]
-                k = gear[fam]["fig_h"][bv] / rig.s / bk.size[1]
+                k = gear[fam]["fig_h"][bv.replace("back_", "")] / rig.s / bk.size[1]
                 rig.p["shield_back"] = bk.resize((max(1, round(bk.size[0] * k)), max(1, round(bk.size[1] * k))), Image.LANCZOS)
         rig.__dict__.pop("_src", None)
         swap_hands(rig, d in MIRROR)

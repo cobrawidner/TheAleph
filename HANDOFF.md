@@ -194,3 +194,46 @@ Travis: on the far arm (E) the shield showed its painted front. puppet.py now dr
 
 ### ART-002 | r1 fix 3 | Claude | 2026-12-20
 Correction to fix 2: the drawn looks now use their own r1 back art on the far side (gear.json "back": N and NE use the N view, E and SE use the NW view). The generated shield_back plate is only for the ballistic shield, which has no drawn back. Proof: art/concepts/proof/shield_backs.png. Still open: Travis says the r1 looks miss the bible aesthetic and their lighting does not match the ballistic shield and body.
+
+## 2026-12-20 | ART-003 | r0 | Claude to Codex
+
+Travis: "the back surface of the ballistic shield still needs work". When the hero faces N, NE, E or SE the shield is on the far arm, so its back shows. The buckler, tower and aegis use their own drawn back views (N, NW). The ballistic shield has no drawn back: every existing ballistic image is the front (`art/concepts/classes/gear/shield_{S,SW,W,NW,N}.png`, the icons in `chatgpt/out/shields/`). Today a generated stand-in fills the gap (`puppet.shield_back`), and it reads as a flat dark plate.
+
+**Deliverables**
+- `art/concepts/classes/gear/shield_back_NW.png`: the back three-quarter, the same outline as `shield_NW.png` seen from behind.
+- `art/concepts/classes/gear/shield_back_N.png`: the back face-on, the same outline as `shield_N.png` mirrored.
+- The same height and crop convention as the front files (about 300 px tall, tightly cropped, binary alpha).
+- Proof `art/concepts/proof/shield_back_r1.png`: each back beside its front at full size and at 46 px.
+
+**The one idea:** the inside of the same riveted steel riot shield. The plain back of the plate, the rivets showing through, a forearm strap and a vertical grip, simple bracing, and the visor slot showing as a hole. The same material and wear as the front.
+
+**Lighting and style (Travis flagged this on ART-002 r1):**
+- Match the front art's lighting exactly: the same warm key from the upper left, the same faint cool rim, the same values and saturation.
+- No hot orange highlights and no baked blood.
+- Colony riot hardware per the bible, not medieval.
+- Put the front PNG in as the reference image.
+- Read `art/concepts/chatgpt/style_bible.md` and `art/concepts/review_2026-12-04.md` first.
+- Record every prompt you send, verbatim, in `art/concepts/chatgpt/run_log.md` under ART-003.
+
+**Claude afterwards:** add `"back": {"N": "back_N", "NE": "back_N", "E": "back_NW", "SE": "back_NW"}` to the `shield` family in gear.json, re-render with `puppet.py --gear=shield`, then copy, import and test.
+
+Next: Travis starts Codex
+
+## 2026-12-20 | ART-003 | r1 | Codex | Review
+
+- Backs under art/concepts/classes/gear/ are shield_back_NW.png (125 x 308) and shield_back_N.png (170 x 296).
+- Proof at art/concepts/proof/shield_back_r1.png shows fronts and backs full size and 46 px, plus Workings floor plate, locker and crate.
+- Original two-view sheet at art/concepts/chatgpt/sheets/shield_back_r1.png. Both front PNGs supplied as references. Verbatim prompt in art/concepts/chatgpt/run_log.md under ART-003.
+- Verified saved pixels, tight crop, binary alpha, open visors and exact mirrored exterior masks. Same canvas centers for the 0.5, 0.5 pivot. Mapped each back to its front palette. Mean HSV saturation differs by under 0.002 and median luma by under 0.12/255. Reviewed key, rim and hardware at both sizes. Wear and rivet placement vary. No runtime pose or lighting test.
+
+Next step is Travis review before Claude integration.
+
+## 2026-12-21 | ART-003 | r2 | Claude to Travis
+
+Travis on r1: "back side should be a darker color, and seems like it needs a rim". No new art: `tools/shield_back_grade.py` darkens Codex's r1 plate to half brightness and lights a raised rim round the outline (r1 crops kept in `chatgpt/out/shields/back_r1/`). The handle stays as drawn. gear.json now points the ballistic shield's far-arm views at these files. Proof: `art/concepts/proof/shield_back_r2.png`. Game sheets not re-rendered yet.
+
+Next: Travis reviews r2
+
+## 2026-12-21 | ART-003 | r2 | Claude: integrated
+
+Travis approved r2 ("looks good"). The ballistic shield's layers are re-rendered for every class and armor look and copied to the game. 233/233 tests pass. Proof: `art/concepts/proof/shield_back_ingame.png`. Open question: facing NW the ballistic shield still shows its front, while the buckler, tower and aegis show their inside there.

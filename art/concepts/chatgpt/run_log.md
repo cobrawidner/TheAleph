@@ -485,3 +485,14 @@ Old sheets renamed *_old (every exo, every field, the Scout heavy). Same templat
 
 ### Tooling
 - art/concepts/tools/receiver.py now uses ThreadingHTTPServer instead of HTTPServer (a stalled browser connection hung the single-threaded server).
+
+## ART-003 | 2026-12-20 | r1
+References in order: classes/gear/shield_NW.png, classes/gear/shield_N.png. Transparent output.
+
+```text
+You are painting production art for SUBSTRATA, a dark isometric sci-fi horror action RPG with the look of a lost 1997 pre-rendered PC game shown at 640x480. Setting: a failing deep-space mining colony on a dead moon, built over something ancient and vast that dreams. Style: grim, used colony sci-fi hardware (rusted, taped, oily, sodium-lit), increasingly rewritten by biomechanical growth (bone, vertebrae, ribbing, cable and wet tissue fused seamlessly into machinery), with Lovecraftian cosmic dread and a quiet, uncanny strangeness (repetition, doubling, spaces that seem larger than they are). Painterly but realistic; believable worn materials; a muted, desaturated palette crushed toward black, with colour only for light sources, psionic energy and blood. Lighting is always a single warm key light from the upper left with a faint cool rim light from behind right. Always a pure black (#000000) background, no floor, no cast shadow, no text, no logos, no border, no UI, no watermark. Original designs only: nothing resembling the Alien franchise creatures, Diablo, Warhammer or any existing game.
+
+This belongs to the Workings: the colony's own service sublevels and mine shafts, cut into dark rock two kilometres down. Human-made, cheap and heavily used: oily steel panels, bare rock, bulkheads, mining machinery, all patched and failing, lit by sodium lamps. Ordinary working hardware with the people gone; the only strangeness is the silence and what's been left behind.
+
+One matched turnaround sheet, exactly TWO separate full-height sprites side by side with clear space between them on transparent background (replace black with alpha). Paint only the INSIDE of the exact same ballistic riot shield in the two supplied front references. LEFT: rear three-quarter, horizontally mirrored silhouette of reference NW, narrow 0.41 width to height, thick side edge visible on RIGHT, top and visor slope down toward the right. RIGHT: rear straight-on, mirrored outline of reference N, width 0.575 of height. Both upright, equal height. Keep identical clipped corners, proportions and open rectangular visor hole near top. Plain back of the same riveted plate with rivets showing through. A single broad dark vertical forearm strap on the left and one stout raised vertical handgrip on the right mounted on simple horizontal braces across the middle, clear at 46px. Same fittings in both views. Copy the reference worn steel, muted brown-grey values, saturation, warm upper-left key and faint cool right rim exactly. No orange highlights, blood, emblems, figures or scenery.
+```

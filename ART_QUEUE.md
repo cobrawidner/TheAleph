@@ -6,6 +6,7 @@ One row per deliverable. Start with ART-001 and increment the highest number. Th
 | --- | --- | --- | --- | --- | --- | --- |
 | ART-001 | High | Hero combat stances: tune the five load-out poses (standing and walking, outside town) in art/concepts/classes/stances.json. How-to in HANDOFF.md. | Integrated | Claude | r4 approved by Travis ("looks good"); in game, art/concepts/proof/stance_r4.gif | 2026-12-19 |
 | ART-002 | High | Worn shield looks by tier: 3 new held-shield models (buckler, tower, aegis) beside today's ballistic shield, 5 views each, for the hero's shield layer. Spec in HANDOFF.md. | Integrated | Claude | r1 approved by Travis; in game: art/concepts/proof/shields_ingame.png | 2026-12-18 |
+| ART-003 | High | Ballistic shield back views: the inside of today's riveted ballistic shield (strap, grip, bracing) for the far-arm views, 2 views (NW, N), matching its existing front art exactly. Spec in HANDOFF.md. | Integrated | Claude | r2 approved by Travis ("looks good"); in game: art/concepts/proof/shield_back_ingame.png | 2026-12-21 |
 
 ## Workflow
 
